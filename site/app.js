@@ -348,6 +348,7 @@ function applyFollow() {
   for (const l of S.lay.links) if (l.teams?.has(team)) mark('fl', l.el);
 }
 function follow(team, { open = true, ids = null } = {}) {
+  if (team && team === S.follow && !ids) { if (open) openTeam(team); return; } // already following: just bring its tab back
   S.follow = team || null;
   $('followInput').value = team || '';
   $('followClear').hidden = !team;
@@ -364,6 +365,7 @@ function renderSteps() {
   if (!st || !st.ids.length) return;
   const ev = st.i >= 0 ? byId().get(st.ids[st.i]) : null;
   $('stepLabel').textContent = ev ? `${st.i + 1}/${st.ids.length} · ${ev.short}` : `${st.ids.length} events`;
+  $('stepLabel').title = `Open ${st.team}'s panel`;
   $('stepPrev').disabled = st.i <= 0; $('stepNext').disabled = st.i >= st.ids.length - 1;
 }
 function stepTo(i) {
@@ -375,6 +377,7 @@ function stepTo(i) {
   flyToEvents([id], 0.9);
   renderSteps();
 }
+$('stepLabel').onclick = () => S.follow && openTeam(S.follow);
 $('stepPrev').onclick = () => S.step && stepTo(S.step.i < 0 ? S.step.ids.length - 1 : S.step.i - 1);
 $('stepNext').onclick = () => S.step && stepTo(S.step.i + 1);
 
@@ -421,28 +424,67 @@ function withHead(closeAct, html) {
   return `<div class="phead">${head}<button class="x" data-act="${closeAct}" aria-label="Close">✕</button></div><div class="pbody">${m ? html.slice(m[0].length) : html}</div>`;
 }
 for (const p of [drawer, $('panel')]) p.addEventListener('scroll', () => p.classList.toggle('scrolled', p.scrollTop > 6), { passive: true });
-function showDrawer(html) {
-  if (drawer.classList.contains('scrolled')) { drawer.scrollTop = 0; drawer.classList.remove('scrolled'); }
-  drawer.innerHTML = withHead('close', html);
-  drawer.hidden = false;
+/* ---------- drawer tabs: any number of events / teams open side by side; opening one that is open switches to it ---------- */
+const tabs = []; // { key: 'ev:<id>' | 'team:<name>' | 'about', label (html), html, rerender, scroll }
+let activeTab = null;
+const tabOf = (key) => tabs.find((t) => t.key === key);
+/** Open (or refresh) a tab and show it. `rerender` rebuilds it from current data when it is shown again. */
+function showTab(key, label, html, rerender = null) {
+  const cur = tabOf(activeTab);
+  let t = tabOf(key);
+  if (cur && cur !== t) cur.scroll = drawer.scrollTop;
+  if (!t) tabs.push(t = { key, scroll: 0 });
+  Object.assign(t, { label, html, rerender });
+  const switching = activeTab !== key;
+  activeTab = key;
+  paintDrawer(switching ? t.scroll : drawer.scrollTop);
 }
+function paintDrawer(scroll = 0) {
+  const t = tabOf(activeTab);
+  S.openEvent = t?.key.startsWith('ev:') ? t.key.slice(3) : null;
+  if (!t) { drawer.hidden = true; drawer.replaceChildren(); markSelected(); setHash(); return; }
+  const strip = tabs.length > 1 ? `<div class="tabs" role="tablist">${tabs.map((x) => `<span class="tab${x.key === activeTab ? ' on' : ''}" role="tab" aria-selected="${x.key === activeTab}" data-act="tab" data-v="${esc(x.key)}">${x.label}<i data-act="tabclose" data-v="${esc(x.key)}" title="Close tab" aria-label="Close tab">✕</i></span>`).join('')}</div>` : '';
+  drawer.classList.toggle('hastabs', tabs.length > 1);
+  drawer.innerHTML = strip + withHead('close', t.html);
+  drawer.hidden = false;
+  drawer.scrollTop = scroll; drawer.classList.toggle('scrolled', scroll > 6);
+  drawer.querySelector('.tab.on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  markSelected(); setHash();
+}
+function activateTab(key) {
+  const cur = tabOf(activeTab), t = tabOf(key); if (!t) return;
+  if (cur && cur !== t) cur.scroll = drawer.scrollTop;
+  if (t.rerender) { activeTab = null; t.rerender(); } else { activeTab = key; paintDrawer(t.scroll); }
+}
+function closeTab(key = activeTab) {
+  const i = tabs.findIndex((t) => t.key === key); if (i < 0) return;
+  tabs.splice(i, 1);
+  if (activeTab !== key) return paintDrawer(drawer.scrollTop);
+  activeTab = null;
+  const next = tabs[Math.min(i, tabs.length - 1)];
+  if (next) activateTab(next.key); else paintDrawer();
+}
+function closeAllTabs() { tabs.length = 0; activeTab = null; paintDrawer(); }
+/** Re-render the shown tab from current data (replay, folding), keeping its scroll position. */
+function refreshTab() { const t = tabOf(activeTab); if (t?.rerender && !drawer.hidden) t.rerender(); }
 drawer.addEventListener('click', (e) => {
   const a = e.target.closest('[data-act]'); if (!a) return;
+  e.preventDefault(); // links are href="#": keep the address on what is open
   const v = a.getAttribute('data-v');
   ({
-    close: () => { drawer.hidden = true; markSelected(); setHash(); },
+    close: () => closeTab(),
+    tab: () => activateTab(v),
+    tabclose: () => closeTab(v),
     expand: () => toggleExpand(v),
     stages: () => openStages(byId().get(v)),
     follow: () => follow(v),
     event: () => { flyToEvents([v]); openEvent(v); },
-    unfollow: () => { follow(null); drawer.hidden = true; },
+    unfollow: () => { const t = S.follow; follow(null); closeTab('team:' + t); },
     road: () => roadToTitle(),
   })[a.getAttribute('data-act')]?.();
 });
 function openEvent(id) {
   const ev = byId().get(id); if (!ev) return;
-  S.openEvent = id; setHash();
-  setTimeout(markSelected);
   const chips = [ev.region ?? 'International', ev.planned ? 'announced' : ev.status, ev.projectedNote ? 'projected format' : null, ev.tier].filter(Boolean)
     .map((c) => `<span class="chip ${/projected|announced/.test(c) ? 'proj' : c}">${esc(c)}</span>`).join('');
   const kv = [['When', range(ev)], ['Where', [ev.city, ev.country].filter(Boolean).join(', ')], ['Teams', ev.teamCount || ev.entrants.length || '']]
@@ -452,7 +494,7 @@ function openEvent(id) {
   const quals = ev.places.filter((p) => p.qualifies.length && evs.has(p.qualifies[0])).map((p) => `<div class="qrow"><span class="pl">${ordinal(p.place)}</span><span class="who">${p.team ? teamLink(p.team) : '<span class="muted">to be decided</span>'}</span><span class="to">→ <a href="#" data-act="event" data-v="${esc(p.qualifies[0])}">${esc(evs.get(p.qualifies[0]).short)}</a></span></div>`).join('');
   const podium = (ev.placements || []).slice(0, 4).filter((p) => p.team).map((p) => `<div class="prow"><span class="medal ${medal(p.place)}">${esc(placeLabel(p.place))}</span>${teamLink(p.team)}</div>`).join('');
   const canExpand = ev.stages.length > 0 && !ev.external;
-  showDrawer(`<h2>${esc(ev.name)}</h2><div class="chips">${chips}</div><div class="facts">${kv}</div>
+  showTab('ev:' + id, esc(ev.short), `<h2>${esc(ev.name)}</h2><div class="chips">${chips}</div><div class="facts">${kv}</div>
     ${ev.winner ? `<div class="winner" data-act="follow" data-v="${esc(ev.winner)}">★ ${esc(ev.winner)}</div>` : ''}
     <div class="btns">
       ${canExpand ? `<button data-act="expand" data-v="${esc(ev.id)}">${(S.fold.get(ev.id) || 0) >= 2 ? 'Collapse bracket' : 'Expand bracket in tree'}</button>` : ''}
@@ -462,7 +504,7 @@ function openEvent(id) {
     ${podium ? `<p><b>Final standings</b></p><div class="rows">${podium}</div>` : ''}
     ${quals ? `<p><b>Qualification</b></p><div class="rows">${quals}</div>` : ''}
     ${ev.projectedNote ? `<p>${esc(ev.projectedNote)}</p>` : ''}${ev.notes.map((n) => `<p>${esc(n)}</p>`).join('')}
-    ${ev.planned ? '<p class="muted">Liquipedia has no page for this event yet; it is drawn from Riot\'s announcement and fills in automatically once the page exists.</p>' : ''}`);
+    ${ev.planned ? '<p class="muted">Liquipedia has no page for this event yet; it is drawn from Riot\'s announcement and fills in automatically once the page exists.</p>' : ''}`, () => openEvent(id));
 }
 /** "1" -> 1st, "3-4" -> 3rd–4th (Liquipedia place strings). */
 function placeLabel(p) {
@@ -490,14 +532,14 @@ function openTeam(team) {
     return `<li><a href="#" data-act="event" data-v="${esc(r.id)}">${esc(ev?.short || r.id)}</a> ${how}</li>`;
   }).join('') : '';
   const target = s.road.length ? evs.get(s.road.at(-1).id)?.short : null;
-  showDrawer(`<h2><span class="swatch" style="background:${teamColor(team)}"></span>${esc(team)}</h2>
+  showTab('team:' + team, `<i class="dot" style="background:${teamColor(team)}"></i>${esc(team)}`, `<h2><span class="swatch" style="background:${teamColor(team)}"></span>${esc(team)}</h2>
     <div class="chips">${s.champion ? '<span class="chip gold">★ champion</span>' : ''}<span class="chip">${s.events.length} events</span></div>
     ${s.w + s.l ? `<div class="statline"><span>Series</span>${wlBar(s.w, s.l, true)}</div>` : ''}
     ${last && !s.champion ? `<p class="muted">Season ended at ${esc(last.short)}${last.placement ? ` (${esc(last.placement)})` : ''}.</p>` : ''}
     ${road ? `<p><b>${s.champion ? 'Road to the title' : `How they reached ${esc(target)}`}</b></p><ol class="road">${road}</ol>` : ''}
     <p><b>Season</b></p><div class="season">${rows}</div>
     <div class="btns"><button data-act="unfollow">Stop following</button></div>
-    <p class="muted">Series record: every played bracket match plus group-stage match records, each match counted once.</p>`);
+    <p class="muted">Series record: every played bracket match plus group-stage match records, each match counted once.</p>`, () => openTeam(team));
 }
 function openStages(ev) {
   const m = $('msvg'); m.replaceChildren();
@@ -612,7 +654,7 @@ function setReplayTime(t) {
   $('rSlider').value = t;
   const keep = { k, tx, ty };
   render(); k = keep.k; tx = keep.tx; ty = keep.ty; apply();
-  renderPanel(); renderStrip();
+  renderPanel(); renderStrip(); refreshTab();
 }
 function playReplay(on) {
   S.replay.playing = on;
@@ -982,7 +1024,7 @@ stage.addEventListener('pointerup', (e) => {
 });
 
 /* ---------- status strip: one line on where the season stands ---------- */
-function goOverview() { drawer.hidden = true; foldEverything(); render(); fitAll(); setHash(); }
+function goOverview() { closeAllTabs(); foldEverything(); render(); fitAll(); setHash(); }
 function renderStrip() {
   const d = S.data, now = S.replay ? S.replay.t : Date.now();
   const evs = d.events.filter((e) => !e.external);
@@ -1043,7 +1085,7 @@ followInput.addEventListener('input', (e) => {
 });
 followInput.addEventListener('change', () => { const t = allTeams(S.raw).find((x) => x === followInput.value); if (t && t !== S.follow) follow(t); });
 $('followClear').onclick = () => follow(null, { open: false });
-$('about').onclick = () => showDrawer(`<h2>About this tree</h2>
+$('about').onclick = () => showTab('about', 'About', `<h2>About this tree</h2>
   <p>Every event, slot and result comes from <a href="https://liquipedia.net/valorant/Main_Page" target="_blank" rel="noopener">Liquipedia</a>: participant lists say where each team qualified from, prize pools say which places qualify where, and brackets and standings are read from the rendered pages. It rebuilds itself on a schedule, so new pages, formats and results appear without code changes.</p>
   <p><b>Getting around.</b> Zoomed out you see the season as tiles. Each one unfolds on its own: zoom into it (or click it) for its teams and slots, again (or EXPAND) for its brackets and tables, and into a match for its maps. Zooming back out folds them again; FOLD or Esc folds by hand. Click any team to follow it, then step through its season with ◀ ▶ or the arrow keys.</p>
   <p>Events Riot has announced but Liquipedia has no page for yet have dashed outlines, and formats Riot hasn't published yet are drawn in their most likely shape and marked <b>LIKELY FORMAT</b>; the real bracket replaces them as soon as Liquipedia has it.</p>
@@ -1056,7 +1098,7 @@ addEventListener('keydown', (e) => {
   if (e.key === ' ' && S.replay) { e.preventDefault(); playReplay(!S.replay.playing); }
   if (e.key === 'Escape') {
     if (!$('modal').hidden) $('modal').hidden = true;
-    else if (!drawer.hidden) { drawer.hidden = true; markSelected(); setHash(); }
+    else if (!drawer.hidden) closeTab();
     else if (!$('panel').hidden) $('panel').hidden = true;
     else if (unfolded()) goOverview();
   }
@@ -1101,7 +1143,7 @@ async function load(season, deep = null, preloaded = null) {
   const champ = evs.find((e) => e.kind === 'champions');
   $('subtitle').textContent = `${evs.length} events · ${done} finished · data from Liquipedia, updated ${new Date(S.raw.generated).toUTCString().slice(5, 22)} UTC`;
   $('teamlist').innerHTML = allTeams(S.raw).map((t) => `<option value="${esc(t)}">`).join('');
-  drawer.hidden = true;
+  closeAllTabs();
   render(); fitAll(); updatePickBar(); renderPanel(); renderStrip();
   if (deep?.kind === 'team' && deep.value && allTeams(S.raw).includes(deep.value)) follow(deep.value);
   renderSteps();
