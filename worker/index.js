@@ -165,6 +165,9 @@ export class LiveWatcher extends DurableObject {
   }
 
   async alarm() {
+    // WATCH off: stop here (no next alarm). Liquipedia answers 429 to Cloudflare's shared addresses, so the watcher
+    // runs on a machine with its own IP (scripts/watch.mjs) and publishes to this Worker.
+    if (this.env.WATCH !== 'on') return this.#note('WATCH is off: watcher stopped');
     let wait = 60e3;
     const started = new Date().toISOString();
     await this.ctx.storage.put('lastStep', { started, did: null });

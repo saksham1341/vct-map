@@ -19,7 +19,7 @@
   "triggers": { "crons": ["*/15 * * * *"] },
   "vars": {
     // the watcher (src/pipeline.mjs) runs here, one step per alarm; "off" if it runs elsewhere (never two at once)
-    "WATCH": "on",
+    "WATCH": "off",
     "SEASONS": "2025,2026,2027",
     "LP_USER_AGENT": "vct-season-tree/1.0 (https://vct.sxm.li)"
   },

@@ -64,17 +64,21 @@ Everything runs on Cloudflare's free plan (`wrangler.jsonc`, `worker/index.js`).
   last 100 changes for pages that reconnect, and pushes changes to open pages over hibernating WebSockets
   (`/api/live/<season>`). Data answers are kept in Cloudflare's edge cache for a minute, so most page loads never reach
   the object; a page handed a slightly older version gets the missing changes as soon as its WebSocket connects;
-- runs the watcher in the LiveWatcher object (`WATCH=on`): one pipeline step per alarm, the alarm rescheduling itself;
-  a cron every 15 min only restarts it if it ever stopped. On a 403 from Liquipedia it waits 15 min.
+- takes new season data from the watcher on `POST /api/publish/<season>` (secret `PUBLISH_TOKEN`).
+
+The watcher runs on a machine with its own IP address: `npm run watch` (reads `LIVE_URL` and `PUBLISH_TOKEN` from
+`.live.env`, gitignored). Liquipedia answers 429 to requests from Workers, which leave from addresses Cloudflare shares
+with everyone, so the in-Worker watcher (LiveWatcher, `WATCH=on`) stays off. Any always-on machine works: a home PC, a
+Raspberry Pi, or a free-tier VM.
 
 Steps:
 
 1. `npx wrangler login && npm run deploy` (or import the repository under Workers & Pages in the dashboard).
 2. Add the secret `PUBLISH_TOKEN` (`openssl rand -hex 32`): `npx wrangler secret put PUBLISH_TOKEN`.
-3. Seed it with the pages already rendered locally (`cache/html`), so the watcher doesn't render ~120 pages again at
-   one per 30 s: `LIVE_URL=https://vct.sxm.li PUBLISH_TOKEN=... npm run seed`.
+3. Put `LIVE_URL=https://vct.sxm.li` and `PUBLISH_TOKEN=...` in `.live.env`, then start the watcher: `npm run watch`.
+   It sends each season as soon as it has put it together (pages already rendered in `cache/html` aren't fetched
+   again).
 
-Only one watcher may run at a time (Liquipedia's limits are per user). `node scripts/watch.mjs` runs the same watcher
-locally and, with `LIVE_URL` and `PUBLISH_TOKEN`, sends changes to a Worker through `POST /api/publish/<season>`: use
-it only with `WATCH` off. Locally: `npx wrangler dev` (put `PUBLISH_TOKEN=...` in `.dev.vars`). Without the Worker,
+Only one watcher may run at a time (Liquipedia's limits are per user). `GET /api/status` shows the in-Worker watcher's
+state if it is ever switched on. Locally: `npx wrangler dev` (put `PUBLISH_TOKEN=...` in `.dev.vars`). Without the Worker,
 any static server on `site/` works with `site/data` (pages check for new data every minute).
