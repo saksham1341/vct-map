@@ -143,6 +143,11 @@ text.todaylbl{fill:var(--red);font-family:var(--mono);font-weight:700;letter-spa
 .following [data-team].fl>rect{fill:color-mix(in srgb,var(--team) 28%,transparent)}
 .following .blk.fl,.following .match.fl,.following .row.fl{opacity:1}
 .following.dim .node.fl{opacity:.5}
+/* the hovered box is shown whole: its own rows/stages are not dimmed by the hover, and following keeps its usual look inside it */
+.following.dim .node.hl{opacity:1}
+.dim .hla .node{opacity:1}
+.following .hla .node:not(.fl){opacity:.22}
+.following.dim .hla .node.fl{opacity:1}
 .node.sel,.dim .node.sel,.following .node.sel{opacity:1}
 .dim .sel .node,.following .sel .node{opacity:1}
 .card.sel>.body,.tile.sel>.body{stroke:var(--red);stroke-width:2.5}

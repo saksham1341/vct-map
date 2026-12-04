@@ -161,7 +161,7 @@ function drawBlock(g, ev, stage, si, lay, x, y) {
 function render() {
   const bg = $('bg'), ge = $('edges'), gn = $('nodes');
   bg.replaceChildren(); ge.replaceChildren(); gn.replaceChildren();
-  teamIdx = null; nodeIdx = null; hovered = null; marked.hl.clear(); marked.fl.clear(); svg.classList.remove('dim');
+  teamIdx = null; nodeIdx = null; hovered = null; marked.hl.clear(); marked.fl.clear(); marked.hla.clear(); svg.classList.remove('dim');
   S.lay = layoutSeason(S.data, { fold: S.fold, maps: S.maps });
   const L = S.lay;
   $('back').hidden = !unfolded();
@@ -311,7 +311,7 @@ function teamEls(team) {
   }
   return teamIdx.get(team) || [];
 }
-const marked = { hl: new Set(), fl: new Set() };
+const marked = { hl: new Set(), fl: new Set(), hla: new Set() }; // hla: the box being hovered, shown whole
 const mark = (cls, e) => { if (e) { e.classList.add(cls); marked[cls].add(e); } };
 const unmarkAll = (cls) => { for (const e of marked[cls]) e.classList.remove(cls); marked[cls].clear(); };
 
@@ -375,7 +375,7 @@ $('stepNext').onclick = () => S.step && stepTo(S.step.i + 1);
 
 /* ---------- transient hover highlight ---------- */
 let hovered = null; // what is highlighted now ('t:'+team or 'n:'+id): moving within it changes nothing
-function clearHL() { hovered = null; svg.classList.remove('dim'); unmarkAll('hl'); }
+function clearHL() { hovered = null; svg.classList.remove('dim'); unmarkAll('hl'); unmarkAll('hla'); }
 function hlTeam(team) {
   clearHL(); hovered = 't:' + team; svg.classList.add('dim');
   for (const [n, box] of teamEls(team)) { mark('hl', n); mark('hl', box); }
@@ -385,7 +385,7 @@ function hlNode(id) {
   clearHL(); hovered = 'n:' + id; svg.classList.add('dim');
   const byNode = nodeIndex();
   const n = byNode.get(id); if (!n) return;
-  mark('hl', n.el);
+  mark('hl', n.el); mark('hla', n.el);
   for (const l of S.lay.links) if (l.from === id || l.to === id) {
     mark('hl', l.el);
     mark('hl', byNode.get(l.from === id ? l.to : l.from)?.el);
