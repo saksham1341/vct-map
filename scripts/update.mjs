@@ -50,3 +50,7 @@ for (const season of seasons) {
 }
 const all = fs.readdirSync('site/data').filter((f) => /^\d{4}\.json$/.test(f)).map((f) => Number(f.slice(0, 4))).sort();
 fs.writeFileSync('site/data/index.json', JSON.stringify({ seasons: all, generated: new Date(now).toISOString() }));
+// let the page start fetching the newest season before it has read the index (index.html's boot script)
+const html = fs.readFileSync('site/index.html', 'utf8');
+const stamped = html.replace(/data-latest="\d*"/, `data-latest="${Math.max(...all)}"`);
+if (stamped !== html) fs.writeFileSync('site/index.html', stamped);

@@ -11,7 +11,21 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 /** Box outline with the top-right corner cut off: the shape every panel in the tree uses. */
 const notch = (x, y, w, h, c = Math.min(14, w / 6, h / 3)) => `M${x},${y}H${x + w - c}L${x + w},${y + c}V${y + h}H${x}Z`;
 const color = (region) => `var(--${region ?? 'global'})`;
-const fmtDate = (d) => (d && !Number.isNaN(Date.parse(d + 'T00:00:00Z')) ? new Date(d + 'T00:00:00Z').toLocaleDateString('en', { month: 'short', day: 'numeric', timeZone: 'UTC' }) : '');
+// Intl formatters are expensive to create; build each once (same locale + options, so output is identical)
+const F_MD = new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+const F_MON = new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'UTC' });
+const F_MONL = new Intl.DateTimeFormat('en', { month: 'long', timeZone: 'UTC' });
+const F_DMY = new Intl.DateTimeFormat('en', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const F_LOCAL = new Intl.DateTimeFormat(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+const MONS = Array.from({ length: 12 }, (_, m) => F_MON.format(Date.UTC(2001, m, 1)).toUpperCase());
+const MONSL = Array.from({ length: 12 }, (_, m) => F_MONL.format(Date.UTC(2001, m, 1)).toUpperCase());
+const fmtMemo = new Map();
+const fmtDate = (d) => {
+  if (!d) return '';
+  let v = fmtMemo.get(d);
+  if (v === undefined) { const t = Date.parse(d + 'T00:00:00Z'); v = Number.isNaN(t) ? '' : F_MD.format(t); fmtMemo.set(d, v); }
+  return v;
+};
 const range = (ev) => (ev.sdate ? `${fmtDate(ev.sdate)} – ${fmtDate(ev.edate)}` : 'dates TBA');
 function wrap(s, maxChars, maxLines = 2) {
   const words = String(s).split(/\s+/); const lines = [''];
@@ -32,7 +46,8 @@ const S = {
 const svg = $('svg'), vp = $('vp');
 let k = 1, tx = 0, ty = 0;
 let WORLD = { x: 0, y: 0, w: 1, h: 1 };
-const byId = () => new Map(S.data.events.map((e) => [e.id, e]));
+let byIdFor = null, byIdMap = null; // events by id, rebuilt only when S.data is replaced
+const byId = () => (byIdFor === S.data ? byIdMap : (byIdFor = S.data, byIdMap = new Map(S.data.events.map((e) => [e.id, e]))));
 
 /* ---------- stage blocks (main canvas + modal) ---------- */
 function drawBlock(g, ev, stage, si, lay, x, y) {
@@ -95,6 +110,7 @@ function drawBlock(g, ev, stage, si, lay, x, y) {
 function render() {
   const bg = $('bg'), ge = $('edges'), gn = $('nodes');
   bg.replaceChildren(); ge.replaceChildren(); gn.replaceChildren();
+  teamIdx = null; nodeIdx = null; hovered = null; marked.hl.clear(); marked.fl.clear(); svg.classList.remove('dim');
   S.lay = layoutSeason(S.data, { mode: S.mode, expanded: S.expanded });
   const L = S.lay;
   svg.classList.toggle('overview', S.mode === 'overview');
@@ -227,6 +243,23 @@ function drawDetail(gn, ge) {
   }
 }
 
+/* ---------- class bookkeeping: index team elements once per render, remember what got marked ---------- */
+let teamIdx = null; // team -> [[element, its card/block/match/tile]]
+function teamEls(team) {
+  if (!teamIdx) {
+    teamIdx = new Map();
+    for (const n of svg.querySelectorAll('[data-team]')) {
+      const t = n.getAttribute('data-team');
+      if (!teamIdx.has(t)) teamIdx.set(t, []);
+      teamIdx.get(t).push([n, n.closest('.card,.blk,.match,.tile')]);
+    }
+  }
+  return teamIdx.get(team) || [];
+}
+const marked = { hl: new Set(), fl: new Set() };
+const mark = (cls, e) => { if (e) { e.classList.add(cls); marked[cls].add(e); } };
+const unmarkAll = (cls) => { for (const e of marked[cls]) e.classList.remove(cls); marked[cls].clear(); };
+
 /* ---------- following a team ---------- */
 function eventsOfTeam(team) {
   const ids = new Set();
@@ -245,18 +278,18 @@ function markSelected() {
 function applyFollow() {
   markSelected();
   svg.classList.toggle('following', Boolean(S.follow));
-  svg.querySelectorAll('.fl').forEach((n) => n.classList.remove('fl'));
+  unmarkAll('fl');
   if (!S.follow) return;
   const team = S.follow;
   svg.style.setProperty('--team', teamColor(team));
-  svg.querySelectorAll('[data-team]').forEach((n) => { if (n.getAttribute('data-team') === team) { n.classList.add('fl'); n.closest('.card,.blk,.match,.tile')?.classList.add('fl'); } });
+  for (const [n, box] of teamEls(team)) { mark('fl', n); mark('fl', box); }
   const ids = eventsOfTeam(team);
   if (S.mode === 'overview') {
-    for (const n of S.lay.nodes) if ((n.ev && ids.has(n.ev.id)) || n.members?.some((m) => ids.has(m.id))) n.el.classList.add('fl');
-    for (const l of S.lay.links) if (l.teams?.has(team)) l.el.classList.add('fl');
+    for (const n of S.lay.nodes) if ((n.ev && ids.has(n.ev.id)) || n.members?.some((m) => ids.has(m.id))) mark('fl', n.el);
+    for (const l of S.lay.links) if (l.teams?.has(team)) mark('fl', l.el);
   } else {
-    for (const n of S.lay.nodes) if (ids.has(n.id)) n.el.classList.add('fl');
-    for (const l of S.lay.links) if (l.team === team) l.el.classList.add('fl');
+    for (const n of S.lay.nodes) if (ids.has(n.id)) mark('fl', n.el);
+    for (const l of S.lay.links) if (l.team === team) mark('fl', l.el);
   }
 }
 function follow(team, { open = true, fly = false } = {}) {
@@ -270,28 +303,32 @@ function follow(team, { open = true, fly = false } = {}) {
 }
 
 /* ---------- transient hover highlight ---------- */
-function clearHL() { svg.classList.remove('dim'); svg.querySelectorAll('.hl').forEach((n) => n.classList.remove('hl')); }
+let hovered = null; // what is highlighted now ('t:'+team or 'n:'+id): moving within it changes nothing
+function clearHL() { hovered = null; svg.classList.remove('dim'); unmarkAll('hl'); }
 function hlTeam(team) {
-  clearHL(); svg.classList.add('dim');
-  svg.querySelectorAll('[data-team]').forEach((n) => { if (n.getAttribute('data-team') === team) { n.classList.add('hl'); n.closest('.card,.blk,.match,.tile')?.classList.add('hl'); } });
-  for (const l of S.lay.links) if (l.team === team || l.teams?.has(team)) l.el.classList.add('hl');
+  clearHL(); hovered = 't:' + team; svg.classList.add('dim');
+  for (const [n, box] of teamEls(team)) { mark('hl', n); mark('hl', box); }
+  for (const l of S.lay.links) if (l.team === team || l.teams?.has(team)) mark('hl', l.el);
 }
 function hlNode(id) {
-  clearHL(); svg.classList.add('dim');
-  const n = S.lay.nodes.find((x) => x.id === id); if (!n) return;
-  n.el.classList.add('hl');
+  clearHL(); hovered = 'n:' + id; svg.classList.add('dim');
+  const byNode = nodeIndex();
+  const n = byNode.get(id); if (!n) return;
+  mark('hl', n.el);
   for (const l of S.lay.links) if (l.from === id || l.to === id) {
-    l.el.classList.add('hl');
-    S.lay.nodes.find((x) => x.id === (l.from === id ? l.to : l.from))?.el.classList.add('hl');
+    mark('hl', l.el);
+    mark('hl', byNode.get(l.from === id ? l.to : l.from)?.el);
   }
-  $('nodes').querySelectorAll(`.blk[data-ev="${CSS.escape(id)}"]`).forEach((b) => { b.classList.add('hl'); b.querySelectorAll('.match').forEach((m) => m.classList.add('hl')); });
+  $('nodes').querySelectorAll(`.blk[data-ev="${CSS.escape(id)}"]`).forEach((b) => { mark('hl', b); b.querySelectorAll('.match').forEach((m) => mark('hl', m)); });
 }
+let nodeIdx = null;
+const nodeIndex = () => nodeIdx || (nodeIdx = new Map(S.lay.nodes.map((x) => [x.id, x])));
 $('nodes').addEventListener('mouseover', (e) => {
   if (drag.on) return;
   const t = e.target.closest('[data-team]');
-  if (t) return hlTeam(t.getAttribute('data-team'));
+  if (t) { const key = 't:' + t.getAttribute('data-team'); return key === hovered ? undefined : hlTeam(t.getAttribute('data-team')); }
   const c = e.target.closest('.card,.tile');
-  if (c) hlNode(c.getAttribute('data-id'));
+  if (c && 'n:' + c.getAttribute('data-id') !== hovered) hlNode(c.getAttribute('data-id'));
 });
 $('nodes').addEventListener('mouseleave', clearHL);
 
@@ -305,8 +342,8 @@ function withHead(closeAct, html) {
 }
 for (const p of [drawer, $('panel')]) p.addEventListener('scroll', () => p.classList.toggle('scrolled', p.scrollTop > 6), { passive: true });
 function showDrawer(html) {
+  if (drawer.classList.contains('scrolled')) { drawer.scrollTop = 0; drawer.classList.remove('scrolled'); }
   drawer.innerHTML = withHead('close', html);
-  drawer.scrollTop = 0; drawer.classList.remove('scrolled');
   drawer.hidden = false;
 }
 drawer.addEventListener('click', (e) => {
@@ -409,7 +446,7 @@ function renderPanel() {
   const champ = evs.find((e) => e.kind === 'champions');
   const open = evs.filter((e) => e.status !== 'done').reduce((n, e) => n + e.entrants.filter((x) => !x.team).length, 0);
   const days = (s) => Math.ceil((Date.parse(s) - now) / 864e5);
-  const fmtT = (t) => new Date(t).toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const fmtT = (t) => F_LOCAL.format(t);
   const sc = scorePicks(d, S.picks);
   P.innerHTML = withHead('pclose', `<h3>${champ?.winner ? `Season complete` : live.length ? 'Happening now' : 'Coming up'}</h3>
     ${champ?.winner ? `<div class="winner" data-pfollow="${esc(champ.winner)}">★ ${esc(champ.winner)}</div><div class="btns"><button data-act="road">Road to the title</button><button data-act="replay">Replay the season</button></div>` : ''}
@@ -455,7 +492,7 @@ function startReplay() {
 function setReplayTime(t) {
   S.replay.t = t;
   S.data = asOf(S.raw, t);
-  $('rDate').textContent = new Date(t).toLocaleDateString('en', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  $('rDate').textContent = F_DMY.format(t);
   $('rSlider').value = t;
   const keep = { k, tx, ty };
   render(); k = keep.k; tx = keep.tx; ty = keep.ty; apply();
@@ -511,7 +548,7 @@ const DAY = 864e5;
 const UNITS = [
   { u: 'day', days: 1 }, { u: 'week', days: 7 }, { u: 'month', days: 30.4 }, { u: 'quarter', days: 91 }, { u: 'year', days: 365 },
 ];
-const MON = (t, long) => new Date(t).toLocaleDateString('en', { month: long ? 'long' : 'short', timeZone: 'UTC' }).toUpperCase();
+const MON = (t, long) => (long ? MONSL : MONS)[new Date(t).getUTCMonth()];
 /** Start of the unit containing t (UTC). Weeks start on Monday. */
 function floorTo(u, t) {
   const d = new Date(t), y = d.getUTCFullYear(), m = d.getUTCMonth();
@@ -545,7 +582,7 @@ function axisHTML(sc) {
   const pxDay = (a, b) => sc.minPpd(a, b) * k;
   const nowT = S.replay ? S.replay.t : Date.now(), nowX = toX(nowT);
   const ticks = [];
-  const tick = (t, level, label) => ticks.push({ t, x: toX(t), level, label });
+  const tick = (t, level, label) => { const ms = floorTo('month', t) === t; ticks.push({ t, x: toX(t), level, label, ms, ys: ms && new Date(t).getUTCMonth() === 0 }); };
   const year = (y) => new Date(y).getUTCFullYear();
   for (let y = floorTo('year', lo); y <= hi; y = nextOf('year', y)) {
     const ye = nextOf('year', y);
@@ -570,21 +607,22 @@ function axisHTML(sc) {
     if (toX(Math.max(start, sc.t0)) < 30 && toX(nextStart) > 130) pinned = ctx(start, lvl);
   }
   // labels never overlap: bold year/month starts are placed first, other labels only where there's room
-  const width = (t) => {
-    const lead = floorTo('month', t.t) === t.t && t.level !== 'month' && t.level !== 'year' ? 9 : 0; // bold "APR 2026"
-    return 14 + 7.4 * ((t.level === 'day' ? 2 : t.label.length) + lead);
-  };
-  const isStart = (t) => floorTo('month', t.t) === t.t || t.level === 'year';
+  for (const t of ticks) {
+    const lead = t.ms && t.level !== 'month' && t.level !== 'year' ? 9 : 0; // bold "APR 2026"
+    t.w = 14 + 7.4 * ((t.level === 'day' ? 2 : t.label.length) + lead);
+  }
+  const isStart = (t) => t.ms || t.level === 'year';
+  const firstMonth = floorTo('month', sc.t0);
   const kept = [];
-  const free = (t) => kept.every((o) => t.x + width(t) <= o.x || o.x + width(o) <= t.x);
+  const free = (t) => kept.every((o) => t.x + t.w <= o.x || o.x + o.w <= t.x);
   for (const t of ticks.filter(isStart)) if (free(t)) kept.push(t);
   for (const t of ticks.filter((t) => !isStart(t))) if (free(t)) kept.push(t);
   kept.sort((a, b) => a.x - b.x);
   for (const t of kept) {
     if (pinned && t.x < 80) continue;
     if (t.x < -200 || t.x > innerWidth) continue;
-    const isYear = floorTo('year', t.t) === t.t || t.t === floorTo('month', sc.t0);
-    const isMonth = floorTo('month', t.t) === t.t;
+    const isYear = t.ys || t.t === firstMonth;
+    const isMonth = t.ms;
     let html;
     if (t.level === 'year') html = `<b>${t.label}</b>`;
     else if (t.level === 'month') html = isYear ? `<b>${year(t.t)}</b> ${t.label}` : t.label;
@@ -593,22 +631,25 @@ function axisHTML(sc) {
     out.push(`<span class="tick${isYear || (isMonth && t.level !== 'month') ? ' maj' : ''}" style="left:${t.x}px">${html}</span>`);
   }
   if (pinned) out.unshift(`<span class="pin">${pinned}</span>`);
-  if (nowT >= sc.t0 && nowT <= sc.t1) out.push(`<span class="now" style="left:${nowX}px"><i>${S.replay ? new Date(nowT).toLocaleDateString('en', { day: 'numeric', month: 'short', timeZone: 'UTC' }).toUpperCase() : 'TODAY'}</i></span>`);
+  if (nowT >= sc.t0 && nowT <= sc.t1) out.push(`<span class="now" style="left:${nowX}px"><i>${S.replay ? F_MD.format(nowT).toUpperCase() : 'TODAY'}</i></span>`);
   if (sc.gutter * k + tx > 120) out.push(`<span class="tick pre" style="left:${Math.max(16, tx + 16)}px">EARLIER</span>`);
   return out.join('');
 }
+/** Skip DOM writes when nothing changed (a vertical pan leaves the ruler as it was, a horizontal one the lanes). */
+let lastAxis = null, lastLanes = null;
+const axisEl = $('axis'), lanesEl = $('lanes');
 function updateOverlays() {
   if (!S.lay) return;
   const L = S.lay;
-  const ax = $('axis');
-  ax.innerHTML = axisHTML(L.scale);
-  const ln = $('lanes');
-  ln.innerHTML = L.lanes.map((l) => {
+  const a = axisHTML(L.scale);
+  if (a !== lastAxis) { lastAxis = a; axisEl.innerHTML = a; }
+  const l = L.lanes.map((l) => {
     const y0 = l.y * k + ty, y1 = (l.y + l.h) * k + ty;
     const top = Math.max(y0, 83), bot = Math.min(y1, innerHeight);
     if (bot - top < 30) return '';
     return `<span style="top:${top}px;height:${bot - top}px;color:${color(l.region)}"><b>${(l.region ?? 'International').toUpperCase()}</b></span>`;
   }).join('');
+  if (l !== lastLanes) { lastLanes = l; lanesEl.innerHTML = l; }
 }
 
 /* ---------- pan / zoom / modes ---------- */
@@ -616,7 +657,8 @@ const stage = $('stage');
 const drag = { on: false, moved: 0, last: null };
 /* Bounded navigation: you can't zoom out past the whole map fitting the view, can't pan the map out of view,
    and can't zoom in past the single smallest thing under the cursor filling the view. */
-const VIEW = () => ({ x0: 30, y0: 98, x1: innerWidth - 16 - (drawer && !drawer.hidden ? drawer.offsetWidth + 16 : 0), y1: innerHeight - 40 }); // free area between the chrome
+const drawerW = () => Math.min(430, innerWidth - 32); // = the CSS width; computing it avoids a forced layout per frame
+const VIEW = () => ({ x0: 30, y0: 98, x1: innerWidth - 16 - (drawer && !drawer.hidden ? drawerW() + 16 : 0), y1: innerHeight - 40 }); // free area between the chrome
 const kFit = () => { const v = VIEW(); return Math.min((v.x1 - v.x0) / WORLD.w, (v.y1 - v.y0) / WORLD.h); };
 function clampView() {
   const v = VIEW();
@@ -628,7 +670,11 @@ function clampView() {
   tx = axis(tx, v.x0, v.x1, WORLD.x, WORLD.w);
   ty = axis(ty, v.y0, v.y1, WORLD.y, WORLD.h);
 }
-const apply = () => { clampView(); vp.setAttribute('transform', `translate(${tx},${ty}) scale(${k})`); updateOverlays(); };
+let flushQueued = false;
+function flushView() { flushQueued = false; vp.setAttribute('transform', `translate(${tx},${ty}) scale(${k})`); updateOverlays(); }
+const apply = () => { clampView(); flushView(); };
+/** Input handlers: clamp now, write the transform + ruler once per frame however many wheel/pointer events arrive in it. */
+const applySoon = () => { clampView(); if (!flushQueued) { flushQueued = true; requestAnimationFrame(() => flushQueued && flushView()); } };
 function fitAll() { k = kFit(); apply(); }
 /** Share of the view a world-space box takes on screen (its larger dimension). */
 function frac(r) { const v = VIEW(); return Math.max((r.w * k) / (v.x1 - v.x0), (r.h * k) / (v.y1 - v.y0)); }
@@ -693,7 +739,7 @@ function zoomAt(f, cx, cy) {
   if (f > 1 && th && th.kind !== 'tile') nk = Math.min(nk, Math.max(k, kFill(th.rect)));
   nk = Math.max(kFit(), Math.min(12, nk));
   const atFloor = f < 1 && k <= kFit() * 1.0001;
-  tx = cx - (cx - tx) * nk / k; ty = cy - (cy - ty) * nk / k; k = nk; apply();
+  tx = cx - (cx - tx) * nk / k; ty = cy - (cy - ty) * nk / k; k = nk; applySoon();
   adapt(cx, cy, f > 1, atFloor);
 }
 /** Unfold on the way in, fold on the way out; thresholds differ so the view never flickers between states. */
@@ -743,14 +789,14 @@ function flyToEvents(ids, maxK = 1.2) {
   if (!ns.length) return;
   const x0 = Math.min(...ns.map((n) => n.x)), y0 = Math.min(...ns.map((n) => n.y));
   const x1 = Math.max(...ns.map((n) => n.x + n.w)), y1 = Math.max(...ns.map((n) => n.y + n.h));
-  const right = drawer.hidden ? 0 : drawer.offsetWidth + 16;
+  const right = drawer.hidden ? 0 : drawerW() + 16;
   const W = innerWidth - 120 - right, H = innerHeight - 200;
   const nk = Math.min(maxK, W / (x1 - x0 + 80), H / (y1 - y0 + 80));
   flyTo(nk, 60 + (W - (x1 - x0) * nk) / 2 - x0 * nk, 140 + (H - (y1 - y0) * nk) / 2 - y0 * nk);
 }
 stage.addEventListener('wheel', (e) => { e.preventDefault(); stopTour(); cancelAnimationFrame(anim); zoomAt(Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY); }, { passive: false });
 stage.addEventListener('pointerdown', (e) => { if (e.button !== 0) return; stopTour(); cancelAnimationFrame(anim); drag.on = true; drag.moved = 0; drag.last = [e.clientX, e.clientY]; stage.classList.add('drag'); stage.setPointerCapture(e.pointerId); });
-stage.addEventListener('pointermove', (e) => { if (!drag.on) return; const dx = e.clientX - drag.last[0], dy = e.clientY - drag.last[1]; drag.moved += Math.abs(dx) + Math.abs(dy); tx += dx; ty += dy; drag.last = [e.clientX, e.clientY]; apply(); });
+stage.addEventListener('pointermove', (e) => { if (!drag.on) return; const dx = e.clientX - drag.last[0], dy = e.clientY - drag.last[1]; drag.moved += Math.abs(dx) + Math.abs(dy); tx += dx; ty += dy; drag.last = [e.clientX, e.clientY]; applySoon(); });
 let lastClick = { id: null, t: 0 };
 stage.addEventListener('pointerup', (e) => {
   drag.on = false; stage.classList.remove('drag');
@@ -878,10 +924,13 @@ addEventListener('hashchange', () => {
 });
 
 /* ---------- boot ---------- */
-async function load(season, deep = null) {
+async function fetchSeason(season) {
   const res = await fetch(`data/${season}.json`, { cache: 'no-cache' });
   if (!res.ok) throw new Error(`no data for ${season}`);
-  S.raw = await res.json(); S.data = S.raw;
+  return res.json();
+}
+async function load(season, deep = null, preloaded = null) {
+  S.raw = (await preloaded) || await fetchSeason(season); S.data = S.raw;
   S.expanded = new Set(); S.autoExpanded = new Set(); S.follow = null; S.replay = null; clearInterval(replayTimer); $('replay').hidden = true;
   S.picks = JSON.parse(localStorage.getItem(`vct-picks-${season}`) || '{}');
   $('seasonTitle').textContent = S.raw.season;
@@ -900,13 +949,15 @@ async function load(season, deep = null) {
 }
 (async () => {
   try {
-    const idx = await (await fetch('data/index.json', { cache: 'no-cache' })).json();
+    const boot = window.__boot; // requests index.html already started
+    const idx = boot ? await boot.idx : await (await fetch('data/index.json', { cache: 'no-cache' })).json();
     const sel = $('season');
     sel.innerHTML = idx.seasons.slice().reverse().map((s) => `<option>${s}</option>`).join('');
     const deep = readHash();
     const want = idx.seasons.includes(deep.season) ? deep.season : Math.max(...idx.seasons);
     sel.value = want; sel.onchange = () => load(sel.value, S.follow ? { kind: 'team', value: S.follow } : null);
-    await load(want, deep);
+    const early = boot && await boot.data.catch(() => null);
+    await load(want, deep, early && early[0] === want ? Promise.resolve(early[1]).catch(() => null) : null);
   } catch (err) {
     console.error(err);
     document.body.insertAdjacentHTML('beforeend', `<div class="empty">Could not load season data (${esc(err.message)}).</div>`);

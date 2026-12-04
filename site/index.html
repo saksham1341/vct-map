@@ -1,12 +1,30 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-latest="2027">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VCT Season Tree</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
+<script>
+// start the data requests before the app's modules arrive (same season choice as app.js); app.js picks them up
+(() => {
+  const get = (u) => fetch(u, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(`no data for ${u}`); return r.json(); });
+  const want = Number(location.hash.slice(1).split('/')[0]) || null;
+  const guess = want || Number(document.documentElement.dataset.latest) || null; // written by scripts/update.mjs
+  const idx = get('data/index.json');
+  const early = guess ? get(`data/${guess}.json`).catch(() => null) : null;
+  const data = idx.then((i) => {
+    const s = i.seasons.includes(want) ? want : Math.max(...i.seasons);
+    return Promise.resolve(s === guess ? early : null).then((d) => [s, d || get(`data/${s}.json`)]);
+  });
+  idx.catch(() => {}); data.catch(() => {});
+  window.__boot = { idx, data };
+})();
+</script>
+<link rel="preload" href="fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-semi-condensed-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="layout.js">
+<link rel="modulepreload" href="season-view.js">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
