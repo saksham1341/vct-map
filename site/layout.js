@@ -1,10 +1,12 @@
 // Pure layout for a season JSON (no DOM). Used by app.js and by the unit tests.
-// Two modes share the same columns, so switching between them keeps your place:
+// Everything sits on one date scale: an event starts at its start date and is as wide as its date range
+// (with a minimum width so short events stay readable). Two modes:
 //   detail   – event cards with entrant/placement rows; brackets inline for global or expanded events
-//   overview – big readable tiles; crowded clusters of qualifiers collapse into one group tile
+//   overview – big readable tiles; overlapping open qualifiers collapse into one group tile
 export const K = { W: 240, HEAD: 50, ROW: 20, DIV: 8, PAD: 8, COLGAP: 110, STACKGAP: 22, LANEPAD: 34, BLOCKGAP: 46,
   MW: 176, MROW: 20, MGAPY: 14, MCOLGAP: 34, MAX_ENTRANTS: 16,
-  TW: 300, TH: 168, GTW: 400, GTH: 230, TCOLGAP: 90, TSTACKGAP: 26, TLANEPAD: 40, GROUP_MIN: 3 };
+  TW: 300, TH: 168, GTH: 230, TSTACKGAP: 26, TLANEPAD: 40, GROUP_MIN: 3,
+  PPD: 16, TPPD: 16, GUTTER: 300, TGUTTER: 360, HGAP: 14 };
 
 export const LANE_ORDER = ['Americas', 'EMEA', null, 'Pacific', 'China'];
 const MAIN = new Set(['kickoff', 'stage', 'cup', 'masters', 'champions']);
@@ -95,26 +97,35 @@ export function standingsLayout(stage) {
 }
 export const blockLayout = (s) => (s.type === 'bracket' ? bracketLayout(s) : standingsLayout(s));
 
-/** Column for every event: after everything that feeds it, and after events that ended before it starts (see slack). */
-export function columns(events, edges) {
-  const col = new Map(events.map((e) => [e.id, 0]));
-  const t = (d) => (d ? Date.parse(d) : NaN);
-  const dated = events.filter((e) => !e.external && e.kind !== 'points' && e.sdate && e.edate);
-  // main events order everything strictly; other events only push later ones that start over a week after they end,
-  // so runs of short back-to-back qualifiers share a column instead of each taking one
-  const slack = (a) => (MAIN.has(a.kind) ? 0 : 7 * 864e5);
-  for (let iter = 0; iter < 200; iter++) {
-    let changed = false;
-    const bump = (id, v) => { if (col.has(id) && col.get(id) < v) { col.set(id, v); changed = true; } };
-    for (const e of edges) if (col.has(e.from)) bump(e.to, col.get(e.from) + 1);
-    for (const b of events) {
-      if (b.external || b.kind === 'points' || !b.sdate) continue;
-      for (const a of dated) if (a !== b && t(a.edate) + slack(a) < t(b.sdate)) bump(b.id, col.get(a.id) + 1);
-    }
-    if (!changed) break;
+const DAY = 864e5;
+const ms = (d) => (d ? Date.parse(d + 'T00:00:00Z') : NaN);
+
+/** Events without dates of their own (points races) are decided when the last event feeding them ends. */
+function datesOf(data) {
+  const byId = new Map(data.events.map((e) => [e.id, e]));
+  const out = new Map();
+  for (const ev of data.events) {
+    if (ev.external) { out.set(ev.id, null); continue; }
+    if (ev.sdate && ev.edate && ev.kind !== 'points') { out.set(ev.id, { s: ms(ev.sdate), e: ms(ev.edate) + DAY, own: true }); continue; }
+    const ends = data.edges.filter((x) => x.to === ev.id).map((x) => byId.get(x.from)).filter((f) => f?.edate && !f.external).map((f) => ms(f.edate) + DAY);
+    const at = ends.length ? Math.max(...ends) : ev.sdate ? ms(ev.sdate) : NaN;
+    out.set(ev.id, Number.isFinite(at) ? { s: at, e: at, own: false } : null);
   }
-  const used = [...new Set(col.values())].sort((a, b) => a - b);
-  return new Map([...col].map(([id, c]) => [id, used.indexOf(c)]));
+  return out;
+}
+
+/** The season's date scale: x = gutter + days since the first of the season's first month × px per day. */
+export function timeScale(data, ppd, gutter) {
+  const ds = [...datesOf(data).values()].filter(Boolean);
+  const first = Math.min(...ds.map((d) => d.s)), last = Math.max(...ds.map((d) => d.e));
+  const f = new Date(first);
+  const t0 = Date.UTC(f.getUTCFullYear(), f.getUTCMonth(), 1);
+  const xOf = (t) => gutter + ((t - t0) / DAY) * ppd;
+  const months = [];
+  for (let d = new Date(t0); d.getTime() <= last; d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1))) {
+    months.push({ t: d.getTime(), x: xOf(d.getTime()), month: d.getUTCMonth(), year: d.getUTCFullYear() });
+  }
+  return { t0, t1: last, ppd, gutter, xOf, months, end: xOf(Date.UTC(new Date(last).getUTCFullYear(), new Date(last).getUTCMonth() + 1, 1)) };
 }
 
 function lanesOf(events) {
@@ -123,39 +134,39 @@ function lanesOf(events) {
   return present;
 }
 
-/** Stack nodes per (lane, column); returns lanes with y/h and sets n.x / n.y. */
-function arrange(nodes, laneKeys, colGap, stackGap, lanePad) {
-  const ncol = Math.max(0, ...nodes.map((n) => n.col)) + 1;
-  const colW = Array(ncol).fill(0);
-  nodes.forEach((n) => (colW[n.col] = Math.max(colW[n.col], n.w)));
-  const colX = []; let x = 0;
-  for (let c = 0; c < ncol; c++) { colX.push(x); x += colW[c] + colGap; }
-  const stacks = new Map();
-  for (const n of nodes) { const k = `${n.lane}|${n.col}`; (stacks.get(k) || stacks.set(k, []).get(k)).push(n); }
-  for (const s of stacks.values()) s.sort((a, b) => (a.sort || '').localeCompare(b.sort || '') || a.name.localeCompare(b.name));
-  const tall = (s) => s.reduce((h, n) => h + n.h + stackGap, -stackGap);
-  const laneH = new Map(laneKeys.map((l) => [l, 120]));
-  for (const s of stacks.values()) laneH.set(s[0].lane, Math.max(laneH.get(s[0].lane), tall(s) + 2 * lanePad));
+/**
+ * x is fixed by the date scale; y packs each lane: every box takes the lowest free spot that does not overlap a box
+ * already placed in its lane. Returns lanes with y/h.
+ */
+function pack(nodes, laneKeys, stackGap, lanePad, hgap) {
+  const byLane = new Map(laneKeys.map((l) => [l, []]));
+  for (const n of nodes) byLane.get(n.lane).push(n);
   const lanes = []; let y = 0;
-  for (const l of laneKeys) { lanes.push({ region: l, y, h: laneH.get(l) }); y += laneH.get(l); }
-  for (const s of stacks.values()) {
-    const lane = lanes.find((L) => L.region === s[0].lane);
-    let yy = lane.y + (lane.region == null ? (lane.h - tall(s)) / 2 : lanePad);
-    for (const n of s) { n.x = colX[n.col]; n.y = yy; yy += n.h + stackGap; }
+  for (const l of laneKeys) {
+    const placed = [];
+    const list = byLane.get(l).sort((a, b) => a.x - b.x || b.h - a.h || a.name.localeCompare(b.name));
+    for (const n of list) {
+      const over = placed.filter((p) => p.x < n.x + n.w + hgap && n.x < p.x + p.w + hgap);
+      const cands = [0, ...over.map((p) => p.ry + p.h + stackGap)].sort((a, b) => a - b);
+      n.ry = cands.find((c) => over.every((p) => c + n.h <= p.ry || p.ry + p.h + stackGap <= c));
+      placed.push(n);
+    }
+    const inner = Math.max(0, ...placed.map((p) => p.ry + p.h));
+    const h = Math.max(120, inner + 2 * lanePad);
+    const off = l == null ? (h - inner) / 2 : lanePad;
+    for (const n of placed) n.y = y + off + n.ry;
+    lanes.push({ region: l, y, h });
+    y += h;
   }
-  return { lanes, colX, colW, width: x - colGap, height: y };
+  return { lanes, height: y };
 }
 
-/** Date span of each column (for the month axis and the "today" marker). */
-function colSpans(events, col, ncol) {
-  const spans = Array.from({ length: ncol }, () => ({ s: null, e: null }));
-  for (const ev of events) {
-    if (ev.external || !ev.sdate || ev.kind === 'points') continue;
-    const sp = spans[col.get(ev.id)];
-    if (!sp.s || ev.sdate < sp.s) sp.s = ev.sdate;
-    if (!sp.e || ev.edate > sp.e) sp.e = ev.edate;
-  }
-  return spans;
+/** Box geometry from dates: x at the start, width = duration (at least minW). Prior-season events go in the gutter. */
+function place(n, d, sc, minW) {
+  if (!d) { n.x = 0; n.w = sc.gutter - 60; n.span = null; return; }
+  n.x = sc.xOf(d.s);
+  n.span = d.own ? { x0: n.x, x1: sc.xOf(d.e) } : null;
+  n.w = Math.max(minW, n.span ? n.span.x1 - n.x : 0);
 }
 
 /** A link into a global event or the final is part of the season's main path. */
@@ -167,21 +178,26 @@ export function layoutSeason(data, { mode = 'detail', expanded = new Set() } = {
 
 function layoutDetail(data, expanded) {
   const ctx = ctxFor(data);
-  const col = columns(data.events, data.edges);
+  const dates = datesOf(data);
+  const sc = timeScale(data, K.PPD, K.GUTTER);
   const nodes = data.events.map((ev) => {
     const cr = cardRows(ev, ctx);
     const ch = cardHeight(cr);
+    const n = { kind: 'card', id: ev.id, ev, name: ev.short, rows: cr.rows, divider: cr.divider, cardH: ch, lane: ev.region ?? null };
+    place(n, dates.get(ev.id), sc, K.W);
+    n.cw = n.w;
     const inline = ev.stages.length > 0 && ((ev.region == null && !ev.external) || expanded.has(ev.id));
-    const blocks = inline ? ev.stages.map((s, i) => ({ stage: s, index: i, lay: blockLayout(s) })) : [];
-    let bx = K.W + K.BLOCKGAP;
-    blocks.forEach((b) => { b.dx = bx; bx += b.lay.w + K.BLOCKGAP; });
-    return { kind: 'card', id: ev.id, ev, name: ev.short, sort: ev.sdate, rows: cr.rows, divider: cr.divider, cardH: ch, blocks,
-      w: blocks.length ? bx - K.BLOCKGAP : K.W, h: Math.max(ch, ...blocks.map((b) => b.lay.h)), col: col.get(ev.id), lane: ev.region ?? null };
+    n.blocks = inline ? ev.stages.map((s, i) => ({ stage: s, index: i, lay: blockLayout(s) })) : [];
+    let bx = n.cw + K.BLOCKGAP;
+    n.blocks.forEach((b) => { b.dx = bx; bx += b.lay.w + K.BLOCKGAP; });
+    if (n.blocks.length) n.w = bx - K.BLOCKGAP;
+    n.h = Math.max(ch, ...n.blocks.map((b) => b.lay.h));
+    return n;
   });
-  const geo = arrange(nodes, lanesOf(data.events), K.COLGAP, K.STACKGAP, K.LANEPAD);
+  const geo = pack(nodes, lanesOf(data.events), K.STACKGAP, K.LANEPAD, K.HGAP);
   for (const n of nodes) {
     let ry = n.y + K.HEAD;
-    n.rows.forEach((r, i) => { if (i === n.divider) ry += K.DIV; r.x = n.x; r.y = ry; r.w = K.W; r.h = K.ROW; ry += K.ROW; });
+    n.rows.forEach((r, i) => { if (i === n.divider) ry += K.DIV; r.x = n.x; r.y = ry; r.w = n.cw; r.h = K.ROW; ry += K.ROW; });
     n.blocks.forEach((b) => { b.x = n.x + b.dx; b.y = n.y; });
   }
   const nodeOf = new Map(nodes.map((n) => [n.id, n]));
@@ -196,40 +212,61 @@ function layoutDetail(data, expanded) {
       drow = B.rows.find((r) => r.type === 'entrant' && !used.has(r) && r.from?.event === e.from && (r.from.place === e.place || e.place == null));
       if (drow) used.add(drow);
     }
-    const sx = A.blocks.length ? A.x + A.w : A.x + K.W;
+    const sx = A.x + A.w;
     const a = srow ? { x: sx, y: srow.y + K.ROW / 2 } : { x: sx, y: A.y + K.HEAD / 2 };
     const b = drow ? { x: B.x, y: drow.y + K.ROW / 2 } : { x: B.x, y: B.y + K.HEAD / 2 };
     links.push({ edge: e, from: A.id, to: B.id, a, b, srow, drow, team: drow?.team || srow?.team || null, major: isMajor(ctx, e) });
   }
-  return { mode: 'detail', nodes, links, ...geo, spans: colSpans(data.events, col, geo.colX.length), col };
+  return { mode: 'detail', nodes, links, ...geo, scale: sc, width: Math.max(sc.end, ...nodes.map((n) => n.x + n.w)) };
+}
+
+/** Qualifiers in one lane whose dates overlap (or nearly touch) form one cluster. */
+function clusters(evs, dates) {
+  const sorted = evs.slice().sort((a, b) => (dates.get(a.id)?.s ?? 0) - (dates.get(b.id)?.s ?? 0));
+  const out = [];
+  let cur = [], end = -Infinity;
+  for (const ev of sorted) {
+    const d = dates.get(ev.id);
+    if (cur.length && d && d.s > end + 2 * DAY) { out.push(cur); cur = []; end = -Infinity; }
+    cur.push(ev); if (d) end = Math.max(end, d.e);
+  }
+  if (cur.length) out.push(cur);
+  return out;
 }
 
 function layoutOverview(data) {
   const ctx = ctxFor(data);
-  const col = columns(data.events, data.edges);
-  // collapse crowded qualifier / prior-season clusters into one group tile per (lane, column, kind)
+  const dates = datesOf(data);
+  const sc = timeScale(data, K.TPPD, K.TGUTTER);
+  // overlapping open qualifiers (and prior-season events) in one lane collapse into one group tile spanning their dates
+  const minor = (ev) => (ev.external ? 'external' : ev.kind === 'qualifier' ? 'qualifier' : null);
   const buckets = new Map();
   for (const ev of data.events) {
-    const minor = ev.external ? 'external' : ev.kind === 'qualifier' ? 'qualifier' : null;
-    const key = minor ? `${ev.region ?? null}|${col.get(ev.id)}|${minor}` : ev.id;
-    (buckets.get(key) || buckets.set(key, []).get(key)).push(ev);
+    const k = minor(ev) ? `${ev.region ?? null}|${minor(ev)}` : ev.id;
+    (buckets.get(k) || buckets.set(k, []).get(k)).push(ev);
   }
   const tileOf = new Map();
   const nodes = [];
   for (const [key, evs] of buckets) {
-    const groups = evs.length >= K.GROUP_MIN ? [evs] : evs.map((e) => [e]);
-    for (const g of groups) {
-      const ev = g[0];
-      const global = ev.region == null && !ev.external;
-      const n = g.length > 1
-        ? { kind: 'group', id: `group:${key}`, members: g, name: ev.external ? `${g.length} feeder events` : `${g.length} open qualifiers`, sort: g.map((x) => x.sdate || '').sort()[0] }
-        : { kind: 'tile', id: ev.id, ev, name: ev.short, sort: ev.sdate };
-      Object.assign(n, { w: global ? K.GTW : K.TW, h: global ? K.GTH : K.TH, col: col.get(ev.id), lane: ev.region ?? null });
-      nodes.push(n);
-      g.forEach((x) => tileOf.set(x.id, n));
-    }
+    const groups = minor(evs[0]) === 'external' ? [evs] : minor(evs[0]) ? clusters(evs, dates) : [evs];
+    groups.forEach((g, gi) => {
+      const parts = g.length >= K.GROUP_MIN ? [g] : g.map((e) => [e]);
+      for (const p of parts) {
+        const ev = p[0];
+        const global = ev.region == null && !ev.external;
+        const n = p.length > 1
+          ? { kind: 'group', id: `group:${key}|${gi}`, members: p, name: ev.external ? `${p.length} feeder events` : `${p.length} open qualifiers` }
+          : { kind: 'tile', id: ev.id, ev, name: ev.short };
+        const ds = p.map((x) => dates.get(x.id)).filter(Boolean);
+        const d = ds.length ? { s: Math.min(...ds.map((x) => x.s)), e: Math.max(...ds.map((x) => x.e)), own: ds.every((x) => x.own) } : null;
+        place(n, d, sc, K.TW);
+        Object.assign(n, { global, h: global ? K.GTH : K.TH, lane: ev.region ?? null });
+        nodes.push(n);
+        p.forEach((x) => tileOf.set(x.id, n));
+      }
+    });
   }
-  const geo = arrange(nodes, lanesOf(data.events), K.TCOLGAP, K.TSTACKGAP, K.TLANEPAD);
+  const geo = pack(nodes, lanesOf(data.events), K.TSTACKGAP, K.TLANEPAD, K.HGAP);
   const agg = new Map();
   for (const e of data.edges) {
     const A = tileOf.get(e.from), B = tileOf.get(e.to);
@@ -243,5 +280,5 @@ function layoutOverview(data) {
     if (t) l.teams.add(t);
   }
   const links = [...agg.values()].map((l) => ({ ...l, a: { x: l.A.x + l.A.w, y: l.A.y + l.A.h / 2 }, b: { x: l.B.x, y: l.B.y + l.B.h / 2 } }));
-  return { mode: 'overview', nodes, links, tileOf, ...geo, spans: colSpans(data.events, col, geo.colX.length), col };
+  return { mode: 'overview', nodes, links, tileOf, ...geo, scale: sc, width: Math.max(sc.end, ...nodes.map((n) => n.x + n.w)) };
 }

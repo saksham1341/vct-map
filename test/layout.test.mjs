@@ -27,16 +27,28 @@ function randomSeason(seed) {
   return { events, edges };
 }
 
-test('every link runs left to right and no two cards overlap, on random seasons', () => {
-  for (let seed = 1; seed <= 25; seed++) {
-    const lay = layoutSeason(randomSeason(seed));
-    for (const l of lay.links) assert.ok(l.a.x < l.b.x, `seed ${seed}: link ${l.edge.from}->${l.edge.to} goes backwards`);
-    const n = lay.nodes;
-    for (let i = 0; i < n.length; i++) for (let j = i + 1; j < n.length; j++) {
-      const a = n[i], b = n[j];
-      const overlap = a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
-      assert.ok(!overlap, `seed ${seed}: ${a.ev.id} overlaps ${b.ev.id}`);
+const DAY = 864e5;
+const ms = (d) => Date.parse(d + 'T00:00:00Z');
+const overlaps = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+
+test('every dated event starts at its start date and is at least as wide as its date range, in both modes', () => {
+  for (let seed = 1; seed <= 15; seed++) {
+    const s = randomSeason(seed);
+    for (const mode of ['detail', 'overview']) {
+      const lay = layoutSeason(s, { mode });
+      for (const n of lay.nodes.filter((n) => n.ev && !n.ev.external)) {
+        assert.ok(Math.abs(n.x - lay.scale.xOf(ms(n.ev.sdate))) < 1e-6, `seed ${seed} ${mode}: ${n.id} x`);
+        assert.ok(n.w + 1e-6 >= (ms(n.ev.edate) + DAY - ms(n.ev.sdate)) / DAY * lay.scale.ppd, `seed ${seed} ${mode}: ${n.id} width`);
+        assert.ok(Math.abs(n.span.x1 - lay.scale.xOf(ms(n.ev.edate) + DAY)) < 1e-6, `${n.id} span end`);
+      }
     }
+  }
+});
+
+test('no two boxes overlap, on random seasons in both modes', () => {
+  for (let seed = 1; seed <= 25; seed++) for (const mode of ['detail', 'overview']) {
+    const n = layoutSeason(randomSeason(seed), { mode }).nodes;
+    for (let i = 0; i < n.length; i++) for (let j = i + 1; j < n.length; j++) assert.ok(!overlaps(n[i], n[j]), `seed ${seed} ${mode}: ${n[i].id} overlaps ${n[j].id}`);
   }
 });
 
@@ -45,22 +57,12 @@ test('qualification links land on the entrant row that names their source', () =
   for (const l of lay.links.filter((l) => l.drow)) assert.equal(l.drow.from.event, l.edge.from);
 });
 
-test('an event that starts after a main event ends is placed to its right', () => {
-  const s = randomSeason(3);
-  const lay = layoutSeason(s);
-  const node = new Map(lay.nodes.map((n) => [n.ev.id, n]));
-  for (const a of s.events) for (const b of s.events) {
-    if (['stage', 'masters'].includes(a.kind) && a.edate < b.sdate) assert.ok(node.get(a.id).x < node.get(b.id).x, `${a.id} before ${b.id}`);
+test('the time scale is linear and its month ticks are in order', () => {
+  const lay = layoutSeason(randomSeason(3));
+  const { months, xOf, ppd } = lay.scale;
+  for (let i = 1; i < months.length; i++) {
+    assert.ok(months[i].x > months[i - 1].x);
+    assert.ok(Math.abs(months[i].x - months[i - 1].x - (months[i].t - months[i - 1].t) / DAY * ppd) < 1e-6);
   }
-});
-
-test('an event starting more than a week after another ends is never placed left of it', () => {
-  for (let seed = 1; seed <= 10; seed++) {
-    const s = randomSeason(seed);
-    const lay = layoutSeason(s);
-    const node = new Map(lay.nodes.map((n) => [n.ev.id, n]));
-    for (const a of s.events) for (const b of s.events) {
-      if (Date.parse(a.edate) + 7 * 864e5 < Date.parse(b.sdate)) assert.ok(node.get(a.id).x < node.get(b.id).x, `seed ${seed}: ${a.id} before ${b.id}`);
-    }
-  }
+  assert.ok(Math.abs(xOf(months[0].t + 10 * DAY) - months[0].x - 10 * ppd) < 1e-6);
 });

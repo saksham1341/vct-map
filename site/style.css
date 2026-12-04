@@ -129,9 +129,12 @@ text.todaylbl{fill:var(--red);font-family:var(--mono);font-weight:700;letter-spa
 #strip .gold{color:var(--gold);cursor:pointer;font:400 18px var(--disp);text-transform:uppercase;letter-spacing:.02em}
 #strip .live{color:var(--red);font-weight:700}
 #strip .sep{width:1px;height:18px;background:var(--hair-2)}
-#axis{position:fixed;top:104px;left:0;right:0;height:22px;z-index:4;pointer-events:none}
-#axis span{position:absolute;top:3px;font:700 12px var(--mono);letter-spacing:.14em;color:var(--bone-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:2px solid var(--red);padding-left:6px}
-#axis i{font-style:normal;color:var(--muted)}
+#axis{position:fixed;top:104px;left:0;right:0;height:38px;z-index:4;pointer-events:none;overflow:hidden;background:linear-gradient(#0F1923E6 70%,#0F192300)}
+#axis span{position:absolute;white-space:nowrap;overflow:hidden;font-family:var(--mono);letter-spacing:.12em}
+#axis .maj{top:0;height:18px;border-left:2px solid var(--red)}
+#axis .maj b{position:absolute;top:2px;padding-left:6px;font:700 12px var(--mono);letter-spacing:.14em;color:var(--bone)}
+#axis .min{top:19px;height:16px;padding-left:5px;font-weight:600;font-size:11px;color:var(--muted);border-left:1px solid var(--hair-2)}
+#axis .pre{top:10px;font-weight:700;font-size:11px;color:var(--muted)}
 #lanes{position:fixed;left:0;top:0;bottom:0;width:26px;z-index:3;pointer-events:none}
 #lanes span{position:absolute;left:0;width:22px;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#0F1923F0,#0F192300)}
 #lanes b{writing-mode:vertical-rl;transform:rotate(180deg);font:400 13px var(--disp);letter-spacing:.2em;white-space:nowrap}
@@ -202,3 +205,6 @@ ol.road li::marker{color:var(--red);font-weight:700}
   #strip{max-width:94vw;overflow:hidden}
   #panel{left:8px;right:8px;width:auto}
 }
+line.mline{stroke:var(--hair);stroke-width:1}
+line.mline.year{stroke:var(--hair-2);stroke-width:2}
+line.mline.gutter{stroke:var(--hair-2);stroke-dasharray:4 6}

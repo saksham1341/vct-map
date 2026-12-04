@@ -27,7 +27,7 @@ function wrap(s, maxChars, maxLines = 2) {
 /* ---------- state ---------- */
 const S = {
   raw: null, data: null, lay: null, mode: 'overview', expanded: new Set(), follow: null,
-  pickem: false, picks: {}, replay: null, // replay = { t, playing, span }
+  pickem: false, picks: {}, replay: null, autoExpanded: new Set(), // replay = { t, playing, span }
 };
 const svg = $('svg'), vp = $('vp');
 let k = 1, tx = 0, ty = 0;
@@ -99,7 +99,8 @@ function render() {
   const L = S.lay;
   svg.classList.toggle('overview', S.mode === 'overview');
   L.lanes.forEach((l, i) => el('rect', { x: -400, y: l.y, width: L.width + 800, height: l.h, fill: l.region == null ? 'var(--lane-int)' : i % 2 ? 'var(--lane-b)' : 'var(--lane-a)' }, bg));
-  L.colX.forEach((x) => el('line', { x1: x - (S.mode === 'overview' ? K.TCOLGAP : K.COLGAP) / 2, x2: x - (S.mode === 'overview' ? K.TCOLGAP : K.COLGAP) / 2, y1: 0, y2: L.height, stroke: 'var(--hair)' }, bg));
+  for (const m of L.scale.months) el('line', { x1: m.x, x2: m.x, y1: 0, y2: L.height, class: m.month === 0 ? 'mline year' : 'mline' }, bg);
+  el('line', { x1: L.scale.gutter - 30, x2: L.scale.gutter - 30, y1: 0, y2: L.height, class: 'mline gutter' }, bg);
   drawToday(bg);
   for (const l of L.links) {
     const { a, b } = l;
@@ -124,18 +125,10 @@ function drawToday(bg) {
   const day = new Date(t).toLocaleDateString('en', { day: 'numeric', month: 'short', timeZone: 'UTC' }).toUpperCase();
   txt(bg, x + 6, 8, `${S.replay ? '' : 'TODAY · '}${day}`, { class: 'mono todaylbl', 'font-size': S.mode === 'overview' ? 20 : 12 });
 }
-/** x position of a moment in time, interpolated through the column date spans. */
+/** x position of a moment in time on the season's date scale (null outside the season). */
 function timeX(t) {
-  const L = S.lay;
-  const pts = [];
-  L.spans.forEach((sp, c) => { if (sp.s) { pts.push([Date.parse(sp.s), L.colX[c]]); pts.push([Date.parse(sp.e) + 864e5, L.colX[c] + L.colW[c]]); } });
-  pts.sort((a, b) => a[0] - b[0]);
-  if (!pts.length || t < pts[0][0] || t > pts.at(-1)[0]) return null;
-  for (let i = 1; i < pts.length; i++) if (t <= pts[i][0]) {
-    const [t0, x0] = pts[i - 1], [t1, x1] = pts[i];
-    return t1 === t0 ? x1 : x0 + (x1 - x0) * (t - t0) / (t1 - t0);
-  }
-  return null;
+  const sc = S.lay.scale;
+  return t < sc.t0 || t > sc.t1 ? null : sc.xOf(t);
 }
 
 function statusChip(ev) {
@@ -151,12 +144,13 @@ function drawOverview(gn) {
     const g = el('g', { class: `tile node ${n.kind}`, 'data-id': n.id }, gn);
     n.el = g;
     const ev = n.ev || n.members[0];
-    const glob = n.w === K.GTW;
+    const glob = n.global;
     const champ = ev.kind === 'champions';
     const region = ev.region;
     el('path', { class: 'body', d: notch(n.x, n.y, n.w, n.h, 26), style: `--c:${color(region)}` }, g);
     el('rect', { class: 'stripe', x: n.x, y: n.y, width: 8, height: n.h, fill: color(region) }, g);
     if (champ) g.classList.add('champ');
+    if (n.span) el('rect', { class: 'span', x: n.span.x0, y: n.y + n.h - 5, width: Math.max(2, n.span.x1 - n.span.x0), height: 5, fill: color(region) }, g);
     const f = glob ? 1.25 : 1;
     if (n.kind === 'group') {
       const starts = n.members.map((m) => m.sdate).filter(Boolean).sort(), ends = n.members.map((m) => m.edate).filter(Boolean).sort();
@@ -201,16 +195,17 @@ function drawDetail(gn, ge) {
     const ev = n.ev;
     const g = el('g', { class: `card node${ev.planned ? ' planned' : ''}${ev.external ? ' external' : ''}`, 'data-id': ev.id }, gn);
     n.el = g;
-    el('path', { class: 'body', d: notch(n.x, n.y, K.W, n.cardH, 12) }, g);
+    el('path', { class: 'body', d: notch(n.x, n.y, n.cw, n.cardH, 12) }, g);
     el('rect', { class: 'stripe', x: n.x, y: n.y, width: 4, height: n.cardH, fill: color(ev.region) }, g);
     const champ = ev.kind === 'champions';
     if (champ) g.classList.add('champ');
+    if (n.span) el('rect', { class: 'span', x: n.span.x0, y: n.y + n.cardH - 3, width: Math.max(2, n.span.x1 - n.span.x0), height: 3, fill: color(ev.region) }, g);
     const canExpand = ev.region != null && ev.stages.length > 0;
-    txt(g, n.x + 14, n.y + 21, (canExpand ? (S.expanded.has(ev.id) ? '▾ ' : '▸ ') : '') + fit(ev.short, K.W - 80, 7.4), { 'font-size': 15, class: 'disp' });
-    txt(g, n.x + 14, n.y + 38, fit([range(ev), ev.city].filter(Boolean).join(' · '), K.W - 24, 5.9), { 'font-size': 10.5, fill: 'var(--muted)' });
+    txt(g, n.x + 14, n.y + 21, (canExpand ? (S.expanded.has(ev.id) ? '▾ ' : '▸ ') : '') + fit(ev.short, n.cw - 80, 7.4), { 'font-size': 15, class: 'disp' });
+    txt(g, n.x + 14, n.y + 38, fit([range(ev), ev.city].filter(Boolean).join(' · '), n.cw - 24, 5.9), { 'font-size': 10.5, fill: 'var(--muted)' });
     const [chip, chipC] = statusChip(ev);
-    txt(g, n.x + K.W - 8, n.y + 16, chip, { 'font-size': 8.5, class: 'mono', 'text-anchor': 'end', fill: chipC });
-    if (n.divider != null) { const dy = n.rows[n.divider].y - K.DIV / 2; el('line', { x1: n.x + 10, x2: n.x + K.W - 10, y1: dy, y2: dy, stroke: 'var(--hair-2)', 'stroke-dasharray': '3 3' }, g); }
+    txt(g, n.x + n.cw - 8, n.y + 16, chip, { 'font-size': 8.5, class: 'mono', 'text-anchor': 'end', fill: chipC });
+    if (n.divider != null) { const dy = n.rows[n.divider].y - K.DIV / 2; el('line', { x1: n.x + 10, x2: n.x + n.cw - 10, y1: dy, y2: dy, stroke: 'var(--hair-2)', 'stroke-dasharray': '3 3' }, g); }
     for (const r of n.rows) {
       const rg = el('g', { class: `row node ${r.type}${r.q ? ' q' : ''}`, 'data-team': r.team || null }, g);
       r.el = rg;
@@ -223,7 +218,7 @@ function drawDetail(gn, ge) {
     if (ev.winner && champ) txt(g, n.x + 14, n.y + n.cardH + 24, `★ ${ev.winner}`, { 'font-size': 22, class: 'disp', fill: 'var(--gold)' });
     n.blocks.forEach((bk, i) => {
       drawBlock(gn, ev, bk.stage, bk.index, bk.lay, bk.x, bk.y);
-      const from = i === 0 ? { x: n.x + K.W, y: n.y + K.HEAD / 2 } : { x: n.blocks[i - 1].x + n.blocks[i - 1].lay.w, y: n.blocks[i - 1].y + 20 };
+      const from = i === 0 ? { x: n.x + n.cw, y: n.y + K.HEAD / 2 } : { x: n.blocks[i - 1].x + n.blocks[i - 1].lay.w, y: n.blocks[i - 1].y + 20 };
       const to = { x: bk.x, y: bk.y + 20 };
       el('path', { class: `edge inner${bk.stage.projected ? ' proj planned' : ''}`, d: `M${from.x},${from.y} C${from.x + 25},${from.y} ${to.x - 25},${to.y} ${to.x},${to.y}` }, ge);
     });
@@ -309,7 +304,7 @@ drawer.addEventListener('click', (e) => {
   const v = a.getAttribute('data-v');
   ({
     close: () => { drawer.hidden = true; markSelected(); setHash(); },
-    expand: () => toggleExpand(v),
+    expand: () => { S.autoExpanded.delete(v); toggleExpand(v); },
     stages: () => openStages(byId().get(v)),
     follow: () => follow(v, { fly: true }),
     event: () => { flyToEvents([v]); openEvent(v); },
@@ -502,21 +497,64 @@ $('pickbar').addEventListener('click', (e) => {
   if (e.target.closest('[data-act="clearpicks"]')) { S.picks = {}; localStorage.removeItem(picksKey()); const keep = { k, tx, ty }; render(); k = keep.k; tx = keep.tx; ty = keep.ty; apply(); updatePickBar(); }
 });
 
-/* ---------- overlays: pinned month axis + region labels ---------- */
+/* ---------- overlays: zoom-aware time axis + region labels ---------- */
+const DAY = 864e5;
+const UNITS = [
+  { u: 'day', days: 1 }, { u: 'week', days: 7 }, { u: 'month', days: 30.4 }, { u: 'quarter', days: 91 }, { u: 'year', days: 365 },
+];
+const MON = (t, long) => new Date(t).toLocaleDateString('en', { month: long ? 'long' : 'short', timeZone: 'UTC' }).toUpperCase();
+/** Start of the unit containing t (UTC). Weeks start on Monday. */
+function floorTo(u, t) {
+  const d = new Date(t), y = d.getUTCFullYear(), m = d.getUTCMonth();
+  if (u === 'day') return Date.UTC(y, m, d.getUTCDate());
+  if (u === 'week') return Date.UTC(y, m, d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+  if (u === 'month') return Date.UTC(y, m, 1);
+  if (u === 'quarter') return Date.UTC(y, m - (m % 3), 1);
+  return Date.UTC(y, 0, 1);
+}
+function nextOf(u, t) {
+  const d = new Date(t), y = d.getUTCFullYear(), m = d.getUTCMonth(), dd = d.getUTCDate();
+  return u === 'day' ? Date.UTC(y, m, dd + 1) : u === 'week' ? Date.UTC(y, m, dd + 7) : u === 'month' ? Date.UTC(y, m + 1, 1) : u === 'quarter' ? Date.UTC(y, m + 3, 1) : Date.UTC(y + 1, 0, 1);
+}
+function unitLabel(u, t, major) {
+  const d = new Date(t);
+  if (u === 'day') return String(d.getUTCDate());
+  if (u === 'week') return `${MON(t)} ${d.getUTCDate()}`;
+  if (u === 'month') return major ? `${MON(t, true)} ${d.getUTCFullYear()}` : MON(t);
+  if (u === 'quarter') return `Q${Math.floor(d.getUTCMonth() / 3) + 1}`;
+  return String(d.getUTCFullYear());
+}
+/** Two rows: the finest unit whose labels fit at this zoom, and the next coarser unit as a sticky band above it. */
+function axisHTML(sc) {
+  const pxDay = sc.ppd * k;
+  const minW = { day: 26, week: 64, month: 48, quarter: 40, year: 48 };
+  let mi = UNITS.findIndex((x) => x.days * pxDay >= minW[x.u]);
+  if (mi < 0) mi = UNITS.length - 1;
+  const minor = UNITS[mi].u;
+  const major = { day: 'month', week: 'month', month: 'year', quarter: 'year', year: null }[minor];
+  const toT = (sx) => sc.t0 + (((sx - tx) / k - sc.gutter) / sc.ppd) * DAY;
+  const toX = (t) => sc.xOf(t) * k + tx;
+  const lo = Math.max(sc.t0, toT(0)), hi = Math.min(sc.t1, toT(innerWidth));
+  let html = '';
+  if (hi > lo) {
+    for (let t = floorTo(minor, lo); t <= hi; t = nextOf(minor, t)) {
+      const x = toX(t), w = toX(nextOf(minor, t)) - x;
+      html += `<span class="min" style="left:${x}px;width:${w}px">${unitLabel(minor, t)}</span>`;
+    }
+    if (major) for (let t = floorTo(major, lo); t <= hi; t = nextOf(major, t)) {
+      const x0 = toX(Math.max(t, sc.t0)), x1 = toX(nextOf(major, t));
+      const left = Math.min(Math.max(x0, 30), x1 - 140);
+      html += `<span class="maj" style="left:${x0}px;width:${x1 - x0}px"><b style="left:${Math.max(0, left - x0)}px">${unitLabel(major, t, true)}</b></span>`;
+    }
+  }
+  if (sc.gutter * k + tx > 120) html += `<span class="pre" style="left:${Math.max(30, tx)}px">EARLIER</span>`;
+  return html;
+}
 function updateOverlays() {
   if (!S.lay) return;
   const L = S.lay;
   const ax = $('axis');
-  ax.innerHTML = L.spans.map((sp, c) => {
-    if (!sp.s) return '';
-    const x = L.colX[c] * k + tx, w = L.colW[c] * k;
-    if (x + w < 0 || x > innerWidth) return '';
-    const s = new Date(sp.s + 'T00:00:00Z'), e = new Date(sp.e + 'T00:00:00Z');
-    const m = (d) => d.toLocaleDateString('en', { month: 'short', timeZone: 'UTC' }).toUpperCase();
-    const ys = s.getUTCFullYear(), ye = e.getUTCFullYear();
-    const label = ys !== ye ? `${m(s)} <i>${ys}</i> – ${m(e)} <i>${ye}</i>` : m(s) === m(e) ? `${m(s)} <i>${ys}</i>` : `${m(s)}–${m(e)} <i>${ys}</i>`;
-    return `<span style="left:${Math.max(4, x)}px;max-width:${Math.max(40, w + (S.mode === 'overview' ? K.TCOLGAP : K.COLGAP) * k - 8)}px">${label}</span>`;
-  }).join('');
+  ax.innerHTML = axisHTML(L.scale);
   const ln = $('lanes');
   ln.innerHTML = L.lanes.map((l) => {
     const y0 = l.y * k + ty, y1 = (l.y + l.h) * k + ty;
@@ -529,8 +567,55 @@ function updateOverlays() {
 /* ---------- pan / zoom / modes ---------- */
 const stage = $('stage');
 const drag = { on: false, moved: 0, last: null };
-const apply = () => { vp.setAttribute('transform', `translate(${tx},${ty}) scale(${k})`); updateOverlays(); };
-function fitAll() { const W = innerWidth - 40, H = innerHeight - 120; k = Math.min(W / WORLD.w, H / WORLD.h); tx = 20 + (W - WORLD.w * k) / 2 - WORLD.x * k; ty = 100 + (H - WORLD.h * k) / 2 - WORLD.y * k; apply(); }
+/* Bounded navigation: you can't zoom out past the whole map fitting the view, can't pan the map out of view,
+   and can't zoom in past the single smallest thing under the cursor filling the view. */
+const VIEW = () => ({ x0: 30, y0: 148, x1: innerWidth - 16, y1: innerHeight - 56 }); // free area between the chrome
+const kFit = () => { const v = VIEW(); return Math.min((v.x1 - v.x0) / WORLD.w, (v.y1 - v.y0) / WORLD.h); };
+function clampView() {
+  const v = VIEW();
+  k = Math.max(kFit(), Math.min(12, k));
+  const axis = (t, lo, hi, w0, wsize) => {
+    const size = wsize * k;
+    return size <= hi - lo ? lo + (hi - lo - size) / 2 - w0 * k : Math.min(lo - w0 * k, Math.max(hi - (w0 + wsize) * k, t));
+  };
+  tx = axis(tx, v.x0, v.x1, WORLD.x, WORLD.w);
+  ty = axis(ty, v.y0, v.y1, WORLD.y, WORLD.h);
+}
+const apply = () => { clampView(); vp.setAttribute('transform', `translate(${tx},${ty}) scale(${k})`); updateOverlays(); };
+function fitAll() { k = kFit(); apply(); }
+/** Share of the view a world-space box takes on screen (its larger dimension). */
+function frac(r) { const v = VIEW(); return Math.max((r.w * k) / (v.x1 - v.x0), (r.h * k) / (v.y1 - v.y0)); }
+/** Zoom at which a world-space box just fills the view. */
+function kFill(r, pad = 0.92) { const v = VIEW(); return pad * Math.min((v.x1 - v.x0) / r.w, (v.y1 - v.y0) / r.h); }
+/** The deepest thing under a screen point: a match, a standings table, an event card, or an overview tile. */
+function thingAt(sx, sy) {
+  const wx = (sx - tx) / k, wy = (sy - ty) / k;
+  const inR = (r) => wx >= r.x && wx <= r.x + r.w && wy >= r.y && wy <= r.y + r.h;
+  for (const n of S.lay.nodes) {
+    if (!inR(n)) continue;
+    if (S.mode === 'overview') return { node: n, kind: 'tile', rect: n };
+    for (const b of n.blocks) {
+      const br = { x: b.x, y: b.y, w: b.lay.w, h: b.lay.h };
+      if (!inR(br)) continue;
+      if (b.stage.type === 'bracket') {
+        const m = b.lay.matches.find((m) => inR({ x: b.x + m.x, y: b.y + m.y, w: m.w, h: m.h }));
+        if (m) return { node: n, kind: 'match', rect: { x: b.x + m.x, y: b.y + m.y, w: m.w, h: m.h } };
+      }
+      return { node: n, kind: 'block', rect: br };
+    }
+    return { node: n, kind: 'card', rect: { x: n.x, y: n.y, w: n.cw, h: n.cardH } };
+  }
+  return null;
+}
+/** Re-lay out (mode switch or unfold) keeping one event's top-left corner at the same place on screen. */
+function relayoutAnchored(id, change) {
+  const find = () => S.lay.nodes.find((n) => n.id === id || n.members?.some((m) => m.id === id));
+  const a = find(); const sx = a ? a.x * k + tx : 0, sy = a ? a.y * k + ty : 0;
+  change();
+  const b = find();
+  if (a && b) { tx = sx - b.x * k; ty = sy - b.y * k; }
+  apply();
+}
 function nodeAt(sx, sy) {
   const wx = (sx - tx) / k, wy = (sy - ty) / k;
   let best = null, bd = Infinity;
@@ -555,8 +640,43 @@ function setMode(mode, sx = innerWidth / 2, sy = innerHeight / 2, focusId = null
   apply();
 }
 function zoomAt(f, cx, cy) {
-  const nk = Math.max(0.02, Math.min(3, k * f));
+  const th = thingAt(cx, cy);
+  let nk = k * f;
+  // zoom-in stops once the deepest thing under the cursor fills the view (tiles unfold into cards before that)
+  if (f > 1 && th && th.kind !== 'tile') nk = Math.min(nk, Math.max(k, kFill(th.rect)));
+  nk = Math.max(kFit(), Math.min(12, nk));
+  const atFloor = f < 1 && k <= kFit() * 1.0001;
   tx = cx - (cx - tx) * nk / k; ty = cy - (cy - ty) * nk / k; k = nk; apply();
+  adapt(cx, cy, f > 1, atFloor);
+}
+/** Unfold on the way in, fold on the way out; thresholds differ so the view never flickers between states. */
+function adapt(cx, cy, zoomingIn, atFloor) {
+  const th = thingAt(cx, cy);
+  if (zoomingIn) {
+    if (S.mode === 'overview' && th?.kind === 'tile' && frac(th.rect) > 0.5) {
+      const id = th.node.ev?.id || th.node.members[0].id;
+      relayoutAnchored(id, () => { S.mode = 'detail'; $('back').hidden = false; render(); });
+      return;
+    }
+    if (S.mode === 'detail' && th?.kind === 'card') {
+      const n = th.node;
+      if (n.ev.region != null && n.ev.stages.length && !S.expanded.has(n.id) && frac(th.rect) > 0.55) {
+        S.autoExpanded.add(n.id);
+        relayoutAnchored(n.id, () => { S.expanded.add(n.id); render(); });
+      }
+    }
+    return;
+  }
+  if (S.mode !== 'detail') return;
+  for (const id of [...S.autoExpanded]) {
+    const n = S.lay.nodes.find((x) => x.id === id);
+    if (!S.expanded.has(id)) { S.autoExpanded.delete(id); continue; }
+    if (n && frac(n) < 0.35) { S.autoExpanded.delete(id); relayoutAnchored(id, () => { S.expanded.delete(id); render(); }); }
+  }
+  const n = thingAt(cx, cy)?.node || nodeAt(cx, cy);
+  if (n && (atFloor || frac({ w: n.cw, h: n.cardH }) < 0.12)) {
+    relayoutAnchored(n.id, () => { S.mode = 'overview'; $('back').hidden = true; render(); });
+  }
 }
 let anim = null;
 function flyTo(nk, ntx, nty, ms = 650) {
@@ -705,7 +825,7 @@ async function load(season, deep = null) {
   const res = await fetch(`data/${season}.json`, { cache: 'no-cache' });
   if (!res.ok) throw new Error(`no data for ${season}`);
   S.raw = await res.json(); S.data = S.raw;
-  S.expanded = new Set(); S.follow = null; S.replay = null; clearInterval(replayTimer); $('replay').hidden = true;
+  S.expanded = new Set(); S.autoExpanded = new Set(); S.follow = null; S.replay = null; clearInterval(replayTimer); $('replay').hidden = true;
   S.picks = JSON.parse(localStorage.getItem(`vct-picks-${season}`) || '{}');
   $('seasonTitle').textContent = S.raw.season;
   const evs = S.raw.events.filter((e) => !e.external);
