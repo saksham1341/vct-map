@@ -830,6 +830,14 @@ function readHash() {
   return { season: Number(season) || null, kind, value: rest.length ? decodeURIComponent(rest.join('/')) : null };
 }
 
+// a link pasted or typed into an open tab (setHash uses replaceState, so our own updates don't land here)
+addEventListener('hashchange', () => {
+  const deep = readHash();
+  if (deep.season && deep.season !== S.raw?.season) { $('season').value = deep.season; load(deep.season, deep); return; }
+  if (deep.kind === 'team' && deep.value) follow(deep.value, { fly: true });
+  else if (deep.kind === 'event' && deep.value) { setMode('detail', innerWidth / 2, innerHeight / 2, deep.value); openEvent(deep.value); }
+});
+
 /* ---------- boot ---------- */
 async function load(season, deep = null) {
   const res = await fetch(`data/${season}.json`, { cache: 'no-cache' });
