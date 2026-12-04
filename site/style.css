@@ -156,8 +156,8 @@ text.todaylbl{fill:var(--red);font-family:var(--mono);font-weight:700;letter-spa
 
 /* panels: drawer (event / team), next-up, pick bar, replay, modal */
 #drawer,#panel{position:fixed;z-index:6;background:#0F1923F5;border:1px solid var(--hair-2);border-top:3px solid var(--red);overflow:auto;backdrop-filter:blur(6px);clip-path:var(--cut)}
-#drawer{top:92px;right:16px;bottom:16px;width:min(430px,calc(100vw - 32px));padding:18px 22px}
-#panel{left:34px;top:92px;width:310px;max-height:calc(100vh - 200px);padding:14px 16px;font-size:14px}
+#drawer{top:106px;right:16px;bottom:16px;width:min(430px,calc(100vw - 32px));padding:18px 22px}
+#panel{left:34px;top:106px;width:310px;max-height:calc(100vh - 170px);padding:14px 16px;font-size:14px}
 #drawer h2,#panel h3{margin:0 0 6px;font:400 30px/1.05 var(--disp);text-transform:uppercase;letter-spacing:.01em;padding-right:34px}
 #panel h3{font-size:22px}
 #panel h4,#drawer p>b{display:block;margin:14px 0 6px;font:700 12px var(--mono);letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
@@ -213,3 +213,14 @@ ol.road li::marker{color:var(--red);font-weight:700}
 line.mline{stroke:var(--hair);stroke-width:1}
 line.mline.year{stroke:var(--hair-2);stroke-width:2}
 line.mline.gutter{stroke:var(--hair-2);stroke-dasharray:4 6}
+
+/* panels: sticky header that condenses on scroll */
+#drawer,#panel{padding-top:0}
+.phead{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;gap:12px;margin:0 -22px 4px;padding:16px 22px 8px;background:#0F1923F7;transition:padding .15s,box-shadow .15s}
+#panel .phead{margin:0 -16px 4px;padding:14px 16px 6px}
+.phead h2,.phead h3{flex:1;margin:0!important;padding:0!important;transition:font-size .15s}
+.phead .x{position:static;flex:none}
+.scrolled .phead{padding-top:10px;padding-bottom:10px;border-bottom:1px solid var(--hair-2);box-shadow:0 10px 18px -12px #000}
+.scrolled .phead h2{font-size:20px!important}
+.scrolled .phead h3{font-size:17px!important}
+.pbody{padding-bottom:4px}

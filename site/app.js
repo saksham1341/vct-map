@@ -293,8 +293,16 @@ $('nodes').addEventListener('mouseleave', clearHL);
 
 /* ---------- drawer: event + team ---------- */
 const drawer = $('drawer');
+/** Panel markup with its first heading and the close button in a sticky header that condenses once you scroll. */
+function withHead(closeAct, html) {
+  const m = html.match(/^\s*<(h2|h3)>([\s\S]*?)<\/\1>/);
+  const head = m ? `<${m[1]}>${m[2]}</${m[1]}>` : '';
+  return `<div class="phead">${head}<button class="x" data-act="${closeAct}" aria-label="Close">✕</button></div><div class="pbody">${m ? html.slice(m[0].length) : html}</div>`;
+}
+for (const p of [drawer, $('panel')]) p.addEventListener('scroll', () => p.classList.toggle('scrolled', p.scrollTop > 6), { passive: true });
 function showDrawer(html) {
-  drawer.innerHTML = `<button class="x" data-act="close">✕</button>${html}`;
+  drawer.innerHTML = withHead('close', html);
+  drawer.scrollTop = 0; drawer.classList.remove('scrolled');
   drawer.hidden = false;
 }
 drawer.addEventListener('click', (e) => {
@@ -399,14 +407,13 @@ function renderPanel() {
   const days = (s) => Math.ceil((Date.parse(s) - now) / 864e5);
   const fmtT = (t) => new Date(t).toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
   const sc = scorePicks(d, S.picks);
-  P.innerHTML = `<button class="x" data-act="pclose">✕</button>
-    <h3>${champ?.winner ? `Season complete` : live.length ? 'Happening now' : 'Coming up'}</h3>
+  P.innerHTML = withHead('pclose', `<h3>${champ?.winner ? `Season complete` : live.length ? 'Happening now' : 'Coming up'}</h3>
     ${champ?.winner ? `<div class="winner" data-pfollow="${esc(champ.winner)}">★ ${esc(champ.winner)}</div><div class="btns"><button data-act="road">Road to the title</button><button data-act="replay">Replay the season</button></div>` : ''}
     ${live.map((e) => `<div class="pi live" data-pev="${esc(e.id)}"><b>● ${esc(e.short)}</b><span>${esc(range(e))}</span></div>`).join('')}
     ${matches.length ? `<h4>Next matches</h4>${matches.map(({ ev, m }) => `<div class="pi" data-pev="${esc(ev.id)}"><b>${esc(m.opps.map((o) => o.team || o.label || 'TBD').join(' vs '))}</b><span>${esc(ev.short)} · ${esc(fmtT(m.time))}</span></div>`).join('')}` : ''}
     ${upcoming.length ? `<h4>Next events</h4>${upcoming.map((e) => `<div class="pi" data-pev="${esc(e.id)}"><b>${esc(e.short)}</b><span>${days(e.sdate) > 0 ? `in ${days(e.sdate)} days` : 'starting'} · ${esc(range(e))}</span></div>`).join('')}` : ''}
     ${!champ?.winner && open ? `<p class="muted">${open} qualification slots still open.</p>` : ''}
-    ${sc.made ? `<h4>Your picks</h4><p>${sc.made} made · <span class="ok">${sc.right} right</span> · <span class="bad">${sc.wrong} wrong</span></p>` : ''}`;
+    ${sc.made ? `<h4>Your picks</h4><p>${sc.made} made · <span class="ok">${sc.right} right</span> · <span class="bad">${sc.wrong} wrong</span></p>` : ''}`);
 }
 $('panel').addEventListener('click', (e) => {
   const a = e.target.closest('[data-act]');
@@ -582,7 +589,7 @@ function clampView() {
     return size <= hi - lo ? lo + (hi - lo - size) / 2 - w0 * k : Math.min(lo - w0 * k, Math.max(hi - (w0 + wsize) * k, t));
   };
   tx = axis(tx, v.x0, v.x1, WORLD.x, WORLD.w);
-  ty = WORLD.h * k <= v.y1 - v.y0 ? v.y0 - WORLD.y * k : axis(ty, v.y0, v.y1, WORLD.y, WORLD.h); // short maps sit at the top
+  ty = axis(ty, v.y0, v.y1, WORLD.y, WORLD.h);
 }
 const apply = () => { clampView(); vp.setAttribute('transform', `translate(${tx},${ty}) scale(${k})`); updateOverlays(); };
 function fitAll() { k = kFit(); apply(); }
