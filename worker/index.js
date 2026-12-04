@@ -3,6 +3,7 @@
 //   GET  /api/data/<season>.json     a season's data (ETag = version; edge-cached a minute, live pages catch up by patches)
 //   GET  /api/live/<season>?v=<n>    WebSocket: changes since version n, then each change as it happens
 //   GET  /api/status                 what the watcher is doing (next step, last step, recent log lines)
+//   GET  /api/admin/pages            stored page renders (Bearer PUBLISH_TOKEN), for a watcher starting with nothing
 //   POST /api/publish/<season>       new season data (Authorization: Bearer PUBLISH_TOKEN), from any watcher
 // A Season object keeps one season, event by event, and pushes patches (site/patch.js) to open pages. With WATCH=on,
 // the watcher (src/pipeline.mjs) also runs here, in the LiveWatcher object, one step per alarm.
@@ -136,6 +137,12 @@ export class LiveWatcher extends DurableObject {
   }
   async start() { if ((await this.ctx.storage.getAlarm()) == null) await this.ctx.storage.setAlarm(Date.now()); }
 
+  /** Every stored page render, for a watcher elsewhere starting with nothing (scripts/watch.mjs): [{ title, ... }]. */
+  async pages() {
+    const rows = await this.ctx.storage.list({ prefix: 'page:' });
+    return [...rows].map(([k, v]) => ({ title: k.slice(5), ...v }));
+  }
+
   /** What the watcher is doing: next wake-up, last step, recent log lines. Nothing secret. */
   async status() {
     const alarm = await this.ctx.storage.getAlarm();
@@ -204,6 +211,10 @@ export default {
     if (kind === 'data' && room && req.method === 'GET') return edgeCached(req, async () => { const r = await room.fetch(new Request(req.url)); return r.status === 200 ? r : null; });
     if (kind === 'data' && room && req.method === 'HEAD') return room.fetch(req);
     if (kind === 'live' && room) return room.fetch(req);
+    if (kind === 'admin' && file === 'pages' && req.method === 'GET') {
+      if (!env.PUBLISH_TOKEN || req.headers.get('authorization') !== `Bearer ${env.PUBLISH_TOKEN}`) return json({ error: 'not allowed' }, { status: 401 });
+      return json(await env.WATCHER.get(env.WATCHER.idFromName('watcher')).pages());
+    }
     if (kind === 'admin' && file === 'seed' && req.method === 'POST') {
       if (!env.PUBLISH_TOKEN || req.headers.get('authorization') !== `Bearer ${env.PUBLISH_TOKEN}`) return json({ error: 'not allowed' }, { status: 401 });
       const { pages } = await req.json();

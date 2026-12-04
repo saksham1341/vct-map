@@ -23,7 +23,7 @@ permissions:
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 100
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -32,8 +32,7 @@ jobs:
           cache: npm
       - run: npm ci --omit=dev
 
-      - id: store
-        uses: actions/cache/restore@v4
+      - uses: actions/cache/restore@v4
         with:
           path: cache/store
           key: watch-store-${{ github.run_id }}
@@ -43,11 +42,8 @@ jobs:
         env:
           LIVE_URL: https://vct.sxm.li
           PUBLISH_TOKEN: ${{ secrets.PUBLISH_TOKEN }}
-        run: |
-          minutes='${{ inputs.minutes || '12' }}'
-          # nothing carried over (first run, or the cache expired): every page renders once, at most one per 30 s
-          if [ -z '${{ steps.store.outputs.cache-matched-key }}' ]; then minutes=80; fi
-          node scripts/watch.mjs --for "${minutes}m"
+        # with nothing carried over (first run, or the cache expired), the watcher takes the page renders the site keeps
+        run: node scripts/watch.mjs --for "${{ inputs.minutes || '12' }}m"
 
       - if: always()
         uses: actions/cache/save@v4
