@@ -394,14 +394,18 @@ function hlNode(id) {
 }
 let nodeIdx = null;
 const nodeIndex = () => nodeIdx || (nodeIdx = new Map(S.lay.nodes.map((x) => [x.id, x])));
-$('nodes').addEventListener('mouseover', (e) => {
-  if (drag.on) return;
-  const t = e.target.closest('[data-team]');
-  if (t) { const key = 't:' + t.getAttribute('data-team'); return key === hovered ? undefined : hlTeam(t.getAttribute('data-team')); }
-  const c = e.target.closest('.card,.tile');
-  if (c && 'n:' + c.getAttribute('data-id') !== hovered) hlNode(c.getAttribute('data-id'));
-});
-$('nodes').addEventListener('mouseleave', clearHL);
+/** Highlight what the pointer is over (a team row, else its card / tile); nothing under it clears the highlight. */
+function hoverAt(target) {
+  const t = target?.closest?.('[data-team]');
+  if (t && $('nodes').contains(t)) { const key = 't:' + t.getAttribute('data-team'); return key === hovered ? undefined : hlTeam(t.getAttribute('data-team')); }
+  const c = target?.closest?.('.card,.tile');
+  if (c && $('nodes').contains(c)) { if ('n:' + c.getAttribute('data-id') !== hovered) hlNode(c.getAttribute('data-id')); return; }
+  if (hovered) clearHL();
+}
+// while dragging, hover is held (the map moves under a still pointer; past the map's edge it would flicker)
+$('nodes').addEventListener('mouseover', (e) => { if (!drag.on) hoverAt(e.target); });
+// pressing on the map captures the pointer, which reads as leaving every box: keep the highlight through a drag
+$('nodes').addEventListener('mouseleave', () => { if (!drag.on) clearHL(); });
 
 /* ---------- drawer: event + team ---------- */
 const drawer = $('drawer');
@@ -943,7 +947,8 @@ stage.addEventListener('pointermove', (e) => { if (!drag.on) return; const dx = 
 let lastClick = { id: null, t: 0 };
 stage.addEventListener('pointerup', (e) => {
   drag.on = false; stage.classList.remove('drag');
-  if (drag.moved >= 5) return;
+  // after a drag the pointer may rest on something else than when it started: hover that (or nothing)
+  if (drag.moved >= 5) return hoverAt(document.elementFromPoint(e.clientX, e.clientY));
   const hit = document.elementFromPoint(e.clientX, e.clientY);
   const tg = hit?.closest('[data-toggle]');
   if (tg) { const id = tg.getAttribute('data-toggle'); S.auto.delete('ev:' + id); return toggleExpand(id); }
