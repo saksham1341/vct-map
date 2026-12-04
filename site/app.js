@@ -1,4 +1,4 @@
-import { K, layoutSeason, blockLayout, ordinal, teamColor } from './layout.js';
+import { K, layoutSeason, blockLayout, ordinal, teamColor, fmtDate, range, F_MD } from './layout.js';
 import { agentRole, agentCode, ROLE_COLOR } from './agents.js';
 import { asOf, seasonSpan, teamSeason, allTeams, upcomingMatches, scorePicks, slotNames, matchKey, allMatches } from './season-view.js';
 
@@ -13,21 +13,12 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 const notch = (x, y, w, h, c = Math.min(14, w / 6, h / 3)) => `M${x},${y}H${x + w - c}L${x + w},${y + c}V${y + h}H${x}Z`;
 const color = (region) => `var(--${region ?? 'global'})`;
 // Intl formatters are expensive to create; build each once (same locale + options, so output is identical)
-const F_MD = new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 const F_MON = new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'UTC' });
 const F_MONL = new Intl.DateTimeFormat('en', { month: 'long', timeZone: 'UTC' });
 const F_DMY = new Intl.DateTimeFormat('en', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const F_LOCAL = new Intl.DateTimeFormat(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 const MONS = Array.from({ length: 12 }, (_, m) => F_MON.format(Date.UTC(2001, m, 1)).toUpperCase());
 const MONSL = Array.from({ length: 12 }, (_, m) => F_MONL.format(Date.UTC(2001, m, 1)).toUpperCase());
-const fmtMemo = new Map();
-const fmtDate = (d) => {
-  if (!d) return '';
-  let v = fmtMemo.get(d);
-  if (v === undefined) { const t = Date.parse(d + 'T00:00:00Z'); v = Number.isNaN(t) ? '' : F_MD.format(t); fmtMemo.set(d, v); }
-  return v;
-};
-const range = (ev) => (ev.sdate ? `${fmtDate(ev.sdate)} – ${fmtDate(ev.edate)}` : 'dates TBA');
 function wrap(s, maxChars, maxLines = 2) {
   const words = String(s).split(/\s+/); const lines = [''];
   for (const w of words) {
@@ -232,30 +223,13 @@ function drawTile(gn, n) {
     }
     const [chip, chipC] = statusChip(ev);
     txt(g, n.x + n.w - 16, n.y + n.h - 14, chip, { 'font-size': 14 * f, class: 'mono', 'text-anchor': 'end', fill: chipC });
-    const title = wrap(ev.short, glob ? 19 : 16);
-    title.forEach((line, i) => txt(g, n.x + 24, n.y + 40 * f + i * 32 * f, line, { 'font-size': 31 * f, class: 'disp' }));
-    const ty0 = n.y + 40 * f + title.length * 32 * f;
-    txt(g, n.x + 24, ty0 + 2, fit([range(ev), ev.city].filter(Boolean).join(' · '), n.w - 40, 8.6 * f), { 'font-size': 16 * f, fill: 'var(--muted)' });
-    let yy = ty0 + 38 * f;
-    if (ev.winner) {
-      const wg = el('g', { 'data-team': ev.winner }, g);
-      txt(wg, n.x + 24, yy, `★ ${fit(ev.winner, n.w - 70, 13 * f)}`, { 'font-size': 23 * f, 'font-weight': 700, class: 'winner-t', fill: champ ? 'var(--gold)' : 'var(--bone)' });
-      yy += 30 * f;
-    }
-    // where this event leads
-    const outs = new Map();
-    for (const p of ev.places) for (const q of p.qualifies) { if (!outs.has(q)) outs.set(q, []); outs.get(q).push(p.team); }
-    const known = byId();
-    for (const [q, teams] of outs) {
-      if (!known.has(q) || yy > n.y + n.h - 10) continue;
-      const names = teams.filter(Boolean);
-      const label = `→ ${known.get(q).short}: ${names.length ? names.join(', ') : `${teams.length} spot${teams.length > 1 ? 's' : ''}`}`;
-      txt(g, n.x + 24, yy, fit(label, n.w - 40, 8 * f), { 'font-size': 15 * f, fill: 'var(--bone-2)' });
-      yy += 22 * f;
-    }
-    if (ev.kind === 'points' && ev.points) {
-      const top = ev.points.slice(0, 3).map((p) => `${p.team}${p.points != null ? ` ${p.points}` : ' Q'}`).join(' · ');
-      txt(g, n.x + 24, yy, fit(top, n.w - 40, 8), { 'font-size': 15, fill: 'var(--pts)' });
+    const fill = { title: null, meta: 'var(--muted)', winner: champ ? 'var(--gold)' : 'var(--bone)', out: 'var(--bone-2)', pts: 'var(--pts)' };
+    for (const ln of n.text.lines) {
+      const a = { 'font-size': ln.size, fill: fill[ln.role] ?? undefined };
+      if (ln.role === 'title') a.class = 'disp';
+      if (ln.role === 'winner') Object.assign(a, { 'font-weight': 700, class: 'winner-t' });
+      const host = ln.team ? el('g', { 'data-team': ln.team }, g) : g;
+      txt(host, n.x + 24, n.y + ln.y, ln.text, a);
     }
   }
 }

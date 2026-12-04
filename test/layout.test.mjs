@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { layoutSeason, bracketLayout, K } from '../site/layout.js';
+import { layoutSeason, bracketLayout, K, tileText, wrapLines } from '../site/layout.js';
 
 import { foldAll } from './fold.mjs';
 const STATES = { tiles: () => new Map(), cards: (d) => foldAll(d, 1) };
@@ -101,4 +101,29 @@ test('unfolded matches grow by their maps and never overlap another match in the
   }
   // nothing open: every match keeps the height of a closed match
   for (const m of shut.matches) assert.equal(m.h, K.MROW * 2);
+});
+
+test('wrapping keeps every character: lines rejoin to the input and none is longer than the limit', () => {
+  const r = rng(7);
+  for (let i = 0; i < 300; i++) {
+    const words = Array.from({ length: 1 + Math.floor(r() * 8) }, () => 'x'.repeat(1 + Math.floor(r() * 30)));
+    const max = 4 + Math.floor(r() * 20);
+    const lines = wrapLines(words.join(' '), max);
+    assert.ok(lines.every((l) => l.length <= max));
+    assert.equal(lines.join(' ').replace(/- /g, ''), words.join(' '));
+  }
+});
+
+test('a folded tile shows its whole text: lines go down the tile and all fit above its bottom edge', () => {
+  const r = rng(11);
+  const word = () => 'W'.repeat(2 + Math.floor(r() * 14));
+  for (let i = 0; i < 200; i++) {
+    const ev = { short: Array.from({ length: 1 + Math.floor(r() * 5) }, word).join(' '), sdate: '2026-02-28', edate: '2026-03-15', city: word(), winner: Array.from({ length: 1 + Math.floor(r() * 4) }, word).join(' '), places: [], kind: 'regional' };
+    const global = r() < 0.5, w = K.TW + Math.floor(r() * 300);
+    const { lines, h } = tileText(ev, global, w);
+    assert.ok(lines.every((l, j) => j === 0 || l.y > lines[j - 1].y));
+    assert.ok(lines.at(-1).y < h);
+    const winner = lines.filter((l) => l.role === 'winner').map((l) => l.text).join(' ').replace(/- /g, '');
+    assert.equal(winner, `★ ${ev.winner}`);
+  }
 });

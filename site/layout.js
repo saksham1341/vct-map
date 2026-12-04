@@ -11,6 +11,58 @@ export const K = { W: 240, HEAD: 50, ROW: 20, DIV: 8, PAD: 8, COLGAP: 110, STACK
   TW: 300, TH: 168, GTH: 230, TSTACKGAP: 26, TLANEPAD: 40, GROUP_MIN: 3,
   PPD: 16, TPPD: 16, GUTTER: 300, TGUTTER: 360, HGAP: 14 };
 
+// dates as the tiles print them (one formatter, memoised: Intl formatters are expensive to build)
+export const F_MD = new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+const fmtMemo = new Map();
+export const fmtDate = (d) => {
+  if (!d) return '';
+  let v = fmtMemo.get(d);
+  if (v === undefined) { const t = Date.parse(d + 'T00:00:00Z'); v = Number.isNaN(t) ? '' : F_MD.format(t); fmtMemo.set(d, v); }
+  return v;
+};
+export const range = (ev) => (ev.sdate ? `${fmtDate(ev.sdate)} – ${fmtDate(ev.edate)}` : 'dates TBA');
+
+/** Word-wrap to lines of at most `max` characters; a word longer than a line is split, never cut. */
+export function wrapLines(s, max) {
+  max = Math.max(4, Math.floor(max));
+  const lines = [];
+  let cur = '';
+  for (let w of String(s ?? '').split(/\s+/).filter(Boolean)) {
+    while (w.length > max) { if (cur) { lines.push(cur); cur = ''; } lines.push(w.slice(0, max - 1) + '-'); w = w.slice(max - 1); }
+    if (!cur) cur = w; else if (cur.length + 1 + w.length <= max) cur += ' ' + w; else { lines.push(cur); cur = w; }
+  }
+  if (cur || !lines.length) lines.push(cur);
+  return lines;
+}
+
+/**
+ * The text of a folded event tile, wrapped to the tile's width: every line with its baseline (from the tile top), font
+ * size and role. Nothing is cut off; the tile grows to fit (`h`). Character widths are per-font averages.
+ */
+export function tileText(ev, global, w, known = new Map()) {
+  const f = global ? 1.25 : 1, inner = w - 48;
+  const lines = [];
+  let y = 40 * f;
+  const add = (text, size, step, role, chw, extra = {}) => wrapLines(text, inner / (size * chw)).forEach((t) => { lines.push({ text: t, y, size, role, ...extra }); y += step; });
+  add(ev.short, 31 * f, 32 * f, 'title', 0.53);
+  y += 2; // the date line sits just under the title
+  const meta = [range(ev), ev.city].filter(Boolean), mFit = inner / (16 * f * 0.54);
+  // dates and city on one line when they fit, else each on its own (no dangling separator)
+  for (const part of meta.join(' · ').length <= mFit ? [meta.join(' · ')] : meta) add(part, 16 * f, 20 * f, 'meta', 0.54);
+  y += 18 * f - 2;
+  if (ev.winner) { add(`★ ${ev.winner}`, 23 * f, 28 * f, 'winner', 0.6, { team: ev.winner }); y += 2 * f; }
+  const outs = new Map();
+  for (const p of ev.places) for (const q of p.qualifies) { if (!outs.has(q)) outs.set(q, []); outs.get(q).push(p.team); }
+  for (const [q, teams] of outs) {
+    if (!known.has(q)) continue;
+    const names = teams.filter(Boolean);
+    add(`→ ${known.get(q).short}: ${names.length ? names.join(', ') : `${teams.length} spot${teams.length > 1 ? 's' : ''}`}`, 15 * f, 21 * f, 'out', 0.53);
+  }
+  if (ev.kind === 'points' && ev.points) add(ev.points.slice(0, 3).map((p) => `${p.team}${p.points != null ? ` ${p.points}` : ' Q'}`).join(' · '), 15, 21, 'pts', 0.53);
+  const last = lines.at(-1).y;
+  return { lines, h: Math.max(global ? K.GTH : K.TH, Math.ceil(last + 34 * f)) };
+}
+
 export const LANE_ORDER = ['Americas', 'EMEA', null, 'Pacific', 'China'];
 const MAIN = new Set(['kickoff', 'stage', 'cup', 'masters', 'champions']);
 export const ordinal = (n) => n + (['th', 'st', 'nd', 'rd'][(n % 100 - 20) % 10] || ['th', 'st', 'nd', 'rd'][n % 100] || 'th');
@@ -319,11 +371,13 @@ export function layoutSeason(data, { fold = new Map(), maps = new Set() } = {}) 
   // unfolded events stretch the timeline over their own dates so card + stages fit inside them
   const stretch = nodes.filter((n) => n.open && dates.get(n.id)?.own).map((n) => ({ ...dates.get(n.id), width: K.W + n.blocksW + K.HGAP }));
   const sc = timeScale(data, K.PPD, K.TGUTTER, stretch);
+  const byIdAll = new Map(data.events.map((e) => [e.id, e]));
   for (const n of nodes) {
     if (n.kind !== 'card') {
       const ds = (n.members || [n.ev]).map((x) => dates.get(x.id)).filter(Boolean);
       const d = ds.length ? { s: Math.min(...ds.map((x) => x.s)), e: Math.max(...ds.map((x) => x.e)), own: ds.every((x) => x.own) } : null;
       place(n, d, sc, K.TW);
+      if (n.kind === 'tile') { n.text = tileText(n.ev, n.global, n.w, byIdAll); n.h = n.text.h; }
       continue;
     }
     const d = dates.get(n.id);
