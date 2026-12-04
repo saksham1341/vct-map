@@ -299,14 +299,19 @@ function drawCard(gn, n) {
 }
 
 /* ---------- class bookkeeping: index team elements once per render, remember what got marked ---------- */
-let teamIdx = null; // team -> [[element, its card/block/match/tile]]
+// team -> every element that names it plus every box enclosing it (match, stage block, card, tile). Marking the
+// whole chain matters: fading applies per nested box, so an unmarked enclosing box would fade its team rows too.
+let teamIdx = null;
 function teamEls(team) {
   if (!teamIdx) {
     teamIdx = new Map();
+    const nodesEl = $('nodes');
     for (const n of svg.querySelectorAll('[data-team]')) {
       const t = n.getAttribute('data-team');
-      if (!teamIdx.has(t)) teamIdx.set(t, []);
-      teamIdx.get(t).push([n, n.closest('.card,.blk,.match,.tile')]);
+      if (!teamIdx.has(t)) teamIdx.set(t, new Set());
+      const set = teamIdx.get(t);
+      set.add(n);
+      for (let x = n.parentElement; x && x !== nodesEl && x !== svg; x = x.parentElement) if (x.classList.contains('node')) set.add(x);
     }
   }
   return teamIdx.get(team) || [];
@@ -337,7 +342,7 @@ function applyFollow() {
   if (!S.follow) return;
   const team = S.follow;
   svg.style.setProperty('--team', teamColor(team));
-  for (const [n, box] of teamEls(team)) { mark('fl', n); mark('fl', box); }
+  for (const n of teamEls(team)) mark('fl', n);
   const ids = eventsOfTeam(team);
   for (const n of S.lay.nodes) if ((n.ev && ids.has(n.ev.id)) || n.members?.some((m) => ids.has(m.id))) mark('fl', n.el);
   for (const l of S.lay.links) if (l.teams?.has(team)) mark('fl', l.el);
@@ -378,7 +383,7 @@ let hovered = null; // what is highlighted now ('t:'+team or 'n:'+id): moving wi
 function clearHL() { hovered = null; svg.classList.remove('dim'); unmarkAll('hl'); unmarkAll('hla'); }
 function hlTeam(team) {
   clearHL(); hovered = 't:' + team; svg.classList.add('dim');
-  for (const [n, box] of teamEls(team)) { mark('hl', n); mark('hl', box); }
+  for (const n of teamEls(team)) mark('hl', n);
   for (const l of S.lay.links) if (l.teams?.has(team)) mark('hl', l.el);
 }
 function hlNode(id) {
