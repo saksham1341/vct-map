@@ -2,13 +2,14 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { layoutSeason } from '../site/layout.js';
+import { foldAll } from './fold.mjs';
 import { asOf, teamSeason, scorePicks, allMatches, matchKey, slotNames, seasonSpan } from '../site/season-view.js';
 
 // real season output as an oracle-free input: invariants only, no literals about its contents
 const season = JSON.parse(readFileSync(new URL('../site/data/2025.json', import.meta.url)));
 
 test('overview: every event sits in exactly one tile and tiles never overlap', () => {
-  const lay = layoutSeason(season, { mode: 'overview' });
+  const lay = layoutSeason(season);
   const count = new Map();
   for (const n of lay.nodes) for (const ev of n.members || [n.ev]) count.set(ev.id, (count.get(ev.id) || 0) + 1);
   for (const ev of season.events) assert.equal(count.get(ev.id), 1, ev.id);
@@ -19,8 +20,10 @@ test('overview: every event sits in exactly one tile and tiles never overlap', (
   }
 });
 
-test('detail with every event expanded still has no overlaps', () => {
-  const lay = layoutSeason(season, { mode: 'detail', expanded: new Set(season.events.map((e) => e.id)) });
+test('every event unfolded to its stages (and every match to its maps) still has no overlaps', () => {
+  const maps = new Set(allMatches(season).map(({ ev, si, path }) => matchKey(ev.id, si, path)));
+  const lay = layoutSeason(season, { fold: foldAll(season, 2), maps });
+  assert.ok(lay.nodes.some((n) => n.blocks?.some((b) => b.lay.matches?.some((m) => m.open))));
   const boxes = lay.nodes.map((n) => ({ id: n.id, x: n.x, y: n.y, w: n.w, h: n.h }));
   for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
     const a = boxes[i], b = boxes[j];
@@ -95,7 +98,7 @@ test('unfolding an event stretches the timeline so its card, stages and team pat
   const day = 864e5, ms = (d) => Date.parse(d + 'T00:00:00Z');
   const regional = season.events.filter((e) => e.region != null && !e.external && e.stages.length && e.sdate);
   for (const ev of regional.slice(0, 4)) {
-    const lay = layoutSeason(season, { mode: 'detail', expanded: new Set([ev.id]) });
+    const lay = layoutSeason(season, { fold: new Map([[ev.id, 2]]) });
     const n = lay.nodes.find((x) => x.id === ev.id);
     const x1 = lay.scale.xOf(ms(ev.edate) + day);
     assert.ok(Math.abs(n.x - lay.scale.xOf(ms(ev.sdate))) < 1e-6);

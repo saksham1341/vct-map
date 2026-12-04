@@ -1,6 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { layoutSeason, K } from '../site/layout.js';
+import { layoutSeason, bracketLayout, K } from '../site/layout.js';
+
+import { foldAll } from './fold.mjs';
+const STATES = { tiles: () => new Map(), cards: (d) => foldAll(d, 1) };
 
 // seeded random season: chains of events per region feeding global events, with random fan-in
 function rng(seed) { return () => ((seed = (seed * 1103515245 + 12345) % 2 ** 31) / 2 ** 31); }
@@ -31,11 +34,11 @@ const DAY = 864e5;
 const ms = (d) => Date.parse(d + 'T00:00:00Z');
 const overlaps = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
 
-test('every dated event starts at its start date and is at least as wide as its date range, in both modes', () => {
+test('every dated event starts at its start date and is at least as wide as its date range, folded or not', () => {
   for (let seed = 1; seed <= 15; seed++) {
     const s = randomSeason(seed);
-    for (const mode of ['detail', 'overview']) {
-      const lay = layoutSeason(s, { mode });
+    for (const [mode, fold] of Object.entries(STATES)) {
+      const lay = layoutSeason(s, { fold: fold(s) });
       for (const n of lay.nodes.filter((n) => n.ev && !n.ev.external)) {
         assert.ok(Math.abs(n.x - lay.scale.xOf(ms(n.ev.sdate))) < 1e-6, `seed ${seed} ${mode}: ${n.id} x`);
         assert.ok(n.w + 1e-6 >= (ms(n.ev.edate) + DAY - ms(n.ev.sdate)) / DAY * lay.scale.ppd, `seed ${seed} ${mode}: ${n.id} width`);
@@ -45,15 +48,19 @@ test('every dated event starts at its start date and is at least as wide as its 
   }
 });
 
-test('no two boxes overlap, on random seasons in both modes', () => {
-  for (let seed = 1; seed <= 25; seed++) for (const mode of ['detail', 'overview']) {
-    const n = layoutSeason(randomSeason(seed), { mode }).nodes;
+test('no two boxes overlap, on random seasons and random fold states', () => {
+  for (let seed = 1; seed <= 25; seed++) for (const mode of ['tiles', 'cards', 'mixed']) {
+    const s = randomSeason(seed), r = rng(seed * 7);
+    const fold = mode === 'mixed' ? new Map(s.events.map((e) => [e.id, Math.floor(r() * 3)])) : STATES[mode](s);
+    const n = layoutSeason(s, { fold }).nodes;
     for (let i = 0; i < n.length; i++) for (let j = i + 1; j < n.length; j++) assert.ok(!overlaps(n[i], n[j]), `seed ${seed} ${mode}: ${n[i].id} overlaps ${n[j].id}`);
   }
 });
 
 test('qualification links land on the entrant row that names their source', () => {
-  const lay = layoutSeason(randomSeason(7));
+  const s = randomSeason(7);
+  const lay = layoutSeason(s, { fold: foldAll(s, 1) });
+  assert.ok(lay.links.some((l) => l.drow));
   for (const l of lay.links.filter((l) => l.drow)) assert.equal(l.drow.from.event, l.edge.from);
 });
 
@@ -65,4 +72,33 @@ test('the time scale is linear and its month ticks are in order', () => {
     assert.ok(Math.abs(months[i].x - months[i - 1].x - (months[i].t - months[i - 1].t) / DAY * ppd) < 1e-6);
   }
   assert.ok(Math.abs(xOf(months[0].t + 10 * DAY) - months[0].x - 10 * ppd) < 1e-6);
+});
+
+test('every edge between two different boxes is carried by exactly one link, whatever is folded', () => {
+  for (let seed = 1; seed <= 10; seed++) {
+    const s = randomSeason(seed), r = rng(seed);
+    const lay = layoutSeason(s, { fold: new Map(s.events.map((e) => [e.id, Math.floor(r() * 2)])) });
+    const boxOf = new Map(); for (const n of lay.nodes) for (const ev of n.members || [n.ev]) boxOf.set(ev.id, n.id);
+    const crossing = s.edges.filter((e) => boxOf.get(e.from) !== boxOf.get(e.to)).length;
+    assert.equal(lay.links.filter((l) => !l.inner).reduce((a, l) => a + l.count, 0), crossing);
+    for (const l of lay.links.filter((l) => !l.inner)) { assert.equal(boxOf.get(l.edge.from), l.from); assert.equal(boxOf.get(l.edge.to), l.to); }
+  }
+});
+
+test('unfolded matches grow by their maps and never overlap another match in their column', () => {
+  const map = { name: 'M', scores: [13, 5], halves: [[], []], agents: [[], []], winner: 0 };
+  const leaf = (k) => ({ opps: [{}, {}], maps: Array.from({ length: k }, () => map), children: [] });
+  const stage = { type: 'bracket', roots: [{ opps: [{}, {}], maps: [map, map, map], children: [{ opps: [{}, {}], maps: [map], children: [leaf(3), leaf(5)] }, { opps: [{}, {}], children: [leaf(2), leaf(1)] }] }] };
+  const shut = bracketLayout(stage);
+  for (const pick of [() => true, (p) => p.length % 2 === 1, (p) => p.endsWith('.0')]) {
+    const lay = bracketLayout(stage, pick);
+    for (const m of lay.matches) {
+      assert.equal(m.h, K.MROW * 2 + (m.open ? K.MAPTOP + m.node.maps.length * K.MAPH : 0));
+      assert.equal(m.open, Boolean(m.node.maps?.length) && pick(m.path));
+      assert.ok(m.y + m.h <= lay.h);
+    }
+    for (const a of lay.matches) for (const b of lay.matches) if (a !== b && a.x === b.x) assert.ok(a.y + a.h <= b.y || b.y + b.h <= a.y, `${a.path} overlaps ${b.path}`);
+  }
+  // nothing open: every match keeps the height of a closed match
+  for (const m of shut.matches) assert.equal(m.h, K.MROW * 2);
 });

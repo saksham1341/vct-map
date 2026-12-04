@@ -40,8 +40,11 @@ function wrap(s, maxChars, maxLines = 2) {
 
 /* ---------- state ---------- */
 const S = {
-  raw: null, data: null, lay: null, mode: 'overview', expanded: new Set(), follow: null,
-  pickem: false, picks: {}, replay: null, autoExpanded: new Set(), // replay = { t, playing, span }
+  raw: null, data: null, lay: null, follow: null, pickem: false, picks: {}, replay: null, // replay = { t, playing, span }
+  // what is unfolded: event id -> level (1 card, 2 card with stages), group id -> 1; match keys showing their maps
+  fold: new Map(), maps: new Set(),
+  auto: new Map(), // unfolds zooming made (key -> {type, id, prev}); zooming back out folds them again
+  step: null, // following a team: { team, ids (its events in date order), i }
 };
 const svg = $('svg'), vp = $('vp');
 let k = 1, tx = 0, ty = 0;
@@ -50,6 +53,26 @@ let byIdFor = null, byIdMap = null; // events by id, rebuilt only when S.data is
 const byId = () => (byIdFor === S.data ? byIdMap : (byIdFor = S.data, byIdMap = new Map(S.data.events.map((e) => [e.id, e]))));
 
 /* ---------- stage blocks (main canvas + modal) ---------- */
+const halvesText = (hs) => {
+  const reg = hs.slice(0, 2).map((h) => (h.side === 'atk' ? 'A' : 'D') + h.n).join(' ');
+  return hs.length > 2 ? `${reg} OT${hs.slice(2).reduce((a, h) => a + h.n, 0)}` : reg;
+};
+/** An unfolded match's maps: name + score, then per team its agents and its attack/defense halves. */
+function drawMaps(mg, m, mx, my) {
+  m.node.maps.forEach((map, i) => {
+    const y0 = my + K.MROW * 2 + K.MAPTOP + i * K.MAPH;
+    el('line', { x1: mx + 6, x2: mx + m.w - 6, y1: y0 - 2, y2: y0 - 2, stroke: 'var(--hair)' }, mg);
+    const played = map.scores[0] != null && map.scores[1] != null;
+    txt(mg, mx + 8, y0 + 11, fit(map.name, m.w - 60, 6.2), { 'font-size': 10.5, class: 'disp' });
+    txt(mg, mx + m.w - 8, y0 + 11, played ? `${map.scores[0]}–${map.scores[1]}` : '—', { 'font-size': 10.5, class: 'mono', 'text-anchor': 'end' });
+    [0, 1].forEach((t) => {
+      const ty0 = y0 + 24 + t * 13, won = map.winner === t, team = m.node.opps[t]?.team;
+      if (team) el('circle', { cx: mx + 10, cy: ty0 - 3, r: 2.2, fill: teamColor(team) }, mg);
+      txt(mg, mx + 16, ty0, fit(map.agents[t].join(' '), m.w - 72, 3.5), { 'font-size': 7.6, fill: won ? 'var(--bone-2)' : 'var(--muted)' });
+      if (map.halves[t].length) txt(mg, mx + m.w - 8, ty0, halvesText(map.halves[t]), { 'font-size': 8.2, class: 'mono', 'text-anchor': 'end', fill: won ? 'var(--bone)' : 'var(--muted)' });
+    });
+  });
+}
 function drawBlock(g, ev, stage, si, lay, x, y) {
   const proj = stage.projected;
   const b = el('g', { class: `blk node${proj ? ' proj' : ''}`, 'data-ev': ev.id }, g);
@@ -73,7 +96,7 @@ function drawBlock(g, ev, stage, si, lay, x, y) {
   }
   txt(b, x, y + 14, fit(stage.title || 'Bracket', 400, 7) + (proj ? '  · likely format (not announced yet)' : ''), { 'font-size': 13, class: 'disp', fill: proj ? 'var(--likely)' : 'var(--bone)' });
   for (const l of lay.links) {
-    const a = { x: x + l.from.x + l.from.w, y: y + l.from.y + l.from.h / 2 }, c = { x: x + l.to.x, y: y + l.to.y + l.to.h / 2 };
+    const a = { x: x + l.from.x + l.from.w, y: y + l.from.y + K.MROW }, c = { x: x + l.to.x, y: y + l.to.y + K.MROW };
     const mx = (a.x + c.x) / 2;
     el('path', { class: 'edge inner', d: `M${a.x},${a.y} H${mx} V${c.y} H${c.x}` }, b);
   }
@@ -101,7 +124,14 @@ function drawBlock(g, ev, stage, si, lay, x, y) {
     if (S.pickem && decided && myPick) {
       const ok = m.node.opps.find((o) => o.win); const right = ok && (ok.team === myPick || ok.label === myPick);
       txt(mg, mx + m.w - 4, my - 3, right ? '✓ pick' : '✗ pick', { 'font-size': 9, class: 'mono', 'text-anchor': 'end', fill: right ? 'var(--win)' : 'var(--red)' });
+    } else if (m.node.maps?.length) {
+      // the match's maps fold out below it
+      const key = matchKey(ev.id, si, m.path);
+      const tg = el('g', { class: 'mapsbtn', 'data-maps': key }, mg);
+      el('rect', { x: mx + m.w - 76, y: my - 13, width: 76, height: 13, fill: 'transparent' }, tg);
+      txt(tg, mx + m.w, my - 3, `${m.node.bestOf ? `Bo${m.node.bestOf} · ` : ''}${m.open ? '▾' : '▸'} ${m.node.maps.length} MAP${m.node.maps.length > 1 ? 'S' : ''}`, { 'font-size': 8.5, class: 'mono', 'text-anchor': 'end' });
     } else if (m.node.bestOf) txt(mg, mx + m.w, my - 3, `Bo${m.node.bestOf}`, { 'font-size': 8.5, class: 'mono', 'text-anchor': 'end', fill: 'var(--faint)' });
+    if (m.open) drawMaps(mg, m, mx, my);
   }
   return b;
 }
@@ -111,9 +141,9 @@ function render() {
   const bg = $('bg'), ge = $('edges'), gn = $('nodes');
   bg.replaceChildren(); ge.replaceChildren(); gn.replaceChildren();
   teamIdx = null; nodeIdx = null; hovered = null; marked.hl.clear(); marked.fl.clear(); svg.classList.remove('dim');
-  S.lay = layoutSeason(S.data, { mode: S.mode, expanded: S.expanded });
+  S.lay = layoutSeason(S.data, { fold: S.fold, maps: S.maps });
   const L = S.lay;
-  svg.classList.toggle('overview', S.mode === 'overview');
+  $('back').hidden = !unfolded();
   L.lanes.forEach((l, i) => el('rect', { x: -400, y: l.y, width: L.width + 800, height: l.h, fill: l.region == null ? 'var(--lane-int)' : i % 2 ? 'var(--lane-b)' : 'var(--lane-a)' }, bg));
   for (const m of L.scale.months) el('line', { x1: m.x, x2: m.x, y1: 0, y2: L.height, class: m.month === 0 ? 'mline year' : 'mline' }, bg);
   el('line', { x1: L.scale.gutter - 30, x2: L.scale.gutter - 30, y1: 0, y2: L.height, class: 'mline gutter' }, bg);
@@ -121,13 +151,14 @@ function render() {
   for (const l of L.links) {
     const { a, b } = l;
     const dx = Math.max(50, (b.x - a.x) * 0.5);
-    const width = S.mode === 'overview' ? (l.edge.kind === 'qual' ? 2 + Math.log2(l.count + 1) * 1.6 : 2) : null;
+    // a line touching a tile carries every slot between the two boxes: thicker the more it carries
+    const width = l.thick ? (l.edge.kind === 'qual' ? 2 + Math.log2(l.count + 1) * 1.6 : 2) : null;
     const p = el('path', { d: `M${a.x},${a.y} C${a.x + dx},${a.y} ${b.x - dx},${b.y} ${b.x},${b.y}`,
-      class: `edge ${l.edge.kind}${l.edge.planned ? ' planned' : ''}${l.major ? ' major' : ''}`, 'stroke-width': width }, ge);
+      class: `edge ${l.edge.kind}${l.edge.planned ? ' planned' : ''}${l.major ? ' major' : ''}${l.thick ? ' thick' : ''}`, 'stroke-width': width }, ge);
     l.el = p;
   }
-  if (S.mode === 'overview') drawOverview(gn); else drawDetail(gn, ge);
-  const pad = S.mode === 'overview' ? 60 : 40;
+  for (const n of L.nodes) (n.kind === 'card' ? drawCard : drawTile)(gn, n);
+  const pad = 60;
   WORLD = { x: -pad, y: -pad, w: L.width + 2 * pad, h: L.height + 2 * pad };
   applyFollow();
   updateOverlays();
@@ -156,8 +187,9 @@ function statusChip(ev) {
   return ['UPCOMING', 'var(--muted)'];
 }
 
-function drawOverview(gn) {
-  for (const n of S.lay.nodes) {
+const unfolded = () => S.fold.size > 0 || S.maps.size > 0;
+function drawTile(gn, n) {
+  {
     const g = el('g', { class: `tile node ${n.kind}`, 'data-id': n.id }, gn);
     n.el = g;
     const ev = n.ev || n.members[0];
@@ -175,7 +207,7 @@ function drawOverview(gn) {
       txt(g, n.x + 24, n.y + 112, starts.length ? `${fmtDate(starts[0])} – ${fmtDate(ends.at(-1))}` : '', { 'font-size': 17, fill: 'var(--muted)' });
       const done = n.members.filter((m) => m.status === 'done').length;
       txt(g, n.x + 24, n.y + 144, `${done}/${n.members.length} finished · zoom in for each`, { 'font-size': 15, fill: 'var(--muted)' });
-      continue;
+      return;
     }
     const [chip, chipC] = statusChip(ev);
     txt(g, n.x + n.w - 16, n.y + n.h - 14, chip, { 'font-size': 14 * f, class: 'mono', 'text-anchor': 'end', fill: chipC });
@@ -207,8 +239,8 @@ function drawOverview(gn) {
   }
 }
 
-function drawDetail(gn, ge) {
-  for (const n of S.lay.nodes) {
+function drawCard(gn, n) {
+  {
     const ev = n.ev;
     const g = el('g', { class: `card node${ev.planned ? ' planned' : ''}${ev.external ? ' external' : ''}`, 'data-id': ev.id }, gn);
     n.el = g;
@@ -218,15 +250,14 @@ function drawDetail(gn, ge) {
     if (champ) g.classList.add('champ');
     if (n.span) el('rect', { class: 'span', x: n.span.x0, y: n.y + n.cardH - 3, width: Math.max(2, n.span.x1 - n.span.x0), height: 3, fill: color(ev.region) }, g);
     const canExpand = ev.stages.length > 0 && !ev.external;
-    txt(g, n.x + 14, n.y + 21, (canExpand ? (S.expanded.has(ev.id) ? '▾ ' : '▸ ') : '') + fit(ev.short, n.cw - 80, 7.4), { 'font-size': 15, class: 'disp' });
-    txt(g, n.x + 14, n.y + 38, fit([range(ev), ev.city].filter(Boolean).join(' · '), n.cw - (canExpand ? 100 : 24), 5.9), { 'font-size': 10.5, fill: 'var(--muted)' });
-    if (canExpand) {
-      const open = S.expanded.has(ev.id);
-      const bw = open ? 74 : 60, bx = n.x + (open ? K.W : n.cw) - bw - 8, by = n.y + 27; // unfolded: end of the entrants column, next to the title
-      const bt = el('g', { class: 'xbtn', 'data-toggle': ev.id }, g);
-      el('rect', { x: bx, y: by, width: bw, height: 16 }, bt);
-      txt(bt, bx + bw / 2, by + 11.5, open ? 'COLLAPSE' : 'EXPAND', { 'font-size': 9, class: 'mono', 'text-anchor': 'middle' });
-    }
+    txt(g, n.x + 14, n.y + 21, (canExpand ? (n.level >= 2 ? '▾ ' : '▸ ') : '') + fit(ev.short, n.cw - 80, 7.4), { 'font-size': 15, class: 'disp' });
+    txt(g, n.x + 14, n.y + 38, fit([range(ev), ev.city].filter(Boolean).join(' · '), (n.level >= 2 ? K.W : n.cw) - (canExpand ? 150 : 74), 5.9), { 'font-size': 10.5, fill: 'var(--muted)' });
+    // header buttons, right-aligned (an unfolded card: at the end of the entrants column, next to the title)
+    const open = n.level >= 2;
+    let bx = n.x + (open ? K.W : n.cw) - 8;
+    const button = (label, w, attr) => { bx -= w; const bt = el('g', { class: 'xbtn', ...attr }, g); el('rect', { x: bx, y: n.y + 27, width: w, height: 16 }, bt); txt(bt, bx + w / 2, n.y + 38.5, label, { 'font-size': 9, class: 'mono', 'text-anchor': 'middle' }); bx -= 4; };
+    if (canExpand) button(open ? 'COLLAPSE' : 'EXPAND', open ? 74 : 60, { 'data-toggle': ev.id });
+    button('FOLD', 42, { 'data-fold': ev.id });
     const [chip, chipC] = statusChip(ev);
     txt(g, n.x + n.cw - 8, n.y + 16, chip, { 'font-size': 8.5, class: 'mono', 'text-anchor': 'end', fill: chipC });
     if (n.divider != null) { const dy = n.rows[n.divider].y - K.DIV / 2; el('line', { x1: n.x + 10, x2: n.x + n.cw - 10, y1: dy, y2: dy, stroke: 'var(--hair-2)', 'stroke-dasharray': '3 3' }, g); }
@@ -287,23 +318,39 @@ function applyFollow() {
   svg.style.setProperty('--team', teamColor(team));
   for (const [n, box] of teamEls(team)) { mark('fl', n); mark('fl', box); }
   const ids = eventsOfTeam(team);
-  if (S.mode === 'overview') {
-    for (const n of S.lay.nodes) if ((n.ev && ids.has(n.ev.id)) || n.members?.some((m) => ids.has(m.id))) mark('fl', n.el);
-    for (const l of S.lay.links) if (l.teams?.has(team)) mark('fl', l.el);
-  } else {
-    for (const n of S.lay.nodes) if (ids.has(n.id)) mark('fl', n.el);
-    for (const l of S.lay.links) if (l.team === team) mark('fl', l.el);
-  }
+  for (const n of S.lay.nodes) if ((n.ev && ids.has(n.ev.id)) || n.members?.some((m) => ids.has(m.id))) mark('fl', n.el);
+  for (const l of S.lay.links) if (l.teams?.has(team)) mark('fl', l.el);
 }
-function follow(team, { open = true, fly = false } = {}) {
+function follow(team, { open = true, ids = null } = {}) {
   S.follow = team || null;
   $('followInput').value = team || '';
   $('followClear').hidden = !team;
+  S.step = team ? { team, ids: ids || teamSeason(S.data, team).events.map((r) => r.id), i: -1 } : null;
+  renderSteps();
   applyFollow();
   setHash();
   if (team && open) openTeam(team);
-  if (team && fly) flyToEvents([...eventsOfTeam(team)]);
 }
+/* Step along a followed team's season: ◀ ▶ (or ← →) move to its previous / next event; nothing moves on its own. */
+function renderSteps() {
+  const st = S.step;
+  $('steps').hidden = !st || !st.ids.length;
+  if (!st || !st.ids.length) return;
+  const ev = st.i >= 0 ? byId().get(st.ids[st.i]) : null;
+  $('stepLabel').textContent = ev ? `${st.i + 1}/${st.ids.length} · ${ev.short}` : `${st.ids.length} events`;
+  $('stepPrev').disabled = st.i <= 0; $('stepNext').disabled = st.i >= st.ids.length - 1;
+}
+function stepTo(i) {
+  const st = S.step; if (!st || !st.ids.length) return;
+  st.i = Math.max(0, Math.min(st.ids.length - 1, i));
+  const id = st.ids[st.i];
+  unfoldEvent(id, 1, true);
+  openEvent(id);
+  flyToEvents([id], 0.9);
+  renderSteps();
+}
+$('stepPrev').onclick = () => S.step && stepTo(S.step.i < 0 ? S.step.ids.length - 1 : S.step.i - 1);
+$('stepNext').onclick = () => S.step && stepTo(S.step.i + 1);
 
 /* ---------- transient hover highlight ---------- */
 let hovered = null; // what is highlighted now ('t:'+team or 'n:'+id): moving within it changes nothing
@@ -311,7 +358,7 @@ function clearHL() { hovered = null; svg.classList.remove('dim'); unmarkAll('hl'
 function hlTeam(team) {
   clearHL(); hovered = 't:' + team; svg.classList.add('dim');
   for (const [n, box] of teamEls(team)) { mark('hl', n); mark('hl', box); }
-  for (const l of S.lay.links) if (l.team === team || l.teams?.has(team)) mark('hl', l.el);
+  for (const l of S.lay.links) if (l.teams?.has(team)) mark('hl', l.el);
 }
 function hlNode(id) {
   clearHL(); hovered = 'n:' + id; svg.classList.add('dim');
@@ -354,9 +401,9 @@ drawer.addEventListener('click', (e) => {
   const v = a.getAttribute('data-v');
   ({
     close: () => { drawer.hidden = true; markSelected(); setHash(); },
-    expand: () => { S.autoExpanded.delete(v); toggleExpand(v); },
+    expand: () => toggleExpand(v),
     stages: () => openStages(byId().get(v)),
-    follow: () => follow(v, { fly: true }),
+    follow: () => follow(v),
     event: () => { flyToEvents([v]); openEvent(v); },
     unfollow: () => { follow(null); drawer.hidden = true; },
     road: () => roadToTitle(),
@@ -377,7 +424,7 @@ function openEvent(id) {
   showDrawer(`<h2>${esc(ev.name)}</h2><div class="chips">${chips}</div><dl>${kv}</dl>
     ${ev.winner ? `<div class="winner" data-act="follow" data-v="${esc(ev.winner)}">★ ${esc(ev.winner)}</div>` : ''}
     <div class="btns">
-      ${canExpand ? `<button data-act="expand" data-v="${esc(ev.id)}">${S.expanded.has(ev.id) ? 'Collapse bracket' : 'Expand bracket in tree'}</button>` : ''}
+      ${canExpand ? `<button data-act="expand" data-v="${esc(ev.id)}">${(S.fold.get(ev.id) || 0) >= 2 ? 'Collapse bracket' : 'Expand bracket in tree'}</button>` : ''}
       ${ev.stages.length ? `<button data-act="stages" data-v="${esc(ev.id)}">Open bracket</button>` : ''}
       ${ev.url ? `<a class="btnlink" href="${esc(ev.url)}" target="_blank" rel="noopener">Liquipedia ↗</a>` : ''}
     </div>
@@ -413,7 +460,7 @@ function openStages(ev) {
   const m = $('msvg'); m.replaceChildren();
   let x = 10, h = 0;
   const g = el('g', {}, m);
-  ev.stages.forEach((s, si) => { const lay = blockLayout(s); drawBlock(g, ev, s, si, lay, x, 10); x += lay.w + 40; h = Math.max(h, lay.h); });
+  ev.stages.forEach((s, si) => { const lay = blockLayout(s, (path) => S.maps.has(matchKey(ev.id, si, path))); drawBlock(g, ev, s, si, lay, x, 10); x += lay.w + 40; h = Math.max(h, lay.h); });
   m.setAttribute('width', x); m.setAttribute('height', h + 20);
   $('mHead').innerHTML = `${esc(ev.name)}<span>${esc(range(ev))}${ev.url ? ` · <a href="${esc(ev.url)}" target="_blank" rel="noopener">Liquipedia ↗</a>` : ''}</span>`;
   $('modal').hidden = false;
@@ -423,18 +470,49 @@ $('mClose').onclick = () => ($('modal').hidden = true);
 $('modal').onclick = (e) => { if (e.target.id === 'modal') $('modal').hidden = true; };
 $('msvg').addEventListener('click', (e) => {
   const p = e.target.closest('[data-pick]'); if (p) { togglePick(JSON.parse(p.getAttribute('data-pick'))); openStages(byId().get($('msvg').__ev.id)); return; }
+  const mp = e.target.closest('[data-maps]'); if (mp) { toggleMaps(mp.getAttribute('data-maps')); openStages(byId().get($('msvg').__ev.id)); return; }
   const t = e.target.closest('[data-team]'); if (t) { $('modal').hidden = true; follow(t.getAttribute('data-team')); }
 });
 
-function toggleExpand(id) {
-  if (S.mode !== 'detail') return;
-  const before = S.lay.nodes.find((n) => n.id === id);
-  S.expanded.has(id) ? S.expanded.delete(id) : S.expanded.add(id);
-  render();
-  const after = S.lay.nodes.find((n) => n.id === id);
-  if (before && after) { tx += (before.x - after.x) * k; ty += (before.y - after.y) * k; apply(); }
+/* ---------- folding: every box unfolds / folds on its own, keeping its top-left corner where it was on screen ---------- */
+/** Unfold an event to at least `level` (spreading its group tile first). `auto`: zooming out folds it back. */
+function unfoldEvent(id, level, auto = false) {
+  const g = S.lay.groupOf.get(id);
+  const prev = S.fold.get(id) || 0;
+  if (prev >= level && !(g && !S.fold.get(g))) return;
+  relayoutAnchored(id, () => {
+    if (g && !S.fold.get(g)) { S.fold.set(g, 1); if (auto) S.auto.set('grp:' + g, { type: 'grp', id: g }); }
+    if (level > prev) { S.fold.set(id, level); if (auto) S.auto.set('ev:' + id, { type: 'ev', id, prev }); else S.auto.delete('ev:' + id); }
+    render();
+  });
+}
+/** Set an event's level outright (0 folds it back into a tile). */
+function setLevel(id, level) {
+  S.auto.delete('ev:' + id);
+  relayoutAnchored(id, () => { if (level) S.fold.set(id, level); else S.fold.delete(id); render(); });
   if (!drawer.hidden && S.openEvent === id) openEvent(id);
 }
+function spreadGroup(gid, auto = false) {
+  const n = S.lay.nodes.find((x) => x.id === gid); if (!n) return;
+  if (auto) S.auto.set('grp:' + gid, { type: 'grp', id: gid });
+  relayoutAnchored(n.members[0].id, () => { S.fold.set(gid, 1); render(); });
+}
+function toggleExpand(id) {
+  const lvl = S.fold.get(id) || 0;
+  setLevel(id, lvl >= 2 ? 1 : 2);
+}
+function toggleMaps(key, auto = false) {
+  const id = key.split('|')[0];
+  if (auto) S.auto.set('map:' + key, { type: 'map', id: key }); else S.auto.delete('map:' + key);
+  relayoutAnchored(id, () => { S.maps.has(key) ? S.maps.delete(key) : S.maps.add(key); render(); });
+}
+/** Fold one zoom-made unfold back. */
+function refold(a) {
+  if (a.type === 'ev') { if (a.prev) S.fold.set(a.id, a.prev); else S.fold.delete(a.id); }
+  else if (a.type === 'grp') S.fold.delete(a.id);
+  else S.maps.delete(a.id);
+}
+function foldEverything() { S.fold.clear(); S.maps.clear(); S.auto.clear(); }
 
 /* ---------- next up / season status panel ---------- */
 function renderPanel() {
@@ -463,24 +541,16 @@ $('panel').addEventListener('click', (e) => {
   const a = e.target.closest('[data-act]');
   if (a) { ({ pclose: () => ($('panel').hidden = true), road: roadToTitle, replay: startReplay })[a.getAttribute('data-act')]?.(); return; }
   const ev = e.target.closest('[data-pev]'); if (ev) { const id = ev.getAttribute('data-pev'); flyToEvents([id]); openEvent(id); return; }
-  const f = e.target.closest('[data-pfollow]'); if (f) follow(f.getAttribute('data-pfollow'), { fly: true });
+  const f = e.target.closest('[data-pfollow]'); if (f) follow(f.getAttribute('data-pfollow'));
 });
 
-/* ---------- road to the title (follow the champion + guided tour) ---------- */
-let tour = null;
+/* ---------- road to the title: follow the champion and step along its road (← →) ---------- */
 function roadToTitle() {
   const champ = S.data.events.find((e) => e.kind === 'champions');
   if (!champ?.winner) return;
-  follow(champ.winner, { open: true });
-  const path = teamSeason(S.data, champ.winner).road.map((r) => r.id);
-  if (S.mode !== 'overview') setMode('overview');
-  let i = 0;
-  clearInterval(tour);
-  const step = () => { if (i >= path.length) { clearInterval(tour); tour = null; flyToEvents(path); return; } flyToEvents([path[i++]], 0.9); };
-  step();
-  tour = setInterval(step, 1500);
+  follow(champ.winner, { open: false, ids: teamSeason(S.data, champ.winner).road.map((r) => r.id) });
+  stepTo(0);
 }
-const stopTour = () => { if (tour) { clearInterval(tour); tour = null; } };
 
 /* ---------- replay ---------- */
 let replayTimer = null;
@@ -697,19 +767,19 @@ function fitAll() { k = kFit(); apply(); }
 function frac(r) { const v = VIEW(); return Math.max((r.w * k) / (v.x1 - v.x0), (r.h * k) / (v.y1 - v.y0)); }
 /** Zoom at which a world-space box just fills the view. */
 function kFill(r, pad = 0.92) { const v = VIEW(); return pad * Math.min((v.x1 - v.x0) / r.w, (v.y1 - v.y0) / r.h); }
-/** The deepest thing under a screen point: a match, a standings table, an event card, or an overview tile. */
+/** The deepest thing under a screen point: a match, a standings table, an event card, a tile or a group tile. */
 function thingAt(sx, sy) {
   const wx = (sx - tx) / k, wy = (sy - ty) / k;
   const inR = (r) => wx >= r.x && wx <= r.x + r.w && wy >= r.y && wy <= r.y + r.h;
   for (const n of S.lay.nodes) {
     if (!inR(n)) continue;
-    if (S.mode === 'overview') return { node: n, kind: 'tile', rect: n };
+    if (n.kind !== 'card') return { node: n, kind: n.kind, rect: n };
     for (const b of n.blocks) {
       const br = { x: b.x, y: b.y, w: b.lay.w, h: b.lay.h };
       if (!inR(br)) continue;
       if (b.stage.type === 'bracket') {
         const m = b.lay.matches.find((m) => inR({ x: b.x + m.x, y: b.y + m.y, w: m.w, h: m.h }));
-        if (m) return { node: n, kind: 'match', rect: { x: b.x + m.x, y: b.y + m.y, w: m.w, h: m.h } };
+        if (m) return { node: n, kind: 'match', m, key: matchKey(n.id, b.index, m.path), rect: { x: b.x + m.x, y: b.y + m.y, w: m.w, h: m.h } };
       }
       return { node: n, kind: 'block', rect: br };
     }
@@ -717,7 +787,7 @@ function thingAt(sx, sy) {
   }
   return null;
 }
-/** Re-lay out (mode switch or unfold) keeping one event's top-left corner at the same place on screen. */
+/** Re-lay out (fold / unfold) keeping one event's top-left corner at the same place on screen. */
 function relayoutAnchored(id, change) {
   const find = () => S.lay.nodes.find((n) => n.id === id || n.members?.some((m) => m.id === id));
   const a = find(); const sx = a ? a.x * k + tx : 0, sy = a ? a.y * k + ty : 0;
@@ -736,16 +806,11 @@ function nodeAt(sx, sy) {
   }
   return best;
 }
-/** Switch between overview and detail, keeping the event under (sx, sy) in place. */
-function setMode(mode, sx = innerWidth / 2, sy = innerHeight / 2, focusId = null) {
-  if (S.mode === mode) return;
-  const anchor = focusId ? S.lay.nodes.find((n) => n.id === focusId || n.members?.some((m) => m.id === focusId)) : nodeAt(sx, sy);
-  const evId = focusId || anchor?.ev?.id || anchor?.members?.[0]?.id;
-  S.mode = mode;
-  $('back').hidden = mode === 'overview';
-  render();
-  const target = S.lay.nodes.find((n) => n.id === evId || n.members?.some((m) => m.id === evId));
-  k = mode === 'detail' ? 0.62 : 0.45;
+/** Unfold one event to its card, put it in the middle of the view at a readable zoom. */
+function focusEvent(id, sx = innerWidth / 2, sy = innerHeight / 2) {
+  unfoldEvent(id, 1);
+  const target = S.lay.nodes.find((n) => n.id === id || n.members?.some((m) => m.id === id));
+  k = 0.62;
   if (target) { tx = sx - (target.x + Math.min(target.w, 300) / 2) * k; ty = sy - (target.y + Math.min(target.h, 200) / 2) * k; }
   apply();
 }
@@ -753,40 +818,66 @@ function zoomAt(f, cx, cy) {
   const th = thingAt(cx, cy);
   let nk = k * f;
   // zoom-in stops once the deepest thing under the cursor fills the view (tiles unfold into cards before that)
-  if (f > 1 && th && th.kind !== 'tile') nk = Math.min(nk, Math.max(k, kFill(th.rect)));
+  if (f > 1 && th && th.kind !== 'tile' && th.kind !== 'group') nk = Math.min(nk, Math.max(k, kFill(th.rect)));
   nk = Math.max(kFit(), Math.min(12, nk));
   const atFloor = f < 1 && k <= kFit() * 1.0001;
   tx = cx - (cx - tx) * nk / k; ty = cy - (cy - ty) * nk / k; k = nk; applySoon();
   adapt(cx, cy, f > 1, atFloor);
 }
+/** Where a zoom-made unfold is now (world rect), to decide when zooming out folds it again. */
+function autoRect(a) {
+  if (a.type === 'map') {
+    const id = a.id.split('|')[0], n = S.lay.nodes.find((x) => x.id === id);
+    for (const b of n?.blocks || []) for (const m of b.lay.matches || []) if (matchKey(id, b.index, m.path) === a.id) return { w: m.w, h: m.h };
+    return null;
+  }
+  if (a.type === 'grp') {
+    const ns = S.lay.nodes.filter((n) => S.lay.groupOf.get(n.id) === a.id);
+    if (!ns.length) return null;
+    const x0 = Math.min(...ns.map((n) => n.x)), y0 = Math.min(...ns.map((n) => n.y));
+    return { w: Math.max(...ns.map((n) => n.x + n.w)) - x0, h: Math.max(...ns.map((n) => n.y + n.h)) - y0 };
+  }
+  const n = S.lay.nodes.find((x) => x.id === a.id);
+  return n && n.kind === 'card' ? (n.open ? n : { w: n.cw, h: n.cardH }) : null;
+}
+// fold back once a zoom-made unfold takes less than this share of the view (below the share that unfolded it)
+const REFOLD = { ev: 0.2, ev2: 0.35, grp: 0.2, map: 0.25 };
+// one level per zoom gesture: a burst of wheel events (< 250ms apart) is one gesture and unfolds at most one thing;
+// the next level waits for the next gesture
+const gesture = { n: 0, last: 0, used: -1 };
+function noteWheel() { const now = performance.now(); if (now - gesture.last > 250) gesture.n++; gesture.last = now; }
 /** Unfold on the way in, fold on the way out; thresholds differ so the view never flickers between states. */
 function adapt(cx, cy, zoomingIn, atFloor) {
   const th = thingAt(cx, cy);
   if (zoomingIn) {
-    if (S.mode === 'overview' && th?.kind === 'tile' && frac(th.rect) > 0.5) {
-      const id = th.node.ev?.id || th.node.members[0].id;
-      relayoutAnchored(id, () => { S.mode = 'detail'; $('back').hidden = false; render(); });
-      return;
-    }
-    if (S.mode === 'detail' && th?.kind === 'card') {
-      const n = th.node;
-      if (n.ev.stages.length && !n.ev.external && !S.expanded.has(n.id) && frac(th.rect) > 0.55) {
-        S.autoExpanded.add(n.id);
-        relayoutAnchored(n.id, () => { S.expanded.add(n.id); render(); });
-      }
-    }
+    if (!th || gesture.used === gesture.n) return;
+    const n = th.node;
+    const unfold = (f) => { gesture.used = gesture.n; f(); };
+    if (th.kind === 'group' && frac(th.rect) > 0.5) return unfold(() => spreadGroup(n.id, true));
+    if (th.kind === 'tile' && frac(th.rect) > 0.5) return unfold(() => unfoldEvent(n.id, 1, true));
+    if (th.kind === 'card' && n.ev.stages.length && !n.ev.external && n.level < 2 && frac(th.rect) > 0.55) return unfold(() => unfoldEvent(n.id, 2, true));
+    if (th.kind === 'match' && th.m.node.maps?.length && !th.m.open && frac(th.rect) > 0.45) return unfold(() => toggleMaps(th.key, true));
     return;
   }
-  if (S.mode !== 'detail') return;
-  for (const id of [...S.autoExpanded]) {
-    const n = S.lay.nodes.find((x) => x.id === id);
-    if (!S.expanded.has(id)) { S.autoExpanded.delete(id); continue; }
-    if (n && frac(n) < 0.35) { S.autoExpanded.delete(id); relayoutAnchored(id, () => { S.expanded.delete(id); render(); }); }
+  if (!unfolded()) return;
+  // the whole map in view: everything folds back into tiles
+  if (atFloor) {
+    const n = nodeAt(cx, cy);
+    return relayoutAnchored(n?.ev?.id || n?.members?.[0]?.id, () => { foldEverything(); render(); });
   }
-  const n = thingAt(cx, cy)?.node || nodeAt(cx, cy);
-  if (n && (atFloor || frac({ w: n.cw, h: n.cardH }) < 0.12)) {
-    relayoutAnchored(n.id, () => { S.mode = 'overview'; $('back').hidden = true; render(); });
+  for (const [key, a] of [...S.auto]) {
+    const r = autoRect(a);
+    if (!r) { S.auto.delete(key); continue; }
+    const limit = a.type === 'ev' ? (S.fold.get(a.id) >= 2 && a.prev >= 1 ? REFOLD.ev2 : REFOLD.ev) : REFOLD[a.type];
+    if (frac(r) < limit) {
+      S.auto.delete(key);
+      const anchor = a.type === 'grp' ? S.lay.nodes.find((n) => S.lay.groupOf.get(n.id) === a.id)?.id : a.id.split('|')[0];
+      relayoutAnchored(anchor, () => { refold(a); render(); });
+    }
   }
+  // a card you unfolded yourself folds back once it is tiny
+  const n = thingAt(cx, cy)?.node;
+  if (n?.kind === 'card' && frac({ w: n.cw, h: n.cardH }) < 0.12) setLevel(n.id, 0);
 }
 let anim = null;
 function flyTo(nk, ntx, nty, ms = 650) {
@@ -811,8 +902,8 @@ function flyToEvents(ids, maxK = 1.2) {
   const nk = Math.min(maxK, W / (x1 - x0 + 80), H / (y1 - y0 + 80));
   flyTo(nk, 60 + (W - (x1 - x0) * nk) / 2 - x0 * nk, 140 + (H - (y1 - y0) * nk) / 2 - y0 * nk);
 }
-stage.addEventListener('wheel', (e) => { e.preventDefault(); stopTour(); cancelAnimationFrame(anim); zoomAt(Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY); }, { passive: false });
-stage.addEventListener('pointerdown', (e) => { if (e.button !== 0) return; stopTour(); cancelAnimationFrame(anim); drag.on = true; drag.moved = 0; drag.last = [e.clientX, e.clientY]; stage.classList.add('drag'); stage.setPointerCapture(e.pointerId); });
+stage.addEventListener('wheel', (e) => { e.preventDefault(); noteWheel(); cancelAnimationFrame(anim); zoomAt(Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY); }, { passive: false });
+stage.addEventListener('pointerdown', (e) => { if (e.button !== 0) return; cancelAnimationFrame(anim); drag.on = true; drag.moved = 0; drag.last = [e.clientX, e.clientY]; stage.classList.add('drag'); stage.setPointerCapture(e.pointerId); });
 stage.addEventListener('pointermove', (e) => { if (!drag.on) return; const dx = e.clientX - drag.last[0], dy = e.clientY - drag.last[1]; drag.moved += Math.abs(dx) + Math.abs(dy); tx += dx; ty += dy; drag.last = [e.clientX, e.clientY]; applySoon(); });
 let lastClick = { id: null, t: 0 };
 stage.addEventListener('pointerup', (e) => {
@@ -820,11 +911,20 @@ stage.addEventListener('pointerup', (e) => {
   if (drag.moved >= 5) return;
   const hit = document.elementFromPoint(e.clientX, e.clientY);
   const tg = hit?.closest('[data-toggle]');
-  if (tg) { const id = tg.getAttribute('data-toggle'); S.autoExpanded.delete(id); return toggleExpand(id); }
+  if (tg) { const id = tg.getAttribute('data-toggle'); S.auto.delete('ev:' + id); return toggleExpand(id); }
+  const fd = hit?.closest('[data-fold]');
+  if (fd) return setLevel(fd.getAttribute('data-fold'), 0);
+  const mp = hit?.closest('[data-maps]');
+  if (mp) return toggleMaps(mp.getAttribute('data-maps'));
   const pick = hit?.closest('[data-pick]');
   if (pick && S.pickem) return togglePick(JSON.parse(pick.getAttribute('data-pick')));
   const tile = hit?.closest('.tile');
-  if (tile) { const n = S.lay.nodes.find((x) => x.id === tile.getAttribute('data-id')); const id = n.ev?.id || n.members[0].id; setMode('detail', e.clientX, e.clientY, id); clearHL(); if (n.ev) openEvent(id); flyToEvents(n.ev ? [id] : n.members.map((m) => m.id), 1.1); return; }
+  if (tile) {
+    const n = S.lay.nodes.find((x) => x.id === tile.getAttribute('data-id'));
+    clearHL();
+    if (n.kind === 'group') { spreadGroup(n.id); flyToEvents(n.members.map((m) => m.id), 1.1); return; }
+    unfoldEvent(n.id, 1); openEvent(n.id); flyToEvents([n.id], 1.1); return;
+  }
   const team = hit?.closest('[data-team]');
   if (team) return follow(team.getAttribute('data-team') === S.follow ? null : team.getAttribute('data-team'));
   const card = hit?.closest('.card');
@@ -837,7 +937,7 @@ stage.addEventListener('pointerup', (e) => {
 });
 
 /* ---------- status strip: one line on where the season stands ---------- */
-function goOverview() { stopTour(); drawer.hidden = true; setMode('overview'); fitAll(); setHash(); }
+function goOverview() { drawer.hidden = true; foldEverything(); render(); fitAll(); setHash(); }
 function renderStrip() {
   const d = S.data, now = S.replay ? S.replay.t : Date.now();
   const evs = d.events.filter((e) => !e.external);
@@ -858,23 +958,22 @@ function renderStrip() {
 $('strip').addEventListener('click', (e) => {
   const a = e.target.closest('[data-sact]');
   if (a) return ({ road: roadToTitle, replay: startReplay, next: () => { $('panel').hidden = false; renderPanel(); } })[a.getAttribute('data-sact')]();
-  const ev = e.target.closest('[data-sev]'); if (ev) { const id = ev.getAttribute('data-sev'); setMode('detail', innerWidth / 2, innerHeight / 2, id); flyToEvents([id], 0.8); openEvent(id); return; }
-  const f = e.target.closest('[data-sfollow]'); if (f) follow(f.getAttribute('data-sfollow'), { fly: true });
+  const ev = e.target.closest('[data-sev]'); if (ev) { const id = ev.getAttribute('data-sev'); unfoldEvent(id, 1); flyToEvents([id], 0.8); openEvent(id); return; }
+  const f = e.target.closest('[data-sfollow]'); if (f) follow(f.getAttribute('data-sfollow'));
 });
 
 /* ---------- header controls ---------- */
-$('zIn').onclick = () => stopTour() || zoomAt(1.3, innerWidth / 2, innerHeight / 2);
-$('zOut').onclick = () => stopTour() || zoomAt(1 / 1.3, innerWidth / 2, innerHeight / 2);
-$('zFit').onclick = () => { stopTour(); cancelAnimationFrame(anim); fitAll(); };
+$('zIn').onclick = () => zoomAt(1.3, innerWidth / 2, innerHeight / 2);
+$('zOut').onclick = () => zoomAt(1 / 1.3, innerWidth / 2, innerHeight / 2);
+$('zFit').onclick = () => { cancelAnimationFrame(anim); fitAll(); };
 $('back').onclick = goOverview;
 $('menuBtn').onclick = (e) => { e.stopPropagation(); $('menu').hidden = !$('menu').hidden; };
 addEventListener('click', (e) => { if (!e.target.closest('.menuwrap')) $('menu').hidden = true; });
 $('menu').addEventListener('click', (e) => { if (e.target.closest('button')) $('menu').hidden = true; });
 $('tNext').onclick = () => { $('panel').hidden = !$('panel').hidden; renderPanel(); };
-$('tReplay').onclick = () => stopTour() || (S.replay ? stopReplay() : startReplay());
+$('tReplay').onclick = () => (S.replay ? stopReplay() : startReplay());
 $('tPick').onclick = (e) => {
   S.pickem = !S.pickem; e.currentTarget.setAttribute('aria-pressed', S.pickem);
-  if (S.pickem && S.mode === 'overview') setMode('detail');
   const keep = { k, tx, ty }; render(); k = keep.k; tx = keep.tx; ty = keep.ty; apply(); updatePickBar();
 };
 /** Best team for what was typed: exact name, then a name starting with it, then a name containing it. */
@@ -888,20 +987,20 @@ followInput.addEventListener('keydown', (e) => {
   if (e.key !== 'Enter') return;
   e.preventDefault();
   const t = matchTeam(followInput.value);
-  if (t) { follow(t, { fly: true }); followInput.blur(); } else followInput.classList.add('nomatch');
+  if (t) { follow(t); followInput.blur(); } else followInput.classList.add('nomatch');
 });
 // picking a suggestion from the list fills the box in one step (no keystroke): follow straight away
 followInput.addEventListener('input', (e) => {
   followInput.classList.remove('nomatch');
   if (e.inputType && e.inputType !== 'insertReplacementText') return;
   const t = allTeams(S.raw).find((x) => x === followInput.value);
-  if (t) { follow(t, { fly: true }); followInput.blur(); }
+  if (t) { follow(t); followInput.blur(); }
 });
-followInput.addEventListener('change', () => { const t = allTeams(S.raw).find((x) => x === followInput.value); if (t && t !== S.follow) follow(t, { fly: true }); });
+followInput.addEventListener('change', () => { const t = allTeams(S.raw).find((x) => x === followInput.value); if (t && t !== S.follow) follow(t); });
 $('followClear').onclick = () => follow(null, { open: false });
 $('about').onclick = () => showDrawer(`<h2>About this tree</h2>
   <p>Every event, slot and result comes from <a href="https://liquipedia.net/valorant/Main_Page" target="_blank" rel="noopener">Liquipedia</a>: participant lists say where each team qualified from, prize pools say which places qualify where, and brackets and standings are read from the rendered pages. It rebuilds itself on a schedule, so new pages, formats and results appear without code changes.</p>
-  <p><b>Getting around.</b> Zoomed out you see the season as tiles; zoom in (or click a tile) for every team and slot. Double-click a regional event to unfold its bracket in place. Click any team to follow it through the season.</p>
+  <p><b>Getting around.</b> Zoomed out you see the season as tiles. Each one unfolds on its own: zoom into it (or click it) for its teams and slots, again (or EXPAND) for its brackets and tables, and into a match for its maps. Zooming back out folds them again; FOLD or Esc folds by hand. Click any team to follow it, then step through its season with ◀ ▶ or the arrow keys.</p>
   <p>Events Riot has announced but Liquipedia has no page for yet have dashed outlines, and formats Riot hasn't published yet are drawn in their most likely shape and marked <b>LIKELY FORMAT</b>; the real bracket replaces them as soon as Liquipedia has it.</p>
   <p class="muted">${esc(S.raw.attribution)}. Generated ${esc(new Date(S.raw.generated).toUTCString())}.</p>
   ${S.raw.sources.length ? `<p><b>Announcement sources</b></p><ul>${S.raw.sources.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>` : ''}`);
@@ -914,8 +1013,9 @@ addEventListener('keydown', (e) => {
     if (!$('modal').hidden) $('modal').hidden = true;
     else if (!drawer.hidden) { drawer.hidden = true; markSelected(); setHash(); }
     else if (!$('panel').hidden) $('panel').hidden = true;
-    else if (S.mode === 'detail') goOverview();
+    else if (unfolded()) goOverview();
   }
+  if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && S.step) { e.preventDefault(); (e.key === 'ArrowLeft' ? $('stepPrev') : $('stepNext')).click(); }
 });
 addEventListener('resize', () => { fitAll(); });
 
@@ -936,8 +1036,8 @@ function readHash() {
 addEventListener('hashchange', () => {
   const deep = readHash();
   if (deep.season && deep.season !== S.raw?.season) { $('season').value = deep.season; load(deep.season, deep); return; }
-  if (deep.kind === 'team' && deep.value) follow(deep.value, { fly: true });
-  else if (deep.kind === 'event' && deep.value) { setMode('detail', innerWidth / 2, innerHeight / 2, deep.value); openEvent(deep.value); }
+  if (deep.kind === 'team' && deep.value) follow(deep.value);
+  else if (deep.kind === 'event' && deep.value) { focusEvent(deep.value); openEvent(deep.value); }
 });
 
 /* ---------- boot ---------- */
@@ -948,7 +1048,7 @@ async function fetchSeason(season) {
 }
 async function load(season, deep = null, preloaded = null) {
   S.raw = (await preloaded) || await fetchSeason(season); S.data = S.raw;
-  S.expanded = new Set(); S.autoExpanded = new Set(); S.follow = null; S.replay = null; clearInterval(replayTimer); $('replay').hidden = true;
+  foldEverything(); S.follow = null; S.step = null; S.replay = null; clearInterval(replayTimer); $('replay').hidden = true;
   S.picks = JSON.parse(localStorage.getItem(`vct-picks-${season}`) || '{}');
   $('seasonTitle').textContent = S.raw.season;
   const evs = S.raw.events.filter((e) => !e.external);
@@ -957,10 +1057,10 @@ async function load(season, deep = null, preloaded = null) {
   $('subtitle').textContent = `${evs.length} events · ${done} finished · data from Liquipedia, updated ${new Date(S.raw.generated).toUTCString().slice(5, 22)} UTC`;
   $('teamlist').innerHTML = allTeams(S.raw).map((t) => `<option value="${esc(t)}">`).join('');
   drawer.hidden = true;
-  S.mode = 'overview'; $('back').hidden = true;
   render(); fitAll(); updatePickBar(); renderPanel(); renderStrip();
-  if (deep?.kind === 'team' && deep.value && allTeams(S.raw).includes(deep.value)) follow(deep.value, { fly: true });
-  else if (deep?.kind === 'event' && deep.value) { setMode('detail', innerWidth / 2, innerHeight / 2, deep.value); openEvent(deep.value); }
+  if (deep?.kind === 'team' && deep.value && allTeams(S.raw).includes(deep.value)) follow(deep.value);
+  renderSteps();
+  if (deep?.kind === 'event' && deep.value) { focusEvent(deep.value); openEvent(deep.value); }
   if (!S.follow) followInput.value = '';
   setHash();
 }

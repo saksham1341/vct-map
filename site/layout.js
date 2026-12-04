@@ -1,10 +1,13 @@
 // Pure layout for a season JSON (no DOM). Used by app.js and by the unit tests.
 // Everything sits on one date scale: an event starts at its start date and is as wide as its date range
-// (with a minimum width so short events stay readable). Two modes:
-//   detail   – event cards with entrant/placement rows; brackets inline for global or expanded events
-//   overview – big readable tiles; overlapping open qualifiers collapse into one group tile
+// (with a minimum width so short events stay readable). Every box folds on its own, one level at a time:
+//   group tile (overlapping open qualifiers)  ⇄  its events
+//   event: tile  →  card with entrant / placement rows  →  card with its stages unfolded inside
+//   bracket match  ⇄  its maps (score, attack/defense halves, agents)
+import { matchKey } from './season-view.js';
+
 export const K = { W: 240, HEAD: 50, ROW: 20, DIV: 8, PAD: 8, COLGAP: 110, STACKGAP: 22, LANEPAD: 34, BLOCKGAP: 46,
-  MW: 176, MROW: 20, MGAPY: 14, MCOLGAP: 34, MAX_ENTRANTS: 16,
+  MW: 176, MROW: 20, MGAPY: 14, MCOLGAP: 34, MAX_ENTRANTS: 16, MAPH: 46, MAPTOP: 6,
   TW: 300, TH: 168, GTH: 230, TSTACKGAP: 26, TLANEPAD: 40, GROUP_MIN: 3,
   PPD: 16, TPPD: 16, GUTTER: 300, TGUTTER: 360, HGAP: 14 };
 
@@ -68,34 +71,47 @@ export function cardHeight(r) {
 }
 
 /** Bracket tree -> positioned matches. Leaves top to bottom in Liquipedia's order; parents centred on children.
- *  Every match gets a stable path ("0", "0.1", ...) used for pick'em keys. */
-export function bracketLayout(stage) {
+ *  Every match gets a stable path ("0", "0.1", ...) used for pick'em keys. `isOpen(path)` says which matches show
+ *  their maps; an unfolded match grows downward and the matches below it in its column move down to make room. */
+export function bracketLayout(stage, isOpen = () => false) {
   const roots = stage.roots.flatMap((r, i) => (r.opps ? [[r, String(i)]] : r.children.map((c, j) => [c, `${i}.${j}`])));
   const depth = (n) => 1 + Math.max(0, ...n.children.filter((c) => c.opps).map(depth));
   const maxD = Math.max(1, ...roots.map(([r]) => depth(r)));
   const MH = K.MROW * 2, SLOT = MH + K.MGAPY, COLW = K.MW + K.MCOLGAP;
   const matches = [], links = [];
-  let leaf = 0;
+  let cursor = 0;
   const put = (n, d, path) => {
     const kids = n.children.map((c, i) => [c, `${path}.${i}`]).filter(([c]) => c.opps);
     const placed = kids.map(([c, p]) => put(c, d + 1, p));
+    const open = Boolean(n.maps?.length) && isOpen(path);
+    const h = MH + (open ? K.MAPTOP + n.maps.length * K.MAPH : 0);
     const ys = placed.map((m) => m.y);
-    const y = ys.length ? (Math.min(...ys) + Math.max(...ys)) / 2 : (leaf++) * SLOT;
-    const m = { node: n, path, x: (maxD - d) * COLW, y, w: K.MW, h: MH, kids: placed };
+    let y;
+    if (ys.length) y = (Math.min(...ys) + Math.max(...ys)) / 2; // opponent rows level with the middle of the feeders
+    else { y = cursor; cursor += h + K.MGAPY; }
+    const m = { node: n, path, x: (maxD - d) * COLW, y, w: K.MW, h, open, kids: placed };
     matches.push(m);
     placed.forEach((c) => links.push({ from: c, to: m }));
     return m;
   };
-  roots.forEach(([r, p]) => { put(r, 1, p); leaf += 0.5; });
+  roots.forEach(([r, p]) => { put(r, 1, p); cursor += SLOT / 2; });
+  // a tall (unfolded) match pushes whatever overlaps it in its column further down
+  const cols = new Map();
+  for (const m of matches) (cols.get(m.x) || cols.set(m.x, []).get(m.x)).push(m);
+  for (const col of cols.values()) {
+    col.sort((a, b) => a.y - b.y);
+    for (let i = 1; i < col.length; i++) { const p = col[i - 1]; if (col[i].y < p.y + p.h) col[i].y = p.y + p.h + K.MGAPY; }
+  }
   const top = 26;
   matches.forEach((m) => (m.y += top));
-  return { w: maxD * COLW - K.MCOLGAP, h: top + Math.ceil(leaf) * SLOT, matches, links };
+  const h = Math.max(top + Math.ceil(cursor / SLOT) * SLOT, ...matches.map((m) => m.y + m.h + K.MGAPY));
+  return { w: maxD * COLW - K.MCOLGAP, h, matches, links };
 }
 
 export function standingsLayout(stage) {
   return { w: 230, h: 26 + stage.rows.length * K.ROW + (stage.note ? K.ROW : 0) + 6 };
 }
-export const blockLayout = (s) => (s.type === 'bracket' ? bracketLayout(s) : standingsLayout(s));
+export const blockLayout = (s, isOpen) => (s.type === 'bracket' ? bracketLayout(s, isOpen) : standingsLayout(s));
 
 const DAY = 864e5;
 const ms = (d) => (d ? Date.parse(d + 'T00:00:00Z') : NaN);
@@ -199,80 +215,6 @@ function place(n, d, sc, minW) {
 /** A link into a global event or the final is part of the season's main path. */
 const isMajor = (ctx, e) => e.kind === 'qual' && ['masters', 'champions'].includes(ctx.byId.get(e.to)?.kind);
 
-export function layoutSeason(data, { mode = 'detail', expanded = new Set() } = {}) {
-  return mode === 'overview' ? layoutOverview(data) : layoutDetail(data, expanded);
-}
-
-function layoutDetail(data, expanded) {
-  const ctx = ctxFor(data);
-  const dates = datesOf(data);
-  const nodes = data.events.map((ev) => {
-    const cr = cardRows(ev, ctx);
-    const ch = cardHeight(cr);
-    const n = { kind: 'card', id: ev.id, ev, name: ev.short, rows: cr.rows, divider: cr.divider, cardH: ch, lane: ev.region ?? null };
-    const inline = ev.stages.length > 0 && expanded.has(ev.id);
-    n.blocks = inline ? ev.stages.map((s, i) => ({ stage: s, index: i, lay: blockLayout(s) })) : [];
-    n.open = n.blocks.length > 0;
-    // an unfolded card holds three bands: entrants | its stages in order | final places
-    n.blocksW = n.open ? n.blocks.reduce((w, b) => w + b.lay.w + K.BLOCKGAP, K.BLOCKGAP) + K.W : 0;
-    const left = cr.rows.filter((r) => r.type === 'entrant' || r.type === 'info').length;
-    const right = cr.rows.length - left;
-    n.h = n.open ? K.HEAD + Math.max(left * K.ROW, right * K.ROW, ...n.blocks.map((b) => b.lay.h)) + K.PAD : ch;
-    if (n.open) { n.divider = null; n.cardH = n.h; }
-    return n;
-  });
-  // unfolded events stretch the timeline over their own dates so card + brackets fit inside them
-  const stretch = nodes.filter((n) => n.blocks.length && dates.get(n.id)?.own).map((n) => ({ ...dates.get(n.id), width: K.W + n.blocksW + K.HGAP }));
-  const sc = timeScale(data, K.PPD, K.GUTTER, stretch);
-  for (const n of nodes) {
-    const d = dates.get(n.id);
-    place(n, d, sc, K.W + n.blocksW);
-    // only the unfolded card takes its stretched width; others keep their normal size (their date bar shows the span)
-    if (!n.open && d?.own) n.w = Math.max(K.W, ((d.e - d.s) / DAY) * K.PPD);
-    n.cw = n.open ? n.w : Math.max(K.W, n.w);
-    // stages spread evenly across the middle band
-    const inner = n.w - 2 * K.W, used = n.blocks.reduce((w, b) => w + b.lay.w, 0);
-    const gap = n.open ? (inner - used) / (n.blocks.length + 1) : 0;
-    let bx = K.W + gap;
-    n.blocks.forEach((b) => { b.dx = bx; bx += b.lay.w + gap; });
-  }
-  const geo = pack(nodes, lanesOf(data.events), K.STACKGAP, K.LANEPAD, K.HGAP);
-  for (const n of nodes) {
-    if (n.open) {
-      let ly = n.y + K.HEAD, ry2 = n.y + K.HEAD;
-      for (const r of n.rows) {
-        const leftSide = r.type === 'entrant' || r.type === 'info';
-        Object.assign(r, { x: leftSide ? n.x : n.x + n.w - K.W, y: leftSide ? ly : ry2, w: K.W, h: K.ROW });
-        if (leftSide) ly += K.ROW; else ry2 += K.ROW;
-      }
-      n.blocks.forEach((b) => { b.x = n.x + b.dx; b.y = n.y + K.HEAD - 26; });
-    } else {
-      let ry = n.y + K.HEAD;
-      n.rows.forEach((r, i) => { if (i === n.divider) ry += K.DIV; r.x = n.x; r.y = ry; r.w = n.cw; r.h = K.ROW; ry += K.ROW; });
-      n.blocks.forEach((b) => { b.x = n.x + b.dx; b.y = n.y; });
-    }
-  }
-  const nodeOf = new Map(nodes.map((n) => [n.id, n]));
-  const used = new Set();
-  const links = [];
-  for (const e of data.edges) {
-    const A = nodeOf.get(e.from), B = nodeOf.get(e.to);
-    if (!A || !B) continue;
-    const srow = e.kind === 'qual' && e.place != null ? A.rows.find((r) => r.type === 'place' && r.place === e.place) : null;
-    let drow = null;
-    if (e.kind === 'qual') {
-      drow = B.rows.find((r) => r.type === 'entrant' && !used.has(r) && r.from?.event === e.from && (r.from.place === e.place || e.place == null));
-      if (drow) used.add(drow);
-    }
-    const sx = A.x + A.w;
-    const a = srow ? { x: sx, y: srow.y + K.ROW / 2 } : { x: sx, y: A.y + K.HEAD / 2 };
-    const b = drow ? { x: B.x, y: drow.y + K.ROW / 2 } : { x: B.x, y: B.y + K.HEAD / 2 };
-    links.push({ edge: e, from: A.id, to: B.id, a, b, srow, drow, team: drow?.team || srow?.team || null, major: isMajor(ctx, e) });
-  }
-  for (const n of nodes) if (n.open) links.push(...innerLinks(n));
-  return { mode: 'detail', nodes, links, ...geo, scale: sc, width: Math.max(sc.end, ...nodes.map((n) => n.x + n.w)) };
-}
-
 /** Where each team (or slot label) shows up in a stage block: first and last position, in world coordinates. */
 function sitesOf(b) {
   const sites = new Map();
@@ -302,11 +244,11 @@ function innerLinks(n) {
     for (const st of stages) {
       const s2 = st.get(name);
       if (!s2) continue;
-      out.push({ edge: { kind: 'inner' }, from: n.id, to: n.id, a: prev, b: { x: s2.inX, y: s2.inY }, team: r.team || null, inner: true });
+      out.push({ edge: { kind: 'inner' }, from: n.id, to: n.id, a: prev, b: { x: s2.inX, y: s2.inY }, team: r.team || null, teams: new Set(r.team ? [r.team] : []), inner: true });
       prev = { x: s2.outX, y: s2.outY };
     }
     const pr = r.team ? placeRows.find((p) => p.team === r.team) : null;
-    if (pr && prev.x < pr.x) out.push({ edge: { kind: 'inner' }, from: n.id, to: n.id, a: prev, b: { x: pr.x, y: pr.y + K.ROW / 2 }, team: r.team, inner: true });
+    if (pr && prev.x < pr.x) out.push({ edge: { kind: 'inner' }, from: n.id, to: n.id, a: prev, b: { x: pr.x, y: pr.y + K.ROW / 2 }, team: r.team, teams: new Set([r.team]), inner: true });
   }
   return out;
 }
@@ -325,51 +267,120 @@ function clusters(evs, dates) {
   return out;
 }
 
-function layoutOverview(data) {
+/**
+ * The season as boxes on the date scale. `fold` gives each event its level (0 tile, 1 card, 2 card with stages) and
+ * each group tile id 1 when it is spread into its events; `maps` holds the match keys showing their maps.
+ */
+export function layoutSeason(data, { fold = new Map(), maps = new Set() } = {}) {
   const ctx = ctxFor(data);
   const dates = datesOf(data);
-  const sc = timeScale(data, K.TPPD, K.TGUTTER);
-  // overlapping open qualifiers (and prior-season events) in one lane collapse into one group tile spanning their dates
+  // which boxes exist: overlapping open qualifiers (and prior-season events) in a lane share one group tile until unfolded
   const minor = (ev) => (ev.external ? 'external' : ev.kind === 'qualifier' ? 'qualifier' : null);
   const buckets = new Map();
   for (const ev of data.events) {
     const k = minor(ev) ? `${ev.region ?? null}|${minor(ev)}` : ev.id;
     (buckets.get(k) || buckets.set(k, []).get(k)).push(ev);
   }
-  const tileOf = new Map();
+  const groupOf = new Map();
   const nodes = [];
+  const sizeOf = (ev) => ({ global: ev.region == null && !ev.external, lane: ev.region ?? null });
   for (const [key, evs] of buckets) {
     const groups = minor(evs[0]) === 'external' ? [evs] : minor(evs[0]) ? clusters(evs, dates) : [evs];
     groups.forEach((g, gi) => {
-      const parts = g.length >= K.GROUP_MIN ? [g] : g.map((e) => [e]);
-      for (const p of parts) {
-        const ev = p[0];
-        const global = ev.region == null && !ev.external;
-        const n = p.length > 1
-          ? { kind: 'group', id: `group:${key}|${gi}`, members: p, name: ev.external ? `${p.length} feeder events` : `${p.length} open qualifiers` }
-          : { kind: 'tile', id: ev.id, ev, name: ev.short };
-        const ds = p.map((x) => dates.get(x.id)).filter(Boolean);
-        const d = ds.length ? { s: Math.min(...ds.map((x) => x.s)), e: Math.max(...ds.map((x) => x.e)), own: ds.every((x) => x.own) } : null;
-        place(n, d, sc, K.TW);
-        Object.assign(n, { global, h: global ? K.GTH : K.TH, lane: ev.region ?? null });
-        nodes.push(n);
-        p.forEach((x) => tileOf.set(x.id, n));
+      if (g.length >= K.GROUP_MIN) {
+        const id = `group:${key}|${gi}`;
+        g.forEach((e) => groupOf.set(e.id, id));
+        if (!fold.get(id)) {
+          const { global, lane } = sizeOf(g[0]);
+          nodes.push({ kind: 'group', id, members: g, name: g[0].external ? `${g.length} feeder events` : `${g.length} open qualifiers`, global, lane, h: global ? K.GTH : K.TH });
+          return;
+        }
       }
+      for (const ev of g) nodes.push(eventNode(ev, fold.get(ev.id) || 0));
     });
   }
+  function eventNode(ev, level) {
+    const { global, lane } = sizeOf(ev);
+    if (!level) return { kind: 'tile', id: ev.id, ev, name: ev.short, global, lane, h: global ? K.GTH : K.TH };
+    const cr = cardRows(ev, ctx);
+    const ch = cardHeight(cr);
+    const n = { kind: 'card', id: ev.id, ev, name: ev.short, level, rows: cr.rows, divider: cr.divider, cardH: ch, lane };
+    const inline = level >= 2 && ev.stages.length > 0;
+    n.blocks = inline ? ev.stages.map((s, i) => ({ stage: s, index: i, lay: blockLayout(s, (path) => maps.has(matchKey(ev.id, i, path))) })) : [];
+    n.open = n.blocks.length > 0;
+    // an unfolded card holds three bands: entrants | its stages in order | final places
+    n.blocksW = n.open ? n.blocks.reduce((w, b) => w + b.lay.w + K.BLOCKGAP, K.BLOCKGAP) + K.W : 0;
+    const left = cr.rows.filter((r) => r.type === 'entrant' || r.type === 'info').length;
+    const right = cr.rows.length - left;
+    n.h = n.open ? K.HEAD + Math.max(left * K.ROW, right * K.ROW, ...n.blocks.map((b) => b.lay.h)) + K.PAD : ch;
+    if (n.open) { n.divider = null; n.cardH = n.h; }
+    return n;
+  }
+  // unfolded events stretch the timeline over their own dates so card + stages fit inside them
+  const stretch = nodes.filter((n) => n.open && dates.get(n.id)?.own).map((n) => ({ ...dates.get(n.id), width: K.W + n.blocksW + K.HGAP }));
+  const sc = timeScale(data, K.PPD, K.TGUTTER, stretch);
+  for (const n of nodes) {
+    if (n.kind !== 'card') {
+      const ds = (n.members || [n.ev]).map((x) => dates.get(x.id)).filter(Boolean);
+      const d = ds.length ? { s: Math.min(...ds.map((x) => x.s)), e: Math.max(...ds.map((x) => x.e)), own: ds.every((x) => x.own) } : null;
+      place(n, d, sc, K.TW);
+      continue;
+    }
+    const d = dates.get(n.id);
+    place(n, d, sc, K.W + n.blocksW);
+    // only the unfolded card takes its stretched width; others keep their normal size (their date bar shows the span)
+    if (!n.open && d?.own) n.w = Math.max(K.W, ((d.e - d.s) / DAY) * K.PPD);
+    n.cw = n.open ? n.w : Math.max(K.W, n.w);
+    // stages spread evenly across the middle band
+    const inner = n.w - 2 * K.W, used = n.blocks.reduce((w, b) => w + b.lay.w, 0);
+    const gap = n.open ? (inner - used) / (n.blocks.length + 1) : 0;
+    let bx = K.W + gap;
+    n.blocks.forEach((b) => { b.dx = bx; bx += b.lay.w + gap; });
+  }
   const geo = pack(nodes, lanesOf(data.events), K.TSTACKGAP, K.TLANEPAD, K.HGAP);
+  for (const n of nodes.filter((x) => x.kind === 'card')) {
+    if (n.open) {
+      let ly = n.y + K.HEAD, ry2 = n.y + K.HEAD;
+      for (const r of n.rows) {
+        const leftSide = r.type === 'entrant' || r.type === 'info';
+        Object.assign(r, { x: leftSide ? n.x : n.x + n.w - K.W, y: leftSide ? ly : ry2, w: K.W, h: K.ROW });
+        if (leftSide) ly += K.ROW; else ry2 += K.ROW;
+      }
+      n.blocks.forEach((b) => { b.x = n.x + b.dx; b.y = n.y + K.HEAD - 26; });
+    } else {
+      let ry = n.y + K.HEAD;
+      n.rows.forEach((r, i) => { if (i === n.divider) ry += K.DIV; r.x = n.x; r.y = ry; r.w = n.cw; r.h = K.ROW; ry += K.ROW; });
+    }
+  }
+  // links: a card end sits on the row that names the slot, a tile end on the tile's edge; links that end up with the
+  // same two ends are one line (its count and teams are what it carries)
+  const boxOf = new Map();
+  for (const n of nodes) for (const ev of n.members || [n.ev]) boxOf.set(ev.id, n);
+  const used = new Set();
   const agg = new Map();
   for (const e of data.edges) {
-    const A = tileOf.get(e.from), B = tileOf.get(e.to);
+    const A = boxOf.get(e.from), B = boxOf.get(e.to);
     if (!A || !B || A === B) continue;
-    const k = `${A.id}|${B.id}|${e.kind}`;
-    if (!agg.has(k)) agg.set(k, { edge: { kind: e.kind, planned: Boolean(e.planned) }, from: A.id, to: B.id, A, B, count: 0, teams: new Set(), major: isMajor(ctx, e) });
-    const l = agg.get(k);
+    const srow = A.kind === 'card' && e.kind === 'qual' && e.place != null ? A.rows.find((r) => r.type === 'place' && r.place === e.place) : null;
+    let drow = null;
+    if (B.kind === 'card' && e.kind === 'qual') {
+      drow = B.rows.find((r) => r.type === 'entrant' && !used.has(r) && r.from?.event === e.from && (r.from.place === e.place || e.place == null));
+      if (drow) used.add(drow);
+    }
+    const sx = A.x + A.w;
+    const a = srow ? { x: sx, y: srow.y + K.ROW / 2 } : { x: sx, y: A.y + (A.kind === 'card' ? K.HEAD / 2 : A.h / 2) };
+    const b = drow ? { x: B.x, y: drow.y + K.ROW / 2 } : { x: B.x, y: B.y + (B.kind === 'card' ? K.HEAD / 2 : B.h / 2) };
+    const team = drow?.team || srow?.team
+      || (e.kind === 'qual' && e.place != null ? ctx.byId.get(e.to)?.entrants.find((x) => x.from?.event === e.from && x.from?.place === e.place)?.team : null) || null;
+    const key = `${A.id}|${B.id}|${e.kind}|${a.x},${a.y}|${b.x},${b.y}`;
+    let l = agg.get(key);
+    if (!l) agg.set(key, l = { edge: { ...e, planned: Boolean(e.planned) }, from: A.id, to: B.id, a, b, srow, drow, count: 0, teams: new Set(), major: isMajor(ctx, e), thick: A.kind !== 'card' || B.kind !== 'card' });
     l.count++;
     l.edge.planned = l.edge.planned && Boolean(e.planned);
-    const t = e.kind === 'qual' && e.place != null ? ctx.byId.get(e.to)?.entrants.find((x) => x.from?.event === e.from && x.from?.place === e.place)?.team : null;
-    if (t) l.teams.add(t);
+    if (team) l.teams.add(team);
   }
-  const links = [...agg.values()].map((l) => ({ ...l, a: { x: l.A.x + l.A.w, y: l.A.y + l.A.h / 2 }, b: { x: l.B.x, y: l.B.y + l.B.h / 2 } }));
-  return { mode: 'overview', nodes, links, tileOf, ...geo, scale: sc, width: Math.max(sc.end, ...nodes.map((n) => n.x + n.w)) };
+  const links = [...agg.values()];
+  for (const l of links) l.team = l.teams.size === 1 ? [...l.teams][0] : null;
+  for (const n of nodes) if (n.open) links.push(...innerLinks(n));
+  return { nodes, links, groupOf, ...geo, scale: sc, width: Math.max(sc.end, ...nodes.map((n) => n.x + n.w)) };
 }
