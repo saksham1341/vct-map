@@ -72,7 +72,7 @@ export function teamSeason(data, team) {
     if (ev.external) continue;
     const entered = ev.entrants.some((x) => x.team === team) || (ev.placements || []).some((p) => p.team === team);
     let ew = 0, el = 0;
-    for (const s of ev.stages) {
+    for (const s of countedStages(ev)) {
       if (s.type === 'bracket') {
         const walk = (n) => { n.children.forEach(walk); if (!n.opps) return; const me = n.opps.find((o) => o.team === team); if (me && n.opps.some((o) => o.win)) me.win ? ew++ : el++; };
         s.roots.forEach(walk);
@@ -86,12 +86,14 @@ export function teamSeason(data, team) {
     if (!entered && !ew && !el && !pts) continue;
     const placement = (ev.placements || []).find((p) => p.team === team)?.place || null;
     const qualified = ev.places.filter((p) => p.team === team && p.qualifies.length).map((p) => p.qualifies[0]);
-    rows.push({ id: ev.id, short: ev.short, kind: ev.kind, sdate: ev.sdate, placement, w: ew, l: el, qualified, points: pts ? (pts.points ?? pts.mark) : null, status: ev.status });
+    rows.push({ id: ev.id, short: ev.short, kind: ev.kind, sdate: ev.sdate || feedersEnd(data, ev.id), placement, w: ew, l: el, qualified, points: pts ? (pts.points ?? pts.mark) : null, status: ev.status });
     if (ev.kind !== 'points') { w += ew; l += el; }
   }
   rows.sort((a, b) => (a.sdate || 'z').localeCompare(b.sdate || 'z'));
-  const champion = data.events.find((e) => e.kind === 'champions')?.winner === team;
-  return { team, events: rows, w, l, champion };
+  const final = data.events.find((e) => e.kind === 'champions');
+  const champion = final?.winner === team;
+  const last = [...rows].reverse().find((r) => r.kind !== 'points');
+  return { team, events: rows, w, l, champion, road: last ? roadTo(data, team, last.id) : [] };
 }
 
 export function allTeams(data) {
@@ -137,4 +139,42 @@ function pickedWinner(m, path, pickOf) {
   const real = m.opps.find((o) => o.win);
   if (real) return real.team || real.label;
   return pickOf(path) || null;
+}
+
+/**
+ * Standings tables that only aggregate smaller tables of the same event (an overall table over its groups) repeat
+ * the same matches: drop any table whose teams strictly contain another table's teams.
+ */
+export function countedStages(ev) {
+  const sets = ev.stages.map((s) => (s.type === 'standings' ? new Set(s.rows.map((r) => r.team).filter(Boolean)) : null));
+  const contains = (a, b) => a.size > b.size && [...b].every((t) => a.has(t));
+  return ev.stages.filter((s, i) => !sets[i] || !sets.some((o, j) => j !== i && o && o.size && contains(sets[i], o)));
+}
+
+/** Events without dates (points races) sit at the end of the last event feeding them. */
+function feedersEnd(data, id) {
+  const ends = data.edges.filter((e) => e.to === id).map((e) => data.events.find((x) => x.id === e.from)?.edate).filter(Boolean).sort();
+  return ends.at(-1) || null;
+}
+
+/**
+ * How a team reached an event: follow its entrant slot back through the qualification links, earliest first.
+ * Stops at an invite, an open entry or a page outside the season.
+ */
+export function roadTo(data, team, targetId) {
+  const byId = new Map(data.events.map((e) => [e.id, e]));
+  const road = [];
+  const seen = new Set();
+  let id = targetId;
+  while (id && byId.has(id) && !seen.has(id)) {
+    seen.add(id);
+    const ev = byId.get(id);
+    road.unshift({ id, via: null });
+    const slot = ev.entrants.find((x) => x.team === team);
+    if (!slot?.from) break;
+    road[0].via = { event: slot.from.event, place: slot.from.place };
+    if (byId.get(slot.from.event)?.external) { road.unshift({ id: slot.from.event, via: null }); break; }
+    id = slot.from.event;
+  }
+  return road;
 }

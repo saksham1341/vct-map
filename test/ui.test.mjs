@@ -67,3 +67,27 @@ test('slotNames: an empty slot is filled with the pick made in the match feeding
   const r = slotNames(m, '0', (p) => (p === '0.0' ? 'Y' : null));
   assert.deepEqual(r, { names: ['Y', 'B'], picked: [true, false] });
 });
+
+test('road to the title: each step names the event where the team won the slot used in the next step', async () => {
+  const { roadTo } = await import('../site/season-view.js');
+  for (const file of ['2025', '2026']) {
+    const d = JSON.parse(readFileSync(new URL(`../site/data/${file}.json`, import.meta.url)));
+    const final = d.events.find((e) => e.kind === 'champions');
+    const road = roadTo(d, final.winner, final.id);
+    assert.equal(road.at(-1).id, final.id);
+    for (let i = 1; i < road.length; i++) {
+      const slot = d.events.find((e) => e.id === road[i].id).entrants.find((x) => x.team === final.winner);
+      assert.equal(slot.from.event, road[i - 1].id);
+    }
+  }
+});
+
+test('an overall table that repeats its groups is not counted twice', async () => {
+  const { teamSeason } = await import('../site/season-view.js');
+  const g1 = { type: 'standings', rows: [{ team: 'A', record: '3 - 1' }, { team: 'B', record: '1 - 3' }] };
+  const g2 = { type: 'standings', rows: [{ team: 'C', record: '2 - 2' }, { team: 'D', record: '2 - 2' }] };
+  const overall = { type: 'standings', rows: [...g1.rows, ...g2.rows] };
+  const ev = { id: 'e', short: 'E', kind: 'stage', sdate: '2030-01-01', entrants: [{ team: 'A' }], placements: [], places: [], stages: [g1, g2, overall] };
+  const s = teamSeason({ events: [ev], edges: [] }, 'A');
+  assert.deepEqual([s.w, s.l], [3, 1]);
+});

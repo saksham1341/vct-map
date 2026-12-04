@@ -345,12 +345,20 @@ function openTeam(team) {
     return `<li><a href="#" data-act="event" data-v="${esc(r.id)}">${esc(r.short)}</a> <span class="muted">${esc(res)}</span> ${q ? `<span class="qual">${q}</span>` : ''}</li>`;
   }).join('');
   const last = s.events.filter((r) => r.kind !== 'points').at(-1);
+  const evs = byId();
+  const road = s.road.length > 1 ? s.road.map((r, i) => {
+    const ev = evs.get(r.id);
+    const how = r.via ? `<span class="muted">as ${ordinal(r.via.place)} of ${esc(evs.get(r.via.event)?.short || 'a qualifier')}</span>` : (i === 0 ? '<span class="muted">' + esc(ev?.entrants.find((x) => x.team === team)?.invite ? 'entered as a partner / invited team' : 'started here') + '</span>' : '');
+    return `<li><a href="#" data-act="event" data-v="${esc(r.id)}">${esc(ev?.short || r.id)}</a> ${how}</li>`;
+  }).join('') : '';
+  const target = s.road.length ? evs.get(s.road.at(-1).id)?.short : null;
   showDrawer(`<h2><span class="swatch" style="background:${teamColor(team)}"></span>${esc(team)}</h2>
     <div class="chips">${s.champion ? '<span class="chip gold">★ champion</span>' : ''}<span class="chip">${s.events.length} events</span><span class="chip">series ${s.w}–${s.l}</span></div>
     ${last && !s.champion ? `<p class="muted">Season ended at ${esc(last.short)}${last.placement ? ` (${esc(last.placement)})` : ''}.</p>` : ''}
-    <ol class="path">${rows}</ol>
+    ${road ? `<p><b>${s.champion ? 'Road to the title' : `How they reached ${esc(target)}`}</b></p><ol class="road">${road}</ol>` : ''}
+    <p><b>Season</b></p><ol class="path">${rows}</ol>
     <div class="btns"><button data-act="unfollow">Stop following</button></div>
-    <p class="muted">Series record counts every played bracket match and group-stage match record on Liquipedia.</p>`);
+    <p class="muted">Series record: every played bracket match plus group-stage match records, each match counted once.</p>`);
 }
 function openStages(ev) {
   const m = $('msvg'); m.replaceChildren();
@@ -416,7 +424,7 @@ function roadToTitle() {
   const champ = S.data.events.find((e) => e.kind === 'champions');
   if (!champ?.winner) return;
   follow(champ.winner, { open: true });
-  const path = teamSeason(S.data, champ.winner).events.map((r) => r.id);
+  const path = teamSeason(S.data, champ.winner).road.map((r) => r.id);
   if (S.mode !== 'overview') setMode('overview');
   let i = 0;
   clearInterval(tour);
