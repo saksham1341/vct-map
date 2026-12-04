@@ -45,7 +45,7 @@ let WORLD = { x: 0, y: 0, w: 1, h: 1 };
 let byIdFor = null, byIdMap = null; // events by id, rebuilt only when S.data is replaced
 const byId = () => (byIdFor === S.data ? byIdMap : (byIdFor = S.data, byIdMap = new Map(S.data.events.map((e) => [e.id, e]))));
 
-/* ---------- stage blocks (main canvas + modal) ---------- */
+/* ---------- stage blocks (inside event cards) ---------- */
 /** A text element made of differently styled runs: [[text, attrs], ...]. */
 function runs(p, x, y, parts, a = {}) {
   const t = el('text', { x, y, ...a }, p);
@@ -459,7 +459,7 @@ drawer.addEventListener('click', (e) => {
     tab: () => activateTab(v),
     tabclose: () => closeTab(v),
     expand: () => toggleExpand(v),
-    stages: () => openStages(byId().get(v)),
+    stages: () => openBracket(v),
     follow: () => follow(v),
     event: () => { flyToEvents([v]); openEvent(v); },
     unfollow: () => { const t = S.follow; follow(null); closeTab('team:' + t); },
@@ -480,8 +480,7 @@ function openEvent(id) {
   showTab('ev:' + id, esc(ev.short), `<h2>${esc(ev.name)}</h2><div class="chips">${chips}</div><div class="facts">${kv}</div>
     ${ev.winner ? `<div class="winner" data-act="follow" data-v="${esc(ev.winner)}">★ ${esc(ev.winner)}</div>` : ''}
     <div class="btns">
-      ${canExpand ? `<button data-act="expand" data-v="${esc(ev.id)}">${(S.fold.get(ev.id) || 0) >= 2 ? 'Collapse bracket' : 'Expand bracket in tree'}</button>` : ''}
-      ${ev.stages.length ? `<button data-act="stages" data-v="${esc(ev.id)}">Open bracket</button>` : ''}
+      ${canExpand ? ((S.fold.get(ev.id) || 0) >= 2 ? `<button data-act="expand" data-v="${esc(ev.id)}">Collapse bracket</button>` : `<button data-act="stages" data-v="${esc(ev.id)}">Open bracket</button>`) : ''}
       ${ev.url ? `<a class="btnlink" href="${esc(ev.url)}" target="_blank" rel="noopener">Liquipedia ↗</a>` : ''}
     </div>
     ${podium ? `<p><b>Final standings</b></p><div class="rows">${podium}</div>` : ''}
@@ -524,23 +523,12 @@ function openTeam(team) {
     <div class="btns"><button data-act="unfollow">Stop following</button></div>
     <p class="muted">Series record: every played bracket match plus group-stage match records, each match counted once.</p>`, () => openTeam(team));
 }
-function openStages(ev) {
-  const m = $('msvg'); m.replaceChildren();
-  let x = 10, h = 0;
-  const g = el('g', {}, m);
-  ev.stages.forEach((s, si) => { const lay = blockLayout(s, (path) => S.maps.has(matchKey(ev.id, si, path))); drawBlock(g, ev, s, si, lay, x, 10); x += lay.w + 40; h = Math.max(h, lay.h); });
-  m.setAttribute('width', x); m.setAttribute('height', h + 20);
-  $('mHead').innerHTML = `${esc(ev.name)}<span>${esc(range(ev))}${ev.url ? ` · <a href="${esc(ev.url)}" target="_blank" rel="noopener">Liquipedia ↗</a>` : ''}</span>`;
-  $('modal').hidden = false;
-  m.__ev = ev;
+/** Open an event's bracket in the tree (its card at full depth) and bring it into view: zoom, pan and highlights all apply. */
+function openBracket(id) {
+  unfoldEvent(id, 2);
+  flyToEvents([id], 1.2);
+  openEvent(id);
 }
-$('mClose').onclick = () => ($('modal').hidden = true);
-$('modal').onclick = (e) => { if (e.target.id === 'modal') $('modal').hidden = true; };
-$('msvg').addEventListener('click', (e) => {
-  const p = e.target.closest('[data-pick]'); if (p) { togglePick(JSON.parse(p.getAttribute('data-pick'))); openStages(byId().get($('msvg').__ev.id)); return; }
-  const mp = e.target.closest('[data-maps]'); if (mp) { toggleMaps(mp.getAttribute('data-maps')); openStages(byId().get($('msvg').__ev.id)); return; }
-  const t = e.target.closest('[data-team]'); if (t) { $('modal').hidden = true; follow(t.getAttribute('data-team')); }
-});
 
 /* ---------- folding: every box unfolds / folds on its own, keeping its top-left corner where it was on screen ---------- */
 /** Unfold an event to at least `level` (spreading its group tile first). `auto`: zooming out folds it back. */
@@ -568,6 +556,7 @@ function spreadGroup(gid, auto = false) {
 function toggleExpand(id) {
   const lvl = S.fold.get(id) || 0;
   setLevel(id, lvl >= 2 ? 1 : 2);
+  if (activeTab === 'ev:' + id) refreshTab(); // its button flips between open / collapse
 }
 function toggleMaps(key, auto = false) {
   const id = key.split('|')[0];
@@ -1168,8 +1157,7 @@ addEventListener('keydown', (e) => {
   if (e.key === '/') { e.preventDefault(); $('followInput').focus(); }
   if (e.key === ' ' && S.replay) { e.preventDefault(); playReplay(!S.replay.playing); }
   if (e.key === 'Escape') {
-    if (!$('modal').hidden) $('modal').hidden = true;
-    else if (!drawer.hidden) closeTab();
+    if (!drawer.hidden) closeTab();
     else if (!$('panel').hidden) $('panel').hidden = true;
     else if (unfolded()) goOverview();
   }

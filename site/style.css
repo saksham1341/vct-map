@@ -81,7 +81,7 @@ select option{background:var(--ink);color:var(--bone)}
 #menu button:hover{background:var(--panel-hi);color:var(--bone)}
 #menu button[aria-pressed=true]{background:none;color:var(--bone)}
 #menu button[aria-pressed=true]::after{content:" · on";color:var(--red)}
-#back[hidden],#menu[hidden],#pickbar[hidden],#panel[hidden],#replay[hidden],#drawer[hidden],#modal[hidden]{display:none}
+#back[hidden],#menu[hidden],#pickbar[hidden],#panel[hidden],#replay[hidden],#drawer[hidden]{display:none}
 
 /* ---------- canvas ---------- */
 #stage{position:fixed;inset:0;cursor:grab;
@@ -202,7 +202,7 @@ text.todaylbl{fill:var(--red);font-family:var(--mono);font-weight:700;letter-spa
 .legend i.flow{border-top:2px dotted var(--faint)}
 .hint{position:fixed;left:34px;bottom:12px;font-size:12px;color:var(--muted);z-index:4}
 
-/* panels: drawer (event / team), next-up, pick bar, replay, modal */
+/* panels: drawer (event / team), next-up, pick bar, replay */
 #drawer,#panel{position:fixed;z-index:6;background:var(--ink);border:1px solid var(--hair-2);border-top:3px solid var(--red);overflow:auto;clip-path:var(--cut)}
 #drawer{top:106px;right:16px;bottom:16px;width:min(430px,calc(100vw - 32px));padding:18px 22px}
 #panel{left:34px;top:106px;width:310px;max-height:calc(100vh - 170px);padding:14px 16px;font-size:14px}
@@ -245,11 +245,6 @@ ol.road li::marker{color:var(--red);font-weight:700}
 #replay{position:fixed;left:50%;transform:translateX(-50%);bottom:44px;z-index:6;display:flex;align-items:center;gap:14px;background:var(--ink-2);border:1px solid var(--hair-2);border-top:3px solid var(--red);padding:10px 14px;width:min(740px,90vw);clip-path:var(--cut)}
 #replay input{flex:1;accent-color:var(--red)}
 #rDate{font:400 22px var(--disp);text-transform:uppercase;min-width:190px;text-align:right}
-#modal{position:fixed;inset:0;background:#070C12D9;z-index:8;display:flex;align-items:center;justify-content:center}
-.mbox{position:relative;background:var(--ink);border:1px solid var(--hair-2);border-top:3px solid var(--red);max-width:94vw;max-height:88vh;display:flex;flex-direction:column;padding:16px 18px;clip-path:var(--cut)}
-#mHead{font:400 28px var(--disp);text-transform:uppercase;margin:0 44px 10px 0}
-#mHead span{display:block;font:500 13px var(--sans);text-transform:none;color:var(--muted);margin-top:2px}
-.mscroll{overflow:auto}
 .empty{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:15px}
 
 @media (max-width:900px){
