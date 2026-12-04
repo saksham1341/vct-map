@@ -114,18 +114,45 @@ function datesOf(data) {
   return out;
 }
 
-/** The season's date scale: x = gutter + days since the first of the season's first month × px per day. */
-export function timeScale(data, ppd, gutter) {
+/**
+ * The season's date scale. Base: gutter + days since the first of the season's first month × ppd. `stretch` lists
+ * date ranges that need more room ({s, e, width}); over each, days get just enough pixels for that width, and the
+ * whole map stretches with it. xOf / tOf map between time and x; minPpd(a, b) is the tightest day width in a range.
+ */
+export function timeScale(data, ppd, gutter, stretch = []) {
   const ds = [...datesOf(data).values()].filter(Boolean);
   const first = Math.min(...ds.map((d) => d.s)), last = Math.max(...ds.map((d) => d.e));
-  const f = new Date(first);
+  const f = new Date(first), l = new Date(last);
   const t0 = Date.UTC(f.getUTCFullYear(), f.getUTCMonth(), 1);
-  const xOf = (t) => gutter + ((t - t0) / DAY) * ppd;
+  const tEnd = Date.UTC(l.getUTCFullYear(), l.getUTCMonth() + 1, 1);
+  // elementary segments between every stretch boundary; each takes the largest day width asked of it
+  const cuts = [...new Set([t0, tEnd, ...stretch.flatMap((r) => [r.s, r.e]).filter((t) => t > t0 && t < tEnd)])].sort((a, b) => a - b);
+  const segs = [];
+  for (let i = 0; i + 1 < cuts.length; i++) {
+    const a = cuts[i], b = cuts[i + 1];
+    const need = Math.max(ppd, ...stretch.filter((r) => r.s <= a && r.e >= b).map((r) => r.width / ((r.e - r.s) / DAY)));
+    segs.push({ a, b, ppd: need });
+  }
+  let x = gutter;
+  for (const g of segs) { g.x = x; x += ((g.b - g.a) / DAY) * g.ppd; }
+  const end = x;
+  const segAt = (t) => segs.find((g) => t < g.b) || segs[segs.length - 1];
+  const xOf = (t) => {
+    if (t <= t0) return gutter + ((t - t0) / DAY) * segs[0].ppd;
+    if (t >= tEnd) return end + ((t - tEnd) / DAY) * segs[segs.length - 1].ppd;
+    const g = segAt(t); return g.x + ((t - g.a) / DAY) * g.ppd;
+  };
+  const tOf = (px) => {
+    if (px <= gutter) return t0 + ((px - gutter) / segs[0].ppd) * DAY;
+    const g = segs.find((s2) => px < s2.x + ((s2.b - s2.a) / DAY) * s2.ppd) || segs[segs.length - 1];
+    return g.a + ((px - g.x) / g.ppd) * DAY;
+  };
+  const minPpd = (a, b) => Math.min(...segs.filter((g) => g.b > a && g.a < b).map((g) => g.ppd), Infinity);
   const months = [];
   for (let d = new Date(t0); d.getTime() <= last; d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1))) {
     months.push({ t: d.getTime(), x: xOf(d.getTime()), month: d.getUTCMonth(), year: d.getUTCFullYear() });
   }
-  return { t0, t1: last, ppd, gutter, xOf, months, end: xOf(Date.UTC(new Date(last).getUTCFullYear(), new Date(last).getUTCMonth() + 1, 1)) };
+  return { t0, t1: last, ppd, gutter, xOf, tOf, minPpd, months, end, segs };
 }
 
 function lanesOf(events) {
@@ -179,26 +206,51 @@ export function layoutSeason(data, { mode = 'detail', expanded = new Set() } = {
 function layoutDetail(data, expanded) {
   const ctx = ctxFor(data);
   const dates = datesOf(data);
-  const sc = timeScale(data, K.PPD, K.GUTTER);
   const nodes = data.events.map((ev) => {
     const cr = cardRows(ev, ctx);
     const ch = cardHeight(cr);
     const n = { kind: 'card', id: ev.id, ev, name: ev.short, rows: cr.rows, divider: cr.divider, cardH: ch, lane: ev.region ?? null };
-    place(n, dates.get(ev.id), sc, K.W);
-    n.cw = n.w;
-    const inline = ev.stages.length > 0 && ((ev.region == null && !ev.external) || expanded.has(ev.id));
+    const inline = ev.stages.length > 0 && expanded.has(ev.id);
     n.blocks = inline ? ev.stages.map((s, i) => ({ stage: s, index: i, lay: blockLayout(s) })) : [];
-    let bx = n.cw + K.BLOCKGAP;
-    n.blocks.forEach((b) => { b.dx = bx; bx += b.lay.w + K.BLOCKGAP; });
-    if (n.blocks.length) n.w = bx - K.BLOCKGAP;
-    n.h = Math.max(ch, ...n.blocks.map((b) => b.lay.h));
+    n.open = n.blocks.length > 0;
+    // an unfolded card holds three bands: entrants | its stages in order | final places
+    n.blocksW = n.open ? n.blocks.reduce((w, b) => w + b.lay.w + K.BLOCKGAP, K.BLOCKGAP) + K.W : 0;
+    const left = cr.rows.filter((r) => r.type === 'entrant' || r.type === 'info').length;
+    const right = cr.rows.length - left;
+    n.h = n.open ? K.HEAD + Math.max(left * K.ROW, right * K.ROW, ...n.blocks.map((b) => b.lay.h)) + K.PAD : ch;
+    if (n.open) { n.divider = null; n.cardH = n.h; }
     return n;
   });
+  // unfolded events stretch the timeline over their own dates so card + brackets fit inside them
+  const stretch = nodes.filter((n) => n.blocks.length && dates.get(n.id)?.own).map((n) => ({ ...dates.get(n.id), width: K.W + n.blocksW + K.HGAP }));
+  const sc = timeScale(data, K.PPD, K.GUTTER, stretch);
+  for (const n of nodes) {
+    const d = dates.get(n.id);
+    place(n, d, sc, K.W + n.blocksW);
+    // only the unfolded card takes its stretched width; others keep their normal size (their date bar shows the span)
+    if (!n.open && d?.own) n.w = Math.max(K.W, ((d.e - d.s) / DAY) * K.PPD);
+    n.cw = n.open ? n.w : Math.max(K.W, n.w);
+    // stages spread evenly across the middle band
+    const inner = n.w - 2 * K.W, used = n.blocks.reduce((w, b) => w + b.lay.w, 0);
+    const gap = n.open ? (inner - used) / (n.blocks.length + 1) : 0;
+    let bx = K.W + gap;
+    n.blocks.forEach((b) => { b.dx = bx; bx += b.lay.w + gap; });
+  }
   const geo = pack(nodes, lanesOf(data.events), K.STACKGAP, K.LANEPAD, K.HGAP);
   for (const n of nodes) {
-    let ry = n.y + K.HEAD;
-    n.rows.forEach((r, i) => { if (i === n.divider) ry += K.DIV; r.x = n.x; r.y = ry; r.w = n.cw; r.h = K.ROW; ry += K.ROW; });
-    n.blocks.forEach((b) => { b.x = n.x + b.dx; b.y = n.y; });
+    if (n.open) {
+      let ly = n.y + K.HEAD, ry2 = n.y + K.HEAD;
+      for (const r of n.rows) {
+        const leftSide = r.type === 'entrant' || r.type === 'info';
+        Object.assign(r, { x: leftSide ? n.x : n.x + n.w - K.W, y: leftSide ? ly : ry2, w: K.W, h: K.ROW });
+        if (leftSide) ly += K.ROW; else ry2 += K.ROW;
+      }
+      n.blocks.forEach((b) => { b.x = n.x + b.dx; b.y = n.y + K.HEAD - 26; });
+    } else {
+      let ry = n.y + K.HEAD;
+      n.rows.forEach((r, i) => { if (i === n.divider) ry += K.DIV; r.x = n.x; r.y = ry; r.w = n.cw; r.h = K.ROW; ry += K.ROW; });
+      n.blocks.forEach((b) => { b.x = n.x + b.dx; b.y = n.y; });
+    }
   }
   const nodeOf = new Map(nodes.map((n) => [n.id, n]));
   const used = new Set();
@@ -217,7 +269,46 @@ function layoutDetail(data, expanded) {
     const b = drow ? { x: B.x, y: drow.y + K.ROW / 2 } : { x: B.x, y: B.y + K.HEAD / 2 };
     links.push({ edge: e, from: A.id, to: B.id, a, b, srow, drow, team: drow?.team || srow?.team || null, major: isMajor(ctx, e) });
   }
+  for (const n of nodes) if (n.open) links.push(...innerLinks(n));
   return { mode: 'detail', nodes, links, ...geo, scale: sc, width: Math.max(sc.end, ...nodes.map((n) => n.x + n.w)) };
+}
+
+/** Where each team (or slot label) shows up in a stage block: first and last position, in world coordinates. */
+function sitesOf(b) {
+  const sites = new Map();
+  const add = (name, x0, x1, y) => {
+    if (!name) return;
+    const s2 = sites.get(name);
+    if (!s2) sites.set(name, { inX: x0, inY: y, outX: x1, outY: y });
+    else { if (x0 < s2.inX) Object.assign(s2, { inX: x0, inY: y }); if (x1 > s2.outX) Object.assign(s2, { outX: x1, outY: y }); }
+  };
+  if (b.stage.type === 'standings') {
+    b.stage.rows.forEach((r, i) => add(r.team || r.label, b.x, b.x + b.lay.w, b.y + 26 + i * K.ROW + K.ROW / 2));
+  } else {
+    for (const m of b.lay.matches) (m.node.opps || []).forEach((o, i) => add(o.team || o.label, b.x + m.x, b.x + m.x + m.w, b.y + m.y + i * K.MROW + K.MROW / 2));
+  }
+  return sites;
+}
+
+/** A team's path through an unfolded event: entrant row -> each stage it plays -> its final-place row. */
+function innerLinks(n) {
+  const stages = n.blocks.map(sitesOf);
+  const out = [];
+  const nameOf = (r) => r.team || r.label;
+  const placeRows = n.rows.filter((r) => r.type === 'place' || r.type === 'points');
+  for (const r of n.rows.filter((x) => x.type === 'entrant')) {
+    const name = nameOf(r);
+    let prev = { x: r.x + r.w, y: r.y + K.ROW / 2 };
+    for (const st of stages) {
+      const s2 = st.get(name);
+      if (!s2) continue;
+      out.push({ edge: { kind: 'inner' }, from: n.id, to: n.id, a: prev, b: { x: s2.inX, y: s2.inY }, team: r.team || null, inner: true });
+      prev = { x: s2.outX, y: s2.outY };
+    }
+    const pr = r.team ? placeRows.find((p) => p.team === r.team) : null;
+    if (pr && prev.x < pr.x) out.push({ edge: { kind: 'inner' }, from: n.id, to: n.id, a: prev, b: { x: pr.x, y: pr.y + K.ROW / 2 }, team: r.team, inner: true });
+  }
+  return out;
 }
 
 /** Qualifiers in one lane whose dates overlap (or nearly touch) form one cluster. */

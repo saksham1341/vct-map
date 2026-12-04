@@ -90,3 +90,18 @@ test('an overall table that repeats its groups is not counted twice', async () =
   const s = teamSeason({ events: [ev], edges: [] }, 'A');
   assert.deepEqual([s.w, s.l], [3, 1]);
 });
+
+test('unfolding an event stretches the timeline so its card, stages and team paths fit inside its own dates', () => {
+  const day = 864e5, ms = (d) => Date.parse(d + 'T00:00:00Z');
+  const regional = season.events.filter((e) => e.region != null && !e.external && e.stages.length && e.sdate);
+  for (const ev of regional.slice(0, 4)) {
+    const lay = layoutSeason(season, { mode: 'detail', expanded: new Set([ev.id]) });
+    const n = lay.nodes.find((x) => x.id === ev.id);
+    const x1 = lay.scale.xOf(ms(ev.edate) + day);
+    assert.ok(Math.abs(n.x - lay.scale.xOf(ms(ev.sdate))) < 1e-6);
+    assert.ok(n.x + n.w <= x1 + 1e-6, `${ev.id} overflows its dates`);
+    for (const b of n.blocks) assert.ok(b.x >= n.x && b.x + b.lay.w <= n.x + n.w && b.y >= n.y && b.y + b.lay.h <= n.y + n.h + 1e-6, `${ev.id}: stage outside card`);
+    for (const l of lay.links.filter((l) => l.inner && l.from === ev.id)) for (const p of [l.a, l.b]) assert.ok(p.x >= n.x - 1e-6 && p.x <= n.x + n.w + 1e-6, `${ev.id}: path leaves card`);
+    for (const g of lay.scale.segs) assert.ok(g.ppd >= lay.scale.ppd);
+  }
+});

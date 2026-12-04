@@ -198,9 +198,16 @@ function drawDetail(gn, ge) {
     const champ = ev.kind === 'champions';
     if (champ) g.classList.add('champ');
     if (n.span) el('rect', { class: 'span', x: n.span.x0, y: n.y + n.cardH - 3, width: Math.max(2, n.span.x1 - n.span.x0), height: 3, fill: color(ev.region) }, g);
-    const canExpand = ev.region != null && ev.stages.length > 0;
+    const canExpand = ev.stages.length > 0 && !ev.external;
     txt(g, n.x + 14, n.y + 21, (canExpand ? (S.expanded.has(ev.id) ? '▾ ' : '▸ ') : '') + fit(ev.short, n.cw - 80, 7.4), { 'font-size': 15, class: 'disp' });
-    txt(g, n.x + 14, n.y + 38, fit([range(ev), ev.city].filter(Boolean).join(' · '), n.cw - 24, 5.9), { 'font-size': 10.5, fill: 'var(--muted)' });
+    txt(g, n.x + 14, n.y + 38, fit([range(ev), ev.city].filter(Boolean).join(' · '), n.cw - (canExpand ? 100 : 24), 5.9), { 'font-size': 10.5, fill: 'var(--muted)' });
+    if (canExpand) {
+      const open = S.expanded.has(ev.id);
+      const bw = open ? 74 : 60, bx = n.x + (open ? K.W : n.cw) - bw - 8, by = n.y + 27; // unfolded: end of the entrants column, next to the title
+      const bt = el('g', { class: 'xbtn', 'data-toggle': ev.id }, g);
+      el('rect', { x: bx, y: by, width: bw, height: 16 }, bt);
+      txt(bt, bx + bw / 2, by + 11.5, open ? 'COLLAPSE' : 'EXPAND', { 'font-size': 9, class: 'mono', 'text-anchor': 'middle' });
+    }
     const [chip, chipC] = statusChip(ev);
     txt(g, n.x + n.cw - 8, n.y + 16, chip, { 'font-size': 8.5, class: 'mono', 'text-anchor': 'end', fill: chipC });
     if (n.divider != null) { const dy = n.rows[n.divider].y - K.DIV / 2; el('line', { x1: n.x + 10, x2: n.x + n.cw - 10, y1: dy, y2: dy, stroke: 'var(--hair-2)', 'stroke-dasharray': '3 3' }, g); }
@@ -214,12 +221,9 @@ function drawDetail(gn, ge) {
       if (r.tag) txt(rg, r.x + r.w - 8, r.y + 14, fit(r.tag, 78, 5.6), { 'font-size': 8.8, class: 'mono', 'text-anchor': 'end', fill: r.tag === 'SLOT' || r.tag.startsWith('→') ? 'var(--accent)' : r.tag.endsWith('PTS') ? 'var(--pts)' : 'var(--muted)' });
     }
     if (ev.winner && champ) txt(g, n.x + 14, n.y + n.cardH + 24, `★ ${ev.winner}`, { 'font-size': 22, class: 'disp', fill: 'var(--gold)' });
-    n.blocks.forEach((bk, i) => {
-      drawBlock(gn, ev, bk.stage, bk.index, bk.lay, bk.x, bk.y);
-      const from = i === 0 ? { x: n.x + n.cw, y: n.y + K.HEAD / 2 } : { x: n.blocks[i - 1].x + n.blocks[i - 1].lay.w, y: n.blocks[i - 1].y + 20 };
-      const to = { x: bk.x, y: bk.y + 20 };
-      el('path', { class: `edge inner${bk.stage.projected ? ' proj planned' : ''}`, d: `M${from.x},${from.y} C${from.x + 25},${from.y} ${to.x - 25},${to.y} ${to.x},${to.y}` }, ge);
-    });
+    // an unfolded card draws its stages inside its own frame; team paths between them come from the layout's links
+    n.blocks.forEach((bk) => drawBlock(g, ev, bk.stage, bk.index, bk.lay, bk.x, bk.y));
+    if (n.open) g.classList.add('open');
   }
 }
 
@@ -329,7 +333,7 @@ function openEvent(id) {
   const evs = byId();
   const quals = ev.places.filter((p) => p.qualifies.length && evs.has(p.qualifies[0])).map((p) => `<li>${ordinal(p.place)}${p.team ? ` · <a href="#" data-act="follow" data-v="${esc(p.team)}">${esc(p.team)}</a>` : ''} → <a href="#" data-act="event" data-v="${esc(p.qualifies[0])}">${esc(evs.get(p.qualifies[0]).short)}</a></li>`).join('');
   const podium = (ev.placements || []).slice(0, 4).filter((p) => p.team).map((p) => `<li>${esc(p.place)} · <a href="#" data-act="follow" data-v="${esc(p.team)}">${esc(p.team)}</a></li>`).join('');
-  const canExpand = ev.region != null && ev.stages.length > 0;
+  const canExpand = ev.stages.length > 0 && !ev.external;
   showDrawer(`<h2>${esc(ev.name)}</h2><div class="chips">${chips}</div><dl>${kv}</dl>
     ${ev.winner ? `<div class="winner" data-act="follow" data-v="${esc(ev.winner)}">★ ${esc(ev.winner)}</div>` : ''}
     <div class="btns">
@@ -529,38 +533,69 @@ function unitLabel(u, t, major) {
   if (u === 'quarter') return `Q${Math.floor(d.getUTCMonth() / 3) + 1}`;
   return String(d.getUTCFullYear());
 }
-/** One ruler row: the finest unit whose labels fit at this zoom; where a coarser unit starts its name leads the tick in
- *  bold, and the coarser unit you're inside stays pinned at the left edge. TODAY sits on the ruler. */
+/**
+ * One ruler row that splits where there's room: each year breaks into months if its months fit, each month into days
+ * or weeks if they fit at that point of the (possibly stretched) scale. Where a year or month starts its name is bold.
+ * The period you're inside stays pinned at the left edge. TODAY sits on the ruler.
+ */
 function axisHTML(sc) {
-  const pxDay = sc.ppd * k;
-  const minW = { day: 26, week: 64, month: 48, quarter: 40, year: 48 };
-  let mi = UNITS.findIndex((x) => x.days * pxDay >= minW[x.u]);
-  if (mi < 0) mi = UNITS.length - 1;
-  const minor = UNITS[mi].u;
-  const major = { day: 'month', week: 'month', month: 'year', quarter: 'year', year: null }[minor];
-  const toT = (sx) => sc.t0 + (((sx - tx) / k - sc.gutter) / sc.ppd) * DAY;
   const toX = (t) => sc.xOf(t) * k + tx;
+  const toT = (sx) => sc.tOf((sx - tx) / k);
   const lo = Math.max(sc.t0, toT(0)), hi = Math.min(sc.t1, toT(innerWidth));
-  const majLabel = (t) => (major === 'month' ? `${MON(t)} ${new Date(t).getUTCFullYear()}` : String(new Date(t).getUTCFullYear()));
-  let html = '';
-  if (hi > lo) {
-    // pin the coarser unit we're inside, unless its own bold tick is on screen or the next one is about to take over
-    let pinned = false;
-    if (major && toX(sc.t0) < 30) { const m0 = floorTo(major, lo); if (toX(Math.max(m0, sc.t0)) < 30 && toX(nextOf(major, m0)) > 130) { pinned = true; html += `<span class="pin">${majLabel(m0)}</span>`; } }
-    for (let t = floorTo(minor, lo); t <= hi; t = nextOf(minor, t)) {
-      const x = toX(t);
-      if (pinned && x < 80) continue; // under the pinned label
-      const starts = major && (floorTo(major, t) === t || t === floorTo(minor, sc.t0));
-      const nowX = toX(S.replay ? S.replay.t : Date.now());
-      const label = minor === 'year' || (nowX - x > 0 && nowX - x < 40) ? '' : unitLabel(minor, t); // TODAY's line would cut it
-      html += `<span class="tick${starts ? ' maj' : ''}" style="left:${x}px">${starts ? `<b>${majLabel(t)}</b> ` : ''}${major === 'month' && starts ? '' : label}</span>`;
-    }
-    if (minor === 'year') html = html.replace(/<span class="tick" style="left:([^"]+)"><\/span>/g, '');
+  const pxDay = (a, b) => sc.minPpd(a, b) * k;
+  const nowT = S.replay ? S.replay.t : Date.now(), nowX = toX(nowT);
+  const ticks = [];
+  const tick = (t, level, label) => ticks.push({ t, x: toX(t), level, label });
+  const year = (y) => new Date(y).getUTCFullYear();
+  for (let y = floorTo('year', lo); y <= hi; y = nextOf('year', y)) {
+    const ye = nextOf('year', y);
+    if (pxDay(Math.max(y, lo), Math.min(ye, hi)) * 30.4 >= 46) {
+      for (let m = Math.max(y, floorTo('month', lo)); m < ye && m <= hi; m = nextOf('month', m)) {
+        const me = nextOf('month', m), p = pxDay(Math.max(m, lo), Math.min(me, hi));
+        if (p >= 24) for (let d = m; d < me && d <= hi; d = nextOf('day', d)) { if (d >= lo - DAY) tick(d, 'day', String(new Date(d).getUTCDate())); }
+        else if (p * 7 >= 58) { tick(m, 'month', MON(m)); for (let w = nextOf('week', floorTo('week', m)); w < me && w <= hi; w = nextOf('week', w)) tick(w, 'week', `${MON(w)} ${new Date(w).getUTCDate()}`); }
+        else tick(m, 'month', MON(m));
+      }
+    } else tick(y, 'year', String(year(y)));
   }
-  const now = S.replay ? S.replay.t : Date.now();
-  if (now >= sc.t0 && now <= sc.t1) html += `<span class="now" style="left:${toX(now)}px"><i>${S.replay ? new Date(now).toLocaleDateString('en', { day: 'numeric', month: 'short', timeZone: 'UTC' }).toUpperCase() : 'TODAY'}</i></span>`;
-  if (sc.gutter * k + tx > 120) html += `<span class="tick pre" style="left:${Math.max(16, tx + 16)}px">EARLIER</span>`;
-  return html;
+  // bold context at the start of each year / month; skip ticks the TODAY line would cut
+  const out = [];
+  let pinned = null;
+  const first = ticks.find((t) => t.x >= 0);
+  const ctx = (t, level) => (level === 'day' || level === 'week' ? `${MON(t)} ${year(t)}` : String(year(t)));
+  if (first && toX(sc.t0) < 30) {
+    const lvl = first.level;
+    const start = lvl === 'day' || lvl === 'week' ? floorTo('month', Math.max(lo, sc.t0)) : floorTo('year', Math.max(lo, sc.t0));
+    const nextStart = lvl === 'day' || lvl === 'week' ? nextOf('month', start) : nextOf('year', start);
+    if (toX(Math.max(start, sc.t0)) < 30 && toX(nextStart) > 130) pinned = ctx(start, lvl);
+  }
+  // labels never overlap: bold year/month starts are placed first, other labels only where there's room
+  const width = (t) => {
+    const lead = floorTo('month', t.t) === t.t && t.level !== 'month' && t.level !== 'year' ? 9 : 0; // bold "APR 2026"
+    return 14 + 7.4 * ((t.level === 'day' ? 2 : t.label.length) + lead);
+  };
+  const isStart = (t) => floorTo('month', t.t) === t.t || t.level === 'year';
+  const kept = [];
+  const free = (t) => kept.every((o) => t.x + width(t) <= o.x || o.x + width(o) <= t.x);
+  for (const t of ticks.filter(isStart)) if (free(t)) kept.push(t);
+  for (const t of ticks.filter((t) => !isStart(t))) if (free(t)) kept.push(t);
+  kept.sort((a, b) => a.x - b.x);
+  for (const t of kept) {
+    if (pinned && t.x < 80) continue;
+    if (t.x < -200 || t.x > innerWidth) continue;
+    const isYear = floorTo('year', t.t) === t.t || t.t === floorTo('month', sc.t0);
+    const isMonth = floorTo('month', t.t) === t.t;
+    let html;
+    if (t.level === 'year') html = `<b>${t.label}</b>`;
+    else if (t.level === 'month') html = isYear ? `<b>${year(t.t)}</b> ${t.label}` : t.label;
+    else html = isMonth ? `<b>${MON(t.t)}${isYear || new Date(t.t).getUTCMonth() === 0 ? ` ${year(t.t)}` : ''}</b> ${t.level === 'day' ? t.label : ''}` : t.label;
+    if (nowX - t.x > 0 && nowX - t.x < 40) html = '';
+    out.push(`<span class="tick${isYear || (isMonth && t.level !== 'month') ? ' maj' : ''}" style="left:${t.x}px">${html}</span>`);
+  }
+  if (pinned) out.unshift(`<span class="pin">${pinned}</span>`);
+  if (nowT >= sc.t0 && nowT <= sc.t1) out.push(`<span class="now" style="left:${nowX}px"><i>${S.replay ? new Date(nowT).toLocaleDateString('en', { day: 'numeric', month: 'short', timeZone: 'UTC' }).toUpperCase() : 'TODAY'}</i></span>`);
+  if (sc.gutter * k + tx > 120) out.push(`<span class="tick pre" style="left:${Math.max(16, tx + 16)}px">EARLIER</span>`);
+  return out.join('');
 }
 function updateOverlays() {
   if (!S.lay) return;
@@ -672,7 +707,7 @@ function adapt(cx, cy, zoomingIn, atFloor) {
     }
     if (S.mode === 'detail' && th?.kind === 'card') {
       const n = th.node;
-      if (n.ev.region != null && n.ev.stages.length && !S.expanded.has(n.id) && frac(th.rect) > 0.55) {
+      if (n.ev.stages.length && !n.ev.external && !S.expanded.has(n.id) && frac(th.rect) > 0.55) {
         S.autoExpanded.add(n.id);
         relayoutAnchored(n.id, () => { S.expanded.add(n.id); render(); });
       }
@@ -721,6 +756,8 @@ stage.addEventListener('pointerup', (e) => {
   drag.on = false; stage.classList.remove('drag');
   if (drag.moved >= 5) return;
   const hit = document.elementFromPoint(e.clientX, e.clientY);
+  const tg = hit?.closest('[data-toggle]');
+  if (tg) { const id = tg.getAttribute('data-toggle'); S.autoExpanded.delete(id); return toggleExpand(id); }
   const pick = hit?.closest('[data-pick]');
   if (pick && S.pickem) return togglePick(JSON.parse(pick.getAttribute('data-pick')));
   const tile = hit?.closest('.tile');
