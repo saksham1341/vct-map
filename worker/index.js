@@ -2,6 +2,7 @@
 //   GET  /api/data/index.json        seasons that exist
 //   GET  /api/data/<season>.json     a season's data (ETag = version; edge-cached a minute, live pages catch up by patches)
 //   GET  /api/live/<season>?v=<n>    WebSocket: changes since version n, then each change as it happens
+//   GET  /api/status                 what the watcher is doing (next step, last step, recent log lines)
 //   POST /api/publish/<season>       new season data (Authorization: Bearer PUBLISH_TOKEN), from any watcher
 // A Season object keeps one season, event by event, and pushes patches (site/patch.js) to open pages. With WATCH=on,
 // the watcher (src/pipeline.mjs) also runs here, in the LiveWatcher object, one step per alarm.
@@ -12,6 +13,7 @@ import { LiquipediaClient } from '../src/lp-client.mjs';
 import plan2027 from '../plans/2027.json';
 
 const PLANS = { 2027: plan2027 }; // plans/<season>.json: add new seasons' files here
+const LOG_KEEP = 40; // log lines kept for /api/status
 const KEEP_PATCHES = 100; // a page that was away for fewer changes than this catches up by patches, else reloads
 const json = (v, init = {}) => new Response(JSON.stringify(v), { ...init, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-cache', ...init.headers } });
 const seasonOf = (s) => (/^\d{4}$/.test(s) ? s : null);
@@ -115,14 +117,40 @@ export class Hub extends DurableObject {
 export class LiveWatcher extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
+    this.lines = [];
+    ctx.blockConcurrencyWhile(async () => { this.lines = (await ctx.storage.get('log')) || []; });
     this.#fresh();
   }
   #fresh() {
     const store = { get: (k) => this.ctx.storage.get(k), put: (k, v) => this.ctx.storage.put(k, v) };
     const seasons = String(this.env.SEASONS || '').split(',').map((s) => s.trim()).filter(seasonOf);
-    this.watcher = new Watcher({ client: new LiquipediaClient({ userAgent: this.env.LP_USER_AGENT || undefined }), store, seasons, plans: PLANS, log: (m) => console.log(m) });
+    const log = (m) => this.#note(m);
+    this.watcher = new Watcher({ client: new LiquipediaClient({ userAgent: this.env.LP_USER_AGENT || undefined, log }), store, seasons, plans: PLANS, log });
+  }
+  /** A log line, also kept (the last LOG_KEEP) for /api/status: tail only shows a step's lines once it has finished. */
+  #note(m) {
+    console.log(m);
+    this.lines.push(`${new Date().toISOString().slice(0, 19)}Z ${m}`);
+    this.lines = this.lines.slice(-LOG_KEEP);
+    return this.ctx.storage.put('log', this.lines);
   }
   async start() { if ((await this.ctx.storage.getAlarm()) == null) await this.ctx.storage.setAlarm(Date.now()); }
+
+  /** What the watcher is doing: next wake-up, last step, recent log lines. Nothing secret. */
+  async status() {
+    const alarm = await this.ctx.storage.getAlarm();
+    const state = (await this.ctx.storage.get('state')) || {};
+    const pages = this.watcher.ready ? [...this.watcher.pages.values()] : [];
+    return {
+      now: new Date().toISOString(),
+      nextStep: alarm == null ? null : new Date(alarm).toISOString(),
+      lastStep: (await this.ctx.storage.get('lastStep')) || null,
+      pollingSince: state.since || null,
+      pages: { tracked: pages.length, rendered: pages.filter((p) => p.parsed).length },
+      queue: state.queue?.length || 0,
+      log: this.lines,
+    };
+  }
 
   /** Pages already rendered elsewhere (scripts/seed.mjs): stored as if rendered here, so they aren't fetched again. */
   async seed(pages) {
@@ -138,19 +166,23 @@ export class LiveWatcher extends DurableObject {
 
   async alarm() {
     let wait = 60e3;
+    const started = new Date().toISOString();
+    await this.ctx.storage.put('lastStep', { started, did: null });
     try {
       const r = await this.watcher.step();
       wait = r.wait;
+      await this.ctx.storage.put('lastStep', { started, finished: new Date().toISOString(), did: r.did });
       for (const { season, data } of await this.watcher.changed()) {
         await this.env.HUB.get(this.env.HUB.idFromName('hub')).add(season);
         const v = await this.env.SEASON.get(this.env.SEASON.idFromName(season)).publish(data);
-        console.log(`season ${season} now v${v}`);
+        await this.#note(`season ${season} now v${v}`);
       }
     } catch (e) {
       // Liquipedia refusing us (403): back off for a while rather than retrying every minute (repeated blocks can
       // become permanent, per its API terms)
       wait = e.status === 403 ? 15 * 6e4 : 6e4;
-      console.log(`watcher error: ${e.message}; next try in ${wait / 6e4} min`);
+      await this.#note(`watcher error: ${e.message}; next try in ${wait / 6e4} min`);
+      await this.ctx.storage.put('lastStep', { started, finished: new Date().toISOString(), error: e.message });
     }
     // at most a minute between steps (a poll is due every minute), except the back-off after a block
     await this.ctx.storage.setAlarm(Date.now() + Math.max(1e3, wait >= 15 * 6e4 ? wait : Math.min(60e3, wait)));
@@ -164,6 +196,7 @@ export default {
     if (api !== 'api') return env.ASSETS.fetch(req);
     const season = seasonOf(String(file || '').replace(/\.json$/, ''));
     const room = season && env.SEASON.get(env.SEASON.idFromName(season));
+    if (kind === 'status' && req.method === 'GET') return json(await env.WATCHER.get(env.WATCHER.idFromName('watcher')).status());
     if (kind === 'data' && file === 'index.json' && req.method === 'GET') return edgeCached(req, async () => { const idx = await env.HUB.get(env.HUB.idFromName('hub')).index(); return idx.seasons.length ? json(idx) : null; });
     if (kind === 'data' && room && req.method === 'GET') return edgeCached(req, async () => { const r = await room.fetch(new Request(req.url)); return r.status === 200 ? r : null; });
     if (kind === 'data' && room && req.method === 'HEAD') return room.fetch(req);
