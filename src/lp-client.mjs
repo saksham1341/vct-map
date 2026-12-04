@@ -45,7 +45,7 @@ export class LiquipediaClient {
         await new Promise((r) => setTimeout(r, retry * 1000));
         continue;
       }
-      if (!res.ok) throw new Error(`Liquipedia ${res.status} for ${url}`);
+      if (!res.ok) throw Object.assign(new Error(`Liquipedia ${res.status} for ${url}`), { status: res.status });
       const json = await res.json();
       if (json.error) throw new Error(`Liquipedia API error ${json.error.code}: ${json.error.info}`);
       return json;

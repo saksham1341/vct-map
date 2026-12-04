@@ -9,7 +9,8 @@
     "test": "node --test test/*.test.mjs",
     "watch": "node scripts/watch.mjs",
     "dev": "wrangler dev",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "seed": "node scripts/seed.mjs"
   },
   "dependencies": {
     "node-html-parser": "^7.0.1"

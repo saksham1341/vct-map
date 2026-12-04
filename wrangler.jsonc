@@ -18,8 +18,8 @@
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Season", "Hub", "LiveWatcher"] }],
   "triggers": { "crons": ["* * * * *"] },
   "vars": {
-    // the watcher runs here only when "on" (see README: Liquipedia asks for one IP at a time)
-    "WATCH": "off",
+    // the watcher (src/pipeline.mjs) runs here, one step per alarm; "off" if it runs elsewhere (never two at once)
+    "WATCH": "on",
     "SEASONS": "2025,2026,2027",
     "LP_USER_AGENT": "vct-season-tree/1.0 (https://vct.sxm.li)"
   },

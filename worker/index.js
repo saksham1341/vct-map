@@ -91,11 +91,27 @@ export class Hub extends DurableObject {
 export class LiveWatcher extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
-    const store = { get: (k) => ctx.storage.get(k), put: (k, v) => ctx.storage.put(k, v) };
-    const seasons = String(env.SEASONS || '').split(',').map((s) => s.trim()).filter(seasonOf);
-    this.watcher = new Watcher({ client: new LiquipediaClient({ userAgent: env.LP_USER_AGENT || undefined }), store, seasons, plans: PLANS, log: (m) => console.log(m) });
+    this.#fresh();
+  }
+  #fresh() {
+    const store = { get: (k) => this.ctx.storage.get(k), put: (k, v) => this.ctx.storage.put(k, v) };
+    const seasons = String(this.env.SEASONS || '').split(',').map((s) => s.trim()).filter(seasonOf);
+    this.watcher = new Watcher({ client: new LiquipediaClient({ userAgent: this.env.LP_USER_AGENT || undefined }), store, seasons, plans: PLANS, log: (m) => console.log(m) });
   }
   async start() { if ((await this.ctx.storage.getAlarm()) == null) await this.ctx.storage.setAlarm(Date.now()); }
+
+  /** Pages already rendered elsewhere (scripts/seed.mjs): stored as if rendered here, so they aren't fetched again. */
+  async seed(pages) {
+    let added = 0;
+    for (let i = 0; i < pages.length; i += 64) {
+      const batch = {};
+      for (const p of pages.slice(i, i + 64)) if (!(await this.ctx.storage.get(`page:${p.title}`))) { batch[`page:${p.title}`] = { revid: p.revid, at: p.at, parsed: p.parsed, brackets: p.brackets }; added++; }
+      if (Object.keys(batch).length) await this.ctx.storage.put(batch);
+    }
+    this.#fresh(); // the next step reads the store again
+    return { added, of: pages.length };
+  }
+
   async alarm() {
     let wait = 60e3;
     try {
@@ -106,8 +122,14 @@ export class LiveWatcher extends DurableObject {
         const v = await this.env.SEASON.get(this.env.SEASON.idFromName(season)).publish(data);
         console.log(`season ${season} now v${v}`);
       }
-    } catch (e) { console.log(`watcher error: ${e.message}`); }
-    await this.ctx.storage.setAlarm(Date.now() + Math.min(60e3, Math.max(1e3, wait)));
+    } catch (e) {
+      // Liquipedia refusing us (403): back off for a while rather than retrying every minute (repeated blocks can
+      // become permanent, per its API terms)
+      wait = e.status === 403 ? 15 * 6e4 : 6e4;
+      console.log(`watcher error: ${e.message}; next try in ${wait / 6e4} min`);
+    }
+    // at most a minute between steps (a poll is due every minute), except the back-off after a block
+    await this.ctx.storage.setAlarm(Date.now() + Math.max(1e3, wait >= 15 * 6e4 ? wait : Math.min(60e3, wait)));
   }
 }
 
@@ -121,6 +143,11 @@ export default {
     if (kind === 'data' && file === 'index.json') return json(await env.HUB.get(env.HUB.idFromName('hub')).index());
     if (kind === 'data' && room && (req.method === 'GET' || req.method === 'HEAD')) return room.fetch(req);
     if (kind === 'live' && room) return room.fetch(req);
+    if (kind === 'admin' && file === 'seed' && req.method === 'POST') {
+      if (!env.PUBLISH_TOKEN || req.headers.get('authorization') !== `Bearer ${env.PUBLISH_TOKEN}`) return json({ error: 'not allowed' }, { status: 401 });
+      const { pages } = await req.json();
+      return json(await env.WATCHER.get(env.WATCHER.idFromName('watcher')).seed(pages));
+    }
     if (kind === 'publish' && room && req.method === 'POST') {
       if (!env.PUBLISH_TOKEN || req.headers.get('authorization') !== `Bearer ${env.PUBLISH_TOKEN}`) return json({ error: 'not allowed' }, { status: 401 });
       const data = await req.json();
