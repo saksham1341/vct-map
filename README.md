@@ -31,7 +31,8 @@ aren't published are drawn from `src/projections.mjs` and marked PROJECTED.
 
 The watcher (`src/pipeline.mjs`) keeps the data current as fast as Liquipedia's API rules allow:
 
-- once a minute, one `recentchanges` query lists every edit on the wiki since the last one;
+- one `recentchanges` query lists every edit on the wiki since the last one: every minute while an event is live or an
+  edit is being followed up, every 5 minutes otherwise (off-season edits are announcements, nothing urgent);
 - a result is entered on a match page (`Match:ID_<bracket>_R01-M001`): the event or stage page showing that bracket
   renders again; an edit to an event/stage page, or a new page under a season, reads that season's structure again;
 - an edited page renders again 5 and 15 min later — map scores and agents are filled in from Riot's data when the
@@ -52,16 +53,24 @@ Data is CC-BY-SA 3.0 from Liquipedia; the site credits it.
 
 ## Deploying
 
-- **Cloudflare** (`wrangler.jsonc`, `worker/index.js`): one Worker serves the site (`site/` as static assets) and the
-  data: `GET /api/data/<season>.json`, the WebSocket `/api/live/<season>`, and `POST /api/publish/<season>` for the
-  watcher (secret `PUBLISH_TOKEN`). Each season lives in a Durable Object that stores it event by event, keeps the
-  last 100 changes for pages that reconnect, and pushes changes to open pages. Free plan: SQLite-backed objects,
-  hibernating WebSockets. Deploy: `npx wrangler deploy` (or connect the repository in Cloudflare's dashboard).
-- **GitHub Actions** (`.github/workflows/watch.yml`) runs the watcher, one run at a time for ~5h40m each, queued hourly
-  so they follow each other, and sends changes to the Worker (`LIVE_URL`, `PUBLISH_TOKEN`). Free on a public
-  repository, and one IP per run, as Liquipedia asks.
-- The watcher can also run inside the Worker (`WATCH=on`: one step per alarm). It is off: requests from a Worker leave
-  from Cloudflare's shared addresses rather than one IP, and the largest pages need ~85 MB to parse (limit 128 MB).
-- Locally: `npx wrangler dev` (put `PUBLISH_TOKEN=...` in `.dev.vars`), then
-  `LIVE_URL=http://localhost:8787 PUBLISH_TOKEN=... node scripts/watch.mjs`. Without the Worker, any static server on
-  `site/` works with `site/data` (pages check for new data every minute).
+Everything runs on Cloudflare's free plan (`wrangler.jsonc`, `worker/index.js`). One Worker:
+
+- serves the site (`site/`, static assets: free and uncounted);
+- serves `GET /api/data/<season>.json` from a Season Durable Object that stores the season event by event, keeps the
+  last 100 changes for pages that reconnect, and pushes changes to open pages over hibernating WebSockets
+  (`/api/live/<season>`). Data answers are kept in Cloudflare's edge cache for a minute, so most page loads never reach
+  the object; a page handed a slightly older version gets the missing changes as soon as its WebSocket connects;
+- runs the watcher in the LiveWatcher object (`WATCH=on`): one pipeline step per alarm, the alarm rescheduling itself;
+  a cron every 15 min only restarts it if it ever stopped. On a 403 from Liquipedia it waits 15 min.
+
+Steps:
+
+1. `npx wrangler login && npm run deploy` (or import the repository under Workers & Pages in the dashboard).
+2. Add the secret `PUBLISH_TOKEN` (`openssl rand -hex 32`): `npx wrangler secret put PUBLISH_TOKEN`.
+3. Seed it with the pages already rendered locally (`cache/html`), so the watcher doesn't render ~120 pages again at
+   one per 30 s: `LIVE_URL=https://vct.sxm.li PUBLISH_TOKEN=... npm run seed`.
+
+Only one watcher may run at a time (Liquipedia's limits are per user). `node scripts/watch.mjs` runs the same watcher
+locally and, with `LIVE_URL` and `PUBLISH_TOKEN`, sends changes to a Worker through `POST /api/publish/<season>`: use
+it only with `WATCH` off. Locally: `npx wrangler dev` (put `PUBLISH_TOKEN=...` in `.dev.vars`). Without the Worker,
+any static server on `site/` works with `site/data` (pages check for new data every minute).

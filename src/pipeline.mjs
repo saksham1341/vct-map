@@ -2,7 +2,7 @@
 // (worker/index.js). One unit of work per step(): read a season's structure, poll recent changes, or render one page.
 // State lives in a small key-value store, so a host can stop and resume at any step.
 //
-// What it does (README "Staying live"): one recent-changes query a minute; a result on a match page renders the page
+// What it does (README "Staying live"): one recent-changes query a minute while an event is live (else every 5 min); a result on a match page renders the page
 // showing that bracket; event/stage page edits and new season pages read the season again; edited pages render again
 // FOLLOW_UPS later (Riot map data fills in at render time); other live pages refresh every 30 min. Liquipedia's limits
 // (1 request / 2 s, 1 render / 30 s) are kept by the client, also across restarts (the last render time is stored).
@@ -11,7 +11,7 @@ import { readHtml } from './html.mjs';
 import { assemble } from './assemble.mjs';
 import { bracketIds, planChanges, staleAfter, isLive, pagesOf } from './watch.mjs';
 
-export const POLL = 60e3, FOLLOW_UPS = [5 * 6e4, 15 * 6e4], REDISCOVER_EVERY = 6 * 36e5, PARSE_GAP = 30.5e3;
+export const POLL = 60e3, IDLE_POLL = 5 * 6e4, FOLLOW_UPS = [5 * 6e4, 15 * 6e4], REDISCOVER_EVERY = 6 * 36e5, PARSE_GAP = 30.5e3;
 
 /** Cheap fingerprint of a season's data (to tell whether it changed), `generated` left out. */
 export function fingerprint(data) {
@@ -71,6 +71,16 @@ export class Watcher {
       for (const id of hit?.brackets || []) this.bracketPage.set(id, title);
     }
     this.dirty.add(season);
+  }
+
+  /**
+   * How often to ask Liquipedia for recent changes: every minute while results can come in (an event is live) or an
+   * edit is still being followed up; otherwise every 5 minutes (announcements and new pages, nothing urgent).
+   */
+  #pollEvery(now) {
+    if (this.queue.size || this.followUps.size) return POLL;
+    for (const p of this.pages.values()) if (isLive(p.ev, now)) return POLL;
+    return IDLE_POLL;
   }
 
   /** Pages that must render before their season can be put together: never rendered, or a new revision. */
@@ -136,7 +146,7 @@ export class Watcher {
     const now = this.now();
     let did = null;
     if (this.rediscover.size) { const s = [...this.rediscover][0]; await this.#discover(s); did = `read ${s}`; }
-    else if (now - this.lastPoll >= POLL) { await this.#poll(); did = 'poll'; }
+    else if (now - this.lastPoll >= this.#pollEvery(now)) { await this.#poll(); did = 'poll'; }
     else {
       const next = this.#nextRender(now);
       const slot = (this.client.lastParse || 0) + PARSE_GAP;
@@ -145,7 +155,7 @@ export class Watcher {
     await this.#save();
     const after = this.now();
     const pending = this.rediscover.size || this.#nextRender(after);
-    const untilPoll = this.lastPoll + POLL - after;
+    const untilPoll = this.lastPoll + this.#pollEvery(after) - after;
     const untilSlot = pending ? (this.client.lastParse || 0) + PARSE_GAP - after : Infinity;
     return { did, wait: Math.max(0, this.rediscover.size ? 0 : Math.min(untilPoll, untilSlot)) };
   }

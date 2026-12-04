@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { Watcher, POLL, PARSE_GAP, FOLLOW_UPS } from '../src/pipeline.mjs';
+import { Watcher, POLL, IDLE_POLL, PARSE_GAP, FOLLOW_UPS } from '../src/pipeline.mjs';
 
 // a season of two events (one live), each page showing one bracket; time is simulated
 const DAY = 864e5, T0 = Date.parse('2027-01-10T12:00:00Z');
@@ -11,13 +11,13 @@ const graph = { events: [
 const bracketOf = { 'VCT/2027/A': 'aaa', 'VCT/2027/A/Playoffs': 'ppp', 'VCT/2027/B': 'bbb' };
 
 function world() {
-  const w = { t: T0, renders: [], edits: [], version: new Map() };
+  const w = { t: T0, renders: [], edits: [], polls: [], version: new Map() };
   const memory = new Map();
   w.store = { get: (k) => structuredClone(memory.get(k)), put: (k, v) => void memory.set(k, structuredClone(v)) };
   w.client = {
     lastParse: 0,
     async render(title) { w.renders.push([title, w.t]); this.lastParse = w.t; const v = w.version.get(title) || 0; return { html: `<a href="/valorant/Match:ID_${bracketOf[title]}_R01-M001">v${v}</a>`, at: w.t }; },
-    async recentChanges() { return w.edits.splice(0); },
+    async recentChanges() { w.polls.push(w.t); return w.edits.splice(0); },
   };
   w.make = () => new Watcher({ client: w.client, store: w.store, seasons: ['2027'], now: () => w.t,
     discoverFn: async () => structuredClone(graph),
@@ -61,4 +61,24 @@ test('a restart resumes from the store: nothing renders again and the render gap
   const out = await w.run(w.make(), w.t + 2 * 6e4); // ...but the store does
   assert.deepEqual(w.renders, []);
   assert.deepEqual(out, []);
+});
+
+test('polls every minute while an event is live, every 5 minutes when none is, and every minute again after an edit', async () => {
+  const gaps = (ps) => ps.slice(1).map((t, i) => t - ps[i]);
+  const live = world();
+  await live.run(live.make(), T0 + 30 * 6e4);
+  assert.ok(gaps(live.polls).every((g) => g <= POLL + PARSE_GAP));
+
+  const quiet = world();
+  quiet.t = Date.parse('2027-03-01T00:00:00Z'); // both events long over
+  const watcher = quiet.make();
+  await quiet.run(watcher, quiet.t + 60 * 6e4);
+  const idle = gaps(quiet.polls.slice(1));
+  assert.ok(idle.length >= 8 && idle.every((g) => g >= IDLE_POLL && g <= IDLE_POLL + PARSE_GAP));
+
+  // an edit on a tracked page: polling tightens while it is followed up
+  quiet.polls.length = 0;
+  quiet.edits.push({ rcid: 9, ns: 0, title: 'VCT/2027/B', timestamp: new Date(quiet.t).toISOString() });
+  await quiet.run(watcher, quiet.t + 10 * 6e4);
+  assert.ok(gaps(quiet.polls.slice(1)).some((g) => g <= POLL + PARSE_GAP));
 });

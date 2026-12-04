@@ -1,6 +1,6 @@
 // The whole site on Cloudflare: static pages (site/, served as assets), season data and live updates.
 //   GET  /api/data/index.json        seasons that exist
-//   GET  /api/data/<season>.json     a season's data (ETag = version)
+//   GET  /api/data/<season>.json     a season's data (ETag = version; edge-cached a minute, live pages catch up by patches)
 //   GET  /api/live/<season>?v=<n>    WebSocket: changes since version n, then each change as it happens
 //   POST /api/publish/<season>       new season data (Authorization: Bearer PUBLISH_TOKEN), from any watcher
 // A Season object keeps one season, event by event, and pushes patches (site/patch.js) to open pages. With WATCH=on,
@@ -19,6 +19,30 @@ const BIG = 1e6; // a patch larger than this isn't kept (stored values are cappe
 // storage calls take at most 128 keys
 async function putAll(storage, entries) { for (let i = 0; i < entries.length; i += 128) await storage.put(Object.fromEntries(entries.slice(i, i + 128))); }
 async function deleteAll(storage, keys) { for (let i = 0; i < keys.length; i += 128) await storage.delete(keys.slice(i, i + 128)); }
+
+/**
+ * Answer from Cloudflare's cache in this data centre (kept EDGE_TTL), else from `make` (a Durable Object), whose answer
+ * (unless null: not cached, 404) is stored. A page that gets data up to EDGE_TTL old loses nothing: its live connection
+ * asks for the changes since that version and gets them straight away. Browsers still revalidate every time (ETag).
+ */
+const EDGE_TTL = 60;
+async function edgeCached(req, make) {
+  const cache = globalThis.caches?.default, key = new Request(new URL(req.url).toString());
+  let res = cache && (await cache.match(key));
+  if (!res) {
+    const made = await make();
+    if (!made) return json({ error: 'no data yet' }, { status: 404 });
+    const body = await made.arrayBuffer();
+    res = new Response(body, made);
+    res.headers.set('cache-control', `public, max-age=${EDGE_TTL}`);
+    if (cache) await cache.put(key, res.clone());
+  }
+  const etag = res.headers.get('etag');
+  if (etag && req.headers.get('if-none-match') === etag) return new Response(null, { status: 304, headers: { etag } });
+  const out = new Response(res.body, res);
+  out.headers.set('cache-control', 'no-cache');
+  return out;
+}
 
 export class Season extends DurableObject {
   constructor(ctx, env) {
@@ -140,8 +164,9 @@ export default {
     if (api !== 'api') return env.ASSETS.fetch(req);
     const season = seasonOf(String(file || '').replace(/\.json$/, ''));
     const room = season && env.SEASON.get(env.SEASON.idFromName(season));
-    if (kind === 'data' && file === 'index.json') return json(await env.HUB.get(env.HUB.idFromName('hub')).index());
-    if (kind === 'data' && room && (req.method === 'GET' || req.method === 'HEAD')) return room.fetch(req);
+    if (kind === 'data' && file === 'index.json' && req.method === 'GET') return edgeCached(req, async () => { const idx = await env.HUB.get(env.HUB.idFromName('hub')).index(); return idx.seasons.length ? json(idx) : null; });
+    if (kind === 'data' && room && req.method === 'GET') return edgeCached(req, async () => { const r = await room.fetch(new Request(req.url)); return r.status === 200 ? r : null; });
+    if (kind === 'data' && room && req.method === 'HEAD') return room.fetch(req);
     if (kind === 'live' && room) return room.fetch(req);
     if (kind === 'admin' && file === 'seed' && req.method === 'POST') {
       if (!env.PUBLISH_TOKEN || req.headers.get('authorization') !== `Bearer ${env.PUBLISH_TOKEN}`) return json({ error: 'not allowed' }, { status: 401 });
@@ -156,7 +181,7 @@ export default {
     }
     return json({ error: 'not found' }, { status: 404 });
   },
-  // every minute: make sure the watcher's alarm is running (it reschedules itself; this only restarts it if it stopped)
+  // every 15 minutes: make sure the watcher's alarm is running (it reschedules itself; this only restarts it if it stopped)
   async scheduled(_, env) {
     if (env.WATCH === 'on') await env.WATCHER.get(env.WATCHER.idFromName('watcher')).start();
   },

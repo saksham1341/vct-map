@@ -16,7 +16,7 @@
   },
   // SQLite-backed objects: the kind the Workers Free plan offers
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Season", "Hub", "LiveWatcher"] }],
-  "triggers": { "crons": ["* * * * *"] },
+  "triggers": { "crons": ["*/15 * * * *"] },
   "vars": {
     // the watcher (src/pipeline.mjs) runs here, one step per alarm; "off" if it runs elsewhere (never two at once)
     "WATCH": "on",
