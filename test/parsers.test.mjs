@@ -78,3 +78,11 @@ test('placements list every team once', () => {
     assert.equal(new Set(teams).size, teams.length, f);
   }
 });
+
+test('stage pages written with page-name magic words resolve to real titles', async () => {
+  const { readPage } = await import('../src/wikitext.mjs');
+  const r = readPage('A/B/Main', '{{TeamPrizePool|tournament1={{FULLPAGENAME}}/Swiss Stage|tournament2={{BASEPAGENAME}}/Other}}');
+  assert.equal(r.prizePool.stagePages.length, 2);
+  for (const p of r.prizePool.stagePages) assert.ok(!p.includes('{{'), p);
+  assert.ok(r.prizePool.stagePages.every((p) => p.startsWith('A/B/')));
+});

@@ -163,5 +163,12 @@ function qualificationSource(v) {
 
 /** Everything we need from a page's wikitext. */
 export function readPage(title, text) {
+  text = expandPageNames(normTitle(title), text);
   return { title: normTitle(title), infobox: infobox(text), prizePool: prizePool(text), participants: participants(text) };
+}
+
+/** Page-name magic words ({{FULLPAGENAME}}, {{PAGENAME}}, {{BASEPAGENAME}}) resolve to the page's own title. */
+export function expandPageNames(title, text) {
+  const base = title.includes('/') ? title.slice(0, title.lastIndexOf('/')) : title;
+  return String(text).replace(/\{\{\s*(FULLPAGENAME|PAGENAME|BASEPAGENAME)\s*\}\}/g, (_, w) => (w === 'BASEPAGENAME' ? base : title));
 }
