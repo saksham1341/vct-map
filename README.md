@@ -66,18 +66,21 @@ Everything runs on Cloudflare's free plan (`wrangler.jsonc`, `worker/index.js`).
   the object; a page handed a slightly older version gets the missing changes as soon as its WebSocket connects;
 - takes new season data from the watcher on `POST /api/publish/<season>` (secret `PUBLISH_TOKEN`).
 
-The watcher runs on a machine with its own IP address: `npm run watch` (reads `LIVE_URL` and `PUBLISH_TOKEN` from
-`.live.env`, gitignored). Liquipedia answers 429 to requests from Workers, which leave from addresses Cloudflare shares
-with everyone, so the in-Worker watcher (LiveWatcher, `WATCH=on`) stays off. Any always-on machine works: a home PC, a
-Raspberry Pi, or a free-tier VM.
+The watcher needs its own IP address: Liquipedia answers 429 to requests from Workers, which leave from addresses
+Cloudflare shares with everyone, so the in-Worker watcher (LiveWatcher, `WATCH=on`) stays off. It runs on GitHub
+Actions instead (`.github/workflows/watch.yml`): every 15 min a run watches for 12 min and sends changed seasons to the
+Worker; its state is carried between runs in the Actions cache, so nothing is missed in between (the first run, with
+nothing carried over, renders every page once and takes ~65 min). Needs the repository secret `PUBLISH_TOKEN`.
+GitHub disables scheduled workflows after 60 days without activity in the repository; re-enable it under Actions.
+Any machine with its own IP can run it instead: `npm run watch` (reads `LIVE_URL` and `PUBLISH_TOKEN` from
+`.live.env`, gitignored).
 
 Steps:
 
 1. `npx wrangler login && npm run deploy` (or import the repository under Workers & Pages in the dashboard).
 2. Add the secret `PUBLISH_TOKEN` (`openssl rand -hex 32`): `npx wrangler secret put PUBLISH_TOKEN`.
-3. Put `LIVE_URL=https://vct.sxm.li` and `PUBLISH_TOKEN=...` in `.live.env`, then start the watcher: `npm run watch`.
-   It sends each season as soon as it has put it together (pages already rendered in `cache/html` aren't fetched
-   again).
+3. Add the same token as the repository secret `PUBLISH_TOKEN` (`gh secret set PUBLISH_TOKEN`); the watcher workflow
+   then runs on its schedule (or start it under Actions → Watch Liquipedia → Run workflow).
 
 Only one watcher may run at a time (Liquipedia's limits are per user). `GET /api/status` shows the in-Worker watcher's
 state if it is ever switched on. Locally: `npx wrangler dev` (put `PUBLISH_TOKEN=...` in `.dev.vars`). Without the Worker,
