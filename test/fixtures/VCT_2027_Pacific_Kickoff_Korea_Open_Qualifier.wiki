@@ -1,0 +1,727 @@
+{{DISPLAYTITLE:VCT 2027: Pacific Kickoff: Korea - Open Qualifier}}
+{{VALORANT Champions Tour Navbox/2027/Kickoff}}
+{{Tabs static
+|name1=Qualifier Playoffs|link1=VCT/2027/Pacific/Kickoff/Korea
+|name2=Open Qualifier|link2=VCT/2027/Pacific/Kickoff/Korea/Open Qualifier
+}}
+{{Tabs static
+|name1=Overview|link1=VCT/2027/Pacific/Kickoff/Korea/Open Qualifier
+|name2=Results|link2=VCT/2027/Pacific/Kickoff/Korea/Open Qualifier/Results
+|name3=Statistics|link3=VCT/2027/Pacific/Kickoff/Korea/Open Qualifier/Statistics
+}}
+{{Infobox league
+|liquipediatier=B-Tier|liquipediatiertype=qualifier
+|publishertier=sponsored
+|name=VCT 2027: Pacific Kickoff: Korea - Open Qualifier
+|shortname=VCT '27 Pacific: Kickoff - Korea OQ
+|tickername=VCT Pacific: Kickoff - KR OQ
+|caption=
+|image=VCT 2027 Pacific Kickoff - Korea lightmode.png
+|imagedark=VCT 2027 Pacific Kickoff - Korea darkmode.png
+|icon=VCT 2023 Pacific League allmode.png
+|series=VALORANT Champions Tour
+|abbreviation=VCT
+|organizer=Riot Games
+|organizer-link=https://playvalorant.com/
+|prizepoolusd=
+|type=Online
+|country=Korea
+|format=Single-Elimination
+|sdate=2026-11-25
+|edate=2026-11-26
+|patch=
+|web=https://valorantesports.com
+|web2=https://vctkrqualifier.com/
+|rulebook=https://liquipedia.net/commons/images/9/94/VCT_Kickoff_Korea_Qualifier_2027_Rulebook.pdf
+|twitter=
+|bracket=https://docs.google.com/spreadsheets/d/e/2PACX-1vTiVE9Gp4P9mujs9Px236ep2Ea5Ws5oQljfZ4eoGEoUcOS58LJtbkJiuSSoppz8vJynXO_uP1pV0VZt/pubhtml#gid=209651301
+|team_number=63
+|map1=Abyss
+|map2=Bind
+|map3=Corrode
+|map4=Haven
+|map5=Lotus
+|map6=Summit
+|map7=Sunset
+|next=VCT/2027/Pacific/Kickoff/Korea{{!}}Playoffs
+}}
+
+==About==
+===Format===
+* Two Single-Elimination Format groups
+** Each group has 32 teams
+** All matches are {{Abbr/Bo1}}
+** {{Bgcolortext|up|Top 2 teams}} from each group advance to the [[VCT/2027/Pacific/Kickoff/Korea|Qualifier Playoffs]]
+
+===Prize Pool===
+{{TeamPrizePool|prizesummary=n
+|qualifies1=VCT/2027/Pacific/Kickoff/Korea|qualifies1name=Playoffs
+|tournament1=VCT/2027/Pacific/Kickoff/Korea/Open_Qualifier/Results#Day 2|stage1importWinners=1|stage1placementsToSkip=1
+|tournament2=VCT/2027/Pacific/Kickoff/Korea/Open_Qualifier/Results#Day 2|stage2importLimit=1|stage2importWinners=1
+|tournament3=VCT/2027/Pacific/Kickoff/Korea/Open_Qualifier/Results#Day 1|stage3importLimit=1|stage3importWinners=1
+|{{Slot|count=2|qualified1=true}}
+|{{Slot|count=2|qualified1=true}}
+}}
+
+==Participants==
+{{Tabs dynamic|name1=Group A|name2=Group B|this=1}}
+{{Tabs dynamic/tab|1}}
+{{TeamParticipants
+|{{Opponent|APA
+  |players={{Persons
+    |{{Person|ALEKSANDAR|flag=kr|link=ALEKSANDAR (Korean player)}}
+    |{{Person|M8 marteen|flag=kr}}
+    |{{Person|KuA2|flag=kr}}
+    |{{Person|BONAMANA|flag=kr}}
+    |{{Person|Hakatory|flag=kr}}
+  }}
+}}
+|{{Opponent|BIG BANANA
+  |players={{Persons
+    |{{Person|ch0ku|flag=us}}
+    |{{Person|xlimlink|flag=kr}}
+    |{{Person|immortal1|flag=kr}}
+    |{{Person|b2ast|flag=kr}}
+    |{{Person|Hwgui|flag=kr}}
+	|{{Person|유얼 쉑쉑두|flag=kr}}
+  }}
+}}
+|{{Opponent|Born Hater
+  |players={{Persons
+    |{{Person|DarK}}
+    |{{Person|JaXe}}
+    |{{Person|Rico|link=Rico (Korean player)}}
+    |{{Person|KiTae}}
+    |{{Person|Awayk}}
+	
+    |{{Person|frizz|role=coach|type=staff}}
+  }}
+}}
+|{{Opponent|Celestia Comet
+  |players={{Persons
+    |{{Person|Arduino|flag=kr}}
+    |{{Person|fl0wy|flag=kr}}
+    |{{Person|Nameless|link=Nameless (Korean player)}}
+    |{{Person|xiongdi|flag=kr}}
+    |{{Person|Xuka|flag=kr}}
+  }}
+}}
+|{{Opponent|Cute Gorilla
+  |players={{Persons
+    |{{Person|Lily|link=Lily (Park Jun-hyeok)|flag=kr}}
+    |{{Person|Red Ian|flag=kr}}
+    |{{Person|optimus|flag=kr}}
+    |{{Person|Vader|flag=kr}}
+	|{{Person|SPACE|flag=kr}}
+	|{{Person|sion|flag=kr|status=sub|played=false}}
+  }}
+}}
+|{{Opponent|CLAY
+  |players={{Persons
+    |{{Person|LeTa|flag=kr}}
+    |{{Person|내 목표 gold|flag=kr}}
+    |{{Person|EK SuZz|flag=kr}}
+    |{{Person|haby|flag=kr}}
+    |{{Person|kanghyeon|flag=kr}}
+  }}
+}}
+|{{Opponent|CNEsports
+  |players={{Persons
+    |{{Person|Esper|flag=kr}}
+    |{{Person|ttotto|flag=kr}}
+    |{{Person|Fizz|flag=kr}}
+    |{{Person|Groovy|flag=kr}}
+    |{{Person|한섭벌레들패러온용진이형이야|flag=kr}}
+    |{{Person|Fr0g|flag=kr|status=sub|played=false}}
+    |{{Person|Rella|flag=kr|status=sub|played=false}}
+  }}
+}}
+|{{Opponent|Dplus
+  |players={{Persons
+    |{{Person|Estrella}}
+    |{{Person|Flora}}
+    |{{Person|Hermes}}
+    |{{Person|Kally}}
+    |{{Person|Wolverine}}
+	
+    |{{Person|peri|role=head coach|type=staff}}
+  }}
+}}
+|{{Opponent|Eagle Owls
+  |players={{Persons
+    |{{Person|Saturn|flag=kr}}
+    |{{Person|Halo|flag=kr}}
+    |{{Person|HiKing|flag=kr}}
+    |{{Person|UnE|flag=kr}}
+    |{{Person|vtyk|flag=kr}}
+  }}
+}}
+|{{Opponent|FENRIR
+  |players={{Persons
+    |{{Person|LAYA|flag=kr}}
+    |{{Person|Aaura|flag=kr}}
+    |{{Person|Eunchan|flag=kr}}
+    |{{Person|허무철|flag=kr}}
+    |{{Person|ARET2|flag=kr}}
+  }}
+}}
+|{{Opponent|For a 711
+  |players={{Persons
+    |{{Person|SPIDY|flag=kr}}
+    |{{Person|Conatus|flag=kr}}
+    |{{Person|Kyubin|flag=kr}}
+    |{{Person|에렌 예거|flag=kr}}
+    |{{Person|Seal|flag=kr}}
+  }}
+}}
+|{{Opponent|Hermanos
+  |players={{Persons
+    |{{Person|꼬마비로드갯민숭달팽이|flag=kr}}
+    |{{Person|갓주호|flag=kr}}
+    |{{Person|Kabi|flag=kr}}
+    |{{Person|j1nu|flag=kr}}
+    |{{Person|노원도봉강북|flag=kr}}
+	
+	|{{Person|SHINRIO|flag=kr|role=coach|type=staff}}
+  }}
+}}
+|{{Opponent|IMCOOKIE
+  |players={{Persons
+    |{{Person|Beom|flag=kr}}
+    |{{Person|DaNa|team=gen.g gc}}
+    |{{Person|Jiha}}
+    |{{Person|Kitsch|flag=kr}}
+    |{{Person|Haemul|flag=kr}}
+  }}
+}}
+|{{Opponent|Kawaii Heroes
+  |players={{Persons
+    |{{Person|Sundy|flag=kr}}
+    |{{Person|쭉정이|link=V1NXEN|flag=kr}}
+    |{{Person|왜그러세요|flag=kr}}
+    |{{Person|우리는 진짜 바다를보러가는거야|flag=kr}}
+    |{{Person|포카리 스웨트|flag=kr}}
+	
+	|{{Person|왜이러세요|flag=kr|role=coach|type=staff}}
+    |{{Person|세상에 나쁜 침팬치는 없다|flag=kr|role=coach|type=staff}}
+}}
+}}
+|{{Opponent|Nerd famliy
+  |players={{Persons
+    |{{Person|마산 뚱돼지|flag=kr}}
+    |{{Person|김해원|flag=kr}}
+    |{{Person|정복임|flag=kr}}
+    |{{Person|GunGun|flag=kr}}
+    |{{Person|빛나는맥도날드여왕|flag=kr}}
+  }}
+}}
+|{{Opponent|NoPlan (korean team)
+  |players={{Persons
+    |{{Person|D3veloper|flag=kr}}
+    |{{Person|Will Serfort|flag=kr}}
+    |{{Person|SoKo|flag=kr}}
+    |{{Person|심심해서레디찍는계정|flag=kr}}
+	|{{Person|노경원|flag=kr}}
+	|{{Person|No Problem|flag=kr|status=sub|played=false}}
+  }}
+}}
+|{{Opponent|NOPROBLEM
+  |players={{Persons
+    |{{Person|Jangtaegwan|flag=kr}}
+    |{{Person|2eojun|flag=kr}}
+    |{{Person|언페어|flag=kr}}
+    |{{Person|DIEIN|flag=kr}}
+    |{{Person|Nelli|flag=kr}}
+  }}
+}}
+|{{Opponent|Project_Lagrange
+  |players={{Persons
+    |{{Person|inferno|flag=kr}}
+    |{{Person|0o0|flag=kr}}
+    |{{Person|박서현|flag=kr}}
+    |{{Person|ZETA yezyizhere|flag=kr}}
+	|{{Person|홍길동|flag=kr}}
+	|{{Person|Serenity|flag=kr|status=sub|played=false}}
+	
+	|{{Person|ZENITH|flag=kr|role=head coach|type=staff}}
+  }}
+}}
+|{{Opponent|Pronus E-Sports
+  |players={{Persons
+    |{{Person|Pryzz|flag=kr}}
+    |{{Person|TH MegaBoo|flag=kr}}
+    |{{Person|あなたを私にくれ|flag=kr}}
+    |{{Person|짱구는옷말려|flag=kr}}
+    |{{Person|The king is back|flag=kr}}
+	|{{Person|박성원10후엔한국을뒤흔들거야|flag=kr}}
+	|{{Person|K1RiY4|flag=kr|status=sub|played=false}}
+	
+	|{{Person|Otonose Kanade|link=snowwhite|flag=kr|role=head coach|type=staff}}
+  }}
+}}
+|{{Opponent|Provit
+  |players={{Persons
+    |{{Person|최강지후|flag=kr}}
+    |{{Person|엄마아빠사랑해요착한아들이|flag=kr}}
+    |{{Person|ZI존앙베네딕트ツ|flag=kr}}
+    |{{Person|ZI존앙플로우ツ|flag=kr}}
+    |{{Person|ProNely|flag=kr}}
+  }}
+}}
+|{{Opponent|SIMB
+  |players={{Persons
+    |{{Person|Den2|flag=kr}}
+    |{{Person|Delta|link=Delta (Korean player)}}
+    |{{Person|재훈재훈|flag=kr}}
+    |{{Person|Mikhail|flag=kr}}
+    |{{Person|Z1ya|flag=kr}}
+	|{{Person|YUN2|flag=kr}}
+	
+    |{{Person|B1ngSu|role=coach|type=staff}}
+	|{{Person|Raeyeop|role=coach|type=staff}}
+  }}
+}}
+|{{Opponent|SPD
+  |players={{Persons
+    |{{Person|Leviosa|flag=kr}}
+    |{{Person|AvadaKedavra|flag=kr}}
+    |{{Person|Sectumsempra|flag=kr}}
+    |{{Person|롯데리아 감튀 도둑|flag=kr}}
+    |{{Person|지금행복하면야옹해|flag=kr}}
+  }}
+}}
+|{{Opponent|Team ARCHE
+  |players={{Persons
+    |{{Person|NEXIS|flag=kr}}
+    |{{Person|김승현김승현김승현김승현김승현김|flag=kr}}
+    |{{Person|전종범|flag=kr}}
+    |{{Person|onetap|flag=kr}}
+    |{{Person|주거니|flag=kr}}
+	
+    |{{Person|Kausz|flag=kr|role=coach|type=staff}}
+  }}
+}}
+|{{Opponent|wgs academy
+  |players={{Persons
+    |{{Person|DFM meiy|flag=kr}}
+    |{{Person|Lucifer|flag=kr}}
+    |{{Person|Maine|flag=kr}}
+    |{{Person|L0ki|flag=kr}}
+    |{{Person|하겐다즈|flag=kr}}
+	
+    |{{Person|Glint|flag=kr|role=head coach|type=staff}}
+  }}
+}}
+|{{Opponent|X1 project
+  |players={{Persons
+    |{{Person|donk|flag=kr}}
+    |{{Person|vexa|flag=kr}}
+    |{{Person|VertX|flag=kr}}
+    |{{Person|river|link=river (Korean player)|flag=kr}}
+    |{{Person|하하하하하하하하하|flag=kr}}
+	
+	|{{Person|Neal X|flag=kr|role=head coach|type=staff}}
+	|{{Person|ZIAN|flag=kr|role=coach|type=staff}}
+  }}
+}}
+|{{Opponent|XoX
+  |players={{Persons
+    |{{Person|DH|flag=kr}}
+    |{{Person|Gnadel|flag=kr}}
+    |{{Person|Impact}}
+    |{{Person|margaret|flag=kr}}
+    |{{Person|Satoru|flag=kr}}
+  }}
+}}
+|{{Opponent|Zest academy
+  |players={{Persons
+    |{{Person|Silent|flag=kr}}
+    |{{Person|kyokkyokk|flag=kr}}
+    |{{Person|Seohun|flag=kr}}
+    |{{Person|Anakin|flag=kr}}
+    |{{Person|저는 한심한 킬먹충입니다|flag=kr}}
+	
+    |{{Person|Zest|flag=kr|role=head coach|type=staff}}
+    |{{Person|iNTRO|flag=kr|role=coach|type=staff}}
+  }}
+}}
+|{{Opponent|미자
+  |players={{Persons
+    |{{Person|아기공룡버디|flag=kr}}
+    |{{Person|사람이너무싫어졌어요|flag=kr}}
+    |{{Person|김은찬|flag=kr}}
+    |{{Person|Vytrvám dokud ne|flag=kr}}
+    |{{Person|수현아사랑해|flag=kr}}
+  }}
+}}
+|{{Opponent|서른어택
+  |players={{Persons
+    |{{Person|051|flag=kr}}
+    |{{Person|kobra|flag=kr}}
+    |{{Person|ANNA|flag=kr}}
+    |{{Person|Midro|flag=kr}}
+    |{{Person|vape|flag=kr}}
+  }}
+}}
+|{{Opponent|오합지졸
+  |players={{Persons
+    |{{Person|rlaalstjr|flag=kr}}
+    |{{Person|surge|flag=kr|link=surge (Korean player)}}
+    |{{Person|yuratbbb|flag=kr}}
+    |{{Person|Galax|flag=kr}}
+    |{{Person|이순몽|flag=kr}}
+  }}
+}}
+|{{Opponent|인생패배자
+  |players={{Persons
+    |{{Person|좀비고등학교프로지망생서찬우|flag=kr}}
+    |{{Person|chobo|flag=kr}}
+    |{{Person|天 魔|flag=kr}}
+    |{{Person|Xatas|flag=kr}}
+    |{{Person|TL kamo|flag=kr}}
+  }}
+}}
+|{{Opponent|정권으로 세계정복
+  |players={{Persons
+    |{{Person|SKzombie|flag=kr}}
+    |{{Person|DUR1AN|flag=kr}}
+    |{{Person|키큰누나야가좋아요|flag=kr}}
+    |{{Person|한남대장박현수|flag=kr}}
+    |{{Person|iRoNy|flag=kr}}
+  }}
+}}}}
+{{Tabs dynamic/tab|2}}
+{{TeamParticipants
+|{{Opponent|1stgeneration
+  |players={{Persons
+    |{{Person|1030|flag=kr}}
+    |{{Person|SANTA2|flag=kr}}
+    |{{Person|Zoltraak|flag=kr}}
+    |{{Person|뚱인데요|flag=kr}}
+    |{{Person|WhyYa|flag=kr}}
+	
+    |{{Person|LeNe|flag=kr|role=head coach|type=staff}}
+  }}
+}}
+|{{Opponent|4kb
+  |players={{Persons
+    |{{Person|Hydy|flag=kr}}
+    |{{Person|vXz|flag=kr}}
+    |{{Person|이건 전부 쇼라고|flag=kr}}
+    |{{Person|Prix|flag=kr}}
+    |{{Person|Day2|flag=kr}}
+  }}
+}}
+|{{Opponent|Axe (korean team)
+  |players={{Persons
+    |{{Person|숭실고 장시원|flag=kr}}
+    |{{Person|Silhouette|flag=kr}}
+    |{{Person|ep6kd9ej7k4|flag=kr}}
+    |{{Person|han3ul|flag=kr}}
+    |{{Person|망고빙수|flag=kr}}
+  }}
+}}
+|{{Opponent|bbiribbiri
+  |players={{Persons
+    |{{Person|RiFx|flag=kr}}
+    |{{Person|어제보다|flag=kr}}
+    |{{Person|Area|flag=kr}}
+    |{{Person|호박엿|flag=kr}}
+    |{{Person|ZIAN|flag=kr}}
+  }}
+}}
+|{{Opponent|blue jeans
+  |players={{Persons
+    |{{Person|Rody|flag=kr}}
+    |{{Person|Distinct|flag=kr}}
+    |{{Person|juns2o|flag=kr}}
+    |{{Person|Loguntz|flag=kr}}
+	|{{Person|Et3rnal|flag=kr}}
+	|{{Person|Ver0nicA|flag=kr|status=sub|played=false}}
+  }}
+}}
+|{{Opponent|BoxBox
+  |players={{Persons
+    |{{Person|Dom1n|flag=kr}}
+    |{{Person|LOUD TKzin|flag=kr}}
+    |{{Person|Baymax|flag=kr}}
+    |{{Person|LJy|flag=kr}}
+    |{{Person|Fever|flag=kr}}
+  }}
+}}
+|{{Opponent|db
+  |players={{Persons
+    |{{Person|이야기|flag=kr}}
+    |{{Person|준혁이내꺼|flag=kr}}
+    |{{Person|명경지수|flag=kr}}
+    |{{Person|카르티시아가 좋아요|flag=kr}}
+    |{{Person|발로란트1일차|flag=kr}}
+	|{{Person|Accidnt|flag=kr}}
+  }}
+}}
+|{{Opponent|ez4us
+  |players={{Persons
+    |{{Person|xanK|flag=kr}}
+    |{{Person|Mappelle|flag=kr}}
+    |{{Person|xayv|flag=kr}}
+    |{{Person|포비|flag=kr}}
+    |{{Person|어웨이|flag=kr}}
+  }}
+}}
+|{{Opponent|FrankBurger
+  |players={{Persons
+    |{{Person|glaNcE|flag=kr}}
+    |{{Person|cl1p|flag=kr}}
+    |{{Person|Pyrois|flag=kr}}
+    |{{Person|seou|link=Pico|flag=kr}}
+    |{{Person|Xosun|flag=kr}}
+  }}
+}}
+|{{Opponent|Frontier
+  |players={{Persons
+    |{{Person|Korea 1st Omen|link=Way|flag=kr}}
+    |{{Person|Titi Me Pregunto|flag=kr}}
+    |{{Person|IsodiN|flag=kr}}
+    |{{Person|백 설|flag=kr}}
+	|{{Person|말랑이거래해요|flag=kr}}
+	|{{Person|NAZAL|flag=kr}}
+	|{{Person|Lubin|flag=kr|status=sub|played=false}}
+  }}
+}}
+|{{Opponent|Good Game (korean team)
+  |players={{Persons
+    |{{Person|H4Des|flag=kr}}
+    |{{Person|싸우면 진다|flag=kr}}
+    |{{Person|와따르오버히또|flag=kr}}
+    |{{Person|ξξξξξξξξξξξξξξξξ|flag=kr}}
+    |{{Person|canezerra|link=canezerra (Korean player)|flag=kr}}
+  }}
+}}
+|{{Opponent|Hail Mary
+  |players={{Persons
+    |{{Person|jola|flag=kr}}
+    |{{Person|XRYNG|flag=kr}}
+    |{{Person|Raki|flag=kr}}
+    |{{Person|JunHyeok|flag=kr}}
+    |{{Person|Spirαl|flag=kr}}
+	
+    |{{Person|RakShaSa|flag=kr|role=coach|type=staff}}
+    |{{Person|N3gai|flag=kr|role=coach|type=staff}}
+  }}
+}}
+|{{Opponent|Hamster SU
+  |players={{Persons
+    |{{Person|Ksen|flag=kr}}
+    |{{Person|Hnxozc|flag=kr}}
+    |{{Person|Crux|flag=kr}}
+    |{{Person|confession|flag=kr}}
+    |{{Person|kane|flag=kr}}
+  }}
+}}
+|{{Opponent|HP (korean team)
+  |players={{Persons
+    |{{Person|히유키|flag=kr}}
+    |{{Person|finale|flag=kr}}
+    |{{Person|Yeon|flag=kr}}
+    |{{Person|바람에 흩날리는 순백색의 백합|flag=kr}}
+    |{{Person|여우의 별자리|flag=kr}}
+  }}
+}}
+|{{Opponent|Hunters
+  |players={{Persons
+    |{{Person|Efina}}
+    |{{Person|rsd|flag=kr}}
+    |{{Person|Taegeuk|flag=kr}}
+    |{{Person|YJ|flag=kr}}
+    |{{Person|wezzy|flag=kr}}
+  }}
+}}
+|{{Opponent|idesports
+  |players={{Persons
+    |{{Person|Baro|flag=kr}}
+    |{{Person|FoveK|flag=kr}}
+    |{{Person|Krexx|flag=kr}}
+    |{{Person|Lexi|flag=kr}}
+	|{{Person|핑크돌고래|flag=kr}}
+	|{{Person|cozunho|flag=kr|status=sub|played=false}}
+	
+    |{{Person|zelgadiss|flag=kr|link=:overwatch:zelgadiss|role=head coach|type=staff}}
+  }}
+}}
+|{{Opponent|innate (korean team)
+  |players={{Persons
+    |{{Person|떡잎방범대순기|flag=kr}}
+    |{{Person|KanKR|flag=kr}}
+    |{{Person|YuDan|flag=kr}}
+    |{{Person|셋 앞으로 둘|flag=kr}}
+    |{{Person|네옆에그사람은내가아닌다른사람ツ|flag=kr}}
+	
+    |{{Person|RedLight|flag=kr|role=coach|type=staff}}
+  }}
+}}
+|{{Opponent|nirvana (korean team)
+  |players={{Persons
+    |{{Person|준형0515|flag=kr}}
+    |{{Person|Leo1|flag=kr}}
+    |{{Person|MoTIv|flag=kr}}
+    |{{Person|LAST MOMENTS|flag=kr}}
+    |{{Person|극한의 해파리|flag=kr}}
+  }}
+}}
+|{{Opponent|Not Outdone Anywhere
+  |players={{Persons
+    |{{Person|Athan}}
+    |{{Person|annyeon}}
+    |{{Person|Ramgi}}
+    |{{Person|fr1ght|flag=kr}}
+    |{{Person|Xizen|flag=kr}}
+	
+    |{{Person|OD|role=head coach|type=staff}}
+	|{{Person|Roler|role=coach|type=staff}}
+  }}
+}}
+|{{Opponent|NURI Esports Academy
+  |players={{Persons
+    |{{Person|Paul Greyrat|flag=kr}}
+    |{{Person|TGC Husenai|flag=kr}}
+    |{{Person|문플라이|flag=kr}}
+    |{{Person|Ve1vet|flag=kr}}
+    |{{Person|T1 캐리|flag=kr}}
+	
+    |{{Person|Arrow|flag=kr|role=head coach|type=staff}}
+    |{{Person|gimminjae|flag=kr|role=coach|type=staff}}
+	|{{Person|Chinatsu|flag=kr|role=coach|type=staff}}
+  }}
+}}
+|{{Opponent|PB
+  |players={{Persons
+    |{{Person|죽을것같아서애매하긴해|flag=kr}}
+    |{{Person|forlight|flag=kr}}
+    |{{Person|The Abysswalker|flag=ru}}
+    |{{Person|Ixy|flag=kr}}
+    |{{Person|Space|flag=}}
+  }}
+}}
+|{{Opponent|PSIM E-SPORTS
+  |players={{Persons
+    |{{Person|HOX|flag=kr}}
+    |{{Person|taeHyeon|flag=kr}}
+    |{{Person|atomic|flag=kr}}
+    |{{Person|TaycaN|flag=kr}}
+    |{{Person|Bang|link=Bang (Korean player)|flag=kr}}
+  }}
+}}
+|{{Opponent|returns (korean team)
+  |players={{Persons
+    |{{Person|Beru08|flag=kr}}
+    |{{Person|Oneso|flag=kr}}
+    |{{Person|T1 VYSE|flag=kr}}
+    |{{Person|현 아|flag=kr}}
+    |{{Person|GoDSuN|flag=kr}}
+	
+	|{{Person|Lisian Thus|flag=kr|role=coach|type=staff}}
+  }}
+}}
+|{{Opponent|sherpa
+  |players={{Persons
+    |{{Person|Kerio|flag=kr}}
+    |{{Person|Only1}}
+    |{{Person|RgoN}}
+    |{{Person|Sovereign|flag=kr}}
+    |{{Person|Moves}}
+	|{{Person|miNt|team=gen.g gc|status=sub|played=false}}
+	
+    |{{Person|Xive|role=head coach|type=staff}}
+  }}
+}}
+|{{Opponent|Silent Nova
+  |players={{Persons
+    |{{Person|CRONG|flag=kr}}
+    |{{Person|Lily|link=Lily (Lee Jun-young)|flag=kr}}
+    |{{Person|Vacuo|flag=kr}}
+    |{{Person|꼬깔콘쌈장삼겹살맛|flag=kr}}
+    |{{Person|미잉구|flag=kr}}
+	}}
+}}
+|{{Opponent|seoul game academy
+  |players={{Persons
+    |{{Person|Gospel|flag=kr}}
+    |{{Person|LIPANDA|flag=kr}}
+    |{{Person|구름빵|flag=kr}}
+    |{{Person|아직도 너만을 기다려|flag=kr}}
+    |{{Person|빵빵뿡뿡삥삥뽕뽕뿡뿡|flag=kr}}
+	
+	|{{Person|Blackcow|flag=kr|role=coach|type=staff}}
+  }}
+}}
+|{{Opponent|Team ANI
+  |players={{Persons
+    |{{Person|hwiya|flag=kr}}
+    |{{Person|LcKy|flag=kr}}
+    |{{Person|axi0m|flag=kr}}
+    |{{Person|ANI Kanna|flag=kr}}
+    |{{Person|Pochita|flag=kr}}
+  }}
+}}
+|{{Opponent|TEAM QQ
+  |players={{Persons
+    |{{Person|쿠쿠강아지주인|flag=kr}}
+    |{{Person|Sangdoll|flag=kr}}
+    |{{Person|Feryn|flag=kr}}
+    |{{Person|Elka|flag=kr}}
+    |{{Person|Zuner|flag=kr}}
+  }}
+}}
+|{{Opponent|Vex E-Sports
+  |players={{Persons
+    |{{Person|minkinawa|flag=kr}}
+    |{{Person|Nominando|flag=kr}}
+    |{{Person|Soct|flag=kr}}
+    |{{Person|Xanny|flag=kr}}
+    |{{Person|Xora|flag=kr}}
+	
+    |{{Person|ELSE|flag=kr|role=head coach|type=staff}}
+  }}
+}}
+|{{Opponent|VM
+  |players={{Persons
+    |{{Person|Madononakakara|flag=kr}}
+    |{{Person|666mirp|flag=kr}}
+    |{{Person|크림이손|flag=kr}}
+    |{{Person|MeiydeuS|flag=kr}}
+    |{{Person|재능없는사람|flag=kr}}
+  }}
+}}
+|{{Opponent|WSE
+  |players={{Persons
+    |{{Person|탈론은이맛이지|flag=kr}}
+    |{{Person|RAsh|flag=kr}}
+    |{{Person|너도 아 나도|flag=kr}}
+    |{{Person|그녀를위한다면담배도끊을수있어|flag=kr}}
+    |{{Person|c1eL0|flag=kr}}
+  }}
+}}
+}}
+{{Tabs dynamic/end}}
+
+==Results==
+:''For the full bracket, [[VCT/2027/Pacific/Kickoff/Korea/Open_Qualifier/Results|click here]].''
+===Day 1===
+====Group A====
+{{ShowBracket|vct27kroqa|matchWidth=150|shortTemplate=8-1Q}}
+====Group B====
+{{ShowBracket|vct27kroqb|matchWidth=150|shortTemplate=8-1Q}}
+===Day 2===
+====Group A====
+{{ShowBracket|vct27kroqc|matchWidth=150|shortTemplate=8-1Q}}
+====Group B====
+{{ShowBracket|vct27kroqd|matchWidth=150|shortTemplate=8-1Q}}
+
+==Additional Data==
+===Country Representation===
+{{Country representation}}
+
+==References==
+{{Reflist}}
+<br>
+{{VALORANT Champions Tour Navbox/2027/Kickoff|Kickoff}}

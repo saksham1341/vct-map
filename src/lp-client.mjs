@@ -1,0 +1,112 @@
+// Polite Liquipedia MediaWiki API client.
+// Liquipedia API rules: identify yourself with a User-Agent, accept gzip,
+// at most 1 request / 2 s, and action=parse at most 1 request / 30 s.
+// Works in Node 18+ (global fetch). Disk cache is optional (Node only).
+
+const API = 'https://liquipedia.net/valorant/api.php';
+const QUERY_GAP_MS = 2100;
+const PARSE_GAP_MS = 30500;
+
+export const normTitle = (t) => {
+  const s = decodeURIComponent(String(t)).replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
+  return s.charAt(0).toUpperCase() + s.slice(1);
+};
+
+export class LiquipediaClient {
+  constructor({ userAgent, cacheDir = null, log = () => {} } = {}) {
+    this.ua = userAgent || process.env.LP_USER_AGENT || 'vct-season-tree/0.1 (non-commercial fan project)';
+    this.cacheDir = cacheDir;
+    this.log = log;
+    this.lastQuery = 0;
+    this.lastParse = 0;
+    this.requests = { query: 0, parse: 0 };
+  }
+
+  async #wait(kind) {
+    const now = Date.now();
+    const gap = kind === 'parse' ? PARSE_GAP_MS : QUERY_GAP_MS;
+    // every request counts towards the 2 s limit; parse additionally waits 30 s since the last parse
+    let readyAt = this.lastQuery + QUERY_GAP_MS;
+    if (kind === 'parse') readyAt = Math.max(readyAt, this.lastParse + gap);
+    if (readyAt > now) await new Promise((r) => setTimeout(r, readyAt - now));
+    this.lastQuery = Date.now();
+    if (kind === 'parse') this.lastParse = this.lastQuery;
+  }
+
+  async #get(params, kind) {
+    const url = API + '?' + new URLSearchParams({ format: 'json', formatversion: '2', ...params });
+    for (let attempt = 0; attempt < 4; attempt++) {
+      await this.#wait(kind);
+      this.requests[kind]++;
+      const res = await fetch(url, { headers: { 'User-Agent': this.ua, 'Accept-Encoding': 'gzip' } });
+      if (res.status === 429 || res.status >= 500) {
+        const retry = Number(res.headers.get('retry-after')) || 60 * (attempt + 1);
+        this.log(`  ${res.status} from Liquipedia, waiting ${retry}s`);
+        await new Promise((r) => setTimeout(r, retry * 1000));
+        continue;
+      }
+      if (!res.ok) throw new Error(`Liquipedia ${res.status} for ${url}`);
+      const json = await res.json();
+      if (json.error) throw new Error(`Liquipedia API error ${json.error.code}: ${json.error.info}`);
+      return json;
+    }
+    throw new Error(`Liquipedia kept refusing ${url}`);
+  }
+
+  /** All page titles with a prefix (main namespace). */
+  async listPrefix(prefix) {
+    const out = [];
+    let cont = {};
+    do {
+      const j = await this.#get({ action: 'query', list: 'allpages', apprefix: prefix, aplimit: '500', ...cont }, 'query');
+      out.push(...j.query.allpages.map((p) => p.title));
+      cont = j.continue || null;
+    } while (cont);
+    return out;
+  }
+
+  /** Wikitext + revision info for many pages, 50 per request. Returns Map(title -> page). */
+  async wikitext(titles) {
+    const out = new Map();
+    const list = [...new Set(titles.map(normTitle))];
+    for (let i = 0; i < list.length; i += 50) {
+      const batch = list.slice(i, i + 50);
+      const j = await this.#get({ action: 'query', prop: 'revisions|info', rvprop: 'content|ids|timestamp', rvslots: 'main',
+        titles: batch.join('|'), redirects: '1' }, 'query');
+      const redirect = new Map((j.query.redirects || []).map((r) => [r.to, r.from]));
+      for (const p of j.query.pages) {
+        const rec = p.missing ? { title: p.title, missing: true }
+          : { title: p.title, revid: p.lastrevid, touched: p.touched, text: p.revisions?.[0]?.slots?.main?.content ?? '' };
+        out.set(p.title, rec);
+        if (redirect.has(p.title)) out.set(redirect.get(p.title), rec);
+      }
+    }
+    return out;
+  }
+
+  /** Rendered HTML of a page. Cached on disk; re-parsed when the revision changes or the copy is older than maxAgeMs
+   *  (match results can land on separate match pages without a new revision of the event page). */
+  async html(title, { revid = null, maxAgeMs = Infinity } = {}) {
+    const key = cacheKey(title);
+    if (this.cacheDir) {
+      const hit = await readCache(this.cacheDir, key);
+      if (hit && hit.revid === revid && Date.now() - hit.at < maxAgeMs) return hit.html;
+    }
+    this.log(`  parse ${title}`);
+    const j = await this.#get({ action: 'parse', page: title, prop: 'text', disablelimitreport: '1', disableeditsection: '1' }, 'parse');
+    const html = j.parse.text;
+    if (this.cacheDir) await writeCache(this.cacheDir, key, { title, revid, at: Date.now(), html });
+    return html;
+  }
+}
+
+const cacheKey = (t) => normTitle(t).replace(/[^A-Za-z0-9]+/g, '_');
+async function readCache(dir, key) {
+  const fs = await import('node:fs/promises');
+  try { return JSON.parse(await fs.readFile(`${dir}/${key}.json`, 'utf8')); } catch { return null; }
+}
+async function writeCache(dir, key, val) {
+  const fs = await import('node:fs/promises');
+  await fs.mkdir(dir, { recursive: true });
+  await fs.writeFile(`${dir}/${key}.json`, JSON.stringify(val));
+}

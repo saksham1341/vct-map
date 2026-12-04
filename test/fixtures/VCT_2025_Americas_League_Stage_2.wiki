@@ -1,0 +1,605 @@
+{{DISPLAYTITLE:VCT 2025: Americas Stage 2}}
+{{VALORANT Champions Tour Navbox/2025|stage 2}}
+{{Tabs static
+|name1=Main Event|link1=VCT/2025/Americas League/Stage 2
+|name2=Group Stage|link2=VCT/2025/Americas League/Stage 2/Group Stage
+|name3=Showmatch|link3=VCT/2025/Americas League/Stage 2/Showmatch
+|name4=Statistics|link4=VCT/2025/Americas League/Stage 2/Statistics
+|name5=Additional Content|link5=VCT/2025/Americas League/Stage 2/Additional Content
+}}
+{{Infobox league
+|liquipediatier=S-Tier
+|publishertier=sponsored
+|name=VCT 2025: Americas Stage 2
+|shortname=VCT '25 Americas Stage 2
+|tickername=VCT Americas Stage 2
+|image=VCT 2023 Americas League full allmode.png
+|icon=VCT 2023 Americas League allmode.png
+|series=VALORANT Champions Tour
+|abbreviation=VCT
+|organizer= Riot Games
+|organizer-link=https://playvalorant.com/
+|sponsor=[https://www.redbull.com/ Red Bull]<br>[https://secretlab.co/ Secretlab]<br>[https://www.verizon.com/5g/ Verizon]<br>[https://www.ibuypower.com/ iBUYPOWER]<br>[https://www.samsung.com/us/ Samsung] <br> [https://www.pulsar.gg/ Pulsar]
+|type=Offline
+|country=United States
+|city=Los Angeles
+|venue=Riot Games Arena
+|format='''Group Stage''': Single Round-Robin ({{Abbr/Bo3}}) <br> '''Playoffs:''' Double-Elimination ({{Abbr/Bo3}} & {{Abbr/Bo5}})
+|patch=
+|prizepoolusd=250000
+|sdate=2025-07-18
+|edate=2025-08-31
+|web=https://valorantesports.com
+|rulebook=https://www.dropbox.com/scl/fo/fo18v0395a3sqw3etppge/AHZnPHbQpsguaLudkWRk5T8/Rules%20and%20Policies%202025?dl=0&preview=2025+Valorant+Official+Competition+Ruleset.pdf&rlkey=1rumwqqmozqmaccv0skcm9h1n&subfolder_nav_tracking=1
+|rulebook2=https://cdn.sanity.io/files/dsfx7636/news_live/1c0e2369b0248ab62cab39afa4f83d3f45c85a44.pdf
+|twitter=valesportsna
+|twitch=valorant_americas
+|instagram=valorantesportsna
+|youtube=@valorant_americas
+|facebook=ValorantEsports
+|map1=Ascent
+|map2=Bind
+|map3=Corrode
+|map4=Haven
+|map5=Icebox
+|map6=Lotus
+|map7=Sunset
+|team_number=12
+|previous=VCT/2025/Americas League/Stage 1{{!}}Stage 1
+|next=VCT/2025/Champions{{!}}Champions
+|next2=VCT/2026/Americas League/Kickoff{{!}}2026: Kickoff
+}}
+
+==About==
+===Format===
+* '''Group Stage''': July ''18<sup>th</sup>'' - August ''17<sup>th</sup>, 2025''
+** Two Single-Round Robin Groups
+*** Each Group has 6 teams
+*** All matches are {{Abbr/Bo3}}
+** {{Bgcolortext|up|Top 4 teams}} from each group advance to '''Playoffs'''
+*** {{Bgcolortext|seedup|Winners}} have a bye into the '''Upper Bracket Semifinals'''
+*** {{Bgcolortext|up|2<sup>nd</sup> & 3<sup>rd</sup> placed teams}} advance to '''Upper Bracket Round 1'''''
+*** {{Bgcolortext|stayup|4<sup>th</sup> placed teams}} start from '''Lower Bracket Round 1'''''
+{{GeneralCollapsibleStart|contentClass=generic-border|title=Detailed information about Group Stage Draw}}<div class="table-responsive">
+
+* 12 Teams are divided into 6 seeds as per their final standings in [[VCT/2025/Americas League/Stage 1|Stage 1 2025 Regular Season]].
+* 2 seeds are grouped into a single pool, 3 pools are formed.
+* A representative draw slip (Slips with #1, #2 etc. written) will be placed into three pools.
+* Each Pool will select a single draw slip.
+* The chosen seed in the slip will swap groups for Stage 2 as follows:
+** '''Pool 1''' consists of top two teams from each group of the Stage 1 Regular Season: 
+*** '''#1 Seeds: '''{{Team|kru}} & {{Team|g2}}
+*** '''#2 Seeds: '''{{Team|sen}} & {{Team|mibr}}
+** '''Pool 2''' consists of the 3rd & 4th teams from each group of the Stage 1 Regular Season: 
+*** '''#3 Seeds: '''{{Team|100t}} & {{Team|c9}}
+*** '''#4 Seeds: '''{{Team|eg}} & {{Team|nrg}}
+** '''Pool 3''' consists of the 5th & 6th teams from each group of the Stage 1 Regular Season: 
+*** '''#5 Seeds: '''{{Team|2GAME Esports}} & {{Team|lev}}
+*** '''#6 Seeds: '''{{Team|loud}} & {{Team|furia esports}}
+* [https://youtu.be/NpN0dgFRJRw Click here for a replay of the Group Stage Draw]
+</div>{{GeneralCollapsibleEnd}}
+{{GeneralCollapsibleStart|contentClass=generic-border|title=Tiebreaker rules}}<div class="table-responsive">
+
+*'''Tiebreaker rules:'''
+*#Head-to-head Match Score
+*#Head-to-head Map Differential
+*#Head-to-head Round Differential
+*#Map Differential
+*#Round Differential
+* The following "Subgroup Tie-breaker Rule" will be applied for 3+ Team tie-breakers:
+** If any Team(s) can be clearly ranked highest based on the given criterion (e.g., head-to-head match score), all teams will be split into two subgroups: the top Team(s) and the remaining Team(s). The remaining Teams are treated as one group, even if they are no longer tied under that criterion.
+** A new tiebreaker is then applied from the beginning, based on the number of Teams in each subgroup.
+*** '''Example:''' In a 4-way tie, if two Teams can be clearly ranked highest using the given criterion, the four Teams will be split into two 2-Team subgroups. Each subgroup will then follow the 2-way tiebreaker process, starting from (1) Head-to-head Match Score.
+** The next tie-breaker criterion (e.g., (2), (3), etc.) is used only when no subgrouping can be made based on the current step.
+** This process is repeated until all Teams are fully ranked
+</div>{{GeneralCollapsibleEnd}}
+
+* '''Playoffs:''' August ''21<sup>st</sup>'' - August ''31<sup>st</sup>, 2025''
+** Double-Elimination bracket
+** All matches ''(excl. Lower Bracket Final & Grand Final)'' are {{Abbr/Bo3}}
+** Lower Bracket Final & Grand Final are {{Abbr/Bo5}}
+** {{Bgcolortext|up|Top 2 teams}} qualify for '''[[VCT/2025/Champions|Champions]]'''
+
+===Prize Pool===
+{{box|start|padding=2em}}
+{{TeamPrizePool|points=vctame2025|prizesummary=yes
+|tournament1=VCT/2025/Americas League/Stage 2/Group Stage|tournament2=#
+|qualifies1=VCT/2025/Champions|qualifies1name=Champions
+|{{Slot|usdprize=100000|qualified1=true|points=11}}
+|{{Slot|usdprize=65000|qualified1=true|points=9}}
+|{{Slot|usdprize=40000|points=9}}
+|{{Slot|usdprize=25000|points=6}}
+|{{Slot|usdprize=10000|count=2
+  |{{Opponent|points=3}}
+  |{{Opponent|points=3}}
+}}
+|{{Slot|count=2
+  |{{Opponent|points=2}}
+  |{{Opponent|points=2}}
+}}
+|{{Slot|count=2
+  |{{Opponent|points=1}}
+  |{{Opponent|points=2}}
+}}
+|{{Slot|count=2
+  |{{Opponent|points=0}}
+  |{{Opponent|points=1}}
+}}
+|adjacentContent=<div>
+{{AwardPrizePool|noprize=y|cutafter=4
+|{{Slot|award=Grand Finals MVP|{{Opponent|valyn|flag=us|team=g2}}}}
+}}<br>
+{{box|start|padding=1em}}
+{{MVPTable|cutafter=5|margin=false
+|title=Match MVPs
+|tournament={{PAGENAME}}/Group Stage
+|tournament2={{PAGENAME}}
+}}
+{{box|end}}
+</div>
+}}
+{{box|break|padding=2em}}
+{| class="wikitable infobox-icon-small" style="text-align:center; margin:0;"
+! colspan="3"|Base Points Distribution
+|-
+!Place
+!Points
+|-
+|{{Placement|1}}||7
+|-
+|{{Placement|2}}||5
+|-
+|{{Placement|3}}||4
+|-
+|{{Placement|4}}||3
+|-
+|'''Group Stage<br>Match Victory'''||1
+|}
+{{box|end}}
+
+===Year Awards===
+{{AwardPrizePool|cutafter=9
+|{{Slot|award=Rookie of the Year|{{Opponent|brawk|team=NRG|date=2025-12-07}}}}
+|{{Slot|award=Controller of the Year|{{Opponent|valyn|team=G2 Esports|date=2025-12-07}}}}
+|{{Slot|award=Duelist of the Year|{{Opponent|aspas|team=MIBR|date=2025-12-07}}}}
+|{{Slot|award=Initiator of the Year|{{Opponent|brawk|team=NRG|date=2025-12-07}}}}
+|{{Slot|award=Sentinel of the Year|{{Opponent|leaf|team=G2 Esports|date=2025-12-07}}}}
+|{{Slot|award=Most Improved Player of the Year|{{Opponent|cortezia|team=MIBR|date=2025-12-07}}}}
+|{{Slot|award=IGL of the Year|{{Opponent|Ethan|team=NRG|date=2025-12-07}}}}
+|{{Slot|award=Coach of the Year|{{Opponent|bonkar|team=NRG|date=2025-12-07}}}}
+|{{Slot|award=Player of the Year|{{Opponent|aspas|team=MIBR|date=2025-12-07}}}}
+}}
+
+===Schedule===
+{{Toggle bracket start|tournament=VCT/2025/Americas League/Stage 2/Group Stage|sdate=2025-07-17|button1Text=Group Stage|button2Text=Hide Schedule|sortround=true|matchpage=true}}
+{{Toggle bracket end}}
+{{Toggle bracket start|tournament=VCT/2025/Americas League/Stage 2|sdate=2025-08-21|button1Text=Playoffs|button2Text=Hide Schedule|sortround=true|matchpage=true}}
+{{Toggle bracket end}}
+
+==Participants==
+{{TeamCardToggleButton|playerinfo=true}}
+{{TeamCard columns start|cols=4|height=210}}
+{{TeamCard
+|team=G2 Esports
+|p1=JonahP
+|p2=trent
+|p3=valyn
+|p4=jawgemo
+|p5=leaf
+|s1=babybay|s1result=true
+|t3title=Staff
+|t3c1=JoshRT|t3c1pos=head coach
+|t3c2=shhhack|t3c2pos=assistant coach
+|t3c3=Anderzz|t3c3pos=strategic coach
+|placementicon={{LeagueIconSmall/vct americas|link=VCT/2025/Americas_League/Stage_1}} Stage 1
+|placement=1
+|qualifier=[[VCL/2023/Ascension/Americas|Ascension 2023]]
+|inotes={{NoteBig
+|n1=July 19th - '''[[G2 Esports]]''' sign {{player|babybay|flag=us}}. <ref>{{cite web|url=https://x.com/G2VALORANT/status/1946320170034565221|title=Welcome @KING_BABYBAY|date=2025-07-19|author='''[[G2 Esports]]'''}}</ref>
+}}
+}}
+{{TeamCard
+|team=Sentinels
+|p1=zekken
+|p2=johnqt
+|p3=Zellsis
+|p4=bang
+|p5=N4RRATE
+|t2title=Staff
+|t2c1=kaplan|t2c1pos=head coach
+|t2c2=GUNTER|t2c2pos=assistant coach
+|placementicon={{LeagueIconSmall/vct americas|link=VCT/2025/Americas_League/Stage_1}} Stage 1
+|placement=2
+|qualifier=Partner Team
+}}
+{{TeamCard
+|team=MIBR
+|p1=artziN
+|p2=xenom
+|p3=cortezia
+|p4=aspas
+|p5=Verno
+|t2title=Staff
+|t2c1=fRoD|t2c1pos=head coach
+|t2c2=Iara|t2c2pos=analyst
+|placementicon={{LeagueIconSmall/vct americas|link=VCT/2025/Americas_League/Stage_1}} Stage 1
+|placement=3
+|qualifier=Partner Team
+}}
+{{TeamCard
+|team=Evil Geniuses
+|p1=Derrek
+|p2=NaturE
+|p3=supamen
+|p4=icy
+|p5=yay
+|t2title=Staff
+|t2c1=potter|t2c1link=potter (American player)|t2c1pos=head coach
+|t2c2=pho|t2c2pos=assistant coach
+|placementicon={{LeagueIconSmall/vct americas|link=VCT/2025/Americas_League/Stage_1}} Stage 1
+|placement=4
+|qualifier=Partner Team
+}}
+{{TeamCard
+|team=100 Thieves
+|p1=Asuna
+|p2=Cryocells
+|p3=eeiu
+|p4=Zander
+|p5=Kess
+|t2title=Staff
+|t2c1=Zikz|t2c1pos=head coach
+|t2c2=frenya|t2c2pos=assistant coach
+|t2c3=rudi|t2c3pos=assistant coach
+|t2c4=Kaimera|t2c4pos=analyst
+|placementicon={{LeagueIconSmall/vct americas|link=VCT/2025/Americas_League/Stage_1}} Stage 1
+|placement=5-6
+|qualifier=Partner Team
+|inotes={{NoteBig
+|n1=July 19th - '''[[100 Thieves]]''' bench {{player|Boostio|flag=us}} and sign {{player|Kess|flag=kr}}. <ref>{{cite web|url=https://x.com/100T_VAL/status/1946616039770615915|title=Roster Update: Boostio has been moved to our inactive roster ahead of VCT.|date=2025-07-19|author='''[[100 Thieves]]'''}}</ref><ref>{{cite web|url=https://x.com/100T_VAL/status/1946623579539612005|title=Please welcome @KessVLR to the big stage as we make our final push to qualify for Champs.|date=2025-07-19|author='''[[100 Thieves]]'''}}</ref>
+}}
+}}
+{{TeamCard
+|team=KRÜ Esports
+|p1=Melser
+|p2=keznitdeuS
+|p3=Shyy
+|p4=Mazino
+|p5=Dantedeu5
+|t2title=Staff
+|t2c1=Atom|t2c1pos=head coach
+|t2c2=ZONYK|t2c2pos=coach
+|t2c3=ddx|t2c3pos=strategic coach
+|placementicon={{LeagueIconSmall/vct americas|link=VCT/2025/Americas_League/Stage_1}} Stage 1
+|placement=5-6
+|qualifier=Partner Team
+|inotes={{NoteBig
+|n1=July 4th - '''[[KRÜ Esports]]''' acquire {{player|ZONYK|flag=cl}} from  '''[[OXEN]]'''. <ref>{{cite web|url=https://x.com/KRUesports/status/1941165188188930465|title=NUESTROS REPRESENTANTES PARA EL STAGE 2 DE #VCTAmericas|trans_title=OUR REPRESENTATIVES FOR STAGE 2 OF #VCTAmericas|language={{flag|esmx}} Spanish|date=2025-07-04|author='''[[KRÜ Esports]]'''}}</ref>
+|n2=July 11th - '''[[KRÜ Esports]]''' part ways with {{player|adverso|flag=cl}}. <ref>{{cite web|url=https://x.com/KRUesports/status/1943820148684513738|title=Después de todo este 2025 vistiendo y representando nuestros colores, hoy nos toca despedirnos de @adversogg|trans_title=After all this 2025 wearing and representing our colors, today it's time to say goodbye to @adversogg|language={{flag|esmx}} Spanish|date=2025-07-11|author='''[[KRÜ Esports]]'''}}</ref>
+|n3=July 12th - '''[[KRÜ Esports]]''' acquire {{player|Dantedeu5|flag=ar}} from  '''[[OXEN]]'''. <ref>{{cite web|url=https://x.com/KRUesports/status/1944109533267185711|title=Bienvenido a KRÜ VISA, @Dantedeu5!|trans_title=Welcome to KRÜ VISA, @Dantedeu5!|language={{flag|esmx}} Spanish|date=2025-07-12|author='''[[KRÜ Esports]]'''}}</ref>
+}}
+}}
+{{TeamCard
+|team=NRG
+|p1=Ethan
+|p2=s0m
+|p3=mada
+|p4=brawk
+|p5=skuba
+|t2title=Staff
+|t2c1=bonkar|t2c1pos=head coach
+|t2c2=Strong|t2c2pos=assistant coach
+|placementicon={{LeagueIconSmall/vct americas|link=VCT/2025/Americas_League/Stage_1}} Stage 1
+|placement=7-8
+|qualifier=Partner Team
+|inotes={{NoteBig
+|n1=May 2nd - '''[[NRG]]''' part ways with {{player|Mikes|flag=us}}. <ref>{{cite web|url=https://x.com/NRGgg/status/1918319571229909196|title=Today we say farewell to @MikesHD_|date=2025-05-02|author='''[[NRG]]'''}}</ref>
+|n2=May 9th - '''[[NRG]]''' part ways with {{player|FNS|flag=ca}}, reinstate {{player|bonkar|flag=se}} to the head coach position and acquire {{player|skuba|flag=us}} from '''[[Cubert Academy]]'''. <ref>{{cite web|url=https://x.com/NRGgg/status/1920931781408067594|title=Thank you @FNS.|date=2025-05-09|author='''[[NRG]]'''}}</ref><ref>{{cite web|url=https://x.com/NRGgg/status/1920962104581841343|title=The day isn't done yet|date=2025-05-09|author='''[[NRG]]'''}}</ref>
+}}
+}}
+{{TeamCard
+|team=Cloud9
+|p1=Xeppaa
+|p2=OXY
+|p3=v1c
+|p4=mitch
+|p5=neT
+|t2title=Staff
+|t2c1=Immi|t2c1pos=head coach
+|t2c2=GUGLi|t2c2pos=assistant coach
+|placementicon={{LeagueIconSmall/vct americas|link=VCT/2025/Americas_League/Stage_1}} Stage 1
+|placement=7-8
+|qualifier=Partner Team
+}}
+{{TeamCard
+|team=2GAME Esports
+|p1=lz 
+|p2=silentzz 
+|p3=spikeziN
+|p4=gobera
+|p5=pryze
+|t2title=Staff
+|t2c1=faithz0r|t2c1pos=head coach
+|t2c2=Yushi|t2c2pos=assistant coach
+|placementicon={{LeagueIconSmall/vct americas|link=VCT/2025/Americas_League/Stage_1}} Stage 1
+|placement=9-10
+|qualifier=[[VCL/2024/Ascension/Americas|Ascension 2024]]
+|inotes={{NoteBig
+|n1=April 29th - '''[[2GAME Esports]]''' part ways with {{player|PxS|flag=us}}. <ref>{{cite web|url=https://x.com/2gameesports_br/status/1917262688201367863|title=Obrigado por tudo, PxS!|trans_title=Thanks for everything, PxS!|language={{flag|ptbr}} Portuguese|date=2025-04-29|author='''[[2GAME Esports]]'''}}</ref>
+|n2=May 15th - '''[[2GAME Esports]]''' demote {{player|Askia|flag=br}} to [[2GAME Academy|academy roster]] and acquire {{player|pryze|flag=br}} from '''[[FURIA]]'''. <ref>{{cite web|url=https://x.com/2gameesports_br/status/1923053016074289471|title=PAnunciamos o retorno de Estevão "Askia" Ferreira à nossa lineup Academy de VALORANT|trans_title=We are pleased to announce the return of Estevão "Askia" Ferreira to our VALORANT Academy lineup|language={{flag|ptbr}} Portuguese|date=2025-05-15|author='''[[2GAME Esports]]'''}}</ref><ref>{{cite web|url=https://x.com/2gameesports_br/status/1923076144464789632|title=Bora fazer história juntos de novo, @luispryzee?|trans_title=Let's make history together again, @luispryzee?|language={{flag|ptbr}} Portuguese|date=2025-05-15|author='''[[2GAME Esports]]'''}}</ref>
+}}
+}}
+{{TeamCard
+|team=Leviatán
+|p1=kiNgg
+|p2=tex
+|p3=C0M
+|p4=okeanos
+|p5=Sato
+|t2title=Staff
+|t2c1=Desmo|t2c1pos=head coach
+|t2c2=meco1e|t2c2flag=us|t2c2pos=assistant coach
+|placementicon={{LeagueIconSmall/vct americas|link=VCT/2025/Americas_League/Stage_1}} Stage 1
+|placement=9-10
+|qualifier=Partner Team
+|inotes={{NoteBig
+|n1=May 2nd - '''[[Leviatán]]''' bench {{player|Demon1|flag=us}} and {{player|Rossy|flag=us}}. <ref>{{cite web|url=https://x.com/LeviatanENG/status/1918395217880719805|title=After a thorough internal review of our current situation, we’ve made the decision|date=2025-05-02|author='''[[Leviatán]]'''}}</ref>
+|n2=May 14th - '''[[Leviatán]]''' sign {{player|okeanos|flag=vn}} and {{player|Sato|flag=br}}. <ref>{{cite web|url=https://x.com/LeviatanGG/status/1922774025400418773|title=@OkeanosQT se suma a las filas de LEVIATÁN para conquistar la clasificación a #EWC2025.|trans_title=Okeanos joins the ranks of LEVIATHAN to achieve qualification to EWC 2025.|language={{flag|ar}} Spanish|date=2025-05-14|author='''[[Leviatán]]'''}}</ref><ref>{{cite web|url=https://x.com/LeviatanGG/status/1922792785045807436|title=@sato_pequeno se une à equipe para o EWC Americas Qualifier em busca da vaga para o #EWC2025|trans_title=Sato joins the ranks of LEVIATHAN to achieve qualification to EWC 2025.|language={{flag|ar}} Spanish|date=2025-05-14|author='''[[Leviatán]]'''}}</ref>
+|n3=July 8th - '''[[Leviatán]]''' promote {{player|Desmo|flag=dk}} to a head coach position. <ref>{{cite web|url=https://x.com/LeviatanGG/status/1942712845327818959|title=Durante #VCTAmericas Stage 2, @DesmoFPS estará ocupando el lugar de head coach del equipo, contamos con su apoyo para lo que viene|trans_title=During #VCTAmericas Stage 2, @DesmoFPS will be taking the place of head coach of the team, we count on your support for what is to come.|language={{flag|esmx}} Spanish|date=2025-07-08|author='''[[Leviatán]]'''}}</ref>
+|n4=August 1st - '''[[Leviatán]]''' sign {{player|meco1e|flag=us}} as a assistant coach. <ref>{{cite web|url=https://x.com/LeviatanGG/status/1951370666244186173|title=¡TENEMOS ASSISTANT COACH!|trans_title=WE HAVE AN ASSISTANT COACH!|language={{flag|ar}} Spanish|date=2025-08-01|author='''[[Leviatán]]'''}}</ref>
+}}
+}}
+{{TeamCard
+|team=LOUD
+|p1=cauanzin
+|p2=pANcada
+|p3=lukxo
+|p4=RobbieBk
+|p5=Virtyy
+|t2title=Staff
+|t2c1=Leader|t2c1pos=head coach
+|t2c2=mat|t2c2pos=assistant coach
+|placementicon={{LeagueIconSmall/vct americas|link=VCT/2025/Americas_League/Stage_1}} Stage 1
+|placement=11-12
+|qualifier=Partner Team
+|inotes={{NoteBig
+|n1=April 30th - '''[[LOUD]]''' part ways with {{player|v1nNy|flag=br}}. <ref>{{cite web|url=https://x.com/LOUDgg/status/1917597848994037972|title=Hoje nos despedimos do nosso CPT, @loud_v1nny.|trans_title=Today we say goodbye to our CPT, @loud_v1nny.|language={{flag|ptbr}} Portuguese|date=2025-04-30|author='''[[LOUD]]'''}}</ref>
+|n2=May 15th - '''[[LOUD]]''' part ways with {{player|tuyz|flag=br}}. <ref>{{cite web|url=https://x.com/LOUDgg/status/1923160253408932043|title=Valeu por tudo, Tuyz|trans_title=Thanks for everything, Tuyz|language={{flag|ptbr}} Portuguese|date=2025-05-15|author='''[[LOUD]]'''}}</ref>
+|n3=May 17th - '''[[LOUD]]''' part ways with {{player|dgzin|flag=br}}. <ref>{{cite web|url=https://x.com/LOUDgg/status/1923845823970017516|title=Hoje nos despedimos do @loud_dgzin1|trans_title=Today we say goodbye to @loud_dgzin1|language={{flag|ptbr}} Portuguese|date=2025-05-17|author='''[[LOUD]]'''}}</ref>
+|n4=June 4th - '''[[LOUD]]''' sign {{player|Leader|flag=tr}} as a head coach. <ref>{{cite web|url=https://x.com/LOUDgg/status/1930383000732078513|title=Bem-vindo à LOUD VALORANT, @LeaderVALO|trans_tile=Welcome to LOUD VALORANT, @LeaderVALO|language={{flag|ptbr}} Portuguese|date=2025-06-04|author='''[[LOUD]]'''}}</ref>
+|n5=June 7th - '''[[LOUD]]''' sign {{player|RobbieBk|flag=nl}} and {{player|Virtyy|flag=do}}. <ref>{{cite web|url=https://x.com/LOUDgg/status/1931505891905581337|title=Bem vindos a bordo, @Virtyyyy e @RobbieBk1!|trans_title=Welcome aboard, @Virtyyyy e @RobbieBk1|language={{flag|ptbr}} Portuguese|date=2025-06-07|author='''[[LOUD]]'''}}</ref>
+}}
+}}
+{{TeamCard
+|team=FURIA
+|p1=heat
+|p2=Palla
+|p3=tuyz
+|p4=Urango
+|p5=adverso
+|t2title=Staff
+|t2c1=shaW|t2c1pos=head coach
+|t2c2=Kamino|t2c2pos=assistant coach
+|placementicon={{LeagueIconSmall/vct americas|link=VCT/2025/Americas_League/Stage_1}} Stage 1
+|placement=11-12
+|qualifier=Partner Team
+|inotes={{NoteBig
+|n1=May 7th - '''[[FURIA]]''' bench {{player|havoc|flag=br}}. <ref>{{cite web|url=https://x.com/havocvlr/status/1920181822211694630|title=Passando pra informar a vocês como está minha situação com a FURIA e os próximos passos. Ainda estou sob contrato, porém estou disponível para ouvir propostas.|trans_title=Dropping by to let you know how my situation with FÚRIA is going and the next steps. I'm still under contract, but I'm available to listen to offers.|language={{flag|ptbr}} Portuguese|date=2025-05-07|author='''[[havoc]]'''}}</ref>
+|n2=May 15th - '''[[FURIA]]''' move {{player|peu|flag=br}}, {{player|khalil|flag=br}} & {{player|raafa|flag=br}} to inactive positions. <ref>{{cite web|url=https://x.com/FURIA/status/1923061004243550268|title=Informamos que os jogadores Khalil, havoc, raafa e o Coach peu seguem sob contrato com a FURIA, mas estão liberados para ouvir propostas.|trans_title=We inform you that players Khalil, Havoc, Raafa and Coach Peu remain under contract with FURIA, but are free to listen to proposals.|language={{flag|ptbr}} Portuguese|date=2025-05-15|author='''[[FURIA]]'''}}</ref>  {{player|pryze|flag=br}} is acquired by '''[[2GAME Esports]]'''. <ref>{{cite web|url=https://x.com/FURIA/status/1923061004243550268|title=Pryze, que esteve com a gente nos jogos finais do primeiro split do VCT, se despede oficialmente da line de Valorant.|trans_title=Pryze, who was with us in the final games of the first split of VCT, officially says goodbye to the Valorant lineup.|language={{flag|ptbr}} Portuguese|date=2025-05-15|author='''[[FURIA]]'''}}</ref><ref>{{cite web|url=https://x.com/2gameesports_br/status/1923076144464789632|title=Bora fazer história juntos de novo, @luispryzee ?|trans_title=Let's make history together again, @luispryzee ?|language={{flag|ptbr}} Portuguese|date=2025-05-15|author='''[[2GAME Esports]]'''}}</ref>
+|n3=July 14th - '''[[FURIA]]''' sign {{player|basic|flag=br}}, and {{player|Palla|flag=br}}, {{player|tuyz|flag=br}} and {{player|urango|flag=br}} <ref>{{cite web|url=https://x.com/FURIA/status/1944812183591833717|title=Agora é oficial! Conheçam a nossa nova escalação no VALORANT!|trans_title=Now it's official! Meet our new VALORANT line-up!|language={{flag|ptbr}} Portuguese|date=2025-07-14|author='''[[FURIA]]'''}}</ref>
+|n4=July 15th - '''[[FURIA]]''' sign {{player|shaW|flag=br}} as head coach and {{player|Kamino|flag=br}} as assistant coach. <ref>{{cite web|url=https://x.com/FURIA/status/1944901408714527103|title=Os responsáveis por transformar todo o talento da #FURIAVAL em resultado dentro do servidor.|trans_title=Those responsible for transforming all of #FURIAVAL's talent into results on the server.|language={{flag|ptbr}} Portuguese|date=2025-07-15|author='''[[FURIA]]'''}}</ref>
+}}
+}}
+{{TeamCard columns end}}
+
+==Results==
+===Group Stage===
+{{box|start|padding=2em}}
+{{ShowStandings|page=VCT/2025/Americas_League/Stage_2/Group_Stage|index=0}}
+{{box|break|padding=2em}} 
+{{ShowStandings|page=VCT/2025/Americas_League/Stage_2/Group_Stage|index=1}}
+{{box|end}}
+
+: ''For detailed match results of the Group Stage, [[/Group_Stage|click here]].''
+
+===Playoffs===
+{{Bracket|Bracket/4L2DSU4L2DSL1D|id=rnk1ZKhvMA|matchsection=Playoffs
+
+<!-- Upper Bracket Quarterfinals -->
+|R1M1={{Match}}
+|R1M2={{Match}}
+
+<!-- Upper Bracket Semifinals -->
+|R2M1={{Match}}
+|R2M2={{Match}}
+
+<!-- Upper Bracket Final -->
+|R4M1={{Match}}
+
+<!-- Lower Bracket Round 1 -->
+|R1M3={{Match}}
+|R1M4={{Match}}
+
+<!-- Lower Bracket Quarterfinals -->
+|R2M3={{Match}}
+|R2M4={{Match}}
+
+<!-- Lower Bracket Semifinal -->
+|R3M1={{Match}}
+
+<!-- Lower Bracket Final -->
+|R4M2={{Match}}
+
+<!-- Grand Final -->
+|R5M1={{Match}}
+}}
+
+===Points===
+{{LPDB storage|false}}
+{{GroupTableLeague|title=Points Earned|width=350px|show_p=true|show_g=false|show_r=false|diff=false|edate=
+|tiebreaker1=points|win_p=1
+|tournament=VCT/2025/Americas League/Stage 2/Group Stage
+|team1=100 Thieves
+|team2=Cloud9
+|team3=Evil Geniuses
+|team4=FURIA
+|team5=KRÜ Esports
+|team6=Leviatán
+|team7=LOUD
+|team8=MIBR
+|team9=NRG
+|team10=Sentinels
+|team11=G2 Esports
+|team12=2GAME Esports
+}}
+{{LPDB storage|true}}
+
+==Additional Data==
+===Country Representation===
+{{Country representation}}
+
+==Broadcast==
+===Streams===
+{{box|start|padding=2em}}
+{{Streams|title=Primary
+|lang1=usuk          |twitch1=valorant_americas
+                     |youtube1=@valorant_americas
+					 |tiktok1=@valesportsna/live
+}}
+{{Streams|title=Secondary
+|lang1=ptbr|twitch1=valorant_br|youtube1=@valorantesportsbr|tiktok1=@valesportsbr/live
+|lang2=esmx|twitch2=valorant_la|youtube2=@VALORANTEsportsLA
+}}
+{{box|end}}
+
+===Broadcast Talent===
+{{Tabs dynamic|name1=English Broadcast|name2=Brazilian Broadcast|name3=Hispanic Broadcast|This=1}}
+{{Tabs dynamic/tab|1}}
+{{box|start|padding=1em}}
+{{BroadcasterCard
+|position=Host|lang=English
+|b1=Goldenboy
+|b2=Soe
+|b3=Uber
+}}
+{{BroadcasterCard
+|position=Interviewer|lang=English
+|b1=Elisabeth
+|b2=Smix
+|b3=Dryad
+}}
+{{BroadcasterCard
+|position=Guest|lang=English
+|b1=alexis
+|b2=babybay
+|b3=Valyn
+|b4=athxna
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Commentator & Analyst
+|title='''Commentators & Analysts'''|lang=English
+|b1=aEvilcat
+|b2=Bren
+|b3=Doug|b3link=EsportsDoug
+|b4=Ender
+|b5=sgares
+|b6=Sideshow
+|b7=Vansilli
+|b8=Wyatt
+|b9=Rivington
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Observer|lang=English
+|b1=prius
+|b2=sapphiRe
+|b3=Tiie
+|b4=Vflight
+|b5=Yehty
+}}
+{{BroadcasterCard
+|position=Producer|lang=English
+|b1=Albert|b1link=Albert (American producer)
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Replay Operators|lang=English
+|b1=furtive
+|b2=sarcopels
+}}
+{{BroadcasterCard
+|position=Stats Producer|lang=English
+|b1=spvce
+}}
+{{box|end}}
+{{Tabs dynamic/tab|2}}
+{{box|start|padding=1em}}
+{{BroadcasterCard
+|position=Brazilian Host|lang=Portuguese
+|b1=Melão
+|b2=Belle
+}}
+{{BroadcasterCard
+|position=Brazilian Commentator|lang=Portuguese
+|b1=Tonello
+|b2=xrm
+|b3=Vecet|b3name=Arthur Nogueira|b3flag=br
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Brazilian Analyst|lang=Portuguese
+|b1=napeR 
+|b2=Nyang
+|b3=spacca
+|b4=Tayhuhu
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Brazilian Guest|lang=Portuguese
+|b1=
+}}
+{{box|end}}
+{{Tabs dynamic/tab|3}}
+{{box|start|padding=1em}}
+{{BroadcasterCard
+|position=Spanish Host |lang=Spanish
+|b1=Gatotowsky
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Spanish Desk Host & Analyst|lang=Spanish
+|title='''Spanish Desk Hosts & Analysts'''
+|b1=Dryad
+|b2=RkT
+|b3=
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Spanish Commentator|lang=Spanish
+|title='''Spanish Commentators'''
+|b1=Cantor
+|b2=KEVHO
+|b3=7Mitssu
+|b4=AbogadiThais
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Spanish Stats Producer|lang=Spanish
+|title='''Spanish Stats Producer'''
+|b1=CakeDeNata
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Spanish Producer|lang=Spanish
+|title='''Spanish Producer'''
+|b1=chipzzz
+|b2=
+}}
+{{box|end}}
+{{Tabs dynamic/end}}
+
+==References==
+{{Reflist}}
+<br>
+{{VALORANT Champions Tour Navbox/2025}}

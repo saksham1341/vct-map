@@ -1,0 +1,319 @@
+{{DISPLAYTITLE:VCT 2027: EMEA Kickoff}}
+{{VALORANT Champions Tour Navbox/2027/Kickoff}}
+{{Tabs static
+|name1=Overview|link1=VCT/2027/EMEA/Kickoff
+|name2=Statistics|link2=VCT/2027/EMEA/Kickoff/Statistics
+}} 
+{{Infobox league
+|liquipediatier=S-Tier
+|publishertier=sponsored
+|name=VCT 2027: EMEA Kickoff
+|shortname=VCT '27 EMEA Kickoff 
+|tickername=VCT EMEA Kickoff
+|caption=
+|image=VCT EMEA League Kickoff full lightmode.png
+|imagedark=VCT EMEA League Kickoff full darkmode.png
+|icon=VCT 2024 EMEA League lightmode.png
+|icondark=VCT 2024 EMEA League darkmode.png
+|series=VALORANT Champions Tour
+|abbreviation=VCT
+|organizer=Riot Games
+|organizer-link=https://playvalorant.com/
+|sponsor=[https://www.kitkat.com/ KitKat]
+|sponsor2=[https://www.razer.com/ Razer]
+|sponsor3=[https://www.movember.com/ Movember]
+|sponsor4=[https://www.redbull.com/ Red Bull]
+|prizepoolusd=
+|type=Offline
+|country=Germany
+|city=Berlin
+|venue=Riot Games Arena
+|format=
+|sdate=2027-01-14
+|edate=2027-02-07
+|patch=
+|web=https://valorantesports.com
+|rulebook=
+|twitter=vct_emea
+|twitch=valorant_emea
+|instagram=vctemea
+|tiktok=valorantesportsemea
+|facebook=ValorantEsports
+|discord=
+|youtube=@vctemea
+|team_number=12
+|map1=
+|map2=
+|map3=
+|map4=
+|map5=
+|map6=
+|map7=
+|previous=VCT/2026/EMEA League/Stage 2{{!}}2026: Stage 2
+|next=VCT/2027/EMEA/Cup 1{{!}}2027: Cup 1
+|next2=VCT/2027/Stage 1/Masters{{!}}Masters Seoul
+}}
+
+==About==
+===Format===
+* '''Playoffs:'''	
+** Triple-Elimination bracket	
+** All matches ''(excl. {{Abbr|UB|Upper Bracket}} Final, {{Abbr|MB|Middle  Bracket}} Final & {{Abbr|LB|Lower Bracket}} Final)'' are {{Abbr/Bo3}}	
+** {{Abbr|UB|Upper Bracket}} Final, {{Abbr|MB|Middle  Bracket}} Final & {{Abbr|LB|Lower Bracket}} Final are {{Abbr/Bo5}}
+
+* '''Skirmish Side Selection:''' <ref>{{cite web|url=https://x.com/ValorantEsports/status/2011453254891110603|title=Starting at Kickoff, equally seeded VCT matches will use a skill-based standard for side selection.|date=2026-01-14|author=[[Riot Games]]}}</ref>
+** Before the start of a match, each team submits a starting player to represent the team
+** The two players face off in a 1v1 in the in-game [[Skirmish]] game mode
+** Abilities are disabled, only guns can be used
+** First player to reach five rounds wins the Skirmish
+** Winner player grants their team the choice to be the starting team or the second team in the Map Veto
+** This method may also be used to determine seeding
+
+===Prize Pool===
+{{TeamPrizePool|points=vctemea2027|prizesummary=n
+|qualifies1=VCT/2027/Stage 1/Masters|qualifies1name=Masters Seoul|qualifies1icon=VCT Masters icon allmode.png
+|{{Slot|qualified1=true|points=}}
+|{{Slot|qualified1=true|points=}}
+|{{Slot|qualified1=true|points=}}
+|{{Slot|points=}}
+|{{Slot|points=}}
+|{{Slot|points=}}
+|{{Slot|points=|count=2}}
+|{{Slot|points=|count=2}}
+|{{Slot|points=|count=2}}
+}}
+
+
+==Participants==
+{{TeamParticipants|showplayerinfo=true
+|{{Opponent|Team Vitality|qualification={{Qualification|method=invite|page=VCT/2027/Partnered_Teams#EMEA|text=Partner Team}}
+  |players={{Persons
+    |{{Person|jawgemo}}
+    |{{Person|Chronicle}}
+    |{{Person|Jamppi}}
+    |{{Person|Sayonara}}
+    |{{Person|PROFEK}}
+
+    |{{Person|Scuttt|role=Head Coach|type=staff}}
+	|{{Person|slk|role=Assistant Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent|Karmine Corp|qualification={{Qualification|method=invite|page=VCT/2027/Partnered_Teams#EMEA|text=Partner Team}}
+  |players={{Persons
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+
+    |{{Person|ZE1SH|role=Head Coach|type=staff}}
+	|{{Person||role=Assistant Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent|FUT Esports|qualification={{Qualification|method=invite|page=VCT/2027/Partnered_Teams#EMEA|text=Partner Team}}
+  |players={{Persons
+    |{{Person|yetujey}}
+    |{{Person|Wo0t}}
+    |{{Person|batujnax}}
+    |{{Person|hezacoil}}
+    |{{Person|aspas}}
+
+    |{{Person|Mavera|role=Head Coach|type=staff}}
+	|{{Person|Bambino|role=Assistant Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent|Team Liquid|qualification={{Qualification|method=invite|page=VCT/2027/Partnered_Teams#EMEA|text=Partner Team}}
+  |players={{Persons
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+
+    |{{Person||role=Head Coach|type=staff}}
+	|{{Person||role=Assistant Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent|BBL Esports|qualification={{Qualification|method=invite|page=VCT/2027/Partnered_Teams#EMEA|text=Partner Team}}
+  |players={{Persons
+    |{{Person|Lar0k}}
+    |{{Person|Loita}}
+    |{{Person|Rosé}}
+    |{{Person|oroni}}
+    |{{Person|ComeBack}}
+
+    |{{Person|KEY|role=Head Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent|FNATIC|qualification={{Qualification|method=invite|page=VCT/2027/Partnered_Teams#EMEA|text=Partner Team}}
+  |players={{Persons
+    |{{Person|kaajak}}
+    |{{Person|marteen}}
+    |{{Person|valyn}}
+    |{{Person|Minny}}
+    |{{Person|Cloud}}
+
+    |{{Person||role=Head Coach|type=staff}}
+	|{{Person||role=Assistant Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent|Team Heretics|qualification={{Qualification|method=invite|page=VCT/2027/Partnered_Teams#EMEA|text=Partner Team}}
+  |players={{Persons
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+
+    |{{Person||role=Head Coach|type=staff}}
+	|{{Person||role=Assistant Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent|Gentle Mates|qualification={{Qualification|method=invite|page=VCT/2027/Partnered_Teams#EMEA|text=Partner Team}}
+  |players={{Persons
+    |{{Person|Magnum}}
+    |{{Person|Alfajer}}
+    |{{Person|Boaster}}
+    |{{Person|Ruxic}}
+    |{{Person|kozzy}}
+
+    |{{Person|Kaplan|role=Head Coach|type=staff}}
+	|{{Person|Desmo|role=Assistant Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent||qualification={{Qualification|method=qual|page=VCT/2027/EMEA/Kickoff/Europe|text=EU Qualifier|placement=1-2}}
+|contenders={{Contenders|Mandatory|CGN Esports}}
+  |players={{Persons
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+
+    |{{Person||role=Head Coach|type=staff}}
+	|{{Person||role=Assistant Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent||qualification={{Qualification|method=qual|page=VCT/2027/EMEA/Kickoff/Europe|text=EU Qualifier|placement=1-2}}
+|contenders={{Contenders|F9 EICAR|Barça eSports}}
+  |players={{Persons
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+
+    |{{Person||role=Head Coach|type=staff}}
+	|{{Person||role=Assistant Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent||qualification={{Qualification|method=qual|page=VCT/2027/EMEA/Kickoff/MENA|text=MENA Qualifier|placement=1}}
+|contenders={{Contenders|Mix My Miks|No Org No Problem}}
+  |players={{Persons
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+
+    |{{Person||role=Head Coach|type=staff}}
+	|{{Person||role=Assistant Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent||qualification={{Qualification|method=qual|page=VCT/2027/EMEA/Kickoff/Türkiye|text=TR Qualifier|placement=1}}
+|contenders={{Contenders|Galatasaray Esports|Eternal Fire|PCIFIC Esports}}
+  |players={{Persons
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+
+    |{{Person||role=Head Coach|type=staff}}
+	|{{Person||role=Assistant Coach|type=staff}}
+  }}
+}}
+}}
+
+==Results==	
+{{Bracket|Bracket/8L4DSS-1Q-U-8L2DSL1D-1Q-U-4L4DSL2D-1Q|id=HcoZJSVLU2|matchWidth=170|matchsection=Knockouts
+<!-- Upper Bracket Round 1 -->	
+|R1M1={{Match}}	
+|R1M2={{Match}}
+|R1M3={{Match}}
+|R1M4={{Match}}	
+<!-- Upper Bracket Quarterfinals -->	
+|R2M1={{Match}}	
+|R2M2={{Match}}	
+|R2M3={{Match}}	
+|R2M4={{Match}}	
+<!-- Upper Bracket Semifinals -->	
+|R4M1={{Match}}	
+|R4M2={{Match}}
+<!-- Upper Bracket Final -->	
+|R7M1={{Match}}	
+<!-- Mid Bracket Round 1 -->	
+|R2M5={{Match}}	
+|R2M6={{Match}}
+|R2M7={{Match}}	
+|R2M8={{Match}}	
+<!-- Mid Bracket Round 2 -->	
+|R3M1={{Match}}	
+|R3M2={{Match}}	
+<!-- Mid Bracket Quarterfinal -->	
+|R4M3={{Match}}	
+|R4M4={{Match}}	
+<!-- Mid Bracket Semifinal -->	
+|R6M1={{Match}}	
+<!-- Mid Bracket Final -->	
+|R7M2={{Match}}
+<!-- Lower Bracket Round 1 -->	
+|R2M9={{Match}}	
+|R2M10={{Match}}	
+<!-- Lower Bracket Round 2 -->
+|R3M3={{Match}}	
+|R3M4={{Match}}	
+<!-- Lower Bracket Round 3 -->	
+|R4M5={{Match}}	
+|R4M6={{Match}}
+<!-- Lower Bracket Quarterfinals -->	
+|R5M1={{Match}}		
+<!-- Lower Bracket Semifinal -->
+|R6M2={{Match}}	
+<!-- Lower Bracket Final -->
+|R7M3={{Match}}
+	
+}}
+==Broadcast==
+===Talent===
+
+
+===Streams===
+{{Streams|title=Primary
+|lang1=usuk|twitch1=valorant_emea|youtube1=@vctemea|tiktok1=@valorantesportsemea/live
+}}
+{{Streams|title=Secondary
+|lang1=fr|twitch1=valorant_fr|youtube1=@VALORANTChallengersFr
+|lang2=es|twitch2=valorant_es|youtube2=@VALORANTes
+|lang3=tr|twitch3=valorant_tur|youtube3=@VALORANTChallengersTR
+}}
+
+==Additional Data==
+===Country Representation===
+{{Country representation}}
+
+==References==
+{{Reflist}}
+<br>
+{{VALORANT Champions Tour Navbox/2027|kickoff}}

@@ -1,0 +1,134 @@
+{{Stub}}
+{{DISPLAYTITLE:VALORANT Champions Tour 2027}}
+{{VCTTabs}}
+{{Tabs static
+|name1=Overview|link1=VCT/2027
+|name2=Partnered Teams|link2=VCT/2027/Partnered Teams
+}}
+{{Infobox series
+|name=VALORANT Champions Tour 2027
+|image=VALORANT Champions Tour global allmode.png
+|organizer=Riot Games
+|liquipediatier=
+|launched=
+|defunct=
+|country=Global
+|sponsor=
+|web=https://valorantesports.com/
+|twitter=valorantesports
+|facebook=ValorantEsports
+|instagram=valorantesports
+|tiktok=valorantesports
+|youtube=ValorantEsports
+|twitch=
+|rulebook=https://cdn.sanity.io/files/dsfx7636/news/b2626c898b248fe08f7cf5425d5b54e3deb1db31.pdf
+|contracts=https://docs.google.com/spreadsheets/d/e/2PACX-1vRmmWiBmMMD43m5VtZq54nKlmj0ZtythsA1qCpegwx-iRptx2HEsG0T3cQlG1r2AIiKxBWnaurJZQ9Q/pubhtml#
+|previous=VCT/2026{{!}}VCT 2026
+|next=VCT/2028{{!}}VCT 2028
+}}
+The '''VALORANT Champions Tour 2027''' is the seventh official tournament circuit by Riot Games and the first season under a new format. It was first unveiled on April 8th, 2026 in a YouTube video with the tagline of "Where EVERYTHING is a TOURNAMENT".<ref>{{cite web|url=https://www.youtube.com/watch?v=3a9XXj83GT4|title=VCT 2027 // Where EVERYTHING is a TOURNAMENT – VALORANT |date=2026-04-08|publisher='''[[Riot Games]]'''|first1=Leo|last1=Faria|first2=Anna|last2=Donlon|first3=Whalen|last3=Rozelle}}</ref> Further details were shared in another such video on June 18th, 2026<ref>{{cite web|url=https://www.youtube.com/watch?v=ZMTbkk6PgyM|title=The VCT in 2027: This time with DETAILS – VALORANT|date=2026-06-18|publisher='''[[Riot Games]]'''|first1=Bill|last1=Pan|first2=Riley|last2=Yurk|first3=Ohm|last3=Srukhosit}}</ref> and then in two more videos on October 14th, 2026 during [[File:VCT Champions logo.png|x20px|link=VCT/2026/Champions]] [[VCT/2026/Champions|Champions Shanghai]] including venue cities.<ref>{{cite web|url=https://www.youtube.com/watch?v=2KVQenQX_vM|title=The VCT in 2027: Where We're Headed|date=2026-10-14|publisher='''[[Riot Games]]'''}}</ref><ref>{{cite web|url=https://www.youtube.com/watch?v=NQgGuvQx5yw&t=48s|title=The VCT in 2027: The Global Tour |date=2026-10-14|publisher='''[[Riot Games]]'''|first1=Leo|last1=Faria|first2=Anna|last2=Donlon}}</ref>
+
+==Format==
+==='''Pro System'''===
+The four historical ''[[VALORANT Champions Tour]]'' (VCT) regions—Americas, China, EMEA, and Pacific—that had previously hosted International Leagues from 2023 to 2026 remain overarchingly regionally intact, but in a new and more open format. They also have a new identity: territories. The now called territories will feature a replacing of the International League VCT format with entirely new Partnered Teams competing in Regional Cups with open qualification routes and a much-increased quantity of tournaments throughout the season with over 50 planned as of the announcement of the venue cities for the major tournaments. 
+
+''Kickoff'' and ''Cup 1'' each culminate in their own respective ''VALORANT'' Masters tournament while ''Cup 2'' decides the qualifying teams for the first open-qualifier route to ''VALORANT Champions'' since 2021. ''Champions'' and the returning ''Game Changers Championship'' round out the ''VCT'' year concurrently for the first time ever, with the two events hosted in the same city alongside each other.
+
+The territories are divided into regions as follows:
+{{Box|start|padding=2em}}
+* {{LeagueIconSmall/vct americas|link=}}&nbsp;'''Americas''':
+** {{FlagNoLink|BR}}&nbsp;Brazil
+** {{FlagNoLink|Latin America North}}&nbsp;Latin America North
+** {{FlagNoLink|Latin America South}}&nbsp;Latin America South
+** {{FlagNoLink|North America}}&nbsp;North America
+{{Box|break|padding=2em}}
+* {{LeagueIconSmall/vct emea 2024|link=}}&nbsp;'''EMEA''':
+** {{FlagNoLink|Europe}}&nbsp;Europe
+** {{FlagNoLink|MENA}}&nbsp;MENA (Middle East and North Africa)
+** {{FlagNoLink|TR}}&nbsp;Türkiye (Turkey)
+{{Box|break|padding=2em}}
+* {{LeagueIconSmall/vct pacific|link=}}&nbsp;'''Pacific''':
+** {{FlagNoLink|ID}}&nbsp;Indonesia
+** {{FlagNoLink|JP}}&nbsp;Japan
+** {{FlagNoLink|Oceania}}&nbsp;Oceania
+** {{FlagNoLink|Southeast Asia}}&nbsp;Southeast Asia
+** {{FlagNoLink|South Asia}}&nbsp;South Asia
+** {{FlagNoLink|KR}}&nbsp;South Korea
+** {{FlagNoLink|TH}}&nbsp;Thailand
+** {{FlagNoLink|VN}}&nbsp;Vietnam
+{{Box|break|padding=2em}}
+* {{LeagueIconSmall/vct china|link=}}&nbsp;'''China''':
+** {{FlagNoLink|CN}}&nbsp;Mainland China
+{{Box|end}}
+
+There are also major changes for the Partnered Teams system with the reduction in all territories:
+* {{LeagueIconSmall/vct china|link=}}&nbsp;'''China''': Reduce to ten teams, consisting of eight Partner teams selected by {{LeagueIconSmall/riot}}&nbsp;[[Riot Games]] and two Guest teams came from {{LeagueIconSmall/valorant challengers leagues|link=VCL/2026/Threshold/China}}&nbsp;[[VCL/2026/Threshold/China|Threshhold]].
+* {{LeagueIconSmall/vct americas|link=}}&nbsp;'''Americas''', {{LeagueIconSmall/vct emea 2024|link=}}&nbsp;'''EMEA''' and {{LeagueIconSmall/vct pacific|link=}}&nbsp;'''Pacific''': Each reduce to eight teams selected by {{LeagueIconSmall/riot}}&nbsp;[[Riot Games]].
+For a complete list of ''VCT'' 2027 Partnered Teams, see [[/Partnered Teams|'''here''']].
+
+===={{LightModeDarkMode|light=[[File:VCT logo.png|x40px|link=]]|dark=[[File:VCT icon darkmode.png|x40px|link=]]|tag=span}}&nbsp;'''Kickoff'''====
+* Four on-LAN ''Kickoff'' events, one in each territory, between from January 14th and February 7th.
+* Venues are as follows:
+** {{LeagueIconSmall/vct americas|link=}}&nbsp;'''Americas''': {{FlagNoLink|BR}}&nbsp;São Paulo
+** {{LeagueIconSmall/vct emea 2024|link=}}&nbsp;'''EMEA''': {{FlagNoLink|DE}}&nbsp;Berlin
+** {{LeagueIconSmall/vct pacific|link=}}&nbsp;'''Pacific''': {{FlagNoLink|TH}}&nbsp;Bangkok
+** {{LeagueIconSmall/vct china|link=}}&nbsp;'''China''': {{FlagNoLink|CN}}&nbsp;Hangzhou
+* Ten Partnered Teams and two Open Qualifers participate in China ''Kickoff''. America, EMEA, and Pacific each have eight Partnered Teams and four Open Qualifiers participating in their respective ''Kickoff'' events.
+** This is also the only event where the Partnered Teams in every territory have guaranteed qualifications.
+* The Triple-Elimination format from 2026 returns.
+* The top three—the Upper, Middle and Lower Bracket winners in each territory's ''Kickoff''—qualify for {{LeagueIconSmall/vct masters|link=VCT/2027/Stage 1/Masters}}&nbsp;[[VCT/2027/Stage 1/Masters|Masters Seoul]] as their territories' 1st, 2nd and 3rd seeds respectively.
+
+===={{LightModeDarkMode|light=[[File:VCT logo.png|x40px|link=]]|dark=[[File:VCT icon darkmode.png|x40px]]|tag=span}}&nbsp;'''Cups'''====
+* ''Cups'' are tournaments that replace the previous ''VCT Stage 1'' and ''Stage 2'' International Leagues and determine each territory's qualifiers for {{LeagueIconSmall/vct masters|link=VCT/2027/Stage 2/Masters}}&nbsp;[[VCT/2027/Stage 2/Masters|Masters Valencia]] and {{LeagueIconSmall/vct champions|link=VCT/2027/Champions}}&nbsp;[[VCT/2027/Champions|Champions Austin]]. Open Qualifiers also precede each Cup.
+* The Partnered Teams of all territories except China have no guaranteed qualifications for ''Cups''.
+
+{| class="wikitable"
+|+ Cup Venue Cities and Dates
+|-
+! Cups
+! Date
+! {{LeagueIconSmall/vct americas|link=}}&nbsp;Americas
+! {{LeagueIconSmall/vct emea 2024|link=}}&nbsp;EMEA
+! {{LeagueIconSmall/vct pacific|link=}}&nbsp;Pacific
+! {{LeagueIconSmall/vct china|link=}}&nbsp;China
+|-
+| '''Cup 1'''
+! April 29th to May 23rd
+| {{Flag|MX}}&nbsp;Mexico City
+| {{Flag|PL}}&nbsp;Warsaw
+| {{Flag|PH}}&nbsp;Manila
+| {{Flag|CN}}&nbsp;Wuhan
+|-
+| '''Cup 2'''
+! August 5th to 29th
+| {{Flag|BR}}&nbsp;Rio de Janeiro
+| {{Flag|TR}}&nbsp;Istanbul
+| {{Flag|JP}}&nbsp;Tokyo
+| {{Flag|CN}}&nbsp;Shanghai
+|}
+
+====[[File:VCT Masters logo.png|x40px|link=VCT/2027/Stage 1/Masters]]&nbsp;[[VCT/2027/Stage_1/Masters|'''Masters 1—Seoul''']]====
+* Event will take place in {{Flag|KR}}&nbsp;Seoul from February 20th to March 3rd.
+
+====[[File:VCT Masters logo.png|x40px|link=VCT/2027/Stage 2/Masters]]&nbsp;[[VCT/2027/Stage_2/Masters|'''Masters 2—Valencia''']]====
+* Event will take place in {{Flag|ES}}&nbsp;Valencia from June 5th to 20th.
+
+====[[File:VCT Champions logo.png|x40px|link=VCT/2027/Champions]]&nbsp;[[VCT/2027/Champions|'''Champions''']] and [[File:VCT Game Changers icon allmode.png|x40px|link=VCT/2027/Game Changers Championship]]&nbsp;[[VCT/2027/Game Changers Championship|'''Game Changers Championship''']]====
+* Events will take place in {{Flag|US}}&nbsp;Austin, Texas from September 16th to October 10th.
+* The [[File:VCT Game Changers icon allmode.png|x20px|link=]] Game Changers Championship will also be held for the first time alongside Champions in the same city.
+
+==Events==
+===International Events===
+{{TournamentsList|series=VALORANT Champions Tour|sdate=2027-01-01|edate=2027-10-10|excludeTiertype1=Showmatch}}
+
+==Further Reading==
+Please note that due to Riot Games' quare website design you may need to update your region to view select articles below on the Riot Games news site, this can be done by clicking the globe in the top right.
+* [https://valorantesports.com/en-US/news/vct-2027-the-global-tour VCT 2027: The Global Tour] - Riot Games
+* [https://valorantesports.com/en-US/news/2027-vct-americas-kickoff-north-america-qualifiers 2027 VCT Americas Kickoff North America Qualifiers] - Riot Games
+* [https://valorantesports.com/en-GB/news/2027-vct-emea-kickoff-qualifiers 2027 VCT EMEA Kickoff Qualifiers] - Riot Games
+* [https://valorantesports.com/en-US/news/get-ready-for-vct-2027-open-qualifiers Get Ready for VCT 2027 Open Qualifiers] - Riot Games
+* [https://valorantesports.com/en-US/news/no-guaranteed-paths-inside-the-new-vct-2027 No Guaranteed Paths: Inside the New VCT 2027] - Riot Games
+* [https://valorantesports.com/en-US/news/the-new-valorant-champions-tour The New VALORANT Champions Tour] - Riot Games
+
+=References=
+{{Reflist}}

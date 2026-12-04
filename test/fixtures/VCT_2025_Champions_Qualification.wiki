@@ -1,0 +1,283 @@
+{{DISPLAYTITLE:VALORANT Champions 2025: Qualification}}
+{{Tabs static
+|name1=Overview|link1=VCT/2025/Champions
+|name2=Statistics|link2=VCT/2025/Champions/Statistics
+|name3=Qualification|link3=VCT/2025/Champions/Qualification
+|name4=Additional Content|link4=VCT/2025/Champions/Additional Content
+}}
+=Qualification=
+==Path 1: Stage 2==
+: ''The top 2 teams in this stage from each region qualify.''
+{| class="wikitable"
+|+ At a Glance – Playoffs Concluded
+|-
+! rowspan=2 width=120px | Region
+! rowspan=2 width=110px | Stage 2 Date
+! rowspan=2 | Slots Via<br>Stage 2
+! colspan=4 | Placement (in order)
+|-
+! width=240px | Playoffs Top 3<br><small>''Qualified to [[File:VCT Champions logo.png|x20px|link=VCT/2025/Champions]] Champions''</small>
+! Playoffs 4th–8th
+! Did Not Qualify For Playoffs
+|-
+| {{LeagueIconSmall/vct americas|link=VCT/2025/Americas League/Stage 2}} [[VCT/2025/Americas League/Stage 2|Americas]]<sup>A</sup>
+| rowspan=2 | 2025-07-15 – 2025-08-31
+| align="center"|2
+| {{Team|G2 Esports}}<br>{{Team|Sentinels}}<br>{{Team|NRG}}
+| {{Team|Cloud9}}<br>{{Team|Leviatán}}<br>{{Team|100 Thieves}}<br>{{Team|KRÜ Esports}}<br>{{Team|Evil Geniuses}}
+| <span class="bg-up">{{TeamIcon|MIBR}}</span>{{TeamIcon|2Game Esports}}{{TeamIcon|LOUD}}{{TeamIcon|FURIA Esports}}
+|}
+
+: <sup>A</sup> The 3rd-place finisher is guaranteed to qualify on Championship Points as the 3rd seed.
+
+{| class="wikitable"
+|+ At a Glance – Playoffs Concluded
+|-
+! rowspan=2 width=120px | Region
+! rowspan=2 width=110px | Stage 2 Date
+! rowspan=2 | Slots Via<br>Stage 2
+! colspan=4 | Placement (in order)
+|-
+! width=240px | Playoffs Top 2<br><small>''Qualified to [[File:VCT Champions logo.png|x20px|link=VCT/2025/Champions]] Champions''</small>
+! Playoffs 3rd–4th
+! Playoffs 5th–8th
+! Did Not Qualify For Playoffs
+|-
+| {{LeagueIconSmall/vct china|link=VCT/2025/China League/Stage_2}} [[VCT/2025/China League/Stage_2|China]]
+| 2025-07-03 – 2025-08-24
+| align="center"|2
+| {{Team|Bilibili Gaming}}<br>{{Team|Dragon Ranger Gaming}}<br>
+| <span class="bg-up">{{Team|Edward Gaming}}</span><br><span class="bg-up">{{Team|XLG Esports}}</span>
+| {{Team|All Gamers}}<br>{{Team|TYLOO}}<br>{{Team|FunPlus Phoenix}}<br>{{Team|Trace Esports}}
+| {{TeamIcon|JD Gaming}}{{TeamIcon|Nova Esports}}{{TeamIcon|Titan Esports Club}}{{TeamIcon|Wolves Esports}}
+|-
+| {{LeagueIconSmall/vct pacific|link=VCT/2025/Pacific League/Stage 2}} [[VCT/2025/Pacific League/Stage 2|Pacific]]
+| 2025-07-16 – 2025-08-31
+| align="center"|2
+| {{Team|Paper Rex}}<br>{{Team|Rex Regum Qeon}}
+| {{Team|Talon Esports}}<br><span class="bg-up">{{Team|T1}}</span>
+| <span class="bg-up">{{Team|DRX}}</span><br>{{Team|Nongshim RedForce}}<br>{{Team|Gen.G Esports}}<br>{{Team|Detonation FocusMe}}
+| {{TeamIcon|Global Esports}}{{TeamIcon|ZETA DIVISION}}{{TeamIcon|Team Secret}}{{TeamIcon|BOOM Esports}}
+|-
+| {{LeagueIconSmall/vct emea 2024|link=VCT/2025/EMEA League/Stage 2}} [[VCT/2025/EMEA League/Stage 2|EMEA]]
+| 2025-07-15 – 2025-08-31
+| align="center"|2
+| {{Team|Team Liquid}}<br>{{Team|GiantX}}
+| {{Team|BBL Esports}}<br>{{Team|Natus Vincere}}
+| <span class="bg-up">{{Team|Fnatic}}</span><br><span class="bg-up">{{Team|Team Heretics}}</span><br>{{Team|Karmine Corp}}<br>{{Team|Team Vitality}}
+| {{TeamIcon|KOI}}{{TeamIcon|FUT Esports}}{{TeamIcon|Gentle Mates}}{{TeamIcon|Apeks}}
+|}
+
+: Teams in <span class="bg-up">green background</span> denote teams that qualified via Championship Points (see below) despite not finishing in the Top 2 of Stage 2.
+
+===Regular Season===
+The {{Bgcolortext|up|top 4 teams}} of each group in every region qualify for their regional playoffs. The 2<sup>nd</sup> through 3<sup>rd</sup> place teams start in the First Round and have to win three {{Abbr/Bo3}} series to guarantee a Top 2 finish and Champions qualification via Stage 2. The 4<sup>th</sup> place teams start in the Lower Bracket Round 1 and have to win four {{Abbr/Bo3}} series in a row to guarantee a spot in the Top 2. The {{Bgcolortext|seedup|top 2 teams}} in each region bypass the First Round and began regional playoff play in the Upper Bracket Semifinals, therefore only needing to win two {{Abbr/Bo3}} series out of three to guarantee a Top 2 finish and Champions qualification via Stage 2.''
+
+{{box|start|padding=4em}}
+{{GroupTableLeague|title={{LeagueIconSmall/vct americas}} Americas Group Alpha|width=460px|show_g=true|diff=true|win_p=1|lose_p=0|show_p=false
+|tiebreaker1=points|tiebreaker2=<!--h2h series|tiebreaker3=h2h games|tiebreaker4=h2h rounds|tiebreaker5=-->diff games|tiebreaker3=h2h series|tiebreaker4=diff
+|pbg1=seedup|pbg2=up|pbg3=up|pbg4=stayup|pbg5=down|pbg6=down
+|tournament=VCT/2025/Americas League/Stage 2/Group Stage
+|round4bg1=up|team1=G2 Esports
+|round4bg2=seedup|round3bg2=up|team2=Sentinels
+|round4bg3=up|team3=Cloud9
+|round5bg4=stayup|team4=Evil Geniuses
+|round5bg5=down|team5=2GAME Esports
+|round5bg6=down|team6=FURIA
+|roundtitle=Week
+|round1edate=July 25, 2025 - 13:55 {{Abbr/PDT}}
+|round2edate=August 1, 2025 - 13:55 {{Abbr/PDT}}
+|round3edate=August 8, 2025 - 13:55 {{Abbr/PDT}}
+|round4edate=August 15, 2025 - 13:55 {{Abbr/PDT}}
+|round5edate=August 17, 2025 - 14:00 {{Abbr/PDT}}
+|edate=August 17, 2025 - 14:00 {{Abbr/PDT}}
+}}
+{{box|break}}
+{{GroupTableLeague|title={{LeagueIconSmall/vct americas}} Americas Group Omega|width=460px|show_g=true|diff=true|win_p=1|lose_p=0|show_p=false
+|tiebreaker1=points|tiebreaker2=h2h series|tiebreaker3=h2h games|tiebreaker4=h2h rounds|tiebreaker5=diff games
+|pbg1=seedup|pbg2=up|pbg3=up|pbg4=stayup|pbg5=down|pbg6=down
+|tournament=VCT/2025/Americas League/Stage 2/Group Stage
+|round4bg1=stayup|team1=KRÜ Esports
+|round4bg2=down|team2=MIBR
+|round4bg3=up|team3=100 Thieves
+|round5bg4=seedup|round4bg4=stayup|team4=NRG
+|round5bg5=up|team5=Leviatán
+|round5bg6=down|team6=LOUD
+|roundtitle=Week
+|round1edate=July 25, 2025 - 13:55 {{Abbr/PDT}}
+|round2edate=August 1, 2025 - 13:55 {{Abbr/PDT}}
+|round3edate=August 8, 2025 - 13:55 {{Abbr/PDT}}
+|round4edate=August 15, 2025 - 13:55 {{Abbr/PDT}}
+|round5edate=August 17, 2025 - 14:00 {{Abbr/PDT}}
+|edate=August 17, 2025 - 14:00 {{Abbr/PDT}}
+}}
+{{box|end}}<br>
+{{box|start|padding=4em}}
+{{GroupTableLeague|title={{LeagueIconSmall/vct china}} China Group Alpha|width=460px|show_g=true|diff=true
+|tiebreaker1=series|tiebreaker2=h2h series|tiebreaker3=h2h games|tiebreaker4=diff
+|pbg1=seedup|pbg2=up|pbg3=up|pbg4=stayup|pbg5=down|pbg6=down
+|tournament=VCT/2025/China League/Stage 2/Group Stage
+|round4bg1=up|team1=Edward Gaming
+|round3bg2=stayup|round4bg2=seedup|team2=Bilibili Gaming
+|round3bg3=down|team3=Titan Esports Club
+|round3bg4=stayup|team4=Trace Esports
+|round4bg5=down|team5=JD Gaming
+|round4bg6=up|team6=Tyloo
+|roundtitle=Week
+|round1edate=July 16, 2025 - 18:59{{Abbr/CST}}
+|round2edate=July 23, 2025 - 18:59{{Abbr/CST}}
+|round3edate=July 30, 2025 - 18:59{{Abbr/CST}}
+|round4edate=August 3, 2025 - 20:00{{Abbr/CST}}
+|edate=August 3, 2025 - 22:00{{Abbr/CST}}
+}}
+{{box|break}}
+{{GroupTableLeague|title={{LeagueIconSmall/vct china}} China Group Omega|width=460px|show_g=true|diff=true
+|tiebreaker1=series|tiebreaker2=h2h series|tiebreaker3=h2h games|tiebreaker4=diff
+|pbg1=seedup|pbg2=up|pbg3=up|pbg4=stayup|pbg5=down|pbg6=down
+|tournament=VCT/2025/China League/Stage 2/Group Stage
+|round3bg1=up|round4bg1=seedup|team1=XLG Esports
+|round4bg2=up|team2=Dragon Ranger Gaming
+|round4bg3=down|team3=Wolves Esports
+|round3bg4=down|team4=Nova Esports
+|round3bg5=stayup|team5=FunPlus Phoenix
+|round3bg6=stayup|round4bg6=up|team6=All Gamers
+|roundtitle=Week
+|round1edate=July 16, 2025 - 18:59{{Abbr/CST}}
+|round2edate=July 23, 2025 - 18:59{{Abbr/CST}}
+|round3edate=July 30, 2025 - 18:59{{Abbr/CST}}
+|round4edate=August 2, 2025 - 20:30{{Abbr/CST}}
+|edate=August 2, 2025 - 22:00{{Abbr/CST}}
+}}
+{{box|end}}<br>
+{{box|start|padding=4em}}
+{{GroupTableLeague|title={{LeagueIconSmall/vct emea 2024}} EMEA Group Alpha|width=460px|show_g=true|diff=true
+|tiebreaker1=series|tiebreaker2=h2h games|tiebreaker3=diff games|tiebreaker4=diff
+|pbg1=seedup|pbg2=up|pbg3=up|pbg4=stayup|pbg5=down|pbg6=down
+|tournament=VCT/2025/EMEA League/Stage 2/Group Stage
+|round5bg1=seedup|round4bg1=up|round3bg1=stayup|team1=Team Heretics
+|round5bg2=up|round4bg2=stayup|team2=BBL Esports
+|round5bg3=down|team3=FUT Esports
+|round5bg4=stayup|team4=Team Vitality
+|round4bg5=up|team5=GIANTX
+|round4bg6=down|team6=Gentle Mates
+|roundtitle=Week
+|round1edate=July 23, 2025 - 16:59 {{Abbr/CEST}}
+|round2edate=July 30, 2025 - 16:59 {{Abbr/CEST}}
+|round3edate=August 6, 2025 - 16:59 {{Abbr/CEST}}
+|round4edate=August 13, 2025 - 16:59 {{Abbr/CEST}}
+|round5edate=August 15, 2025 - 22:00 {{Abbr/CEST}}
+|edate=August 15, 2025 - 22:00 {{Abbr/CEST}}
+}}
+{{box|break}}
+{{GroupTableLeague|title={{LeagueIconSmall/vct emea 2024}} EMEA Group Omega|width=460px|show_g=true|diff=true
+|tiebreaker1=points|tiebreaker2=h2h games|tiebreaker3=diff games|tiebreaker4=diff
+|pbg1=seedup|pbg2=up|pbg3=up|pbg4=stayup|pbg5=down|pbg6=down
+|tournament=VCT/2025/EMEA League/Stage 2/Group Stage
+|round4bg1=seedup|round3bg1=stayup|team1=Team Liquid
+|round4bg2=up|round3bg2=stayup|team2=Fnatic
+|round5bg3=up|team3=Natus Vincere
+|round5bg4=stayup|team4=Karmine Corp
+|round5bg5=down|team5=KOI
+|round4bg6=down|team6=Apeks
+|roundtitle=Week
+|round1edate=July 23, 2025 - 16:59 {{Abbr/CEST}}
+|round2edate=July 30, 2025 - 16:59 {{Abbr/CEST}}
+|round3edate=August 6, 2025 - 16:59 {{Abbr/CEST}}
+|round4edate=August 13, 2025 - 16:59 {{Abbr/CEST}}
+|round5edate=August 15, 2025 - 22:00 {{Abbr/CEST}}
+|edate=August 15, 2025 - 22:00 {{Abbr/CEST}}
+}}
+{{box|end}}<br>
+{{box|start|padding=4em}}
+{{GroupTableLeague|title={{LeagueIconSmall/vct pacific}} Pacific Group Alpha|width=460px|show_g=true|diff=true
+|tiebreaker1=series|tiebreaker2=h2h games|tiebreaker3=diff games|tiebreaker4=diff
+|pbg1=seedup|pbg2=up|pbg3=up|pbg4=stayup|pbg5=down|pbg6=down
+|tournament=VCT/2025/Pacific League/Stage 2/Group Stage
+|round4bg1=up|team1=Rex Regum Qeon
+|round3bg2=up|round4bg2=seedup|team2=DRX
+|round3bg3=stayup|team3=Gen.G Esports
+|round4bg4=up|team4=Nongshim RedForce
+|round3bg5=down|team5=Global Esports
+|round4bg6=down|team6=Team Secret
+|roundtitle=Week
+|round1edate=July 25, 2025 - 16:30{{Abbr/KST}}
+|round2edate=August 1, 2025 - 16:30{{Abbr/KST}}
+|round3edate=August 8, 2025 - 16:30{{Abbr/KST}}
+|round4edate=August 10, 2025 - 17:00{{Abbr/KST}}
+|edate=August 10, 2025 - 18:00{{Abbr/KST}}
+}}
+{{box|break}}
+{{GroupTableLeague|title={{LeagueIconSmall/vct pacific}} Pacific Group Omega|width=460px|show_g=true|diff=true
+|tiebreaker1=series|tiebreaker2=h2h games|tiebreaker3=diff games|tiebreaker4=diff
+|pbg1=seedup|pbg2=up|pbg3=up|pbg4=stayup|pbg5=down|pbg6=down
+|tournament=VCT/2025/Pacific League/Stage 2/Group Stage
+|round3bg1=down|team1=Boom Esports
+|round2bg2=stayup|round3bg2=up|team2=Talon
+|round2bg3=stayup|round4bg3=up|team3=T1
+|round2bg4=up|round4bg4=seedup|team4=Paper Rex
+|round2bg5=down|team5=Zeta Division
+|round3bg6=stayup|team6=Detonation FocusMe
+|roundtitle=Week
+|round1edate=July 25, 2025 - 16:30{{Abbr/KST}}
+|round2edate=August 1, 2025 - 16:30{{Abbr/KST}}
+|round3edate=August 8, 2025 - 16:30{{Abbr/KST}}
+|round4edate=August 10, 2025 - 17:00{{Abbr/KST}}
+|edate=August 10, 2025 - 18:00{{Abbr/KST}}
+}}
+{{box|end}}
+
+===Playoffs===
+''Click below'' to see playoff schedules and results. '''Finals''' (both Upper and Lower Bracket) double as [[File:VCT Champions logo.png|x25px|link=VCT/2025/Champions]] Champions qualifying matches because the winners are guaranteed Top 2 places. Matches from then on determine placing, prize money and seeding.
+{{Toggle bracket start|tournament=VCT/2025/Americas League/Stage 2|sdate=2025-07-03|button1Text={{LeagueIconSmall/vct americas|link=VCT/2025/Americas League/Stage 2}} Americas Playoffs|button2Text={{LeagueIconSmall/vct americas|link=VCT/2025/Americas League/Stage 2}} Hide Schedule|sortround=true}}
+{{Toggle bracket end}}
+{{Toggle bracket start|tournament=VCT/2025/China League/Stage 2|sdate=2025-07-03|button1Text={{LeagueIconSmall/vct china|link=VCT/2025/China League/Stage 2}} China Playoffs|button2Text={{LeagueIconSmall/vct china|link=VCT/2025/China League/Stage 2}} Hide Schedule|sortround=true}}
+{{Toggle bracket end}}
+{{Toggle bracket start|tournament=VCT/2025/EMEA League/Stage 2|sdate=2025-07-03|button1Text={{LeagueIconSmall/vct emea 2024|link=VCT/2025/EMEA League/Stage 2}} EMEA Playoffs|button2Text={{LeagueIconSmall/vct emea 2024|link=VCT/2025/EMEA League/Stage 2}} Hide Schedule|sortround=true}}
+{{Toggle bracket end}}
+{{Toggle bracket start|tournament=VCT/2025/Pacific League/Stage 2|sdate=2025-07-03|button1Text={{LeagueIconSmall/vct pacific|link=VCT/2025/Pacific League/Stage 2}} Pacific Playoffs|button2Text={{LeagueIconSmall/vct pacific|link=VCT/2025/Pacific League/Stage 2}} Hide Schedule|sortround=true}}
+{{Toggle bracket end}}
+
+==Path 2: Championship Points==
+: ''In addition, the top two Championship Point-scoring teams from each region that are not yet qualified through Stage 2 also qualify. Points are awarded for Stage 1 and Stage 2 match victories, reaching Top 4 at regional events and reaching Top 6 at Masters, with higher placings earning more points. The Top 7 teams in these standings for each region are listed below.''
+{{legend|seedup=y|up=y|stay=y|down=y|sup=y|margin-top=20
+|seeduptitle='''Qualified''' for [[File:VCT Champions logo.png|x25px|link=VCT/2025/Champions]] [[VCT/2025/Champions|'''Champions''']] via Stage 2
+|uptitle='''Qualified''' for [[File:VCT Champions logo.png|x25px|link=VCT/2025/Champions]] [[VCT/2025/Champions|'''Champions''']] via Championship Points
+|staytitle='''May not qualify''' for [[File:VCT Champions logo.png|x25px|link=VCT/2025/Champions]] [[VCT/2025/Champions|'''Champions''']] via Championship Points but may qualify via Stage 2
+|downtitle='''Did not qualify'''
+|suptitle='''<sup><big>A</big></sup>&nbsp;&nbsp;[[VCT/2025#Rules_for_Teams_Qualified_from_Ascension|Ascension team]]'''
+}}
+{{box|start}}
+==={{LeagueIconSmall/vct americas}} Americas===
+{{:VCT/2025/Championship Points/Americas|
+|limit=7
+|minified=true
+|width=346
+|extra={{RankingsTableExtra|lpdbmute=true}}
+}}
+:''Click [[VCT/2025/Championship Points/Americas|here]] for the full list''
+==={{LeagueIconSmall/vct emea 2024}} EMEA===
+{{:VCT/2025/Championship Points/EMEA|
+|limit=7
+|minified=true
+|width=346
+|extra={{VCT/2025/Championship Points/EMEA|lpdbmute=true}}
+}}
+:''Click [[VCT/2025/Championship Points/EMEA|here]] for the full list''
+{{box|break}}
+==={{LeagueIconSmall/vct china}} China===
+{{:VCT/2025/Championship Points/China|
+|limit=7
+|minified=true
+|width=346
+|extra={{RankingsTableExtra|lpdbmute=true}}
+}}
+:''Click [[VCT/2025/Championship Points/China|here]] for the full list''
+==={{LeagueIconSmall/vct pacific}} Pacific===
+{{:VCT/2025/Championship Points/Pacific|
+|limit=7
+|minified=true
+|width=346
+|extra={{RankingsTableExtra|lpdbmute=true}}
+}}
+:''Click [[VCT/2025/Championship Points/Pacific|here]] for the full list''
+{{box|end}}

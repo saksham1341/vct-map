@@ -1,0 +1,741 @@
+{{DISPLAYTITLE:VCT 2027: EMEA Kickoff: Europe - Qualifier 2}}
+{{VALORANT Champions Tour Navbox/2027/Kickoff}}
+{{Tabs static
+|name1=Qualifier Playoffs|link1=VCT/2027/EMEA/Kickoff/Europe
+|name2=Qualifier 1|link2=VCT/2027/EMEA/Kickoff/Europe/Qualifier_1
+|name3=Qualifier 2|link3=VCT/2027/EMEA/Kickoff/Europe/Qualifier_2
+}}
+{{Tabs static
+|name1=Overview|link1=VCT/2027/EMEA/Kickoff/Europe/Qualifier_2
+|name2=Results|link2=VCT/2027/EMEA/Kickoff/Europe/Qualifier_2/Results
+|name3=Statistics|link3=VCT/2027/EMEA/Kickoff/Europe/Qualifier_2/Statistics
+}} 
+{{Infobox league
+|liquipediatier=B-Tier|liquipediatiertype=qualifier
+|publishertier=sponsored
+|name=VCT 2027: EMEA Kickoff: Europe - Qualifier 2
+|shortname=VCT '27 EMEA: Kickoff EU - OQ #2
+|tickername=VCT EMEA: Kickoff EU - OQ #2
+|caption=
+|image=VCT 2027 EMEA Kickoff - Europe lightmode.png
+|imagedark=VCT 2027 EMEA Kickoff - Europe darkmode.png
+|icon=VCT 2024 EMEA League lightmode.png
+|icondark=VCT 2024 EMEA League darkmode.png
+|series=VALORANT Champions Tour
+|abbreviation=VCT
+|organizer=Riot Games
+|organizer-link=https://playvalorant.com/
+|prizepoolusd=
+|type=Online
+|country=Europe
+|format=
+|sdate=2026-11-11
+|edate=2026-11-15
+|patch=13.10
+|web=https://valorantesports.com
+|rulebook=https://drive.google.com/file/d/1feyVy9oP7g7ELbciQQZ9lMMtSyTGTLrK/view
+|twitter=vct_emea
+|twitch=valorant_emea
+|instagram=vctemea
+|tiktok=valorantesportsemea
+|facebook=ValorantEsports
+|discord=
+|youtube=@vctemea
+|bracket=https://play.toornament.com/en_GB/tournaments/2585088541901830143/stages/2609739073737267199
+|team_number=512
+|map1=Abyss
+|map2=Bind
+|map3=Corrode
+|map4=Haven
+|map5=Lotus
+|map6=Summit
+|map7=Sunset
+|next=VCT/2027/EMEA/Kickoff/Europe{{!}}Qualifier Playoffs
+}}
+
+==About==
+===Format===
+* 512-team Single-Elimination bracket
+* All matches are {{Abbr/Bo3}}
+
+===Prize Pool===
+{{TeamPrizePool|prizesummary=n
+|tournament1=VCT/2027/EMEA/Kickoff/Europe/Qualifier_2/Results
+|qualifies1=VCT/2027/EMEA/Kickoff/Europe|qualifies1name=Qualifier Playoffs
+|{{Slot|qualified1=true}}
+|{{Slot|qualified1=true}}
+|{{Slot|count=2|qualified1=true}}
+}}
+
+==Participants==
+{{TeamParticipantsControls}}
+{{Tabs dynamic|name1=First Half|name2=Second Half|This=1}}
+{{Tabs dynamic/tab|1}}
+{{TeamParticipants
+|{{Opponent|Szach Mat
+  |players={{Persons
+    |{{Person|NeFi}}
+    |{{Person|demek}}
+    |{{Person|Czester}}
+    |{{Person|xuss}}
+    |{{Person|Krizz}}
+	
+    |{{Person|Kozok|role=head coach|type=staff}}
+  }}
+}}
+|{{Opponent|Barça eSports
+  |players={{Persons
+    |{{Person|Fit1nho}}
+    |{{Person|purp0}}
+    |{{Person|Proxh}}
+    |{{Person|MONSTEERR}}
+    |{{Person|Pa1ze}}
+	
+    |{{Person|meisoN|role=head coach|type=staff}}
+    |{{Person|xikii|role=assistant coach|type=staff}}
+  }}
+}}
+|{{Opponent|Passion
+  |players={{Persons
+    |{{Person|Sayf}}
+    |{{Person|Br0zgA}}
+    |{{Person|Neyes|flag=hr}}
+    |{{Person|MIKE|flag=rs}}
+    |{{Person|K1kana|flag=ba}}
+  }}
+}}
+|{{Opponent|Frankfurt Bahnhofsviertel
+  |players={{Persons
+    |{{Person|Jandigga|flag=de}}
+    |{{Person|Lele}}
+    |{{Person|Rimuu|flag=de}}
+    |{{Person|Robi|flag=de}}
+    |{{Person|Yanido|flag=de}}
+  }}
+}}
+|{{Opponent|Team Protocol
+  |players={{Persons
+    |{{Person|Zupaw|flag=fr}}
+    |{{Person|Trayard}}
+    |{{Person|Juskay}}
+    |{{Person|Rexo|flag=fr}}
+	|{{Person|Elixor|flag=fr}}
+  }}
+}}
+|{{Opponent|Enisorail
+  |players={{Persons
+    |{{Person|ico}}
+    |{{Person|NaHx|flag=bg}}
+    |{{Person|pana|flag=de}}
+    |{{Person|valio|flag=bg}}
+	|{{Person|ztmonarch|flag=be}}
+  }}
+}}
+|{{Opponent|bacon and eggs
+  |players={{Persons
+    |{{Person|Leare}}
+    |{{Person|Mistic}}
+    |{{Person|Prti}}
+    |{{Person|DisisJohn}}
+	|{{Person|tomaszy}}
+	
+	|{{Person|Bacon9|role=coach|type=staff}}
+  }}
+}}
+|{{Opponent|Major issue
+  |players={{Persons
+    |{{Person|SPMAK}}
+    |{{Person|Kongi}}
+    |{{Person|Sinaloa|flag=fr}}
+    |{{Person|fang|flag=sk}}
+	|{{Person|luckeRRR}}
+  }}
+}}
+|{{Opponent|Brezelit
+  |players={{Persons
+    |{{Person|Fenzea|flag=fr}}
+    |{{Person|Soliik|flag=fr}}
+    |{{Person|SixK9}}
+    |{{Person|leyu|flag=fr}}
+	|{{Person|Hermes|link=Hermes (French player)|flag=fr}}
+
+    |{{Person|AvoZa|flag=fr|status=sub|played=false}}
+  }}
+}}
+|{{Opponent|Békéscsabai E-sport Egyesület
+  |players={{Persons
+    |{{Person|M0nty|flag=hu}}
+    |{{Person|dNEL|flag=hu}}
+    |{{Person|StarKing|flag=hu}}
+    |{{Person|wrath|link=wrath (Hungarian player)|flag=hu}}
+	|{{Person|äxhyt|flag=hu}}
+
+    |{{Person|kyoukei|flag=hu|status=sub|played=false}}
+  }}
+}}
+|{{Opponent|Pandore
+  |players={{Persons
+    |{{Person|KYU|link=KYU (French player)|flag=fr}}
+    |{{Person|shinra|flag=fr}}
+    |{{Person|Ché|flag=fr}}
+    |{{Person|Nash|flag=fr}}
+	|{{Person|Tricsorr|flag=fr}}
+  }}
+}}
+|{{Opponent|O'bratka
+  |players={{Persons
+    |{{Person|Vir9ine|flag=ru}}
+    |{{Person|Euii|flag=ru}}
+    |{{Person|qwerinn|flag=ru}}
+    |{{Person|disgr4ce|flag=ru}}
+    |{{Person|egoisT|link=egoisT (Russian player)|flag=ru}}
+
+    |{{Person|Obi|flag=am|status=sub|played=false}}
+  }}
+}}
+|{{Opponent|HONK (European team)
+  |players={{Persons
+    |{{Person|NINJA}}
+    |{{Person|etnaa|flag=ru}}
+    |{{Person|Donatello}}
+    |{{Person|musz3kk}}
+    |{{Person|baddyG}}
+
+    |{{Person|qpert|status=sub|played=false}}
+  }}
+}}
+|{{Opponent|PROJECT ONE
+  |players={{Persons
+    |{{Person|Woldex|flag=lv}}
+    |{{Person|Sabajo|flag=nl}}
+    |{{Person|Kevvalo|flag=ie}}
+    |{{Person|sp7rk|flag=se}}
+    |{{Person|Lloyd|flag=uk}}
+  }}
+}}
+|{{Opponent|Level One
+  |players={{Persons
+    |{{Person|Kayzz|flag=fr}}
+    |{{Person|Melrose|flag=fr}}
+    |{{Person|neyZ|flag=fr}}
+    |{{Person|PinteRo|flag=fr}}
+    |{{Person|Willy|flag=fr}}
+
+    |{{Person|Kaayyz|flag=fr|status=sub|played=false}}
+  }}
+}}
+|{{Opponent|CAN'T DO NATHAN
+  |players={{Persons
+    |{{Person|ao}}
+    |{{Person|ibonata}}
+    |{{Person|kabzi}}
+    |{{Person|oteN}}
+    |{{Person|YHYDRO}}
+  }}
+}}
+|{{Opponent|Origami X
+  |players={{Persons
+    |{{Person|szmeterlink|flag=pl}}
+    |{{Person|Kamil|flag=pl}}
+    |{{Person|warboss|flag=ru}}
+    |{{Person|reimu56k|flag=pl}}
+    |{{Person|troller|flag=ua}}
+  }}
+}}
+|{{Opponent|Pingou Esport
+  |players={{Persons
+    |{{Person|Cleeann|flag=fr}}
+    |{{Person|iNaX|flag=fr}}
+    |{{Person|NepPopa|flag=fr}}
+    |{{Person|Overland|flag=fr}}
+    |{{Person|Scorteck|flag=fr}}
+  }}
+}}
+|{{Opponent|Gesichtenhausen
+  |players={{Persons
+    |{{Person|Spocki}}
+    |{{Person|Terrox}}
+    |{{Person|Arishikii|flag=de}}
+    |{{Person|Opex|flag=de}}
+    |{{Person|zery}}
+	
+    |{{Person|Vinzenz|flag=de|role=head coach|type=staff}}
+  }}
+}}
+|{{Opponent|Max Passion
+  |players={{Persons
+    |{{Person|digaS|flag=pt}}
+    |{{Person|Daniel|link=Daniel (Portugese player)|flag=pt}}
+    |{{Person|DNS|flag=pt}}
+    |{{Person|GODMOBA|flag=pt}}
+    |{{Person|nopzz|flag=pt}}
+
+    |{{Person|slopezyx|flag=uk|status=sub|played=false}}
+  }}
+}}
+|{{Opponent|UNIWAY
+  |players={{Persons
+    |{{Person|dragneel|flag=ru}}
+    |{{Person|Marzen|flag=ru}}
+    |{{Person|shed3rik}}
+    |{{Person|coddle|flag=ua}}
+    |{{Person|xserten}}
+	
+	|{{Person|mazeofmemory|flag=ru|status=sub|played=true}}
+  }}
+}}
+|{{Opponent|Avenue
+  |players={{Persons
+    |{{Person|Akash1vl|flag=ru}}
+    |{{Person|basya}}
+    |{{Person|BraveAF}}
+    |{{Person|sickrey}}
+    |{{Person|SimonD4rk}}
+  }}
+}}
+|{{Opponent|Project Heavener
+  |players={{Persons
+    |{{Person|caquzerra|flag=uk}}
+    |{{Person|doxy|flag=cz}}
+    |{{Person|misu|link=misu (Swedish player)|flag=se}}
+    |{{Person|Space|flag=uk}}
+    |{{Person|Swung|flag=at}}
+  }}
+}}
+|{{Opponent|IVPITER
+  |players={{Persons
+    |{{Person|Nade|flag=it}}
+    |{{Person|fraNdina|flag=it}}
+    |{{Person|xazyy}}
+    |{{Person|Braso}}
+    |{{Person|Sweet|flag=it}}
+
+    |{{Person|Jixey|flag=it|status=sub|played=true}}
+    |{{Person|Morphiius|flag=it|status=sub|played=true}}
+  }}
+}}
+|{{Opponent|Glacial Guardians
+  |players={{Persons
+    |{{Person|cannw2n|flag=tr}}
+    |{{Person|RxYaL}}
+    |{{Person|Yuno|link=Yuno (Austrian player)|flag=at}}
+    |{{Person|Wezey|flag=de}}
+    |{{Person|Kram|flag=ch}}
+
+    |{{Person|Simplex|flag=de|status=sub|played=false}}
+  }}
+}}
+|{{Opponent|WIP Esports
+  |players={{Persons
+    |{{Person|Vorwenn}}
+    |{{Person|mepeezy}}
+    |{{Person|TakaS}}
+    |{{Person|Jesse (WIP)|link=Jesse}}
+    |{{Person|wtex}}
+	
+    |{{Person|Celo|role=head coach|type=staff}}
+    |{{Person|Lobat|flag=fr|role=analyst|type=staff}}
+  }}
+}}
+|{{Opponent|Cuba libre enjoyers
+  |players={{Persons
+    |{{Person|puggy}}
+    |{{Person|henky}}
+    |{{Person|Hazard|link=Hazard (Slovak player)}}
+    |{{Person|Creamydreamy}}
+    |{{Person|Shaimon}}
+
+    |{{Person|Piran|flag=uk|status=sub|played=true}}
+  }}
+}}
+|{{Opponent|TwoFace Gaming
+  |players={{Persons
+    |{{Person|Janneskannes30|flag=de}}
+    |{{Person|Jesse (2F)|flag=de|link=Jesse (German player)}}
+    |{{Person|InsaneDINI}}
+    |{{Person|Sloov|flag=de}}
+    |{{Person|kiyux|flag=de}}
+  }}
+}}
+|{{Opponent|Privateer Gaming
+  |players={{Persons
+    |{{Person|demaaf|flag=ru}}
+    |{{Person|kionde|flag=ee}}
+    |{{Person|sonna|flag=de}}
+    |{{Person|xowey|flag=uk}}
+    |{{Person|zeikosha|flag=by}}
+
+    |{{Person|ScT|flag=ie|status=sub|played=false}}
+	
+	|{{Person|Cetili|flag=fr|role=Head Coach|type=staff}}
+	|{{Person|Fishy|flag=fr|role=Coach|type=staff}}
+  }}
+}}
+|{{Opponent|Bitfix Gaming
+  |players={{Persons
+    |{{Person|mezoky}}
+    |{{Person|pika}}
+    |{{Person|Drog}}
+    |{{Person|laser|link=laser (Norwegian player)|flag=no}}
+    |{{Person|Fitch|flag=ua}}
+  }}
+}}
+|{{Opponent|Imago eSports
+  |players={{Persons
+    |{{Person|ColderSo|flag=by}}
+    |{{Person|colten|flag=ru}}
+    |{{Person|hunt3r|flag=ru}}
+    |{{Person|Savitar|flag=tr}}
+    |{{Person|Collapsely|flag=tr}}
+
+    |{{Person|s1Queee|flag=ru|status=sub|played=true}}
+  }}
+}}
+|{{Opponent|Tropisch Fruit
+  |players={{Persons
+    |{{Person|Clin|flag=nl}}
+    |{{Person|dunn|flag=nl}}
+    |{{Person|MMR|flag=nl}}
+    |{{Person|Renzo|link=Renzo (Dutch player)|flag=nl}}
+    |{{Person|srals|flag=nl}}
+  }}
+}}
+}}
+{{Tabs dynamic/tab|2}}
+{{TeamParticipants
+|{{Opponent|la Masia
+  |players={{Persons
+    |{{Person|soren}}
+    |{{Person|izana}}
+    |{{Person|Nayte}}
+    |{{Person|Lux9}}
+    |{{Person|askoo}}
+
+    |{{Person|Nanochon|role=head coach|type=staff}}
+  }}
+}}
+|{{Opponent|Kromatic E-Sports
+  |players={{Persons
+    |{{Person|f4xy|flag=tr}}
+    |{{Person|Tubi|flag=tr}}
+    |{{Person|murasame|flag=tr}}
+    |{{Person|MunZi|flag=nl}}
+    |{{Person|phenex|flag=lv}}
+	
+	|{{Person|voro|flag=de|status=sub|played=true}}
+  }}
+}}
+|{{Opponent|Pozor
+  |players={{Persons
+    |{{Person|aiku|flag=ru}}
+    |{{Person|CEMENLOBANOV|flag=ru}}
+    |{{Person|myaceee|flag=ru}}
+    |{{Person|sakayy|flag=ru}}
+    |{{Person|sul|flag=ru}}
+
+    |{{Person|tr1ck3r0|flag=ru|status=sub|played=false}}
+    |{{Person|BELYOK|flag=ru|status=sub|played=false}}
+  }}
+}}
+|{{Opponent|Sayax Esport
+  |players={{Persons
+    |{{Person|Akeygo|flag=fr}}
+    |{{Person|Blaazy|flag=fr}}
+    |{{Person|Heaven|link=Heaven (French player)|flag=fr}}
+    |{{Person|Ruskof|flag=fr}}
+    |{{Person|Yruso|flag=fr}}
+  }}
+}}
+|{{Opponent|Mix by m1x
+  |players={{Persons
+    |{{Person|AleZ|flag=es}}
+    |{{Person|delamac}}
+    |{{Person|m1xwell}}
+    |{{Person|Perez|flag=es}}
+    |{{Person|SebZzdeus|flag=es}}
+  }}
+}}
+|{{Opponent|deathwatch
+  |players={{Persons
+    |{{Person|Sp1ke}}
+    |{{Person|Kipperman}}
+    |{{Person|AKUMAAAAA}}
+    |{{Person|NowaXxZang}}
+    |{{Person|mikee}}
+
+    |{{Person|Noa|flag=fr|role=head coach|type=staff}}
+  }}
+}}
+|{{Opponent|morjes
+  |players={{Persons
+    |{{Person|Snowi}}
+    |{{Person|awake|flag=fi}}
+    |{{Person|cykk|flag=fi}}
+    |{{Person|Hibar|flag=fi}}
+    |{{Person|jota|flag=fi}}
+  }}
+}}
+|{{Opponent|Retirement Home
+  |players={{Persons
+    |{{Person|Akira|flag=pt}}
+    |{{Person|lucki|flag=lv}}
+    |{{Person|Rozi|flag=lv}}
+    |{{Person|T3mpu|flag=pt}}
+    |{{Person|xini|flag=pt}}
+
+    |{{Person|skypzz|flag=pt|status=sub|played=false}}
+  }}
+}}
+|{{Opponent|BERG
+  |players={{Persons
+    |{{Person|hypeRR}}
+    |{{Person|akameit|flag=de}}
+    |{{Person|Leyon|flag=de}}
+    |{{Person|asumex|flag=de}}
+    |{{Person|conqa|flag=de}}
+  }}
+}}
+|{{Opponent|Zenturions
+  |players={{Persons
+    |{{Person|tangiita|flag=es}}
+    |{{Person|geass|flag=es}}
+    |{{Person|HabichuelaMan|flag=es}}
+    |{{Person|MrJordinhoo|flag=es}}
+    |{{Person|victor109|flag=es}}
+
+    |{{Person|adri|flag=es|status=sub|played=false}}
+  }}
+}}
+|{{Opponent|The Last Resort
+  |players={{Persons
+    |{{Person|Stokesy}}
+    |{{Person|dvniel|flag=uk}}
+    |{{Person|kera|flag=uk}}
+    |{{Person|Gingi|flag=uk}}
+    |{{Person|L8N|flag=uk}}
+  }}
+}}
+|{{Opponent|Closers
+  |players={{Persons
+    |{{Person|Cookie|flag=se}}
+    |{{Person|OKok|flag=ly}}
+    |{{Person|overdose|flag=at}}
+    |{{Person|Traxido|flag=nl}}
+    |{{Person|Zeyy|flag=nl}}
+
+    |{{Person|gepard|flag=se|status=sub|played=false}}
+    |{{Person|lain|flag=de|status=sub|played=false}}
+  }}
+}}
+|{{Opponent|Knodls
+  |players={{Persons
+    |{{Person|Esqetic|flag=sk}}
+    |{{Person|Forykoo|flag=cz}}
+    |{{Person|juny|flag=cz}}
+    |{{Person|noasZ|flag=cz}}
+    |{{Person|Weenix|flag=cz}}
+  }}
+}}
+|{{Opponent|Quintessential Idiots
+  |players={{Persons
+    |{{Person|Hanny|flag=cz}}
+    |{{Person|Kaizen|link=Kaizen (Swedish player)|flag=se}}
+    |{{Person|nic0lasXV|flag=de}}
+    |{{Person|quexo|flag=de}}
+    |{{Person|rekich|flag=si}}
+  }}
+}}
+|{{Opponent|Ninjas With Attitude
+  |players={{Persons
+    |{{Person|paTiTek}}
+    |{{Person|Zyppan}}
+    |{{Person|alexiiik}}
+    |{{Person|Kiles}}
+    |{{Person|zeek}}
+  }}
+}}
+|{{Opponent|Twisted Saints Esports
+  |players={{Persons
+    |{{Person|bense|flag=lt}}
+    |{{Person|Disorded|flag=no}}
+    |{{Person|GhostaS|flag=lt}}
+    |{{Person|Rawn3n|flag=dk}}
+    |{{Person|Ryau|flag=ru}}
+
+    |{{Person|shin|link=shin (German player)|flag=de|status=sub|played=false}}
+  }}
+}}
+|{{Opponent|weather
+  |players={{Persons
+    |{{Person|sincere|flag=ru}}
+    |{{Person|NoHelp}}
+    |{{Person|Tenker}}
+    |{{Person|niwt|flag=ua}}
+    |{{Person|iii|flag=ru}}
+  }}
+}}
+|{{Opponent|Wakanda Valo
+  |players={{Persons
+    |{{Person|Ale}}
+    |{{Person|Br0die}}
+    |{{Person|chanformer}}
+    |{{Person|Dev0}}
+    |{{Person|nogaj|flag=pl}}
+  }}
+}}
+|{{Opponent|LEO
+  |players={{Persons
+    |{{Person|kappi|flag=se}}
+    |{{Person|rehn}}
+    |{{Person|Zoom|flag=cz}}
+    |{{Person|Thander}}
+    |{{Person|Heizzy|flag=bg}}
+  }}
+}}
+|{{Opponent|Team Avalon
+  |players={{Persons
+    |{{Person|Azume|flag=fr}}
+    |{{Person|zeytr0st|flag=fr}}
+    |{{Person|leyrr|flag=fr}}
+    |{{Person|Reach}}
+    |{{Person|layzer|flag=fr}}
+  }}
+}}
+|{{Opponent|Suzaku Esports
+  |players={{Persons
+    |{{Person|clush|flag=es}}
+    |{{Person|Gaaraa|flag=es}}
+    |{{Person|IzanAudio|flag=es}}
+    |{{Person|Pablosaurio}}
+    |{{Person|rek1}}
+  }}
+}}
+|{{Opponent|HooK Esport
+  |players={{Persons
+    |{{Person|beNca|flag=hu}}
+    |{{Person|ASPY|flag=ru}}
+    |{{Person|Bluey|flag=de}}
+    |{{Person|Ciipez|flag=de}}
+    |{{Person|Rezai|flag=de}}
+	
+    |{{Person|Yanis|flag=fr|role=head coach}}
+    |{{Person|Kastra|flag=tr|role=assistant coach}}
+    |{{Person|Timur|flag=tr|role=analyst}}
+  }}
+}}
+|{{Opponent|Strawberry Horses
+  |players={{Persons
+    |{{Person|BSK|flag=se}}
+    |{{Person|Howl|flag=uk}}
+    |{{Person|Krish|link=Krish (British player)|flag=uk}}
+    |{{Person|Oak|flag=lt}}
+    |{{Person|Shadow1|flag=uk}}
+
+    |{{Person|Ziyr|flag=uk|status=sub|played=false}}
+  }}
+}}
+|{{Opponent|Project 100K
+  |players={{Persons
+    |{{Person|YaBoiLewis}}
+    |{{Person|Lime}}
+    |{{Person|troizyyy}}
+    |{{Person|narky}}
+    |{{Person|sunfloweR}}
+  }}
+}}
+|{{Opponent|Team George
+  |players={{Persons
+    |{{Person|Vašek}}
+    |{{Person|Luky|link=Luky (Czech player)}}
+    |{{Person|OLIZERA}}
+    |{{Person|Famsii}}
+    |{{Person|Ticey}}
+  }}
+}}
+|{{Opponent|Wigs
+  |players={{Persons
+    |{{Person|kami|flag=uk}}
+    |{{Person|Hazza|link=Hazza (British player)|flag=uk}}
+    |{{Person|zek|flag=uk}}
+    |{{Person|obsess|flag=uk}}
+    |{{Person|NECRO|flag=ie}}
+	
+	|{{Person|cass|link=cass (British player)|flag=uk|status=sub|played=true}}
+  }}
+}}
+|{{Opponent|200kg MAFIA
+  |players={{Persons
+    |{{Person|6ankai|flag=ru}}
+    |{{Person|chukl9}}
+    |{{Person|Klucher|flag=ru}}
+    |{{Person|kreal1s|flag=ru}}
+    |{{Person|tellfeenzo|flag=ru}}
+  }}
+}}
+|{{Opponent|Blue Hope
+  |players={{Persons
+    |{{Person|Surime|flag=fr}}
+    |{{Person|Imran|flag=fr}}
+    |{{Person|Garoh|flag=fr}}
+    |{{Person|Eliks|flag=fr}}
+    |{{Person|LeShootdAmine|flag=fr}}
+
+    |{{Person|haydn|flag=fr|status=sub|played=false}}
+  }}
+}}
+|{{Opponent|CGN Esports
+  |players={{Persons
+    |{{Person|Vince}}
+    |{{Person|samed}}
+    |{{Person|Wolfen}}
+    |{{Person|SerialKiller}}
+    |{{Person|shinnok}}
+
+    |{{Person|Kapio|role=head coach|type=staff}}
+  }}
+}}
+|{{Opponent|Esperion
+  |players={{Persons
+    |{{Person|xElias|flag=de}}
+    |{{Person|Akira|link=Akira (British player)|flag=uk}}
+    |{{Person|Kobels|flag=vn}}
+    |{{Person|Dan|link=Dan (British player)|flag=uk}}
+    |{{Person|GODO|flag=tr}}
+  }}
+}}
+|{{Opponent|icebox enjoyers
+  |players={{Persons
+    |{{Person|wave|link=wave (Belgian player)|flag=be}}
+    |{{Person|Unbalance|flag=dk}}
+    |{{Person|huynhi|flag=dk}}
+    |{{Person|lazzoe|flag=dk}}
+    |{{Person|Wintxrr|flag=de}}
+
+    |{{Person|mts|flag=no|status=sub|played=false}}
+  }}
+}}|{{Opponent|Tech Fleece Troopers
+  |players={{Persons
+    |{{Person|Curve|flag=ie}}
+    |{{Person|Harold|flag=uk}}
+    |{{Person|robjosh1|flag=uk}}
+    |{{Person|zaphiz|flag=uk}}
+    |{{Person|zino1x|flag=uk}}
+	
+	|{{Person|slicings|flag=uk|status=sub|played=true}}
+  }}
+}}
+}}
+{{Tabs dynamic/end}}
+
+==Results==
+: ''For the full bracket, [https://play.toornament.com/en_GB/tournaments/2585088541901830143/stages/2609739073737267199 click here].''
+{{ShowBracket|Tsv3qlOiGR}}
+
+==Additional Data==
+===Country Representation===
+{{Country representation}}
+
+==References==
+{{Reflist}}
+<br>
+{{VALORANT Champions Tour Navbox/2027|kickoff}}

@@ -1,0 +1,617 @@
+{{DISPLAYTITLE:VALORANT Masters Bangkok 2025}}
+{{VCT Masters Navbox}}
+{{VALORANT Champions Tour Navbox/2025/Kickoff}}
+{{Tabs static
+|name1=Overview|link1=VCT/2025/Stage 1/Masters
+|name2=Showmatch|link2=VCT/2025/Stage 1/Masters/Showmatch
+|name3=Statistics|link3=VCT/2025/Stage 1/Masters/Statistics
+|name4=Qualification|link4=VCT/2025/Stage 1/Masters/Qualification
+|name5=Additional Content|link5=VCT/2025/Stage 1/Masters/Additional Content
+}}
+{{Infobox league
+|liquipediatier=S-Tier
+|publishertier=highlighted
+|name=VALORANT Masters Bangkok&nbsp;2025
+|shortname=Masters Bangkok 2025
+|tickername=Masters Bangkok
+|caption=DAWN OF THE DUELIST
+|image=VCT Masters Bangkok allmode.png
+|icon=VCT Masters icon allmode.png
+|series=VALORANT Champions Tour
+|abbreviation=VCT
+|organizer=Riot Games
+|organizer-link=https://playvalorant.com/
+|sponsor=[https://aimlab.gg/ Aim Labs]
+|sponsor2=[https://aws.amazon.com/ AWS]
+|sponsor3=[http://www.esportsworldcup.com Esports World Cup]
+|sponsor4=[http://www.hyperxgaming.com HyperX]
+|sponsor5=[https://www.priceless.com Mastercard]
+|sponsor6=[https://www.omen.com/us/en.html OMEN]
+|sponsor7=[https://www.redbull.com/ Red Bull]
+|sponsor8=[https://secretlab.co/ Secretlab]
+|sponsor9=[https://www.verizon.com/5g/ Verizon]
+|prizepoolusd=500,000
+|type=Offline
+|country=Thailand
+|city=Bangkok
+|venuelink=https://www.uoblive.asia/ |venue=UOB Live
+|format='''Swiss Stage''': {{Abbr/Bo3}} <br>'''Playoffs''': <br><small>Double-Elimination ({{Abbr/Bo3}} & {{Abbr/Bo5}})</small>
+|patch=10.02
+|sdate=2025-02-20
+|edate=2025-03-02
+|web=https://valorantesports.com
+|bracket=
+|rulebook=https://cdn.sanity.io/files/dsfx7636/news/853323dba79d0fd4ba37124c59a883406dbedf3c.pdf
+|twitter=ValorantEsports
+|twitch=VALORANT
+|instagram=valorantesports
+|tiktok=valorantesports
+|facebook=ValorantEsports
+|youtube=channel/UCA1d3HFGFUmkKr2JIUA5Vlw
+|vlr=
+|map1=Abyss
+|map2=Bind
+|map3=Haven
+|map4=Fracture
+|map5=Lotus
+|map6=Pearl
+|map7=Split
+|team_number=8
+|previous=VCT/2024/Stage 2/Masters{{!}}Masters Shanghai
+|next=VCT/2025/Stage 2/Masters{{!}}Masters Toronto
+}}
+
+==About==
+===Broadcast Talent===
+{{Tabs dynamic|name1=English Broadcast|name2=Americas Broadcast|name3=EMEA Broadcasts|name4=Pacific Broadcasts|This=1}}
+{{Tabs dynamic/tab|1}}
+{{box|start|padding=1em}}
+{{BroadcasterCard
+|position=Host|lang=English
+|b1=Goldenboy
+|b2=Mikafabs
+|b3=Yinsu
+}}
+{{BroadcasterCard
+|position=Stage Host|lang=English
+|b1=Jennlee
+|b2=Rezalett
+}}
+{{BroadcasterCard
+|position=Analyst|lang=English
+|b1=aEvilcat
+|b2=kaquka
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Commentator|lang=English
+|b1=Achilios
+|b2=Bren
+|b3=Ender
+|b4=Pansy
+|b5=Paperthin
+|b6=Sideshow
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Observer|lang=English
+|b1=prius
+|b2=sapphiRe
+|b3=Tiie
+|b4=Yehty
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Replay Operator|lang=English
+|b1=Melania Balazs
+|b2=Angel Hannigan
+|b3=Andy Power
+}}
+{{BroadcasterCard
+|position=Producer|lang=English
+|b1=Alberto De La Rosa
+|b2=Even Rodahl
+|b3=Teo Karakolev
+}}
+{{box|end}}
+{{Tabs dynamic/tab|2}}
+{{box|start|padding=1em}}
+{{BroadcasterCard
+|position=Brazilian Commentator|lang=Portuguese
+|b1=Tonello
+|b2=spacca
+|b3=xrm
+|b4=Vecet
+}}
+{{BroadcasterCard
+|position=Brazilian Analyst|lang=Portuguese
+|b1=napeR
+|b2=Nyang
+|b3=Tayhuhu
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=LATAM Host|lang=Spanish
+|b1=Gatotowsky
+}}
+{{BroadcasterCard
+|title='''LATAM Commentators & Analysts:'''
+|position=LATAM Commentator & Analyst|lang=Spanish
+|b1=Lyssan
+|b2=URI
+|b3=7Mitssu
+|b4=RkT
+|b5=Emma Pache
+|b6=Bebe
+}}
+{{BroadcasterCard
+|position=LATAM Interviewer|lang=Spanish
+|b1=Dryad
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=LATAM Producer|lang=Spanish
+|title='''LATAM Producers'''
+|b1=chipzzz
+|b2=CakeDeNata
+|b3=Alexis Juárez
+}}
+{{box|end}}
+{{Tabs dynamic/tab|3}}
+{{box|start|padding=1em}}
+{{BroadcasterCard
+|position=French Commentator|lang=French
+|b1=iDex
+|b2=APO
+|b3=ERO G
+|b4=bramz
+|b5=Loupiote3
+}}
+{{BroadcasterCard
+|position=French Interviewer|lang=French
+|b1=Loupiote3
+}}
+{{BroadcasterCard
+|position=French Producer|lang=French
+|b1=Nakredor
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Czech Commentator|lang=Czech
+|b1=Caidorn|b1name=Marek Glas|b1flag=cz
+|b2=TIXI|b2name=Vojtěch Tichý|b2flag=cz
+|b3=Kangae|b3name=Jan Sekanina|b3flag=cz
+|b4=Atriel|b4name=Filip Venera|b4flag=cz
+|b5=shaxxieQQ|b5name=Samuel Jonis|b5flag=sk
+}}
+{{BroadcasterCard
+|position=Czech Producer|lang=Czech
+|b1=Krewca|b1name=Marek Krejčík|b1flag=CZ
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|title='''Turkish Commentators & Analysts:'''
+|position=Turkish Commentator & Analyst|lang=Turkish
+|b1=Karahan
+|b2=root|b2link=root (Turkish caster)
+|b3=Vlad
+|b4=Hetze
+|b5=Gtrst
+|b6=gAndhi
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|title='''Ukrainian Commentators & Analysts:'''
+|position=Ukrainian Commentator & Analyst|lang=Ukrainian
+|b1=Solodana
+|b2=zbr4
+|b3=Serhman
+}}
+{{box|end}}
+{{Tabs dynamic/tab|4}}
+{{box|start|padding=1em}}
+{{BroadcasterCard
+|title='''Chinese Hosts & Translators:'''
+|position=Chinese Host & Translator|lang=Chinese
+|b1=Valora
+|b2=Vera|b2link=Vera (Chinese host)
+|b3=Luna|b3link=骏骏
+}}
+{{BroadcasterCard
+|position=Chinese Commentator|lang=Chinese
+|b1=Nai8
+|b2=Saki
+|b3=1703
+|b4=Zhou Tunma
+|b5=Alan|b5link=Alan (Chinese commentator)
+|b6=Vivi
+|b7=NOC
+|b8=ADing
+|b9=BaiYang
+|b10=TianShi
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Thai Host|lang=Thai
+|b1=Pochi Pochi
+|b2=CatCaster
+|b3=Ptrip
+}}
+{{BroadcasterCard
+|title='''Thai Commentators & Analysts:'''
+|position=Thai Commentator & Analyst|lang=Thai
+|b1=Aoeyjiwa
+|b2=ZoFeaRz
+|b3=HAx0R
+|b4=Kirimoji
+|b5=voo
+|b6=KirosZ
+|b7=Bounty
+|b8=BossP
+|b9=Glacius
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Indonesian Host|lang=Indo
+|b1=Abigail
+|b2=Momochan
+|b3=Nona Berlian
+|b4=Donna Visca
+}}
+{{BroadcasterCard
+|title='''Indonesian Commentators & Analysts:'''
+|position=Indonesian Commentator & Analyst|lang=Indo
+|b1=Son
+|b2=Kocul
+|b3=Bella Heartfire
+|b4=Jamalismcast
+|b5=Daveee
+|b6=Frostmisty
+|b7=Bredel
+|b8=Realize
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Vietnamese Commentator|lang=Vietnamese
+|b1=Cường OT
+|b2=Trịnh Long
+|b3=Sinh Toxic
+|b4=Sam|b4link=Sam (Vietnamese caster)|b4flag=vn
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Tagalog Commentator|lang=Filipino 
+|b1=blackenBlue
+|b2=Honeyglazee
+|b3=Dash|b3link=Dash (Filipino caster)
+|b4=Asurai
+|b5=Mochii
+|b6=Wolf|b6link=Wolf (Filipino caster)
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Korean Caster|lang=Korean
+|b1=CHAESTER
+|b2=Kim Su-hyeon
+}}
+{{BroadcasterCard
+|position=Korean Commentator|lang=Korean
+|b1=Jung In-ho
+|b2=BINBON
+|b3=Locomotive
+|b4=DONGJIN
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Japanese Commentator|lang=Japanese
+|b1=Taiga Kishi
+|b2=Kaiki Kawano
+|b3=OooDa
+|b4=yukishiro
+|b5=yue
+|b6=Retloff
+}}
+{{BroadcasterCard
+|position=Japanese Guest|lang=Japanese
+|b1=Art
+|b2=Dep
+}}
+{{BroadcasterCard
+|position=Japanese Translator|lang=Japanese
+|b1=MIZUKA|b1flag=jp
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Taiwanese Commentator|lang=Taiwanese
+|b1=KMoMo
+|b2=Nia
+|b3=Rex
+|b4=DanDan
+|b5=PPDBJ
+|b6=Jongwei|b6flag=tw
+|b7=Badman
+|b8=Underwater|b8flag=tw
+}}
+{{box|end}}
+{{Tabs dynamic/end}}
+
+===Format===
+*'''Swiss Stage:''' February ''20<sup>th</sup>'' - ''24<sup>th</sup>, 2025''
+** 8-team Swiss System format
+** All matches are {{Abbr/Bo3}}
+** {{Bgcolortext|up|Teams that reach 2 wins}} advance to '''Playoffs'''
+** {{Bgcolortext|down|Teams that reach 2 losses}} are eliminated
+** Draw for Round 1 matchups was done live at the Berlin Riot Games Arena after the EMEA Kickoff Grand Final
+*** Round 1 teams will be paired against teams from a different region
+*** Each round 1 match seeds a Kickoff winner against a runner-up
+
+*'''Playoffs:''' February ''27<sup>th</sup>'' - March ''2<sup>nd</sup>, 2025''
+** 4-team Double-Elimination bracket
+<!--**Teams with a 2-0 record are seeded against a team with a 2-1 record in the first round-->
+** All matches ''(excl. Lower Bracket Final and Grand Final)'' are {{Abbr/Bo3}}
+** Lower Bracket Final and Grand Final are {{Abbr/Bo5}}
+
+===Prize Pool===
+{{TeamPrizePool|points=vct|points1link=VCT/2025/Championship Points
+|tournament1=#Swiss Stage|tournament2=#Playoffs
+|{{Slot|usdprize=250000|points=5}}
+|{{Slot|usdprize=100000|points=3}}
+|{{Slot|usdprize=65000|points=2}}
+|{{Slot|usdprize=35000|points=1}}
+|{{Slot|usdprize=15000|count=2|points=0}}
+|{{Slot|usdprize=10000|count=2|points=0}}
+|adjacentContent=
+	{{AwardPrizePool|noprize=y
+		|{{Slot|award=MVP|{{SoloOpponent|Meteor|team=t1|flag=kr}}}}
+	}}
+}}
+
+===Schedule===
+{{Toggle bracket start|tournament=VCT/2025/Stage 1/Masters|sdate=2025-02-20|button2Text=Hide schedule|sortround=true|matchpage=true}}
+{{Toggle bracket end}}
+
+==Participants==
+{{TeamParticipants
+|{{Opponent
+|G2 Esports
+
+|players={{Persons
+|{{Person|JonahP}}
+|{{Person|trent}}
+|{{Person|valyn}}
+|{{Person|leaf}}
+|{{Person|jawgemo}}
+
+|{{Person|JoshRT|role=head coach|type=staff}}
+|{{Person|shhhack|role=assistant coach|type=staff}}
+}}
+|qualification={{Qualification|method=qual|page=VCT/2025/Americas League/Kickoff|text=Americas Kickoff|placement=1}}
+}}
+|{{Opponent
+|Sentinels
+
+|players={{Persons
+|{{Person|zekken|trophies=1}}
+|{{Person|johnqt|trophies=1}}
+|{{Person|Zellsis|trophies=1}}
+|{{Person|bang}}
+|{{Person|N4RRATE}}
+
+|{{Person|kaplan|role=head coach|trophies=1|type=staff}}
+|{{Person|GUNTER|role=assistant coach|type=staff}}
+}}
+|qualification={{Qualification|method=qual|page=VCT/2025/Americas League/Kickoff|text=Americas Kickoff|placement=2}}
+}}
+|{{Opponent
+|EDward Gaming
+
+|players={{Persons
+|{{Person|CHICHOO}}
+|{{Person|nobody}}
+|{{Person|ZmjjKK}}
+|{{Person|Smoggy}}
+|{{Person|S1Mon}}
+
+|{{Person|Muggle|role=head coach|type=staff}}
+|{{Person|Century|role=assistant coach|type=staff}}
+}}
+|qualification={{Qualification|method=qual|page=VCT/2025/China League/Kickoff|text=China Kickoff|placement=1}}
+}}
+|{{Opponent
+|Trace Esports
+
+|players={{Persons
+|{{Person|FengF}}
+|{{Person|HeiB}}
+|{{Person|Kai}}
+|{{Person|LuoK1ng}}
+|{{Person|Biank}}
+
+|{{Person|destroyeR|role=head coach|type=staff}}
+|{{Person|Yiyee|role=assistant coach|type=staff}}
+}}
+|qualification={{Qualification|method=qual|page=VCT/2025/China League/Kickoff|text=China Kickoff|placement=2}}
+}}
+|{{Opponent
+|Team Vitality
+
+|players={{Persons
+|{{Person|Kicks}}
+|{{Person|Sayf}}
+|{{Person|trexx}}
+|{{Person|Less}}
+|{{Person|Derke|trophies=1}}
+
+|{{Person|Faded|role=coach|type=staff}}
+}}
+|qualification={{Qualification|method=qual|page=VCT/2025/EMEA League/Kickoff|text=EMEA Kickoff|placement=1}}
+}}
+|{{Opponent
+|Team Liquid
+
+|players={{Persons
+|{{Person|nAts|trophies=1}}
+|{{Person|keiko}}
+|{{Person|kamo}}
+|{{Person|kamyk}}
+|{{Person|paTiTek}}
+
+|{{Person|LohaN|role=head coach|type=staff}}
+|{{Person|yaotziN|role=assistant coach|type=staff}}
+}}
+|qualification={{Qualification|method=qual|page=VCT/2025/EMEA League/Kickoff|text=EMEA Kickoff|placement=2}}
+}}
+|{{Opponent
+|DRX
+
+|players={{Persons
+|{{Person|MaKo}}
+|{{Person|Flashback}}
+|{{Person|free1ng}}
+|{{Person|HYUNMIN}}
+|{{Person|BeYN}}
+
+|{{Person|termi|role=head coach|type=staff}}
+|{{Person|Argency|role=assistant coach|type=staff}}
+|{{Person|glow|role=assistant coach|type=staff}}
+}}
+|qualification={{Qualification|method=qual|page=VCT/2025/Pacific League/Kickoff|text=Pacific Kickoff|placement=1}}
+}}
+|{{Opponent
+|T1
+
+|players={{Persons
+|{{Person|iZu}}
+|{{Person|stax}}
+|{{Person|Sylvan}}
+|{{Person|Meteor|trophies=1}}
+|{{Person|BuZz}}
+
+|{{Person|carpe|status=sub}}
+
+|{{Person|Autumn|role=head coach|type=staff}}
+|{{Person|CheongGak|role=assistant coach|type=staff}}
+|{{Person|indigo|role=assistant coach|type=staff}}
+}}
+|qualification={{Qualification|method=qual|page=VCT/2025/Pacific League/Kickoff|text=Pacific Kickoff|placement=2}}
+}}
+}}
+
+==Results==
+==={{Stage|Swiss Stage}}===
+{{SwissStandings
+|tiebreakers={{Json|matchdiff|gamediff|rounddiff}}
+|placements=1-2;3-4;5-6;7-8
+|bg=1-4=up,5-8=down
+|round1={{Round|started=true|finished=true|matchgroups=VCT25S1MR1}}
+|round2={{Round|started=true|finished=true|matchgroups=VCT25S1M2H,VCT25S1M2L}}
+|round3={{Round|started=true|finished=true|matchgroups=VCT25S1MR3}}
+}}
+
+====Detailed Results====
+{{Toggle group start|state=hide}}
+=====Round 1=====
+{{Matchlist|id=VCT25S1MR1|title=Round 1 Matches|matchsection=Round 1|width=380|hide=false|edate=2025-02-21
+|M1header=February 20, 2025
+|M3header=February 21, 2025
+|M1={{Match}}
+|M2={{Match}}
+|M3={{Match}}
+|M4={{Match}}
+}}
+
+=====Round 2=====
+{{box|start|padding=2em}}
+======High (1-0)======
+{{Matchlist|id=VCT25S1M2H|title=Round 2 High Matches|matchsection=Round 2|width=380|hide=false|edate=2025-02-22
+|M1header=February 22, 2025
+|M1={{Match}}
+|M2={{Match}}
+}}
+{{box|break|padding=2em}}
+
+======Low (0-1)======
+{{Matchlist|id=VCT25S1M2L|title=Round 2 Low Matches|matchsection=Round 2|width=380|hide=false|edate=2025-02-23
+|M1header=February 23, 2025
+|M1={{Match}}
+|M2={{Match}}
+}}
+{{box|end}}
+
+=====Round 3=====
+======Mid (1-1)======
+{{Matchlist|id=VCT25S1MR3|title=Round 3 Matches|matchsection=Round 3|width=380|hide=false|edate=2025-02-24
+|M1header=February 24, 2025
+|M1={{Match}}
+|M2={{Match}}
+}}
+{{Toggle group end}}
+
+==={{Stage|Playoffs}}===
+{{Bracket|Bracket/4U2L1D|id=VCT25S1MPo|matchsection=Playoffs
+
+<!-- Upper Bracket Semifinals -->
+|R1M1={{Match}}
+|R1M2={{Match}}
+
+<!-- Upper Bracket Final -->
+|R2M1={{Match}}
+
+<!-- Lower Bracket Semifinal -->
+|R1M3={{Match}}
+
+<!-- Lower Bracket Final -->
+|R2M2={{Match}}
+
+<!-- Grand Final -->
+|R3M1={{Match}}
+}}
+
+==Additional Data==
+===Country Representation===
+{{Country representation}}
+
+==Additional Content==
+===Streams===
+{{box|start|padding=2em}}
+{{Streams|title=Primary
+|lang1=usuk  |twitch1=valorant
+             |youtube1=c/ValorantEsports
+			 |tiktok1=@valorantesports/live
+}}
+{{Streams|title=Secondary
+|lang1=ptbr		|twitch1=valorant_br |youtube1=valorantesportsbr |tiktok1=@valesportsbr/live
+|lang2=esmx		|twitch2=valorant_es |2twitch2=valorant_la |youtube2=@VALORANTEsportsLA
+|lang3=fr		|twitch3=valorant_fr |youtube3=@VALORANTChallengersFr		
+|lang4=tr		|twitch4=valorant_tur |youtube4=VALORANTRegionalLeagueTR
+|lang5=cz		|twitch5=hitpointcz
+|lang6=ua 		|twitch6=valorant_maincast |youtube6=@valorant_maincast
+|lang7=kr		|chzzk7=4e10683fd32d6fb6d38924cb9bf483a3 |youtube7=@ValorantEsportsKR |afreeca7=valorant |soop7=valorantkr
+|lang8=cn		|twitch8=valorantesports_cn |bilibili8=22908869 |youtube8=@VALORANTEsportsCN |douyu8=4585645 |huya8=660679 |stream8=https://vct.qq.com/live.html
+|lang9=jp		|twitch9=valorant_jpn |youtube9=VALORANTjp
+|lang10=ph		|twitch10=valorant_ph |youtube10=@VALORANTEsportsPH |facebook10=valorantesportsPH
+|lang11=th		|twitch11=valorant_th |youtube11=@VALORANTEsportsTH |facebook11=valorantesportsTH |soop11=valorantth |tiktok11=@valorantth/live
+|lang12=id		|twitch12=valorant_id |youtube12=VALORANTEsportsIndonesia |soop12=valorantid
+|lang13=vn		|youtube13=VALORANTChampionsTourVietnam |facebook13=ValorantEsportsVietnam |stream13=https://play.onlive.vn/valorant
+|lang14=tw		|twitch14=valorant_tw |youtube14=@VALORANTEsportsTW |soop14=valoranttw
+}}
+{{box|end}}
+
+===Announcements===
+<!--* {{ExternalMediaLink
+|mediatype=announcement
+|date=2025-03-??
+|link=
+|title=Everything You Need To Know: Masters Bangkok
+|by=VALORANT Esports
+|of=Riot Games
+|language=usuk
+}}-->
+
+===More Additional Content===
+* <span style="line-height:24px">&nbsp;''[[/Additional_Content|Click here for more '''Additional Content''']]''</span>
+
+==References==
+{{Reflist|2}}
+
+{{VALORANT Champions Tour Navbox/2025|kickoff}}

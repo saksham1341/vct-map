@@ -1,0 +1,110 @@
+{{DISPLAYTITLE:VCT 2027: EMEA Kickoff: Europe - Qualifier 2 - Results}}
+{{Tabs static
+|name1=Overview|link1=VCT/2027/EMEA/Kickoff/Europe/Qualifier_2
+|name2=Results|link2=VCT/2027/EMEA/Kickoff/Europe/Qualifier_2/Results
+|name3=Statistics|link3=VCT/2027/EMEA/Kickoff/Europe/Qualifier_2/Statistics
+}} 
+{{HiddenDataBox
+|liquipediatier=B-Tier|liquipediatiertype=qualifier
+|publishertier=sponsored
+|name=VCT 2027: EMEA Kickoff: Europe - Qualifier 2
+|shortname=VCT '27 EMEA: Kickoff EU - OQ #2
+|tickername=VCT EMEA: Kickoff EU - OQ #2
+|image=VCT 2027 EMEA Kickoff - Europe lightmode.png
+|imagedark=VCT 2027 EMEA Kickoff - Europe darkmode.png
+|icon=VCT 2024 EMEA League lightmode.png
+|icondark=VCT 2024 EMEA League darkmode.png
+|type=Online
+|patch=13.10
+|sdate=2026-11-11
+|edate=2026-11-15
+}}
+
+''This page is part of the [[VCT/2027/EMEA/Kickoff/Europe/Qualifier_2|VCT 2027: EMEA Kickoff: Europe - Qualifier 2]] article.''
+
+===Format===
+* 512-team Single-Elimination bracket
+* All matches are {{Abbr/Bo3}}
+
+==Results==
+: ''For the full bracket, [https://play.toornament.com/en_GB/tournaments/2585088541901830143/stages/2609739073737267199 click here].''
+{{Bracket|Bracket/64|id=Tsv3qlOiGR|matchsection=Playoffs|matchWidth=200
+
+<!-- Round of 64 -->
+|R1M1header=Round of 64
+|R1M1={{Match}}
+|R1M2={{Match}}
+|R1M3={{Match}}
+|R1M4={{Match}}
+|R1M5={{Match}}
+|R1M6={{Match}}
+|R1M7={{Match}}
+|R1M8={{Match}}
+|R1M9={{Match}}
+|R1M10={{Match}}
+|R1M11={{Match}}
+|R1M12={{Match}}
+|R1M13={{Match}}
+|R1M14={{Match}}
+|R1M15={{Match}}
+|R1M16={{Match}}
+|R1M17={{Match}}
+|R1M18={{Match}}
+|R1M19={{Match}}
+|R1M20={{Match}}
+|R1M21={{Match}}
+|R1M22={{Match}}
+|R1M23={{Match}}
+|R1M24={{Match}}
+|R1M25={{Match}}
+|R1M26={{Match}}
+|R1M27={{Match}}
+|R1M28={{Match}}
+|R1M29={{Match}}
+|R1M30={{Match}}
+|R1M31={{Match}}
+|R1M32={{Match}}
+
+<!-- Round of 32 -->
+|R2M1header=Round of 32
+|R2M1={{Match}}
+|R2M2={{Match}}
+|R2M3={{Match}}
+|R2M4={{Match}}
+|R2M5={{Match}}
+|R2M6={{Match}}
+|R2M7={{Match}}
+|R2M8={{Match}}
+|R2M9={{Match}}
+|R2M10={{Match}}
+|R2M11={{Match}}
+|R2M12={{Match}}
+|R2M13={{Match}}
+|R2M14={{Match}}
+|R2M15={{Match}}
+|R2M16={{Match}}
+
+<!-- Round of 16 -->
+|R3M1header=Round of 16
+|R3M1={{Match}}
+|R3M2={{Match}}
+|R3M3={{Match}}
+|R3M4={{Match}}
+|R3M5={{Match}}
+|R3M6={{Match}}
+|R3M7={{Match}}
+|R3M8={{Match}}
+
+<!-- Quarterfinals -->
+|R4M1={{Match}}
+|R4M2={{Match}}
+|R4M3={{Match}}
+|R4M4={{Match}}
+
+<!-- Semifinals -->
+|R5M1={{Match}}
+|R5M2={{Match}}
+
+<!-- Grand Final -->
+|R6M1={{Match}}
+}}

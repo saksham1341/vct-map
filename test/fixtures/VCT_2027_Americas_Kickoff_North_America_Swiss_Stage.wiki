@@ -1,0 +1,112 @@
+{{DISPLAYTITLE:VCT 2027: Americas Kickoff: North America - Qualifier Playoffs - Swiss Stage}}
+{{VALORANT Champions Tour Navbox/2027/Kickoff}}
+{{Tabs static
+|name1=Overview|link1=VCT/2027/Americas/Kickoff/North_America
+|name2=Swiss Stage|link2=VCT/2027/Americas/Kickoff/North_America/Swiss_Stage
+|name3=Statistics|link3=VCT/2027/Americas/Kickoff/North_America/Statistics
+}}
+{{HiddenDataBox
+|liquipediatier=A-Tier
+|publishertier=sponsored
+|name=VCT 2027: Americas Kickoff: North America - Qualifier Playoffs
+|shortname=VCT '27: Americas Kickoff - North America
+|tickername=VCT Americas: Kickoff NA - Swiss Stage
+|icon=VCT 2023 Americas League allmode.png
+|patch=13.10
+|epatch=
+|sdate=2026-11-20
+|edate=2026-11-22
+}}
+
+''This page is part of the [[VCT/2027/Americas/Kickoff/North_America|VCT 2027: Americas Kickoff: North America - Qualifier Playoffs]] article.''
+
+==Format==
+* '''Swiss Stage:'''  November ''20<sup>th</sup>'' - November ''22<sup>nd</sup>'', 2026
+** 16-team Swiss System format
+** Invited teams will face qualified teams in Round 1
+** All matches are {{Abbr/Bo3}}
+** {{Bgcolortext|up|Teams that reach 2 wins}} advance to the ''Playoffs''
+** {{Bgcolortext|down|Teams that reach 2 losses}} are eliminated
+
+==Results==
+===Overview===
+<section begin="Standings" />
+{{SwissStandings
+|title=Swiss Stage
+|bg=1-4=up, 5-8=stayup, 9-16=down
+|format=swiss2
+|placements=1-8;9-12;13-16
+|round1={{Round|title=Round 1|matchgroups=vxROdQ0raO}}
+|round2={{Round|title=Round 2|matchgroups=SfWcgeE2aL,RS8cj2quqL}}
+|round3={{Round|title=Round 3|matchgroups=RmxcsCgYsc}}
+|{{TeamOpponent|ENVY}}
+|{{TeamOpponent|Cloud9}}
+|{{TeamOpponent|Shopify Rebellion Gold}}
+|{{TeamOpponent|YFP}}
+|{{TeamOpponent|Shopify Rebellion Black}}
+|{{TeamOpponent|SaD Esports}}
+|{{TeamOpponent|QoR}}
+|{{TeamOpponent|FlyQuest}}
+|{{TeamOpponent|Masterclass}}
+|{{TeamOpponent|Oafs}}
+|{{TeamOpponent|Winthrop University}}
+|{{TeamOpponent|Xora Esports}}
+|{{TeamOpponent|Wildcard}}
+|{{TeamOpponent|Maryville University}}
+|{{TeamOpponent|counterfeit}}
+|{{TeamOpponent|Yellow Dragon Gaming}}
+}}
+<section end="Standings" />
+
+==={{Stage|Swiss|Detailed Results}}===
+{{Toggle group start|state=hide}}
+====Round 1 (0-0)====
+{{Matchlist|id=vxROdQ0raO|width=380px|title=Round 1 Matches|matchsection=Round 1
+|M1header=November 20, 2026
+|M1={{Match}}
+|M2={{Match}}
+|M3={{Match}}
+|M4={{Match}}
+|M5={{Match}}
+|M6={{Match}}
+|M7={{Match}}
+|M8={{Match}}
+}}
+
+====Round 2====
+{{box|start|padding=2em}}
+=====High (1-0)=====
+{{Matchlist|id=SfWcgeE2aL|width=380px|title=Round 2 High Matches|matchsection=Round 2
+|M1header=November 21, 2026
+|M1={{Match}}
+|M2={{Match}}
+|M3={{Match}}
+|M4={{Match}}
+}}
+{{box|break|padding=2em}}
+
+=====Low (0-1)=====
+{{Matchlist|id=RS8cj2quqL|width=380px|title=Round 2 Low Matches|matchsection=Round 2
+|M1header=November 21, 2026
+|M1={{Match}}
+|M2={{Match}}
+|M3={{Match}}
+|M4={{Match}}
+}}
+{{box|end}}
+
+====Round 3====
+{{box|start|padding=2em}}
+=====Mid (1-1)=====
+{{Matchlist|id=RmxcsCgYsc|width=380px|title=Round 3 Mid Matches|matchsection=Round 3
+|M1header=November 22, 2026
+|M1={{Match}}
+|M2={{Match}}
+|M3={{Match}}
+|M4={{Match}}
+}}
+{{box|end}}
+
+
+==References==
+{{Reflist}}

@@ -1,0 +1,367 @@
+{{DISPLAYTITLE:VCT 2027: Americas Kickoff: North America - Qualifier Playoffs}}
+{{VALORANT Champions Tour Navbox/2027/Kickoff}}
+{{Tabs static
+|name1=Qualifier Playoffs|link1=VCT/2027/Americas/Kickoff/North_America
+|name2=Qualifier 1|link2=VCT/2027/Americas/Kickoff/North_America/Qualifier_1
+|name3=Qualifier 2|link3=VCT/2027/Americas/Kickoff/North_America/Qualifier_2
+}}
+{{Tabs static
+|name1=Overview|link1=VCT/2027/Americas/Kickoff/North_America
+|name2=Swiss Stage|link2=VCT/2027/Americas/Kickoff/North_America/Swiss_Stage
+|name3=Statistics|link3=VCT/2027/Americas/Kickoff/North_America/Statistics
+}}
+{{Infobox league
+|liquipediatier=A-Tier
+|publishertier=sponsored
+|name=VCT 2027: Americas Kickoff: North America - Qualifier Playoffs
+|shortname=VCT '27: Americas Kickoff - North America
+|tickername=VCT Americas: Kickoff NA
+|caption=
+|image=VCT 2027 Americas Kickoff - North America lightmode.png
+|imagedark=VCT 2027 Americas Kickoff - North America darkmode.png
+|icon=VCT 2023 Americas League allmode.png
+|series=VALORANT Champions Tour
+|abbreviation=VCT
+|organizer=Riot Games
+|organizer-link=https://playvalorant.com/
+|prizepoolusd=
+|type=Online
+|country=North America
+|format=
+|sdate=2026-11-20
+|edate=2026-12-06
+|patch=13.10
+|web=https://valorantesports.com
+|rulebook=https://liquipedia.net/commons/images/b/b6/VCT_NA_Open_Event-Specific_Ruleset_10.22.2026.pdf
+|twitter=valesportsna
+|twitch=valorant_americas
+|instagram=valesportsna
+|youtube=@valorant_americas
+|facebook=ValorantEsports
+|kick=valorant_americas
+|team_number=16
+|map1=Abyss
+|map2=Bind
+|map3=Corrode
+|map4=Haven
+|map5=Lotus
+|map6=Summit
+|map7=Sunset
+|previous=VCT/2027/Americas/Kickoff/North_America/Qualifier_1{{!}}Qualifier 1
+|previous2=VCT/2027/Americas/Kickoff/North_America/Qualifier_2{{!}}Qualifier 2
+|next=VCT/2027/Americas/Kickoff{{!}}Kickoff
+}}
+
+==About==
+===Format===
+* '''Swiss Stage''' November ''20<sup>th</sup>'' - November ''22<sup>nd</sup>'', 2026
+** {{Bgcolortext|up|Teams that reach 2 wins}} advance to Playoffs
+** {{Bgcolortext|down|Teams that reach 2 losses}} are eliminated
+** All matches are {{Abbr/Bo3}}
+** Invited teams met one of these criteria:
+*** Formerly a VCT Americas team (any year(s) from 2023 to 2026) but contract not renewed for 2027
+*** Top former Challengers team
+*** Top Game Changers team
+
+* '''Playoffs''' December ''1<sup>st</sup>'' - December ''6<sup>th</sup>'', 2026
+** 8-team Double-Elimination bracket
+
+===Prize Pool===
+{{TeamPrizePool|prizesummary=n
+|tournament1=VCT/2027/Americas/Kickoff/North_America/Swiss Stage
+|tournament2=#Playoffs
+|qualifies1=VCT/2027/Americas/Kickoff|qualifies1name=Kickoff
+|qualifies2=VCT/2027/Americas/Kickoff/LCQ|qualifies2name=Last Chance Qualifier
+|qualifies3=Red_Bull/Home_Ground/2026|qualifies3name=Red Bull Homeground 2026
+|{{Slot|qualified1=true|qualified3=true}}
+|{{Slot|qualified2=true|qualified3=true}}
+}}
+
+==Participants==
+{{TeamParticipants
+|{{Opponent|ENVY|qualification={{Qualification|method=invite|text=Invited}}
+  |players={{Persons
+    |{{Person|ion2x}}
+    |{{Person|Xeppaa}}
+    |{{Person|v1c}}
+    |{{Person|exa}}
+    |{{Person|Paincakes}}
+
+    |{{Person|Stunner|role=Head Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent|Cloud9|qualification={{Qualification|method=invite|text=Invited}}
+  |players={{Persons
+    |{{Person|FireBallOps}}
+    |{{Person|GLYPH}}
+    |{{Person|alym}}
+    |{{Person|Derrek}}
+    |{{Person|nightz}}
+
+    |{{Person|Immi|role=Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent|Shopify Rebellion Black|qualification={{Qualification|method=invite|text=Invited}}
+  |players={{Persons
+    |{{Person|zander}}
+    |{{Person|NiSMO}}
+    |{{Person|Boni}}
+    |{{Person|Kyu}}
+    |{{Person|Smoke|link=Smoke (American player)}}
+
+    |{{Person|effys|role=Head Coach|type=staff}}
+	|{{Person|oderus|role=Assistant Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent|Flyquest|qualification={{Qualification|method=invite|text=Invited}}
+  |players={{Persons
+    |{{Person|Solada}}
+    |{{Person|sorex}}
+    |{{Person|tonza}}
+    |{{Person|sacred}}
+    |{{Person|Kess}}
+
+    |{{Person|Gorilla|role=Head Coach|type=staff}}
+	|{{Person|zelo|role=Assistant Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent|SaD Esports|qualification={{Qualification|method=invite|text=Invited}}
+  |players={{Persons
+    |{{Person|welyy}}
+    |{{Person|payne}}
+    |{{Person|zaj}}
+    |{{Person|vita}}
+    |{{Person|Pa1nt}}
+
+    |{{Person|style|flag=ca|role=Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent|YFP|qualification={{Qualification|method=invite|text=Invited}}
+  |players={{Persons
+    |{{Person|flyuh}}
+    |{{Person|Jerrwin}}
+    |{{Person|moose}}
+    |{{Person|Notexxd}}
+    |{{Person|toozy}}
+
+    |{{Person|Ivansk1r|flag=pl|role=Head Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent|QoR|qualification={{Qualification|method=invite|text=Invited}}
+  |players={{Persons
+    |{{Person|calamity}}
+    |{{Person|dynamic}}
+    |{{Person|ExpMoe|flag=vn}}
+    |{{Person|vanitas}}
+    |{{Person|yearn|flag=in}}
+
+    |{{Person|mikey|flag=us|role=Coach|type=staff}}
+	|{{Person|scorezy|flag=bd|role=Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent|Shopify Rebellion Gold|qualification={{Qualification|method=invite|text=Invited}}
+  |players={{Persons
+    |{{Person|dodonut}}
+    |{{Person|alexis}}
+    |{{Person|glowstick}}
+    |{{Person|Noia}}
+    |{{Person|melya}}
+
+    |{{Person|MonSi|role=Head Coach|type=staff}}
+  }}
+}}
+
+
+|{{Opponent|Masterclass|qualification={{Qualification|method=qual|page=VCT/2027/Americas/Kickoff/North_America/Qualifier_1|text=Qualifier 1|placement=1-2}}
+  |players={{Persons
+    |{{Person|yay}}
+    |{{Person|florescent}}
+    |{{Person|Subroza}}
+    |{{Person|s0m}}
+    |{{Person|Marved}}
+	
+    |{{Person|FNS|role=Head Coach|type=staff}}
+	|{{Person|tanizhq|role=Assistant Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent|Oafs|qualification={{Qualification|method=qual|page=VCT/2027/Americas/Kickoff/North_America/Qualifier_1|text=Qualifier 1|placement=1-2}}
+  |players={{Persons
+    |{{Person|jakee}}
+    |{{Person|stunna}}
+    |{{Person|bdog}}
+    |{{Person|heartless}}
+    |{{Person|stellar}}
+	
+	|{{Person|Veer|role=Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent|Xora Esports|qualification={{Qualification|method=qual|page=VCT/2027/Americas/Kickoff/North_America/Qualifier_1|text=Qualifier 1|placement=3-4}}
+  |players={{Persons
+    |{{Person|Freshie|link=Freshie (Vietnamese player)|flag=vn}}
+    |{{Person|flux|flag=us}}
+    |{{Person|wertlle|flag=ca}}
+    |{{Person|Dillon|flag=us}}
+    |{{Person|Hasagi|flag=dz}}
+  }}
+}}
+
+|{{Opponent|Winthrop University|qualification={{Qualification|method=qual|page=VCT/2027/Americas/Kickoff/North_America/Qualifier_1|text=Qualifier 1|placement=3-4}}
+  |players={{Persons
+    |{{Person|Fair}}
+    |{{Person|infiltrator}}
+    |{{Person|Veyron|flag=kr}}
+    |{{Person|Karma|link=Karma (American player)|flag=us}}
+    |{{Person|Governor}}
+	
+    |{{Person|slow|role=Head Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent|Maryville University|qualification={{Qualification|method=qual|page=VCT/2027/Americas/Kickoff/North_America/Qualifier_2|text=Qualifier 2|placement=1-2}}
+  |players={{Persons
+    |{{Person|geeza}}
+    |{{Person|shondex}}
+    |{{Person|RENZ}}
+    |{{Person|Boomy}}
+    |{{Person|Ange}}
+	
+	|{{Person|mCe|role=Head Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent|Wildcard|qualification={{Qualification|method=qual|page=VCT/2027/Americas/Kickoff/North_America/Qualifier_2|text=Qualifier 2|placement=1-2}}
+  |players={{Persons
+    |{{Person|icy}}
+    |{{Person|zerona}}
+    |{{Person|neT}}
+    |{{Person|Spaz}}
+    |{{Person|nerve}}
+	
+	|{{Person|Elevated|role=Head Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent|Yellow Dragon Gaming|qualification={{Qualification|method=qual|page=VCT/2027/Americas/Kickoff/North_America/Qualifier_2|text=Qualifier 2|placement=3-4}}
+  |players={{Persons
+    |{{Person|atlas}}
+    |{{Person|Okeanos}}
+    |{{Person|tex}}
+    |{{Person|max|link=max (American player)|flag=us}}
+    |{{Person|Leo|link=Leo (Chinese player)}}
+	
+    |{{Person|Jovi|role=Head Coach|type=staff}}
+	|{{Person|Wendler|role=Assistant Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent|counterfeit|qualification={{Qualification|method=qual|page=VCT/2027/Americas/Kickoff/North_America/Qualifier_2|text=Qualifier 2|placement=3-4}}
+  |players={{Persons
+    |{{Person|Zamal}}
+    |{{Person|om3y|flag=us}}
+    |{{Person|cuz}}
+    |{{Person|Dark3st}}
+    |{{Person|Zoestol}}
+  }}
+}}
+}}
+
+==Results==
+{{LPDB storage|false}}
+{{Box|start|padding=2em}}
+{{#section:VCT/2027/Americas/Kickoff/North_America/Swiss_Stage|Standings}}
+{{box|end}}
+<br/>
+: ''For detailed match results, [[/Swiss_Stage|click here]].''
+{{LPDB storage|true}}
+==={{Stage|Playoffs}}===
+{{Bracket|Bracket/8U4L2DSL1D|id=5zSFCykvUl
+<!-- Upper Bracket Quarterfinals -->
+|R1M1={{Match}}
+|R1M2={{Match}}
+|R1M3={{Match}}
+|R1M4={{Match}}
+
+<!-- Upper Bracket Semifinals -->
+|R2M1={{Match}}
+|R2M2={{Match}}
+
+<!-- Upper Bracket Final -->
+|R4M1={{Match}}
+
+<!-- Lower Bracket Round 1 -->
+|R1M5={{Match}}
+|R1M6={{Match}}
+
+<!-- Lower Bracket Quarterfinals -->
+|R2M3={{Match}}
+|R2M4={{Match}}
+
+<!-- Lower Bracket Semifinals -->
+|R3M1={{Match}}
+
+<!-- Lower Bracket Final -->
+|R4M2={{Match}}
+
+<!-- Grand Final -->
+|R5M1={{Match}}
+}}
+
+==Broadcast==
+===Talent===
+{{box|start|padding=1em}}
+{{BroadcasterCard
+|position=Host
+|b1=Sierra Dawn
+|b2=Elisabeth
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Commentator & Analyst
+|b1=Ash
+|b2=Marks
+|b3=Vansilli
+|b4=mle
+|b5=Achilios
+|b6=Paperthin
+|b7=athxna
+|b8=StrongLegs
+|b9=Ender
+|b10=zhobiii
+|b11=potter|b11link=potter (Christine Chi)
+|b12=ShyoWager
+|b13=Dryad
+}}
+{{box|end}}
+
+===Streams===
+{{box|start}}
+{{Streams|title=Primary
+|lang1=usuk          |twitch1=valorant_americas
+                     |youtube1=@valorant_americas
+					 |kick1=valorant_americas
+}}
+{{box|break}}
+{{Streams|title=Secondary
+|lang1=usuk|twitch1=RedBull|youtube1=@redbullesports
+|lang2=usuk|twitch2=RaidiantGG
+|lang3=usuk|twitch3=Raidiant_Beam
+}}
+{{box|end}}
+
+==Additional Data==
+===Country Representation===
+{{Country representation}}
+
+==References==
+{{Reflist}}
+<br>
+{{VALORANT Champions Tour Navbox/2027|kickoff}}

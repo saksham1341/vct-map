@@ -1,0 +1,1263 @@
+{{DISPLAYTITLE:VCT 2025: China Stage 2}}
+{{VALORANT Champions Tour Navbox/2025|stage 2}}
+{{Tabs static
+|name1=Overview|link1=VCT/2025/China League/Stage 2
+|name2=Group Stage|link2=VCT/2025/China League/Stage 2/Group Stage
+|name3=Showmatch|link3=VCT/2025/China League/Stage 2/Showmatch
+|name4=Statistics|link4=VCT/2025/China League/Stage 2/Statistics
+|name5=Additional Content|link5=VCT/2025/China League/Stage 2/Additional Content
+}}
+{{Infobox league
+|liquipediatier=S-Tier
+|publishertier=sponsored
+|name=VCT 2025: China Stage 2
+|shortname=VCT '25 China Stage 2
+|tickername=VCT China Stage 2
+|image=VCT CN Stage 2 vertical allmode.png
+|icon=VCT China allmode.png
+|series=VALORANT Champions Tour
+|abbreviation=VCT
+|organizer=TJ Sports
+|organizer-link=http://www.tjsports.com/index.html
+|organizer2=Hero Esports
+|organizer2-link=https://www.heroesports.com/home
+|organizer3=Riot Games
+|organizer3-link=https://playvalorant.com/
+|sponsor=[https://autofull.com/ AutoFull]<br>[https://www.intel.com/content/www/us/en/homepage.html Intel]<br>[https://zowie.benq.com/en-us/index.html ZOWIE]<br>[https://www.zynoo.cn/index/index/index.html Zynoo]
+|type=Offline
+|country=China
+|city=Shanghai
+|venue=VCT CN Arena
+|venuedesc=Regular Season + Playoffs
+|country2=China
+|city2=Chongqing
+|venue2=Chongqing Science Hall|venue2link=https://www.cqsciencehall.com/
+|venue2desc=Top 6
+|format='''Group Stage''': Single Round-Robin ({{Abbr/Bo3}}) <br> '''Playoffs:''' Double-Elimination ({{Abbr/Bo3}} & {{Abbr/Bo5}})
+|patch=11.00
+|sdate=2025-07-03
+|edate=2025-08-24
+|web=https://vct.qq.com/
+|rulebook=
+|twitch=valorantesports_cn
+|youtube=channel/UCc1VJX_5Z2RdGi58XU4IfbA
+|bilibili=1004246390
+|twitter=valesports_cn
+|discord=vHyTbxBQNA
+|weibo=7552587338
+|douyin=62239548500
+|map1=Haven
+|map2=Lotus
+|map3=Ascent
+|map4=Icebox
+|map5=Sunset
+|map6=Bind
+|map7=Corrode
+|team_number=12
+|previous=VCT/2025/China League/Stage 1{{!}}Stage 1
+|next=VCT/2025/Champions{{!}}Champions
+|next2=VCT/2026/China League/Kickoff{{!}}2026: Kickoff
+}}
+
+<br/>
+{{SectionLinks
+|teamsHeader=Participants
+|resultsHeader=Results
+|formatHeader=Format
+|broadcastHeader=Broadcasts
+}}
+
+==About==
+===Format===
+* '''Group Stage:''' July ''3<sup>rd</sup>'' - August ''3<sup>rd</sup>'', 2025
+** Two Single-Round Robin Groups
+*** Each Group has 6 teams
+*** All matches are {{Abbr/Bo3}}
+** {{Bgcolortext|up|Top 4 teams}} from each group advance to '''Playoffs'''
+*** {{Bgcolortext|seedup|Winners}} have a bye into the '''Upper Bracket Semifinals'''
+*** {{Bgcolortext|up|2<sup>nd</sup> & 3<sup>rd</sup> placed teams}} advance to '''Upper Bracket Round 1'''''
+*** {{Bgcolortext|stayup|4<sup>th</sup> placed teams}} start from '''Lower Bracket Round 1'''''
+{{GeneralCollapsibleStart|contentClass=generic-border|title=Detailed information about Group Stage Draw}}<div class="table-responsive">
+
+* 12 Teams are divided into 3 pools (each pool has 2 seeds) as per their final standings in [[VCT/2025/China League/Stage 1|Stage 1]].
+* Teams will be grouped by seed and a representative draw slip will be placed into three pools
+* Each Pool will select a single draw slip, with the chosen seeds swapping groups for Stage 2 as follows:
+** '''Pool 1''' consists of top two teams from each group of the Stage 1: 
+*** '''#1 Seeds: '''{{Team|edg}} & {{Team|xlg}}
+*** '''#2 Seeds: '''{{Team|drg}} & {{Team|blg}}
+** '''Pool 2''' consists of the 3rd & 4th teams from each group of the Stage 1: 
+*** '''#3 Seeds: '''{{Team|tec}} & {{Team|wol}}
+*** '''#4 Seeds: '''{{Team|nova cn}} & {{Team|trace}}
+** '''Pool 3''' consists of the 5th & 6th teams from each group of the Stage 1: 
+*** '''#5 Seeds: '''{{Team|fpx}} & {{Team|jdg}}
+*** '''#6 Seeds: '''{{Team|tyloo}} & {{Team|ag cn}}
+* [https://www.bilibili.com/video/BV1f1VAzxEJ6 Click here for replay of Group Stage Draw]
+</div>{{GeneralCollapsibleEnd}}
+{{GeneralCollapsibleStart|contentClass=generic-border|title=Group Stage tiebreaker rules}}<div class="table-responsive">
+
+*'''Tiebreaker rules:'''
+*#Head-to-head Match Score
+*#Head-to-head Map Differential
+*#Head-to-head Round Differential
+*#Map Differential
+*#Round Differential
+*In a 3+ team tiebreaker, if it was able to tiebreak some teams, but a subset of teams remain tied, a new tiebreaker is then applied from the beginning.
+</div>{{GeneralCollapsibleEnd}}
+
+* '''Playoffs:'''
+** Double-Elimination bracket
+** All matches ''(excl. Lower Bracket Final & Grand Final)'' are {{Abbr/Bo3}}
+** Lower Bracket Final & Grand Final are {{Abbr/Bo5}}
+** {{Bgcolortext|up|Top 2 teams}} qualify for '''[[VCT/2025/Champions|Champions]]'''
+
+===Prize Pool===
+{{box|start|padding=2em}}
+{{TeamPrizePool|points=vctcn2025|prizesummary=n
+|tournament1=VCT/2025/China League/Stage 2/Group Stage|tournament2=#
+|qualifies1=VCT/2025/Champions|qualifies1name=Champions
+|{{Slot|qualified1=true|points=11}}
+|{{Slot|qualified1=true|points=8}}
+|{{Slot|points=7}}
+|{{Slot|points=7}}
+|{{Slot|count=2
+  |{{Opponent|points=3}}
+  |{{Opponent|points=3}}
+}}
+|{{Slot|count=2
+  |{{Opponent|points=3}}
+  |{{Opponent|points=3}}
+}}
+|{{Slot|count=2
+  |{{Opponent|points=1}}
+  |{{Opponent|points=1}}
+}}
+|{{Slot|count=2
+  |{{Opponent|points=1}}
+  |{{Opponent|points=1}}
+}}
+|adjacentContent=
+{{box|start|padding=1em}}
+{{MVPTable|cutafter=5|margin=false
+|title=Match MVPs
+|tournament=VCT/2025/China League/Stage 2/Group Stage
+|tournament2=VCT/2025/China League/Stage 2
+}}
+{{box|end}}
+}}
+{{box|break|padding=2em}}
+{| class="wikitable infobox-icon-small" style="text-align:center; margin:0;"
+! colspan="3"|Base Points Distribution
+|-
+!Place
+!Points
+|-
+|{{Placement|1}}||7
+|-
+|{{Placement|2}}||5
+|-
+|{{Placement|3}}||4
+|-
+|{{Placement|4}}||3
+|-
+|'''Group Stage<br>Match Victory'''||1
+|}
+{{box|end}}
+
+====Awards====
+{{AwardPrizePool|noprize=y|cutafter=6
+|{{Slot|award=Finals MVP|{{Opponent|whzy|flag=cn|team=blg}}}}
+|{{Slot|award=Player of Week 1|{{Opponent|nobody|team=edg|date=2025-07-09}}}}
+|{{Slot|award=Player of Week 2|{{Opponent|Scales|team=tyloo|date=2025-07-23}}}}
+|{{Slot|award=Player of Week 3|{{Opponent|Shr1mp|team=ag cn|date=2025-07-30}}}}
+|{{Slot|award=Player of Week 4|{{Opponent|whzy|flag=cn|team=blg|date=2025-08-06}}}}
+}}
+
+===Year Awards===
+{{AwardPrizePool|cutafter=7
+|{{Slot|award=VCT China 2025 MVP|{{Opponent|whzy|flag=cn|team=blg|date=2025-09-02}}}}
+|{{Slot|award=Duelist of the Year|{{Opponent|whzy|flag=cn|team=blg|date=2025-09-02}}}}
+|{{Slot|award=Initiator of the Year|{{Opponent|nephh|flag=sg|team=blg|date=2025-09-02}}}}
+|{{Slot|award=Controller of the Year|{{Opponent|happywei|flag=tw|team=xlg|date=2025-09-02}}}}
+|{{Slot|award=Sentinel of the Year|{{Opponent|vo0kashu|flag=ru|team=drg|date=2025-09-02}}}}
+|{{Slot|award=IGL of the Year|{{Opponent|nephh|flag=sg|team=blg|date=2025-09-02}}}}
+|{{Slot|award=Coach of the Year|{{Opponent|Bail|flag=kr|team=blg|date=2025-09-02}}}}
+}}
+
+===Schedule===
+{{Toggle bracket start|tournament=VCT/2025/China League/Stage 2/Group Stage|sdate=2025-07-03|button1Text=Group Stage|button2Text=Hide Schedule|sortround=true}}
+{{Toggle bracket end}}
+{{Toggle bracket start|tournament=VCT/2025/China League/Stage 2|sdate=2025-08-04|button1Text=Playoffs|button2Text=Hide Schedule|sortround=true}}
+{{Toggle bracket end}}
+
+==Participants==
+{{TeamCardToggleButton|playerinfo=true}}
+{{TeamCard columns start|cols=4|height=210}}
+{{TeamCard
+|team=XLG Esports
+|p1=Rarga
+|p2=happywei
+|p3=coconut
+|p4=Viva
+|p5=NoMan
+|t2title=Staff
+|t2c1=hvoya |t2c1pos=head coach
+|t2c2=balax |t2c2flag=sg |t2c2pos=analyst
+|placementicon={{LeagueIconSmall/vct china|link=VCT/2025/China_League/Stage_1}} Stage 1
+|placement=1
+|qualifier=[[VCL/2024/Ascension/China|Ascension 2024]]
+|inotes={{NoteBig
+|n1=May 18th - '''[[XLG Esports]]''' bench {{player|YoU|flag=hk}} due to ongoing investigation. <ref>{{cite web|url=https://weibo.com/7885361795/PsnjXmREN|title=经俱乐部紧急讨论，自2025年5月18日起 暂停 YOU（叶文灏）选手的全部比赛，并停薪停职接受调查|trans_title=After urgent discussion at the club, YOU (Ye Wenhao) will be suspended from all matches from May 18, 2025, and will be suspended from work without pay for investigation|language={{flag|cn}} Chinese|date=2025-05-18|author='''[[XLG Esports]]'''}}</ref>
+|n2=June 2nd - '''[[XLG Esports]]''' sign {{player|Midi|flag=cn}}. <ref>{{cite web|url=https://weibo.com/7885361795/PuEAPpCM8|title=在与多方友好协商与沟通后，我们很高兴地向大家宣布：即日起，@TE溯无畏契约分部 选手张嘉俊（ID:Midi）正式加入XLG电竞俱乐部。|trans_title=After friendly consultation and communication with many parties, we are pleased to announce to everyone: From now on, TE VALORANT Division player Zhang Jiajun (ID: Midi) officially joins XLG.|language={{flag|cn}} Chinese|date=2025-06-02|author='''[[XLG Esports]]'''}}</ref>
+|n3=June 27th - '''[[XLG Esports]]''' part ways with {{player|Midi|flag=cn}}. <ref>{{cite web|url=https://weibo.com/7885361795/PyshC05S7|title=在充分尊重选手个人意愿的前提下，经双方友好协商，即日起， XLG电竞俱乐部选手张嘉俊（ID：Midi）正式断开连接|trans_title=On the premise of fully respecting the player's personal wishes and friendly negotiations between the two parties, XLG e-sports club player Zhang Jiajun (ID: Midi) will officially leave the team.|author='''[[XLG Esports]]'''|date=2025-06-27|language={{flag|cn}} Chinese}}</ref>
+|n4=June 28th - '''[[XLG Esports]]''' part ways with {{player|MarT1n|flag=cn}}. Assistant Coach {{player|Arianxx|flag=de}} leaves. <ref>{{cite web|url=https://weibo.com/7885361795/PyBjKfq4u|title=在充分尊重选手个人意愿的前提下，经双方友好协商，即日起， XLG电竞俱乐部选手卓政杰（ID：MarT1n）@MarT1n呐 正式断开连接|trans_title=On the premise of fully respecting the personal wishes of the player and friendly negotiations between the two parties, XLG e-sports club player Zhuo Zhengjie (ID: MarT1n) @MarT1n will officially leave the team.|author='''[[XLG Esports]]'''|date=2025-06-28|language={{flag|cn}} Chinese}}</ref><ref>{{cite web|url=https://x.com/arianzin1/status/1939013240585101621|title=LFT as Strategic/Assistant/Analyst Coach|date=2025-06-28|author='''[[Arianxx]]'''}}</ref>
+|n5=June 29th - '''[[XLG Esports]]''' sign {{player|NoMan|flag=hk}}. <ref>{{cite web|url=https://x.com/XLG_Valorant/status/1939191408914768228|title=We’re thrilled to announce James Man (ID: NoMan @noman_val) has officially joined XLG Esports with immediate effect.|date=2025-06-29|author='''[[XLG Esports]]'''}}</ref>
+|n6=July 20th - {{player|balax|flag=sg}} joins as Analyst. <ref>{{cite web|url=https://x.com/totallynotbalax/status/1952277880291066248?t=tSfcMWGX3f59JXgsqxMmyQ&s=19|title=Joined @XLG)Valorant as an analyst|date=2025-07-20|author='''[[balax]]'''}}</ref>
+}}
+}}
+{{TeamCard
+|team=Bilibili Gaming
+|p1=whzy
+|p2=Knight
+|p3=Levius
+|p4=nephh
+|p5=rushia
+|t2title=Staff
+|t2c1=bail|t2c1pos=head coach
+|t2c2=JeXeN|t2c2pos=assistant coach
+|placementicon={{LeagueIconSmall/vct china|link=VCT/2025/China_League/Stage_1}} Stage 1
+|placement=2
+|qualifier=Partner Team
+}}
+{{TeamCard
+|team=Wolves Esports
+|p1=Spring
+|p2=Yuicaw
+|p3=SiuFatBB
+|p4=Lysoar
+|p5=juicy
+|t2title=Staff
+|t2c1=Fayde
+|t2c2=Maark|t2c2pos=assistant coach
+|t2c3=Ominous|t2c3pos=analyst
+|placementicon={{LeagueIconSmall/vct china|link=VCT/2025/China_League/Stage_1}} Stage 1
+|placement=3
+|qualifier=Partner Team
+}}
+{{TeamCard
+|team=EDward Gaming
+|p1=CHICHOO
+|p2=nobody
+|p3=ZmjjKK
+|p4=Smoggy
+|p5=Jieni7
+|s1=zjc|s1result=true
+|t3title=Staff
+|t3c1=Muggle|t3c1pos=head coach
+|t3c2=heav1n|t3c2pos=assistant coach
+|placementicon={{LeagueIconSmall/vct china|link=VCT/2025/China_League/Stage_1}} Stage 1
+|placement=4
+|qualifier=Partner Team
+|inotes={{NoteBig
+|n1=June 24th - '''[[EDward Gaming]]''' sign {{player|zjc|flag=cn}}. <ref>{{cite web|url=https://x.com/EDG_Edward/status/1937474402599539078|title=Welcome EDG.zjc!|author='''[[EDward Gaming]]'''|date=2025-06-24}}</ref>
+|n2=June 30th - '''[[EDward Gaming]]''' sign {{player|heav1n|flag=cn}} as an assistant coach. <ref>{{cite web|url=https://x.com/EDG_Edward/status/1939632507965583406|title=2025 #VCTCN Stage 2 EDG Roster|author='''[[EDward Gaming]]'''|date=2025-06-30}}</ref>
+|n3=August 8th - Analyst {{player|Sunshine|link=Sunshine (Chinese coach)|flag=cn}} leaves for '''[[Any Questions Gaming]]'''. <ref>{{cite web|url=https://weibo.com/7932480907/PESHpe9k4|title=AQ电子竞技俱乐部阵容名单|trans_title=AQ eSports Club roster|language={{flag|cn}} Chinese|date=2025-08-08|author='''[[Any Questions Gaming]]'''}}</ref>
+}}
+}}
+{{TeamCard
+|team=Dragon Ranger
+|link=Dragon Ranger Gaming
+|p1=Nicc
+|p2=vo0kashu
+|p3=SpiritZ1
+|p4=Flex1n
+|p5=Akeman
+|t2title=Staff
+|t2c1=NaThanD|t2c1pos=head coach
+|t2c2=LT|t2c2pos=assistant coach
+|placementicon={{LeagueIconSmall/vct china|link=VCT/2025/China_League/Stage_1}} Stage 1
+|placement=5-6
+|qualifier=[[VCL/2023/Ascension/China|Ascension 2023]]
+|inotes={{NoteBig
+|n1=May 7th - '''[[Dragon Ranger Gaming]]''' sign {{player|Akeman|flag=cn}}. <ref>{{cite web|url=https://weibo.com/7827194591/PqH5OsoSp|title=经过友好协商与充分沟通，即日起选手张浩然（ID：DRG.Akeman）加入DRG电子竞技俱乐部无畏契约分部|trans_title=After friendly negotiation and full communication, player Zhang Haoran (ID: DRG.Akeman) will join the DRG eSports Club's Valorant Division from today.|author='''[[Dragon Ranger Gaming]]'''|date=2025-05-07|language={{flag|cn}} Chinese}}</ref>
+}}
+}}
+{{TeamCard
+|team=Trace Esports
+|p1=FengF
+|p2=Kai
+|p3=LuoK1ng
+|p4=Biank
+|p5=MarT1n
+|s1=HeiB
+|t3title=Staff
+|t3c1=destroyeR|t3c1pos=head coach
+|t3c2=yiyee|t3c2pos=assistant coach
+|placementicon={{LeagueIconSmall/vct china|link=VCT/2025/China_League/Stage_1}} Stage 1
+|placement=5-6
+|qualifier=Partner Team
+|inotes={{NoteBig
+|n1=May 7th - '''[[Trace Esports]]''' sign {{player|Xlele|flag=cn}}. <ref>{{cite web|url=https://weibo.com/7832469749/PqGHn8eut|title=经过多方的友好沟通与协商后，我们很高兴地向大家宣布，即日起，选手赵炎博（ID:Xlele）正式加入TE溯无畏契约分部|trans_title=After many friendly communications and consultations, we are pleased to announce that starting today, player Zhao Yanbo (ID: Xlele) has officially joined the TE Valorant Division.|author='''[[Trace Esports]]'''|date=2025-05-07|language={{flag|cn}} Chinese}}</ref>
+|n2=June 2nd - {{player|Midi|flag=cn}} leaves for '''[[XLG Esports]]'''.
+|n3=June 28th - '''[[Trace Esports]]''' acquired {{player|MarT1n|flag=cn}} from '''[[XLG Esports]]'''. <ref>{{cite web|url=https://x.com/TraceEsports_/status/1938827505651351779|title=Please welcome TE.MarT1n (Zhuo Zhengjie) to the TE Valorant squad!|author='''[[Trace Esports]]'''|date=2025-06-28}}</ref>
+}}
+}}
+{{TeamCard
+|team=Titan Esports Club
+|p1=Abo
+|p2=Haodong
+|p3=CoCo
+|p4=TvirusLuke
+|p5=lucas
+|s1=dynamite
+|t3title=Staff
+|t3c1=AfteR|t3c1pos=head coach
+|t3c2=3water|t3c2pos=assistant coach
+|t3c3=sora|t3c3link=sora (Chinese analyst)|t3c3flag=cn|t3c3pos=analyst
+|placementicon={{LeagueIconSmall/vct china|link=VCT/2025/China_League/Stage_1}} Stage 1
+|placement=7-8
+|qualifier=Partner Team
+|inotes={{NoteBig
+|n1=June 17th - '''[[Titan Esports Club]]''' part ways with {{player|Rb|flag=kr}}. <ref>{{cite web|url=https://x.com/TEC_Valorant/status/1934888027698192506|title=After thorough and amicable discussions, player TEC.Rb（GOO_SANGMIN）@Rbvlrt will be departing from our team, effective today.|author='''[[Titan Esports Club]]'''|date=2025-06-17}}</ref>
+|n2=July 1st - '''[[Titan Esports Club]]''' sign {{player|sora (Chinese analyst){{!}}sora|flag=cn}} as an analyst. <ref>{{cite web|url=https://x.com/TEC_Valorant/status/1939935546681282884|title=VCTCN STAGE 2 TEC VALORANT ROSTER|author='''[[Titan Esports Club]]'''|date=2025-07-01}}</ref>
+}}
+}}
+{{TeamCard
+|team=Nova Esports
+|p1=cb
+|p2=GuanG
+|p3=Swerl
+|p4=Ezeir
+|p5=monk
+|s1=o0o0o|s1result=true
+|s2=OBONE
+|t3title=Staff
+|t3c1=24K|t3c1pos=head coach
+|t3c2=fore|t3c2pos=assistant coach
+|placementicon={{LeagueIconSmall/vct china|link=VCT/2025/China_League/Stage_1}} Stage 1
+|placement=7-8
+|qualifier=Partner Team
+|inotes={{NoteBig
+|n1=June 26th - '''[[Nova Esports]]''' acquired {{player|monk|flag=cn}} from '''[[All Gamers]]'''. <ref>{{cite web|url=https://x.com/NovaEsportsTeam/status/1938198054726734004|title=Welcome NOVA.Monk to the NOVA Valorant Division!|author='''[[Nova Esports]]'''|date=2025-06-26}}</ref>
+}}
+}}
+{{TeamCard
+|team=FunPlus Phoenix
+|p1=AAAAY
+|p2=autumn|p2link=autumn (Australian player)
+|p3=Life
+|p4=yosemite
+|p5=BerLIN
+|t2title=Staff
+|t2c1=LEGIJA|t2c1pos=head coach
+|t2c2=YorkMonster|t2c2pos=assistant coach
+|placementicon={{LeagueIconSmall/vct china|link=VCT/2025/China_League/Stage_1}} Stage 1
+|placement=9-10
+|qualifier=Partner Team
+|inotes={{NoteBig
+|n1=June 26th - '''[[FunPlus Phoenix]]''' sign {{player|LEGIJA|flag=de}} as a head coach. <ref>{{cite web|url=https://x.com/FPX_Esports/status/1938160306754081085|title=We are delighted to announce that Nikola "LEGIJA" Ninić has officially joined us as the Head Coach of FPX VALORANT.|author='''[[FunPlus Phoenix]]'''|date=2025-06-26}}</ref>
+}}
+}}
+{{TeamCard
+|team=JD Gaming
+|p1=jkuro
+|p2=stew
+|p3=Z1Yan
+|p4=Babyblue
+|p5=kklin
+|t2title=Staff
+|t2c1=Ego|t2c1link=Ego (Chinese coach)|t2c1pos=head coach
+|t2c2=Wendler|t2c2flag=us|t2c2pos=assistant coach
+|placementicon={{LeagueIconSmall/vct china|link=VCT/2025/China_League/Stage_1}} Stage 1
+|placement=9-10
+|qualifier=Partner Team
+|inotes={{NoteBig
+|n1=May 7th - '''[[JD Gaming]]''' sign {{player|Link7|flag=cn}} and {{player|riyabtw|flag=hk}}. <ref>{{cite web|url=https://weibo.com/7852629756/PqHhK4udp|title=经多方友好沟通协商，我们很高兴和大家宣布，选手杨伯万（ID：Link7）即日起正式加入JDG电子竞技俱乐部无畏契约分部|trans_title=After many friendly communications and consultations, we are pleased to announce that player Yang Bowan (ID: Link7) has officially joined the JDG e-sports club's Valorant Division.|author='''[[JD Gaming]]'''|date=2025-05-07|language={{flag|cn}} Chinese}}</ref><ref>{{cite web|url=https://weibo.com/7852629756/PqH5z5wNi|title=经多方友好沟通协商，我们很高兴和大家宣布，选手廖祖明（ID：riya）即日起正式加入JDG电子竞技俱乐部无畏契约分部|trans_title=After many friendly communications and negotiations, we are pleased to announce that player Liao Zuming (ID: riya) has officially joined the JDG e-sports club's Valorant Division.|author='''[[JD Gaming]]'''|date=2025-05-07|language={{flag|cn}} Chinese}}</ref>
+|n2=May 27th - '''[[JD Gaming]]''' part ways with {{player|MrCANI|flag=tw}}. <ref>{{cite web|url=https://weibo.com/7852629756/PtLcUxegc|title=经双方友好沟通协商，原JDG无畏契约分部选手陈廷训（ID：MrCANI）即日起正式离队|trans_title=After friendly communication and negotiation between the two parties, former JDG Valorant player Chen Tingxun (ID: MrCANI) officially leaves the team from today.|author='''[[JD Gaming]]'''|date=2025-05-27|language={{flag|cn}} Chinese}}</ref>
+|n3=June 24th - '''[[JD Gaming]]''' sign {{player|kklin|flag=cn}}. <ref>{{cite web|url=https://weibo.com/7852629756/PxZZKEBtp|title=经多方友好沟通协商，我们很高兴和大家宣布，选手张梓凌（ID：kklin）即日起正式加入JDG电子竞技俱乐部无畏契约分部|trans_title=After many friendly communications and consultations, we are pleased to announce that player Zhang Ziling (ID: kklin) has officially joined the JDG e-sports club's Valorant Division.|author='''[[JD Gaming]]'''|date=2025-06-24|language={{flag|cn}} Chinese}}</ref>
+|n4=June 25th - '''[[JD Gaming]]''' sign {{player|Wendler|flag=us}} as an assistant coach. <ref>{{cite web|url=https://weibo.com/7852629756/PyaVMvj3Z|title=经多方友好沟通协商，我们很高兴和大家宣布，教练WENDLER ASHTON THOMAS（ID：Wendler） 即日起正式加入JDG电子竞技俱乐部无畏契约分部，担任助教一职|trans_title=After many friendly communications and negotations, we are pleased to announce that coach WENDLER ASHTON THOMAS (ID: Wendler) has officially joined JDG Esports Valorant Division as an Assistant Coach.|author='''[[JD Gaming]]'''|date=2025-06-25|language={{flag|cn}} Chinese}}</ref>
+}}
+}}
+{{TeamCard
+|team=TYLOO
+|p1=Ninebody
+|p2=slowly
+|p3=sword9
+|p4=Scales
+|p5=Yoyo
+|s1=waituu
+|t3title=Staff
+|t3c1=hypnotizing|t3c1pos=head coach
+|t3c2=Billyo|t3c2pos=assistant coach
+|placementicon={{LeagueIconSmall/vct china|link=VCT/2025/China_League/Stage_1}} Stage 1
+|placement=11-12
+|qualifier=Partner Team
+|inotes={{NoteBig
+|n1=June 19th - '''[[TYLOO]]''' part ways with {{player|5CM|flag=cn}}. <ref>{{cite web|url=https://x.com/Tyloo_val/status/1935548095615414433|title=Thanks to 5CM for every contribution he has made to the team.|author='''[[TYLOO]]'''|date=2025-06-19}}</ref>
+|n2=June 23rd - '''[[TYLOO]]''' part ways with {{player|hfmi0dzjc9z7|flag=cn}}. <ref>{{cite web|url=https://x.com/Tyloo_val/status/1937035429884403743|title=Today we officially announce that hfmi0dzjc9z7 will leave TYLOO Valorant team.|author='''[[TYLOO]]'''|date=2025-06-23}}</ref>
+|n3=June 24th - '''[[TYLOO]]''' sign {{player|Yoyo|flag=tw}}. <ref>{{cite web|url=https://x.com/Tyloo_val/status/1937344933587034580|title=We are delighted to announce that Yoyo has officially joined the TYLOO Valorant team.|author='''[[TYLOO]]'''|date=2025-06-24}}</ref>
+|n4=June 30th - '''[[TYLOO]]''' promote {{Abbr|AC|Assistant Coach}} {{player|hypnotizing|flag=cn}} to head coach and {{Abbr|HC|Head Coach}} {{player|sword9|flag=cn}} to player. <ref>{{cite web|url=https://x.com/Tyloo_val/status/1939640056878391409|title=2025 VCTCN STAGE 2 TYLOO VALORANT ROSTER|author='''[[TYLOO]]'''|date=2025-06-30}}</ref>
+}}
+}}
+{{TeamCard
+|team=All Gamers
+|p1=deLb
+|p2=Spitfires
+|p3=K1ra
+|p4=Hanche
+|p5=Shr1mp
+|s1=XiYiJi|s1result=true
+|t3title=Staff
+|t3c1=ED101|t3c1flag=cn|t3c1pos=head coach
+|t3c2=Septem7|t3c2pos=assistant coach
+|placementicon={{LeagueIconSmall/vct china|link=VCT/2025/China_League/Stage_1}} Stage 1
+|placement=11-12
+|qualifier=Partner Team
+|inotes={{NoteBig
+|n1=May 6th - '''[[All Gamers]]''' sign {{player|Paris|flag=cn}} as a head coach. <ref>{{cite web|url=https://x.com/AG_VALORANT/status/1919680142496170399|title=We are delighted to announce that Chao Gu（ID：Paris）has officially joind AG VALORANT as main coach!|author='''[[All Gamers]]'''|date=2025-05-06}}</ref>
+|n2=June 26th - '''[[All Gamers]]''' part ways with {{player|monk|flag=cn}}. <ref>{{cite web|url=https://x.com/AG_VALORANT/status/1938177374128156727|title=Our journey with monk comes to an end.|author='''[[All Gamers]]'''|date=2025-06-26}}</ref>
+|n3=June 28th - '''[[All Gamers]]''' part ways with head coach {{player|paris|flag=cn}}, sign {{player|Shr1mp|flag=cn}} and {{player|ED101|flag=cn}} with latter joining as a head coach. <ref>{{cite web|url=https://x.com/AG_VALORANT/status/1938839786438951358|title=Our journey with Paris comes to an end.|author='''[[All Gamers]]'''|date=2025-06-28}}</ref><ref>{{cite web|url=https://x.com/AG_VALORANT/status/1938869980491325510|title=We are delighted to announce that Yong Yang（ID：Shr1mp）has officially joind AG VALORANT!|author='''[[All Gamers]]'''|date=2025-06-28}}</ref><ref>{{cite web|url=https://x.com/AG_VALORANT/status/1938854880673964062|title=We are delighted to announce that Tianqi Han (ID：ED101) has officially joind AG VALORANT as main coach!|author='''[[All Gamers]]'''|date=2025-06-28}}</ref>
+}}
+}}
+{{TeamCard columns end}}
+
+==Results==
+===Group Stage===
+{{box|start|padding=2em}}
+{{ShowStandings|page=VCT/2025/China_League/Stage_2/Group_Stage|index=0}}
+{{box|break|padding=2em}} 
+{{ShowStandings|page=VCT/2025/China_League/Stage_2/Group_Stage|index=1}}
+{{box|end}}
+
+: ''For detailed match results of the Group Stage, [[/Group_Stage|click here]].''
+
+===Playoffs===
+{{Bracket|Bracket/4L2DSU4L2DSL1D|id=VCTCN25ST2|matchsection=Playoffs
+|R1M1header=Upper Bracket Round 1
+
+<!-- Upper Bracket Quarterfinals -->
+|R1M1={{Match
+    |date=2025-08-09 17:00{{Abbr/CST}}
+    |twitch=valorantesports_cn|youtube=@VALORANTEsportsCN|bilibili=Valorant CN|huya=Valorant CN|douyu=Valorant CN|vlr=527577
+    |mvp=slowly
+    |caster1=1703|caster2=Zhou Tunma
+    |opponent1={{TeamOpponent|ag cn}}
+    |opponent2={{TeamOpponent|tyloo}}
+    |mapveto={{MapVeto
+        |firstpick=1
+        |types=ban,pick,ban,decider
+        |t1map1=Ascent|t2map1=Sunset
+        |t1map2=Lotus|t2map2=Icebox
+        |t1map3=Corrode|t2map3=Bind
+        |decider=Haven
+    }}
+  |map1={{Map
+    |t1p1={{PSI|player=Shr1mp|agent=fade|kills=16|deaths=11|assists=4|acs=277}}
+    |t1p2={{PSI|player=deLb|agent=omen|kills=8|deaths=13|assists=4|acs=139}}
+    |t1p3={{PSI|player=Hanche|agent=viper|kills=6|deaths=13|assists=8|acs=128}}
+    |t1p4={{PSI|player=K1ra|agent=raze|kills=6|deaths=15|assists=4|acs=128}}
+    |t1p5={{PSI|player=Spitfires|agent=yoru|kills=7|deaths=13|assists=1|acs=121}}
+
+    |t2p1={{PSI|player=Yoyo|agent=raze|kills=16|deaths=12|assists=4|acs=297}}
+    |t2p2={{PSI|player=Scales|agent=viper|kills=14|deaths=10|assists=4|acs=255}}
+    |t2p3={{PSI|player=slowly|agent=omen|kills=15|deaths=5|assists=2|acs=247}}
+    |t2p4={{PSI|player=Ninebody|agent=vyse|kills=12|deaths=9|assists=3|acs=202}}
+    |t2p5={{PSI|player=sword9|agent=fade|kills=8|deaths=7|assists=8|acs=119}}
+
+    |t1firstside=def|t1atk=1|t1def=2|t2atk=10|t2def=3
+    |map=Lotus|finished=true|vod=https://www.youtube.com/live/eGPhJoqvQVo?t=4068
+}}
+  |map2={{Map
+    |t1p1={{PSI|player=Spitfires|agent=jett|kills=27|deaths=17|assists=5|acs=309}}
+    |t1p2={{PSI|player=Hanche|agent=killjoy|kills=17|deaths=17|assists=2|acs=204}}
+    |t1p3={{PSI|player=K1ra|agent=viper|kills=13|deaths=19|assists=7|acs=179}}
+    |t1p4={{PSI|player=deLb|agent=omen|kills=14|deaths=18|assists=13|acs=166}}
+    |t1p5={{PSI|player=Shr1mp|agent=sova|kills=11|deaths=18|assists=11|acs=152}}
+
+    |t2p1={{PSI|player=slowly|agent=jett|kills=21|deaths=17|assists=4|acs=248}}
+    |t2p2={{PSI|player=Yoyo|agent=viper|kills=21|deaths=14|assists=8|acs=243}}
+    |t2p3={{PSI|player=Ninebody|agent=killjoy|kills=20|deaths=17|assists=4|acs=237}}
+    |t2p4={{PSI|player=Scales|agent=sova|kills=16|deaths=18|assists=4|acs=194}}
+    |t2p5={{PSI|player=sword9|agent=omen|kills=11|deaths=16|assists=8|acs=129}}
+
+    |t1firstside=def|t1atk=5|t1def=6|t2atk=6|t2def=7
+    |map=Icebox|finished=true|vod=https://www.youtube.com/live/eGPhJoqvQVo?t=7048
+}}
+    |map3={{Map|map=Haven|finished=skip}}
+}}
+|R1M2={{Match
+    |date=2025-08-09 19:20{{Abbr/CST}}
+    |twitch=valorantesports_cn|youtube=@VALORANTEsportsCN|bilibili=Valorant CN|huya=Valorant CN|douyu=Valorant CN|vlr=527576
+    |mvp=SpiritZ1
+    |caster1=NOC|caster2=ADing
+    |opponent1={{TeamOpponent|edg}}
+    |opponent2={{TeamOpponent|drg}}
+    |mapveto={{MapVeto
+        |firstpick=2
+        |types=ban,pick,ban,decider
+        |t1map1=Icebox|t2map1=Haven
+        |t1map2=Corrode|t2map2=Lotus
+        |t1map3=Bind|t2map3=Sunset
+        |decider=Ascent
+    }}
+  |map1={{Map
+    |t1p1={{PSI|player=ZmjjKK|agent=raze|kills=28|deaths=20|assists=8|acs=327}}
+    |t1p2={{PSI|player=Jieni7|agent=omen|kills=23|deaths=18|assists=9|acs=243}}
+    |t1p3={{PSI|player=CHICHOO|agent=vyse|kills=18|deaths=18|assists=5|acs=186}}
+    |t1p4={{PSI|player=Smoggy|agent=fade|kills=16|deaths=20|assists=10|acs=155}}
+    |t1p5={{PSI|player=nobody|agent=yoru|kills=9|deaths=22|assists=9|acs=129}}
+
+    |t2p1={{PSI|player=SpiritZ1|agent=yoru|kills=25|deaths=18|assists=9|acs=266}}
+    |t2p2={{PSI|player=Akeman|agent=neon|kills=21|deaths=22|assists=6|acs=243}}
+    |t2p3={{PSI|player=Nicc|agent=breach|kills=20|deaths=18|assists=12|acs=229}}
+    |t2p4={{PSI|player=Flex1n|agent=omen|kills=20|deaths=20|assists=11|acs=215}}
+    |t2p5={{PSI|player=vo0kashu|agent=cypher|kills=12|deaths=16|assists=9|acs=129}}
+
+    |t1firstside=atk|t1atk=7|t1def=5|t2atk=7|t2def=5
+    |t1firstsideot=atk|t1otatk=0|t1otdef=0|t2otatk=1|t2otdef=1
+    |map=Lotus|finished=true|vod=https://www.youtube.com/live/eGPhJoqvQVo?t=12450
+}}
+  |map2={{Map
+    |t1p1={{PSI|player=ZmjjKK|agent=neon|kills=24|deaths=19|assists=9|acs=316}}
+    |t1p2={{PSI|player=Smoggy|agent=fade|kills=24|deaths=14|assists=14|acs=253}}
+    |t1p3={{PSI|player=CHICHOO|agent=viper|kills=18|deaths=15|assists=9|acs=209}}
+    |t1p4={{PSI|player=Jieni7|agent=omen|kills=12|deaths=16|assists=11|acs=151}}
+    |t1p5={{PSI|player=nobody|agent=yoru|kills=8|deaths=19|assists=8|acs=117}}
+
+    |t2p1={{PSI|player=SpiritZ1|agent=yoru|kills=27|deaths=16|assists=4|acs=331}}
+    |t2p2={{PSI|player=Flex1n|agent=omen|kills=21|deaths=16|assists=12|acs=260}}
+    |t2p3={{PSI|player=Nicc|agent=gekko|kills=15|deaths=18|assists=4|acs=186}}
+    |t2p4={{PSI|player=vo0kashu|agent=cypher|kills=11|deaths=17|assists=6|acs=141}}
+    |t2p5={{PSI|player=Akeman|agent=clove|kills=9|deaths=19|assists=11|acs=124}}
+
+    |t1firstside=def|t1atk=5|t1def=5|t2atk=7|t2def=6
+    |map=Corrode|finished=true|vod=https://www.youtube.com/live/eGPhJoqvQVo?t=16050
+}}
+    |map3={{Map|map=Ascent|finished=skip}}
+}}
+
+<!-- Upper Bracket Semifinals -->
+|R2M1={{Match
+    |date=2025-08-20 17:00{{Abbr/CST}}
+    |twitch=valorantesports_cn|youtube=@VALORANTEsportsCN|bilibili=Valorant CN|huya=Valorant CN|douyu=Valorant CN|vlr=527580
+    |mvp=Knight
+    |caster1=TianShi|caster2=Alan (Chinese commentator)|caster3=Vivi
+    |opponent1={{TeamOpponent|blg}}
+    |opponent2={{TeamOpponent|tyloo}}
+    |mapveto={{MapVeto
+        |firstpick=1
+        |types=ban,pick,ban,decider
+        |t1map1=Corrode|t2map1=Sunset
+        |t1map2=Bind|t2map2=Icebox
+        |t1map3=Ascent|t2map3=Haven
+        |decider=Lotus
+    }}
+  |map1={{Map
+    |t1p1={{PSI|player=whzy|agent=raze|kills=24|deaths=13|assists=5|acs=346}}
+    |t1p2={{PSI|player=rushia|agent=brimstone|kills=19|deaths=11|assists=8|acs=232}}
+    |t1p3={{PSI|player=Knight|agent=fade|kills=17|deaths=12|assists=5|acs=213}}
+    |t1p4={{PSI|player=Levius|agent=viper|kills=12|deaths=11|assists=8|acs=191}}
+    |t1p5={{PSI|player=nephh|agent=kayo|kills=13|deaths=13|assists=8|acs=163}}
+
+    |t2p1={{PSI|player=Scales|agent=viper|kills=15|deaths=18|assists=8|acs=220}}
+    |t2p2={{PSI|player=slowly|agent=yoru|kills=15|deaths=16|assists=8|acs=220}}
+    |t2p3={{PSI|player=Ninebody|agent=raze|kills=12|deaths=17|assists=5|acs=184}}
+    |t2p4={{PSI|player=sword9|agent=fade|kills=12|deaths=17|assists=4|acs=169}}
+    |t2p5={{PSI|player=Yoyo|agent=brimstone|kills=6|deaths=17|assists=8|acs=125}}
+
+    |t1firstside=atk|t1atk=9|t1def=4|t2atk=4|t2def=3
+    |map=Bind|finished=true|vod=https://www.youtube.com/live/sxfbCrRQBw0?t=4479
+}}
+  |map2={{Map
+    |t1p1={{PSI|player=Knight|agent=sova|kills=19|deaths=16|assists=0|acs=232}}
+    |t1p2={{PSI|player=whzy|agent=jett|kills=16|deaths=16|assists=5|acs=215}}
+    |t1p3={{PSI|player=nephh|agent=viper|kills=15|deaths=17|assists=10|acs=208}}
+    |t1p4={{PSI|player=Levius|agent=killjoy|kills=12|deaths=17|assists=3|acs=181}}
+    |t1p5={{PSI|player=rushia|agent=harbor|kills=6|deaths=19|assists=7|acs=97}}
+
+    |t2p1={{PSI|player=slowly|agent=jett|kills=31|deaths=13|assists=0|acs=376}}
+    |t2p2={{PSI|player=Ninebody|agent=killjoy|kills=19|deaths=12|assists=4|acs=244}}
+    |t2p3={{PSI|player=Yoyo|agent=viper|kills=15|deaths=14|assists=7|acs=177}}
+    |t2p4={{PSI|player=sword9|agent=omen|kills=11|deaths=16|assists=5|acs=141}}
+    |t2p5={{PSI|player=Scales|agent=sova|kills=9|deaths=13|assists=6|acs=140}}
+
+    |t1firstside=atk|t1atk=5|t1def=4|t2atk=6|t2def=7
+    |map=Icebox|finished=true|vod=https://www.youtube.com/live/sxfbCrRQBw0?t=7902
+}}
+  |map3={{Map
+    |t1p1={{PSI|player=Knight|agent=fade|kills=27|deaths=14|assists=9|acs=427}}
+    |t1p2={{PSI|player=rushia|agent=viper|kills=16|deaths=9|assists=6|acs=242}}
+    |t1p3={{PSI|player=Levius|agent=vyse|kills=15|deaths=10|assists=6|acs=210}}
+    |t1p4={{PSI|player=whzy|agent=raze|kills=10|deaths=13|assists=6|acs=166}}
+    |t1p5={{PSI|player=nephh|agent=omen|kills=10|deaths=12|assists=5|acs=136}}
+
+    |t2p1={{PSI|player=slowly|agent=omen|kills=15|deaths=14|assists=5|acs=239}}
+    |t2p2={{PSI|player=Yoyo|agent=raze|kills=11|deaths=17|assists=5|acs=212}}
+    |t2p3={{PSI|player=sword9|agent=fade|kills=12|deaths=15|assists=2|acs=188}}
+    |t2p4={{PSI|player=Ninebody|agent=vyse|kills=12|deaths=16|assists=3|acs=179}}
+    |t2p5={{PSI|player=Scales|agent=viper|kills=8|deaths=16|assists=5|acs=126}}
+
+    |t1firstside=def|t1atk=6|t1def=7|t2atk=5|t2def=0
+    |map=Lotus|finished=true|vod=https://www.youtube.com/live/sxfbCrRQBw0?t=11529
+}}
+}}
+|R2M2={{Match
+    |date=2025-08-20 20:20{{Abbr/CST}}
+    |twitch=valorantesports_cn|youtube=@VALORANTEsportsCN|bilibili=Valorant CN|huya=Valorant CN|douyu=Valorant CN|vlr=527579
+    |mvp=SpiritZ1
+    |caster1=ChengKai|caster2=Nai8|caster3=Saki
+    |opponent1={{TeamOpponent|xlg}}
+    |opponent2={{TeamOpponent|drg}}
+    |mapveto={{MapVeto
+        |firstpick=2
+        |types=ban,pick,ban,decider
+        |t1map1=Ascent|t2map1=Haven
+        |t1map2=Bind|t2map2=Lotus
+        |t1map3=Corrode|t2map3=Icebox
+        |decider=Sunset
+    }}
+  |map1={{Map
+    |t1p1={{PSI|player=Rarga|agent=sage|kills=27|deaths=21|assists=8|acs=311}}
+    |t1p2={{PSI|player=happywei|agent=cypher|kills=21|deaths=21|assists=9|acs=226}}
+    |t1p3={{PSI|player=Viva|agent=fade|kills=19|deaths=18|assists=10|acs=214}}
+    |t1p4={{PSI|player=coconut|agent=omen|kills=13|deaths=21|assists=11|acs=154}}
+    |t1p5={{PSI|player=NoMan|agent=deadlock|kills=13|deaths=23|assists=7|acs=144}}
+
+    |t2p1={{PSI|player=SpiritZ1|agent=yoru|kills=29|deaths=20|assists=7|acs=326}}
+    |t2p2={{PSI|player=vo0kashu|agent=cypher|kills=23|deaths=19|assists=8|acs=234}}
+    |t2p3={{PSI|player=Flex1n|agent=omen|kills=21|deaths=18|assists=19|acs=228}}
+    |t2p4={{PSI|player=Nicc|agent=breach|kills=17|deaths=16|assists=16|acs=191}}
+    |t2p5={{PSI|player=Akeman|agent=neon|kills=14|deaths=20|assists=10|acs=179}}
+
+    |t1firstside=def|t1atk=6|t1def=6|t2atk=6|t2def=6
+    |t1firstsideot=def|t1otatk=0|t1otdef=0|t2otatk=1|t2otdef=1
+    |map=Lotus|finished=true|vod=https://www.youtube.com/live/sxfbCrRQBw0?t=16334
+}}
+  |map2={{Map
+    |t1p1={{PSI|player=happywei|agent=viper|kills=22|deaths=7|assists=9|acs=339}}
+    |t1p2={{PSI|player=NoMan|agent=skye|kills=18|deaths=8|assists=5|acs=273}}
+    |t1p3={{PSI|player=Rarga|agent=waylay|kills=12|deaths=12|assists=5|acs=186}}
+    |t1p4={{PSI|player=Viva|agent=brimstone|kills=8|deaths=9|assists=8|acs=128}}
+    |t1p5={{PSI|player=coconut|agent=gekko|kills=8|deaths=10|assists=4|acs=126}}
+
+    |t2p1={{PSI|player=vo0kashu|agent=vyse|kills=14|deaths=14|assists=5|acs=252}}
+    |t2p2={{PSI|player=Nicc|agent=gekko|kills=12|deaths=15|assists=1|acs=202}}
+    |t2p3={{PSI|player=Flex1n|agent=astra|kills=10|deaths=11|assists=5|acs=164}}
+    |t2p4={{PSI|player=Akeman|agent=neon|kills=6|deaths=14|assists=3|acs=99}}
+    |t2p5={{PSI|player=SpiritZ1|agent=yoru|kills=4|deaths=14|assists=2|acs=73}}
+
+    |t1firstside=def|t1atk=4|t1def=9|t2atk=3|t2def=2
+    |map=Bind|finished=true|vod=https://www.youtube.com/live/sxfbCrRQBw0?t=20900
+}}
+  |map3={{Map
+    |t1p1={{PSI|player=Rarga|agent=neon|kills=17|deaths=15|assists=1|acs=283}}
+    |t1p2={{PSI|player=happywei|agent=viper|kills=12|deaths=16|assists=3|acs=197}}
+    |t1p3={{PSI|player=coconut|agent=omen|kills=11|deaths=12|assists=5|acs=186}}
+    |t1p4={{PSI|player=Viva|agent=sova|kills=7|deaths=14|assists=5|acs=124}}
+    |t1p5={{PSI|player=NoMan|agent=deadlock|kills=4|deaths=16|assists=7|acs=95}}
+
+    |t2p1={{PSI|player=Akeman|agent=neon|kills=16|deaths=13|assists=5|acs=256}}
+    |t2p2={{PSI|player=Nicc|agent=fade|kills=15|deaths=10|assists=9|acs=230}}
+    |t2p3={{PSI|player=SpiritZ1|agent=yoru|kills=14|deaths=9|assists=7|acs=230}}
+    |t2p4={{PSI|player=vo0kashu|agent=cypher|kills=15|deaths=10|assists=3|acs=220}}
+    |t2p5={{PSI|player=Flex1n|agent=omen|kills=13|deaths=9|assists=12|acs=188}}
+
+    |t1firstside=def|t1atk=3|t1def=2|t2atk=10|t2def=3
+    |map=Sunset|finished=true|vod=https://www.youtube.com/live/sxfbCrRQBw0?t=23990
+}}
+}}
+
+<!-- Upper Bracket Final -->
+|R4M1={{Match
+    |date=2025-08-22 17:00{{Abbr/CST}}
+    |twitch=valorantesports_cn|youtube=@VALORANTEsportsCN|bilibili=Valorant CN|huya=Valorant CN|douyu=Valorant CN|vlr=527581
+    |mvp=Flex1n
+    |caster1=TianShi|caster2=Alan (Chinese commentator)|caster3=Vivi
+    |opponent1={{TeamOpponent|blg}}
+    |opponent2={{TeamOpponent|drg}}
+    |mapveto={{MapVeto
+        |firstpick=1
+        |types=ban,pick,ban,decider
+        |t1map1=Corrode|t2map1=Bind
+        |t1map2=Haven|t2map2=Lotus
+        |t1map3=Ascent|t2map3=Icebox
+        |decider=Sunset
+    }}
+  |map1={{Map
+    |t1p1={{PSI|player=Knight|agent=sova|kills=23|deaths=16|assists=6|acs=301}}
+    |t1p2={{PSI|player=rushia|agent=omen|kills=19|deaths=17|assists=6|acs=231}}
+    |t1p3={{PSI|player=nephh|agent=breach|kills=17|deaths=17|assists=8|acs=204}}
+    |t1p4={{PSI|player=whzy|agent=neon|kills=11|deaths=18|assists=5|acs=159}}
+    |t1p5={{PSI|player=Levius|agent=cypher|kills=11|deaths=18|assists=5|acs=125}}
+
+    |t2p1={{PSI|player=SpiritZ1|agent=yoru|kills=21|deaths=19|assists=5|acs=261}}
+    |t2p2={{PSI|player=vo0kashu|agent=iso|kills=19|deaths=14|assists=5|acs=228}}
+    |t2p3={{PSI|player=Nicc|agent=sova|kills=16|deaths=16|assists=11|acs=204}}
+    |t2p4={{PSI|player=Akeman|agent=cypher|kills=15|deaths=17|assists=3|acs=178}}
+    |t2p5={{PSI|player=Flex1n|agent=omen|kills=15|deaths=15|assists=11|acs=166}}
+
+    |t1firstside=def|t1atk=3|t1def=7|t2atk=5|t2def=8
+    |map=Haven|finished=true|vod=https://www.youtube.com/live/DgDnAuCGAxU?t=4064
+}}
+  |map2={{Map
+    |t1p1={{PSI|player=nephh|agent=omen|kills=24|deaths=13|assists=10|acs=271}}
+    |t1p2={{PSI|player=rushia|agent=viper|kills=19|deaths=15|assists=11|acs=251}}
+    |t1p3={{PSI|player=whzy|agent=raze|kills=18|deaths=18|assists=4|acs=232}}
+    |t1p4={{PSI|player=Knight|agent=fade|kills=16|deaths=11|assists=10|acs=206}}
+    |t1p5={{PSI|player=Levius|agent=vyse|kills=13|deaths=17|assists=7|acs=179}}
+
+    |t2p1={{PSI|player=vo0kashu|agent=cypher|kills=23|deaths=17|assists=4|acs=282}}
+    |t2p2={{PSI|player=Akeman|agent=neon|kills=17|deaths=20|assists=2|acs=245}}
+    |t2p3={{PSI|player=SpiritZ1|agent=yoru|kills=14|deaths=18|assists=4|acs=175}}
+    |t2p4={{PSI|player=Flex1n|agent=omen|kills=12|deaths=16|assists=7|acs=158}}
+    |t2p5={{PSI|player=Nicc|agent=breach|kills=8|deaths=19|assists=9|acs=121}}
+
+    |t1firstside=def|t1atk=6|t1def=7|t2atk=5|t2def=4
+    |map=Lotus|finished=true|vod=https://www.youtube.com/live/DgDnAuCGAxU?t=11860
+}}
+  |map3={{Map
+    |t1p1={{PSI|player=whzy|agent=neon|kills=28|deaths=21|assists=3|acs=314}}
+    |t1p2={{PSI|player=Knight|agent=sova|kills=16|deaths=18|assists=7|acs=197}}
+    |t1p3={{PSI|player=Levius|agent=cypher|kills=16|deaths=14|assists=4|acs=184}}
+    |t1p4={{PSI|player=rushia|agent=omen|kills=12|deaths=19|assists=17|acs=172}}
+    |t1p5={{PSI|player=nephh|agent=kayo|kills=8|deaths=17|assists=18|acs=104}}
+
+    |t2p1={{PSI|player=Flex1n|agent=omen|kills=20|deaths=12|assists=12|acs=244}}
+    |t2p2={{PSI|player=SpiritZ1|agent=yoru|kills=19|deaths=19|assists=8|acs=236}}
+    |t2p3={{PSI|player=Nicc|agent=fade|kills=20|deaths=17|assists=9|acs=219}}
+    |t2p4={{PSI|player=vo0kashu|agent=cypher|kills=17|deaths=13|assists=6|acs=203}}
+    |t2p5={{PSI|player=Akeman|agent=neon|kills=13|deaths=19|assists=4|acs=164}}
+
+    |t1firstside=atk|t1atk=7|t1def=4|t2atk=8|t2def=5
+    |map=Sunset|finished=true|vod=https://www.youtube.com/live/DgDnAuCGAxU?t=15340
+}}
+}}
+
+<!-- Lower Bracket Round 1 -->
+|R1M3={{Match
+    |date=2025-08-10 17:00{{Abbr/CST}}
+    |twitch=valorantesports_cn|youtube=@VALORANTEsportsCN|bilibili=Valorant CN|huya=Valorant CN|douyu=Valorant CN|vlr=527584
+    |mvp=Spitfires
+    |caster1=Vivi|caster2=TianShi
+    |opponent1={{TeamOpponent|ag cn}}
+    |opponent2={{TeamOpponent|fpx}}
+    |mapveto={{MapVeto
+        |firstpick=1
+        |types=ban,pick,ban,decider
+        |t1map1=Ascent|t2map1=Lotus
+        |t1map2=Sunset|t2map2=Haven
+        |t1map3=Corrode|t2map3=Bind
+        |decider=Icebox
+    }}
+  |map1={{Map
+    |t1p1={{PSI|player=Spitfires|agent=neon|kills=28|deaths=16|assists=10|acs=344}}
+    |t1p2={{PSI|player=Shr1mp|agent=sova|kills=18|deaths=12|assists=5|acs=215}}
+    |t1p3={{PSI|player=Hanche|agent=viper|kills=16|deaths=14|assists=6|acs=202}}
+    |t1p4={{PSI|player=deLb|agent=deadlock|kills=12|deaths=17|assists=6|acs=140}}
+    |t1p5={{PSI|player=K1ra|agent=omen|kills=10|deaths=12|assists=8|acs=111}}
+
+    |t2p1={{PSI|player=Life|agent=jett|kills=18|deaths=16|assists=2|acs=218}}
+    |t2p2={{PSI|player=autumn (Australian player)|agent=yoru|kills=16|deaths=17|assists=4|acs=200}}
+    |t2p3={{PSI|player=BerLIN|agent=omen|kills=15|deaths=17|assists=5|acs=193}}
+    |t2p4={{PSI|player=AAAAY|agent=sova|kills=15|deaths=15|assists=2|acs=166}}
+    |t2p5={{PSI|player=yosemite|agent=cypher|kills=7|deaths=19|assists=6|acs=103}}
+
+    |t1firstside=atk|t1atk=6|t1def=7|t2atk=4|t2def=6
+    |map=Sunset|finished=true|vod=https://www.youtube.com/live/P4mz4bTXi8g?t=4081
+}}
+  |map2={{Map
+    |t1p1={{PSI|player=Shr1mp|agent=sova|kills=10|deaths=12|assists=1|acs=179}}
+    |t1p2={{PSI|player=K1ra|agent=viper|kills=7|deaths=13|assists=1|acs=152}}
+    |t1p3={{PSI|player=Hanche|agent=killjoy|kills=7|deaths=12|assists=4|acs=147}}
+    |t1p4={{PSI|player=Spitfires|agent=neon|kills=8|deaths=10|assists=1|acs=128}}
+    |t1p5={{PSI|player=deLb|agent=omen|kills=6|deaths=10|assists=5|acs=115}}
+
+    |t2p1={{PSI|player=Life|agent=neon|kills=17|deaths=10|assists=5|acs=286}}
+    |t2p2={{PSI|player=BerLIN|agent=omen|kills=10|deaths=8|assists=8|acs=194}}
+    |t2p3={{PSI|player=AAAAY|agent=sova|kills=11|deaths=7|assists=3|acs=180}}
+    |t2p4={{PSI|player=autumn (Australian player)|agent=killjoy|kills=10|deaths=6|assists=2|acs=171}}
+    |t2p5={{PSI|player=yosemite|agent=viper|kills=9|deaths=7|assists=6|acs=170}}
+
+    |t1firstside=def|t1atk=2|t1def=1|t2atk=11|t2def=2
+    |map=Haven|finished=true|vod=https://www.youtube.com/live/P4mz4bTXi8g?t=8082
+}}
+  |map3={{Map
+    |t1p1={{PSI|player=K1ra|agent=viper|kills=19|deaths=11|assists=12|acs=270}}
+    |t1p2={{PSI|player=Shr1mp|agent=sova|kills=21|deaths=11|assists=6|acs=270}}
+    |t1p3={{PSI|player=Spitfires|agent=jett|kills=17|deaths=14|assists=2|acs=251}}
+    |t1p4={{PSI|player=Hanche|agent=killjoy|kills=14|deaths=12|assists=2|acs=208}}
+    |t1p5={{PSI|player=deLb|agent=omen|kills=13|deaths=14|assists=6|acs=189}}
+
+    |t2p1={{PSI|player=autumn (Australian player)|agent=killjoy|kills=17|deaths=17|assists=2|acs=252}}
+    |t2p2={{PSI|player=yosemite|agent=viper|kills=16|deaths=16|assists=7|acs=252}}
+    |t2p3={{PSI|player=BerLIN|agent=omen|kills=12|deaths=16|assists=3|acs=173}}
+    |t2p4={{PSI|player=Life|agent=jett|kills=11|deaths=17|assists=5|acs=159}}
+    |t2p5={{PSI|player=AAAAY|agent=sova|kills=6|deaths=18|assists=4|acs=103}}
+
+    |t1firstside=def|t1atk=5|t1def=8|t2atk=4|t2def=2
+    |map=Icebox|finished=true|vod=https://www.youtube.com/live/P4mz4bTXi8g?t=11052
+}}
+}}
+|R1M4={{Match
+    |date=2025-08-10 20:20{{Abbr/CST}}
+    |twitch=valorantesports_cn|youtube=@VALORANTEsportsCN|bilibili=Valorant CN|huya=Valorant CN|douyu=Valorant CN|vlr=527583
+    |mvp=nobody
+    |caster1=1703|caster2=Zhou Tunma
+    |opponent1={{TeamOpponent|edg}}
+    |opponent2={{TeamOpponent|trace}}
+    |mapveto={{MapVeto
+        |firstpick=2
+        |types=ban,pick,ban,decider
+        |t1map1=Icebox|t2map1=Corrode
+        |t1map2=Sunset|t2map2=Lotus
+        |t1map3=Bind|t2map3=Haven
+        |decider=Ascent
+    }}
+  |map1={{Map
+    |t1p1={{PSI|player=ZmjjKK|agent=raze|kills=17|deaths=15|assists=3|acs=261}}
+    |t1p2={{PSI|player=CHICHOO|agent=vyse|kills=18|deaths=12|assists=3|acs=251}}
+    |t1p3={{PSI|player=Jieni7|agent=omen|kills=13|deaths=15|assists=5|acs=187}}
+    |t1p4={{PSI|player=nobody|agent=yoru|kills=11|deaths=15|assists=3|acs=142}}
+    |t1p5={{PSI|player=Smoggy|agent=fade|kills=8|deaths=15|assists=3|acs=107}}
+
+    |t2p1={{PSI|player=MarT1n|agent=viper|kills=20|deaths=12|assists=6|acs=276}}
+    |t2p2={{PSI|player=Biank|agent=fade|kills=13|deaths=14|assists=13|acs=202}}
+    |t2p3={{PSI|player=Kai|agent=killjoy|kills=15|deaths=14|assists=2|acs=196}}
+    |t2p4={{PSI|player=LuoK1ng|agent=omen|kills=13|deaths=14|assists=14|acs=192}}
+    |t2p5={{PSI|player=FengF|agent=raze|kills=11|deaths=13|assists=3|acs=165}}
+
+    |t1firstside=atk|t1atk=7|t1def=0|t2atk=8|t2def=5
+    |map=Lotus|finished=true|vod=https://www.youtube.com/live/P4mz4bTXi8g?t=15937
+}}
+  |map2={{Map
+    |t1p1={{PSI|player=CHICHOO|agent=cypher|kills=23|deaths=12|assists=4|acs=275}}
+    |t1p2={{PSI|player=Jieni7|agent=breach|kills=18|deaths=15|assists=9|acs=210}}
+    |t1p3={{PSI|player=ZmjjKK|agent=neon|kills=18|deaths=17|assists=5|acs=200}}
+    |t1p4={{PSI|player=Smoggy|agent=omen|kills=15|deaths=16|assists=7|acs=183}}
+    |t1p5={{PSI|player=nobody|agent=sova|kills=9|deaths=16|assists=7|acs=118}}
+
+    |t2p1={{PSI|player=Kai|agent=neon|kills=18|deaths=19|assists=6|acs=238}}
+    |t2p2={{PSI|player=Biank|agent=sova|kills=17|deaths=16|assists=7|acs=222}}
+    |t2p3={{PSI|player=LuoK1ng|agent=omen|kills=15|deaths=17|assists=6|acs=178}}
+    |t2p4={{PSI|player=FengF|agent=cypher|kills=12|deaths=17|assists=8|acs=164}}
+    |t2p5={{PSI|player=MarT1n|agent=deadlock|kills=14|deaths=14|assists=4|acs=149}}
+
+    |t1firstside=atk|t1atk=5|t1def=8|t2atk=3|t2def=7
+    |map=Sunset|finished=true|vod=https://www.youtube.com/live/P4mz4bTXi8g?t=19138
+}}
+  |map3={{Map
+    |t1p1={{PSI|player=nobody|agent=sova|kills=26|deaths=13|assists=8|acs=309}}
+    |t1p2={{PSI|player=Smoggy|agent=omen|kills=19|deaths=16|assists=8|acs=219}}
+    |t1p3={{PSI|player=Jieni7|agent=kayo|kills=14|deaths=16|assists=9|acs=171}}
+    |t1p4={{PSI|player=ZmjjKK|agent=jett|kills=16|deaths=18|assists=2|acs=164}}
+    |t1p5={{PSI|player=CHICHOO|agent=cypher|kills=12|deaths=16|assists=6|acs=139}}
+
+    |t2p1={{PSI|player=Kai|agent=yoru|kills=24|deaths=17|assists=7|acs=267}}
+    |t2p2={{PSI|player=Biank|agent=sova|kills=15|deaths=17|assists=10|acs=206}}
+    |t2p3={{PSI|player=FengF|agent=cypher|kills=17|deaths=17|assists=6|acs=201}}
+    |t2p4={{PSI|player=MarT1n|agent=deadlock|kills=12|deaths=17|assists=8|acs=154}}
+    |t2p5={{PSI|player=LuoK1ng|agent=omen|kills=11|deaths=19|assists=17|acs=138}}
+
+    |t1firstside=atk|t1atk=4|t1def=9|t2atk=3|t2def=8
+    |map=Ascent|finished=true|vod=https://www.youtube.com/live/P4mz4bTXi8g?t=22753
+}}
+}}
+
+<!-- Lower Bracket Quarterfinals -->
+|R2M3={{Match
+    |date=2025-08-21 19:30{{Abbr/CST}}
+    |twitch=valorantesports_cn|youtube=@VALORANTEsportsCN|bilibili=Valorant CN|huya=Valorant CN|douyu=Valorant CN|vlr=527586
+    |mvp=happywei
+    |caster1=TianShi|caster2=Alan (Chinese commentator)|caster3=Vivi
+    |opponent1={{TeamOpponent|xlg}}
+    |opponent2={{TeamOpponent|ag cn}}
+    |mapveto={{MapVeto
+        |firstpick=1
+        |types=ban,pick,ban,decider
+        |t1map1=Corrode|t2map1=Haven
+        |t1map2=Ascent|t2map2=Icebox
+        |t1map3=Sunset|t2map3=Bind
+        |decider=Lotus
+    }}
+  |map1={{Map
+    |t1p1={{PSI|player=Viva|agent=sova|kills=24|deaths=10|assists=3|acs=299}}
+    |t1p2={{PSI|player=NoMan|agent=chamber|kills=17|deaths=13|assists=4|acs=236}}
+    |t1p3={{PSI|player=Rarga|agent=yoru|kills=16|deaths=17|assists=0|acs=215}}
+    |t1p4={{PSI|player=happywei|agent=vyse|kills=14|deaths=12|assists=1|acs=176}}
+    |t1p5={{PSI|player=coconut|agent=omen|kills=10|deaths=16|assists=11|acs=144}}
+
+    |t2p1={{PSI|player=Spitfires|agent=yoru|kills=19|deaths=20|assists=4|acs=278}}
+    |t2p2={{PSI|player=Shr1mp|agent=sova|kills=15|deaths=15|assists=2|acs=181}}
+    |t2p3={{PSI|player=Hanche|agent=cypher|kills=12|deaths=15|assists=5|acs=175}}
+    |t2p4={{PSI|player=K1ra|agent=omen|kills=10|deaths=14|assists=7|acs=166}}
+    |t2p5={{PSI|player=deLb|agent=deadlock|kills=12|deaths=17|assists=1|acs=160}}
+
+    |t1firstside=atk|t1atk=9|t1def=4|t2atk=5|t2def=3
+    |map=Ascent|finished=true|vod=https://www.youtube.com/live/QmTpMKH2vYk?t=12848
+}}
+  |map2={{Map
+    |t1p1={{PSI|player=NoMan|agent=killjoy|kills=19|deaths=14|assists=2|acs=243}}
+    |t1p2={{PSI|player=happywei|agent=sage|kills=19|deaths=15|assists=6|acs=228}}
+    |t1p3={{PSI|player=coconut|agent=viper|kills=16|deaths=17|assists=9|acs=207}}
+    |t1p4={{PSI|player=Viva|agent=sova|kills=11|deaths=17|assists=7|acs=145}}
+    |t1p5={{PSI|player=Rarga|agent=jett|kills=8|deaths=18|assists=4|acs=116}}
+
+    |t2p1={{PSI|player=K1ra|agent=viper|kills=26|deaths=14|assists=4|acs=333}}
+    |t2p2={{PSI|player=Spitfires|agent=jett|kills=14|deaths=18|assists=4|acs=209}}
+    |t2p3={{PSI|player=Hanche|agent=killjoy|kills=15|deaths=15|assists=2|acs=202}}
+    |t2p4={{PSI|player=deLb|agent=omen|kills=15|deaths=13|assists=6|acs=171}}
+    |t2p5={{PSI|player=Shr1mp|agent=sova|kills=11|deaths=13|assists=9|acs=166}}
+
+    |t1firstside=atk|t1atk=3|t1def=6|t2atk=4|t2def=9
+    |map=Icebox|finished=true|vod=https://www.youtube.com/live/QmTpMKH2vYk?t=16817
+}}
+  |map3={{Map
+    |t1p1={{PSI|player=Rarga|agent=sage|kills=23|deaths=4|assists=12|acs=452}}
+    |t1p2={{PSI|player=happywei|agent=cypher|kills=16|deaths=6|assists=3|acs=287}}
+    |t1p3={{PSI|player=coconut|agent=omen|kills=9|deaths=10|assists=9|acs=181}}
+    |t1p4={{PSI|player=NoMan|agent=deadlock|kills=8|deaths=4|assists=3|acs=142}}
+    |t1p5={{PSI|player=Viva|agent=fade|kills=7|deaths=5|assists=6|acs=130}}
+
+    |t2p1={{PSI|player=K1ra|agent=raze|kills=9|deaths=13|assists=3|acs=209}}
+    |t2p2={{PSI|player=Spitfires|agent=yoru|kills=7|deaths=11|assists=2|acs=160}}
+    |t2p3={{PSI|player=Hanche|agent=viper|kills=6|deaths=13|assists=3|acs=143}}
+    |t2p4={{PSI|player=Shr1mp|agent=fade|kills=3|deaths=14|assists=6|acs=93}}
+    |t2p5={{PSI|player=deLb|agent=omen|kills=4|deaths=12|assists=2|acs=90}}
+
+    |t1firstside=atk|t1atk=11|t1def=2|t2atk=0|t2def=1
+    |map=Lotus|finished=true|vod=https://www.youtube.com/live/QmTpMKH2vYk?t=20396
+}}
+}}
+|R2M4={{Match
+    |date=2025-08-21 17:00{{Abbr/CST}}
+    |twitch=valorantesports_cn|youtube=@VALORANTEsportsCN|bilibili=Valorant CN|huya=Valorant CN|douyu=Valorant CN|vlr=527585
+    |mvp=Jieni7
+    |caster1=ChengKai|caster2=Nai8|caster3=Saki
+    |opponent1={{TeamOpponent|tyloo}}
+    |opponent2={{TeamOpponent|edg}}
+    |mapveto={{MapVeto
+        |firstpick=1
+        |types=ban,pick,ban,decider
+        |t1map1=Sunset|t2map1=Icebox
+        |t1map2=Haven|t2map2=Ascent
+        |t1map3=Corrode|t2map3=Bind
+        |decider=Lotus
+    }}
+  |map1={{Map
+    |t1p1={{PSI|player=Scales|agent=iso|kills=19|deaths=14|assists=2|acs=358}}
+    |t1p2={{PSI|player=slowly|agent=yoru|kills=13|deaths=15|assists=2|acs=212}}
+    |t1p3={{PSI|player=Ninebody|agent=cypher|kills=8|deaths=14|assists=3|acs=175}}
+    |t1p4={{PSI|player=Yoyo|agent=sova|kills=6|deaths=15|assists=5|acs=119}}
+    |t1p5={{PSI|player=sword9|agent=omen|kills=5|deaths=14|assists=9|acs=109}}
+
+    |t2p1={{PSI|player=Jieni7|agent=neon|kills=21|deaths=11|assists=4|acs=343}}
+    |t2p2={{PSI|player=ZmjjKK|agent=yoru|kills=20|deaths=8|assists=8|acs=335}}
+    |t2p3={{PSI|player=CHICHOO|agent=cypher|kills=14|deaths=8|assists=3|acs=225}}
+    |t2p4={{PSI|player=Smoggy|agent=omen|kills=11|deaths=11|assists=5|acs=182}}
+    |t2p5={{PSI|player=nobody|agent=sova|kills=6|deaths=13|assists=4|acs=115}}
+
+    |t1firstside=def|t1atk=0|t1def=3|t2atk=9|t2def=4
+    |map=Haven|finished=true|vod=https://www.youtube.com/live/QmTpMKH2vYk?t=4172
+}}
+  |map2={{Map
+    |t1p1={{PSI|player=sword9|agent=sova|kills=23|deaths=18|assists=6|acs=254}}
+    |t1p2={{PSI|player=slowly|agent=killjoy|kills=21|deaths=16|assists=3|acs=245}}
+    |t1p3={{PSI|player=Ninebody|agent=jett|kills=17|deaths=20|assists=4|acs=206}}
+    |t1p4={{PSI|player=Yoyo|agent=kayo|kills=11|deaths=19|assists=12|acs=163}}
+    |t1p5={{PSI|player=Scales|agent=omen|kills=7|deaths=17|assists=5|acs=89}}
+
+    |t2p1={{PSI|player=nobody|agent=sova|kills=24|deaths=14|assists=10|acs=280}}
+    |t2p2={{PSI|player=ZmjjKK|agent=jett|kills=19|deaths=17|assists=4|acs=228}}
+    |t2p3={{PSI|player=Jieni7|agent=kayo|kills=17|deaths=18|assists=11|acs=212}}
+    |t2p4={{PSI|player=Smoggy|agent=omen|kills=16|deaths=17|assists=6|acs=176}}
+    |t2p5={{PSI|player=CHICHOO|agent=cypher|kills=14|deaths=13|assists=6|acs=150}}
+
+    |t1firstside=def|t1atk=6|t1def=5|t2atk=7|t2def=6
+    |map=Ascent|finished=true|vod=https://www.youtube.com/live/QmTpMKH2vYk?t=6829
+}}
+    |map3={{Map|map=Lotus|finished=skip}}
+}}
+
+<!-- Lower Bracket Semifinal -->
+|R3M1={{Match
+    |date=2025-08-22 20:40{{Abbr/CST}}
+    |twitch=valorantesports_cn|youtube=@VALORANTEsportsCN|bilibili=Valorant CN|huya=Valorant CN|douyu=Valorant CN|vlr=527587
+    |mvp=Jieni7
+    |caster1=NOC|caster2=ADing|caster3=BaiYang
+    |opponent1={{TeamOpponent|xlg}}
+    |opponent2={{TeamOpponent|edg}}
+    |mapveto={{MapVeto
+        |firstpick=1
+        |types=ban,pick,ban,decider
+        |t1map1=Sunset|t2map1=Icebox
+        |t1map2=Lotus|t2map2=Corrode
+        |t1map3=Ascent|t2map3=Haven
+        |decider=Bind
+    }}
+  |map1={{Map
+    |t1p1={{PSI|player=Rarga|agent=sage|kills=23|deaths=20|assists=10|acs=291}}
+    |t1p2={{PSI|player=coconut|agent=omen|kills=20|deaths=16|assists=7|acs=246}}
+    |t1p3={{PSI|player=Viva|agent=fade|kills=13|deaths=15|assists=9|acs=166}}
+    |t1p4={{PSI|player=NoMan|agent=deadlock|kills=8|deaths=18|assists=4|acs=108}}
+    |t1p5={{PSI|player=happywei|agent=cypher|kills=8|deaths=19|assists=7|acs=99}}
+
+    |t2p1={{PSI|player=Jieni7|agent=raze|kills=24|deaths=15|assists=3|acs=289}}
+    |t2p2={{PSI|player=nobody|agent=fade|kills=20|deaths=14|assists=4|acs=240}}
+    |t2p3={{PSI|player=ZmjjKK|agent=yoru|kills=20|deaths=17|assists=1|acs=226}}
+    |t2p4={{PSI|player=Smoggy|agent=omen|kills=16|deaths=14|assists=6|acs=192}}
+    |t2p5={{PSI|player=CHICHOO|agent=vyse|kills=8|deaths=12|assists=3|acs=98}}
+
+    |t1firstside=def|t1atk=7|t1def=4|t2atk=8|t2def=5
+    |map=Lotus|finished=true|vod=https://www.youtube.com/live/DgDnAuCGAxU?t=20789
+}}
+  |map2={{Map
+    |t1p1={{PSI|player=NoMan|agent=vyse|kills=12|deaths=15|assists=1|acs=202}}
+    |t1p2={{PSI|player=Rarga|agent=neon|kills=12|deaths=15|assists=4|acs=200}}
+    |t1p3={{PSI|player=Viva|agent=fade|kills=10|deaths=14|assists=4|acs=164}}
+    |t1p4={{PSI|player=happywei|agent=viper|kills=9|deaths=18|assists=4|acs=162}}
+    |t1p5={{PSI|player=coconut|agent=omen|kills=9|deaths=14|assists=11|acs=137}}
+
+    |t2p1={{PSI|player=Jieni7|agent=neon|kills=18|deaths=12|assists=4|acs=271}}
+    |t2p2={{PSI|player=Smoggy|agent=omen|kills=14|deaths=10|assists=13|acs=251}}
+    |t2p3={{PSI|player=ZmjjKK|agent=yoru|kills=17|deaths=10|assists=3|acs=246}}
+    |t2p4={{PSI|player=CHICHOO|agent=viper|kills=16|deaths=8|assists=3|acs=238}}
+    |t2p5={{PSI|player=nobody|agent=fade|kills=9|deaths=12|assists=3|acs=137}}
+
+    |t1firstside=def|t1atk=2|t1def=3|t2atk=9|t2def=4
+    |map=Corrode|finished=true|vod=https://www.youtube.com/live/DgDnAuCGAxU?t=24963
+}}
+    |map3={{Map|map=Bind|finished=skip}}
+}}
+
+<!-- Lower Bracket Final -->
+|R4M2={{Match
+    |date=2025-08-23 17:00{{Abbr/CST}}
+    |twitch=valorantesports_cn|youtube=@VALORANTEsportsCN|bilibili=Valorant CN|huya=Valorant CN|douyu=Valorant CN|vlr=527588
+    |mvp=nephh
+    |caster1=NOC|caster2=ADing|caster3=BaiYang
+    |opponent1={{TeamOpponent|blg}}
+    |opponent2={{TeamOpponent|edg}}
+    |mapveto={{MapVeto
+        |firstpick=1
+        |types=ban,pick,pick,decider
+        |t1map1=Corrode|t2map1=Icebox
+        |t1map2=Bind|t2map2=Haven
+        |t1map3=Lotus|t2map3=Ascent
+        |decider=Sunset
+    }}
+  |map1={{Map
+    |t1p1={{PSI|player=nephh|agent=kayo|kills=29|deaths=17|assists=26|acs=340}}
+    |t1p2={{PSI|player=whzy|agent=raze|kills=18|deaths=21|assists=4|acs=200}}
+    |t1p3={{PSI|player=Knight|agent=fade|kills=16|deaths=19|assists=9|acs=183}}
+    |t1p4={{PSI|player=rushia|agent=brimstone|kills=12|deaths=18|assists=11|acs=146}}
+    |t1p5={{PSI|player=Levius|agent=viper|kills=11|deaths=19|assists=7|acs=132}}
+
+    |t2p1={{PSI|player=nobody|agent=fade|kills=23|deaths=18|assists=6|acs=241}}
+    |t2p2={{PSI|player=CHICHOO|agent=viper|kills=24|deaths=14|assists=3|acs=238}}
+    |t2p3={{PSI|player=Jieni7|agent=raze|kills=21|deaths=19|assists=2|acs=233}}
+    |t2p4={{PSI|player=Smoggy|agent=brimstone|kills=13|deaths=15|assists=13|acs=159}}
+    |t2p5={{PSI|player=ZmjjKK|agent=yoru|kills=13|deaths=20|assists=8|acs=143}}
+
+    |t1firstside=atk|t1atk=6|t1def=6|t2atk=6|t2def=6
+    |t1firstsideot=atk|t1otatk=0|t1otdef=0|t2otatk=1|t2otdef=1
+    |map=Bind|finished=true|vod=https://www.youtube.com/live/OXe9HtgEzhA?t=10085
+}}
+  |map2={{Map
+    |t1p1={{PSI|player=whzy|agent=neon|kills=23|deaths=16|assists=5|acs=299}}
+    |t1p2={{PSI|player=Knight|agent=sova|kills=18|deaths=9|assists=6|acs=239}}
+    |t1p3={{PSI|player=rushia|agent=omen|kills=17|deaths=10|assists=14|acs=229}}
+    |t1p4={{PSI|player=Levius|agent=cypher|kills=13|deaths=14|assists=3|acs=189}}
+    |t1p5={{PSI|player=nephh|agent=breach|kills=11|deaths=11|assists=10|acs=180}}
+
+    |t2p1={{PSI|player=nobody|agent=sova|kills=17|deaths=16|assists=2|acs=226}}
+    |t2p2={{PSI|player=Smoggy|agent=omen|kills=17|deaths=17|assists=5|acs=197}}
+    |t2p3={{PSI|player=ZmjjKK|agent=yoru|kills=12|deaths=17|assists=6|acs=162}}
+    |t2p4={{PSI|player=CHICHOO|agent=cypher|kills=6|deaths=13|assists=9|acs=146}}
+    |t2p5={{PSI|player=Jieni7|agent=neon|kills=8|deaths=19|assists=3|acs=117}}
+
+    |t1firstside=atk|t1atk=9|t1def=4|t2atk=5|t2def=3
+    |map=Haven|finished=true|vod=https://www.youtube.com/live/OXe9HtgEzhA?t=14602
+}}
+  |map3={{Map
+    |t1p1={{PSI|player=rushia|agent=viper|kills=25|deaths=12|assists=6|acs=307}}
+    |t1p2={{PSI|player=whzy|agent=raze|kills=20|deaths=15|assists=7|acs=238}}
+    |t1p3={{PSI|player=nephh|agent=omen|kills=18|deaths=16|assists=10|acs=193}}
+    |t1p4={{PSI|player=Knight|agent=fade|kills=14|deaths=15|assists=7|acs=175}}
+    |t1p5={{PSI|player=Levius|agent=vyse|kills=13|deaths=19|assists=5|acs=165}}
+
+    |t2p1={{PSI|player=ZmjjKK|agent=yoru|kills=21|deaths=17|assists=2|acs=253}}
+    |t2p2={{PSI|player=Jieni7|agent=raze|kills=17|deaths=17|assists=4|acs=243}}
+    |t2p3={{PSI|player=CHICHOO|agent=vyse|kills=14|deaths=21|assists=7|acs=196}}
+    |t2p4={{PSI|player=Smoggy|agent=omen|kills=13|deaths=19|assists=6|acs=168}}
+    |t2p5={{PSI|player=nobody|agent=fade|kills=12|deaths=16|assists=6|acs=135}}
+
+    |t1firstside=def|t1atk=5|t1def=8|t2atk=4|t2def=6
+    |map=Lotus|finished=true|vod=https://www.youtube.com/live/OXe9HtgEzhA?t=17979
+}}
+  |map4={{Map
+    |t1p1={{PSI|player=whzy|agent=neon|kills=22|deaths=13|assists=8|acs=324}}
+    |t1p2={{PSI|player=Knight|agent=sova|kills=22|deaths=10|assists=4|acs=292}}
+    |t1p3={{PSI|player=nephh|agent=kayo|kills=12|deaths=10|assists=17|acs=183}}
+    |t1p4={{PSI|player=rushia|agent=omen|kills=13|deaths=9|assists=8|acs=178}}
+    |t1p5={{PSI|player=Levius|agent=killjoy|kills=13|deaths=11|assists=3|acs=170}}
+
+    |t2p1={{PSI|player=Jieni7|agent=kayo|kills=12|deaths=17|assists=10|acs=177}}
+    |t2p2={{PSI|player=Smoggy|agent=omen|kills=13|deaths=14|assists=3|acs=172}}
+    |t2p3={{PSI|player=ZmjjKK|agent=jett|kills=10|deaths=19|assists=2|acs=171}}
+    |t2p4={{PSI|player=nobody|agent=sova|kills=10|deaths=17|assists=3|acs=149}}
+    |t2p5={{PSI|player=CHICHOO|agent=cypher|kills=8|deaths=15|assists=3|acs=114}}
+
+    |t1firstside=def|t1atk=7|t1def=6|t2atk=6|t2def=1
+    |map=Ascent|finished=true|vod=https://www.youtube.com/live/OXe9HtgEzhA?t=21887
+}}
+    |map5={{Map|map=Sunset|finished=skip}}
+}}
+
+<!-- Grand Final -->
+|R5M1={{Match
+    |date=2025-08-24 17:30{{Abbr/CST}}
+    |comment='''[[Dragon Ranger Gaming|DRG]]''' have a 2-map ban advantage as the upper-bracket team.
+    |twitch=valorantesports_cn|youtube=@VALORANTEsportsCN|bilibili=Valorant CN|huya=Valorant CN|douyu=Valorant CN|vlr=527582
+    |mvp=whzy
+    |caster1=ChengKai|caster2=Nai8|caster3=Saki
+    |opponent1={{TeamOpponent|drg}}
+    |opponent2={{TeamOpponent|blg}}
+    |mapveto={{MapVeto
+        |firstpick=1
+        |types=ban,ban,pick,pick,decider
+        |t1map1=Bind|t2map1=-
+        |t1map2=Icebox|t2map2=-
+        |t1map3=Sunset|t2map3=Haven
+        |t1map4=Corrode|t2map4=Lotus
+        |decider=Ascent
+    }}
+  |map1={{Map
+    |t1p1={{PSI|player=Akeman|agent=neon|kills=18|deaths=7|assists=2|acs=328}}
+    |t1p2={{PSI|player=SpiritZ1|agent=yoru|kills=16|deaths=11|assists=3|acs=282}}
+    |t1p3={{PSI|player=Nicc|agent=fade|kills=15|deaths=5|assists=6|acs=254}}
+    |t1p4={{PSI|player=vo0kashu|agent=cypher|kills=14|deaths=7|assists=5|acs=229}}
+    |t1p5={{PSI|player=Flex1n|agent=omen|kills=10|deaths=7|assists=9|acs=178}}
+
+    |t2p1={{PSI|player=Knight|agent=sova|kills=11|deaths=14|assists=1|acs=254}}
+    |t2p2={{PSI|player=nephh|agent=kayo|kills=7|deaths=15|assists=5|acs=159}}
+    |t2p3={{PSI|player=rushia|agent=omen|kills=8|deaths=14|assists=5|acs=152}}
+    |t2p4={{PSI|player=Levius|agent=cypher|kills=6|deaths=15|assists=3|acs=122}}
+    |t2p5={{PSI|player=whzy|agent=neon|kills=5|deaths=15|assists=1|acs=116}}
+
+    |t1firstside=def|t1atk=3|t1def=10|t2atk=2|t2def=0
+    |map=Sunset|finished=true|vod=https://www.youtube.com/live/LM1H3v3Cmgo?t=11030
+}}
+  |map2={{Map
+    |t1p1={{PSI|player=Flex1n|agent=omen|kills=17|deaths=12|assists=11|acs=248}}
+    |t1p2={{PSI|player=SpiritZ1|agent=yoru|kills=14|deaths=17|assists=0|acs=206}}
+    |t1p3={{PSI|player=Nicc|agent=sova|kills=9|deaths=17|assists=10|acs=164}}
+    |t1p4={{PSI|player=Akeman|agent=cypher|kills=10|deaths=17|assists=7|acs=144}}
+    |t1p5={{PSI|player=vo0kashu|agent=iso|kills=8|deaths=15|assists=4|acs=118}}
+
+    |t2p1={{PSI|player=whzy|agent=neon|kills=23|deaths=13|assists=3|acs=312}}
+    |t2p2={{PSI|player=Knight|agent=sova|kills=16|deaths=13|assists=3|acs=187}}
+    |t2p3={{PSI|player=Levius|agent=cypher|kills=13|deaths=12|assists=8|acs=185}}
+    |t2p4={{PSI|player=nephh|agent=breach|kills=14|deaths=8|assists=10|acs=182}}
+    |t2p5={{PSI|player=rushia|agent=omen|kills=12|deaths=12|assists=8|acs=176}}
+
+    |t1firstside=def|t1atk=5|t1def=3|t2atk=9|t2def=4
+    |map=Haven|finished=true|vod=https://www.youtube.com/live/LM1H3v3Cmgo?t=14066
+}}
+  |map3={{Map
+    |t1p1={{PSI|player=SpiritZ1|agent=yoru|kills=21|deaths=16|assists=3|acs=257}}
+    |t1p2={{PSI|player=vo0kashu|agent=cypher|kills=19|deaths=16|assists=0|acs=203}}
+    |t1p3={{PSI|player=Nicc|agent=gekko|kills=14|deaths=17|assists=5|acs=197}}
+    |t1p4={{PSI|player=Akeman|agent=clove|kills=12|deaths=21|assists=12|acs=189}}
+    |t1p5={{PSI|player=Flex1n|agent=omen|kills=11|deaths=16|assists=11|acs=135}}
+
+    |t2p1={{PSI|player=Knight|agent=sova|kills=19|deaths=15|assists=5|acs=221}}
+    |t2p2={{PSI|player=nephh|agent=deadlock|kills=17|deaths=16|assists=10|acs=210}}
+    |t2p3={{PSI|player=rushia|agent=omen|kills=17|deaths=11|assists=5|acs=210}}
+    |t2p4={{PSI|player=Levius|agent=viper|kills=16|deaths=15|assists=8|acs=201}}
+    |t2p5={{PSI|player=whzy|agent=neon|kills=17|deaths=20|assists=6|acs=196}}
+
+    |t1firstside=atk|t1atk=6|t1def=4|t2atk=7|t2def=6
+    |map=Corrode|finished=true|vod=https://www.youtube.com/live/LM1H3v3Cmgo?t=17504
+}}
+  |map4={{Map
+    |t1p1={{PSI|player=vo0kashu|agent=cypher|kills=20|deaths=15|assists=6|acs=269}}
+    |t1p2={{PSI|player=SpiritZ1|agent=yoru|kills=14|deaths=18|assists=5|acs=185}}
+    |t1p3={{PSI|player=Flex1n|agent=omen|kills=15|deaths=14|assists=6|acs=185}}
+    |t1p4={{PSI|player=Nicc|agent=breach|kills=13|deaths=16|assists=11|acs=174}}
+    |t1p5={{PSI|player=Akeman|agent=neon|kills=14|deaths=18|assists=1|acs=161}}
+
+    |t2p1={{PSI|player=rushia|agent=viper|kills=21|deaths=14|assists=7|acs=281}}
+    |t2p2={{PSI|player=whzy|agent=raze|kills=21|deaths=16|assists=4|acs=263}}
+    |t2p3={{PSI|player=Levius|agent=vyse|kills=16|deaths=14|assists=5|acs=221}}
+    |t2p4={{PSI|player=Knight|agent=fade|kills=13|deaths=15|assists=7|acs=157}}
+    |t2p5={{PSI|player=nephh|agent=omen|kills=10|deaths=17|assists=7|acs=142}}
+
+    |t1firstside=atk|t1atk=4|t1def=5|t2atk=5|t2def=8
+    |map=Lotus|finished=true|vod=https://www.youtube.com/live/LM1H3v3Cmgo?t=21348
+}}
+  |map5={{Map|map=Ascent|finished=skip}}
+}}
+}}
+
+===Points===
+{{LPDB storage|false}}
+{{GroupTableLeague|title=Points Earned|width=350px|show_p=true|show_g=false|show_r=false|diff=false|edate=August 3, 2025 - 23:00{{Abbr/CST}}
+|tiebreaker1=points|win_p=1
+|tournament=VCT/2025/China League/Stage 2/Group Stage
+|team1=ag cn
+|team2=blg
+|team3=drg
+|team4=edg
+|team5=fpx
+|team6=jdg
+|team7=nova cn
+|team8=tec
+|team9=trace
+|team10=tyloo
+|team11=wol
+|team12=xlg
+}}
+{{LPDB storage|true}}
+
+==Additional Data==
+===Country Representation===
+{{Country representation}}
+
+==Broadcasts==
+===Streams===
+{{streams
+|lang1=cn |twitch1=valorantesports_cn |bilibili1=22908869 |youtube1=@VALORANTEsportsCN |douyu1=4585645 |huya1=660679 |stream1=https://vct.qq.com/live.html |2stream1=https://weibo.com/7552587338 |douyin1=62239548500
+}}
+
+===Broadcast Talent===
+{{box|start}}
+{{BroadcasterCard
+|position=Host
+|b1=Valora
+|b2=Echotsin
+|b3=Luna|b3link=Luna (Chinese host)
+|b4=Minnie|b4link=Minnie (Chinese host)
+|b5=Vera|b5link=Vera (Chinese host)
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Commentator
+|b1=Nai8
+|b2=Saki
+|b3=Alan|b3link=Alan (Chinese commentator)
+|b4=TianShi
+|b5=1703
+|b6=Zhou Tunma
+|b7=Vivi
+|b8=ADing
+|b9=BaiYang
+|b10=ChengKai
+|b11=NOC
+|b12=KriyuR
+|b13=Starcy
+}}
+{{box|end}}
+
+==References==
+{{Reflist}}
+<br>
+{{VALORANT Champions Tour Navbox/2025}}

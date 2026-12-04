@@ -1,0 +1,311 @@
+{{DISPLAYTITLE:VCT 2027: Americas Kickoff}}
+{{VALORANT Champions Tour Navbox/2027/Kickoff}}
+{{Tabs static
+|name1=Overview|link1=VCT/2027/Americas/Kickoff
+|name2=Statistics|link2=VCT/2027/Americas/Kickoff/Statistics
+}} 
+{{Infobox league
+|liquipediatier=S-Tier
+|publishertier=sponsored
+|name=VCT 2027: Americas Kickoff
+|shortname=VCT '27 Americas Kickoff 
+|tickername=VCT Americas Kickoff
+|caption=
+|image=VCT Americas League Kickoff full allmode.png
+|imagedark=
+|icon=VCT 2023 Americas League allmode.png
+|icondark=
+|series=VALORANT Champions Tour
+|abbreviation=VCT
+|organizer=Riot Games
+|organizer-link=https://playvalorant.com/
+|sponsor=[https://www.pulsar.gg/ Pulsar]
+|sponsor2=[https://www.redbull.com/ Red Bull]
+|sponsor3=[https://secretlab.co/ Secretlab]
+|sponsor4=[https://www.samsung.com/ Samsung]
+|sponsor5=[https://www.expressvpn.com/ ExpressVPN]
+|sponsor6=[https://zowie.benq.com ZOWIE]
+|sponsor7=[https://www.verizon.com/5g/ Verizon]
+|prizepoolusd=
+|type=Offline
+|country=Brazil
+|city=São Paulo
+|venue=
+|format=
+|sdate=2027-01-14
+|edate=2027-02-08
+|patch=
+|web=https://valorantesports.com
+|rulebook=
+|twitter=valesportsna
+|twitch=valorant_americas
+|instagram=valesportsna
+|youtube=@valorant_americas
+|facebook=ValorantEsports
+|kick=valorant_americas
+|team_number=12
+|map1=
+|map2=
+|map3=
+|map4=
+|map5=
+|map6=
+|map7=
+|previous=VCT/2026/Americas League/Stage 2{{!}}2026: Stage 2
+|next=VCT/2027/Americas/Cup 1{{!}}2027: Cup 1
+|next2=VCT/2027/Stage 1/Masters{{!}}Masters Seoul
+}}
+
+==About==
+===Format===
+* '''Playoffs:'''	
+** Triple-Elimination bracket	
+** All matches ''(excl. {{Abbr|UB|Upper Bracket}} Final, {{Abbr|MB|Middle  Bracket}} Final & {{Abbr|LB|Lower Bracket}} Final)'' are {{Abbr/Bo3}}	
+** {{Abbr|UB|Upper Bracket}} Final, {{Abbr|MB|Middle  Bracket}} Final & {{Abbr|LB|Lower Bracket}} Final are {{Abbr/Bo5}}
+
+* '''Skirmish Side Selection:''' <ref>{{cite web|url=https://x.com/ValorantEsports/status/2011453254891110603|title=Starting at Kickoff, equally seeded VCT matches will use a skill-based standard for side selection.|date=2026-01-14|author=[[Riot Games]]}}</ref>
+** Before the start of a match, each team submits a starting player to represent the team
+** The two players face off in a 1v1 in the in-game [[Skirmish]] game mode
+** Abilities are disabled, only guns can be used
+** First player to reach five rounds wins the Skirmish
+** Winner player grants their team the choice to be the starting team or the second team in the Map Veto
+** This method may also be used to determine seeding
+
+===Prize Pool===
+{{TeamPrizePool|points=vctamericas2027|prizesummary=n
+|qualifies1=VCT/2027/Stage 1/Masters|qualifies1name=Masters Seoul|qualifies1icon=VCT Masters icon allmode.png
+|{{Slot|qualified1=true|points=}}
+|{{Slot|qualified1=true|points=}}
+|{{Slot|qualified1=true|points=}}
+|{{Slot|points=}}
+|{{Slot|points=}}
+|{{Slot|points=}}
+|{{Slot|points=|count=2}}
+|{{Slot|points=|count=2}}
+|{{Slot|points=|count=2}}
+}}
+
+==Participants==
+{{TeamParticipants|showplayerinfo=true
+|{{Opponent|LOUD|qualification={{Qualification|method=invite|page=VCT/2027/Partnered_Teams#Americas|text=Partner Team}}
+  |players={{Persons
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+
+    |{{Person||role=Head Coach|type=staff}}
+	|{{Person||role=Assistant Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent|100 Thieves|qualification={{Qualification|method=invite|page=VCT/2027/Partnered_Teams#Americas|text=Partner Team}}
+  |players={{Persons
+    |{{Person|Cryocells}}
+    |{{Person|Asuna}}
+    |{{Person|bang}}
+    |{{Person|vora}}
+    |{{Person|Timotino}}
+
+    |{{Person|Nbs|role=Head Coach|type=staff}}
+	|{{Person|d00mbr0s|role=Assistant Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent|G2 Esports|qualification={{Qualification|method=invite|page=VCT/2027/Partnered_Teams#Americas|text=Partner Team}}
+  |players={{Persons
+    |{{Person|trent}}
+    |{{Person|leaf}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+
+    |{{Person|JoshRT|role=Head Coach|type=staff}}
+	|{{Person|shhhack|role=Assistant Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent|NRG|qualification={{Qualification|method=invite|page=VCT/2027/Partnered_Teams#Americas|text=Partner Team}}
+  |players={{Persons
+    |{{Person|eeiu}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+
+    |{{Person||role=Head Coach|type=staff}}
+	|{{Person||role=Assistant Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent|Leviatán|qualification={{Qualification|method=invite|page=VCT/2027/Partnered_Teams#Americas|text=Partner Team}}
+  |players={{Persons
+    |{{Person|blowz}}
+    |{{Person|Neon|link=Neon (Argentine player)}}
+    |{{Person|spikeziN}}
+    |{{Person|erde }}
+    |{{Person|lukxo}}
+
+    |{{Person|Onur|role=Head Coach|type=staff}}
+	|{{Person|Jhein|role=Assistant Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent|MIBR|qualification={{Qualification|method=invite|page=VCT/2027/Partnered_Teams#Americas|text=Partner Team}}
+  |players={{Persons
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+
+    |{{Person||role=Head Coach|type=staff}}
+	|{{Person||role=Assistant Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent|KRÜ Esports|qualification={{Qualification|method=invite|page=VCT/2027/Partnered_Teams#Americas|text=Partner Team}}
+  |players={{Persons
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+
+    |{{Person||role=Head Coach|type=staff}}
+	|{{Person||role=Assistant Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent|Sentinels|qualification={{Qualification|method=invite|page=VCT/2027/Partnered_Teams#Americas|text=Partner Team}}
+  |players={{Persons
+    |{{Person|OXY}}
+    |{{Person|brawk}}
+    |{{Person|johnqt}}
+    |{{Person|canezerra}}
+    |{{Person|keiko}}
+
+    |{{Person|Zellsis|status=sub}}
+
+    |{{Person|Ewok|role=Head Coach|type=staff}}
+	|{{Person||role=Assistant Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent||qualification={{Qualification|method=qual|page=VCT/2027/Americas/Kickoff/North_America|text=NA Qualifier|placement=1}}
+  |players={{Persons
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+
+    |{{Person||role=Head Coach|type=staff}}
+	|{{Person||role=Assistant Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent||qualification={{Qualification|method=qual|page=VCT/2027/Americas/Kickoff/Brazil|text=BR Qualifier|placement=1}}
+  |players={{Persons
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+
+    |{{Person||role=Head Coach|type=staff}}
+	|{{Person||role=Assistant Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent||qualification={{Qualification|method=qual|page=VCT/2027/Americas/Kickoff/Latin_America|text=LATAM Qualifier|placement=1}}
+  |players={{Persons
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+
+    |{{Person||role=Head Coach|type=staff}}
+	|{{Person||role=Assistant Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent||qualification={{Qualification|method=qual|page=VCT/2027/Americas/Kickoff/LCQ|text=Last Chance Qualifier|placement=1}}
+  |players={{Persons
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+
+    |{{Person||role=Head Coach|type=staff}}
+	|{{Person||role=Assistant Coach|type=staff}}
+  }}
+}}
+}}
+
+==Results==
+{{Bracket|Bracket/8L4DSS-1Q-U-8L2DSL1D-1Q-U-4L4DSL2D-1Q|id=HcoZJSVLI6|matchWidth=170|matchsection=Knockouts
+<!-- Upper Bracket Round 1 -->	
+|R1M1={{Match}}	
+|R1M2={{Match}}
+|R1M3={{Match}}
+|R1M4={{Match}}	
+<!-- Upper Bracket Quarterfinals -->	
+|R2M1={{Match}}	
+|R2M2={{Match}}	
+|R2M3={{Match}}	
+|R2M4={{Match}}	
+<!-- Upper Bracket Semifinals -->	
+|R4M1={{Match}}	
+|R4M2={{Match}}
+<!-- Upper Bracket Final -->	
+|R7M1={{Match}}	
+<!-- Mid Bracket Round 1 -->	
+|R2M5={{Match}}	
+|R2M6={{Match}}
+|R2M7={{Match}}	
+|R2M8={{Match}}	
+<!-- Mid Bracket Round 2 -->	
+|R3M1={{Match}}	
+|R3M2={{Match}}	
+<!-- Mid Bracket Quarterfinal -->	
+|R4M3={{Match}}	
+|R4M4={{Match}}	
+<!-- Mid Bracket Semifinal -->	
+|R6M1={{Match}}	
+<!-- Mid Bracket Final -->	
+|R7M2={{Match}}
+<!-- Lower Bracket Round 1 -->	
+|R2M9={{Match}}	
+|R2M10={{Match}}	
+<!-- Lower Bracket Round 2 -->
+|R3M3={{Match}}	
+|R3M4={{Match}}	
+<!-- Lower Bracket Round 3 -->	
+|R4M5={{Match}}	
+|R4M6={{Match}}
+<!-- Lower Bracket Quarterfinals -->	
+|R5M1={{Match}}		
+<!-- Lower Bracket Semifinal -->
+|R6M2={{Match}}	
+<!-- Lower Bracket Final -->
+|R7M3={{Match}}
+	
+}}
+==Broadcast==
+===Talent===
+
+
+===Streams===
+
+==Additional Data==
+===Country Representation===
+{{Country representation}}
+
+==References==
+{{Reflist}}
+<br>
+{{VALORANT Champions Tour Navbox/2027|kickoff}}

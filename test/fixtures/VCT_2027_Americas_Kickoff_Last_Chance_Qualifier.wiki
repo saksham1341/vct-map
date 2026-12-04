@@ -1,0 +1,143 @@
+{{DISPLAYTITLE:VCT 2027: Americas Kickoff - Last Chance Qualifier}}
+{{VALORANT Champions Tour Navbox/2027/Kickoff}}
+{{Tabs static
+|name1=Overview|link1=VCT/2027/Americas/Kickoff/LCQ
+|name2=Statistics|link2=VCT/2027/Americas/Kickoff/LCQ/Statistics
+}} 
+{{Infobox league
+|liquipediatier=A-Tier|liquipediatiertype=qualifier
+|publishertier=sponsored
+|name=VCT 2027: Americas Kickoff - Last Chance Qualifier
+|shortname=VCT '27: Americas Kickoff LCQ
+|tickername=VCT Americas: Kickoff LCQ
+|caption=
+|image=VCT Americas League Kickoff full allmode.png
+|imagedark=
+|icon=VCT 2023 Americas League allmode.png
+|series=VALORANT Champions Tour
+|abbreviation=VCT
+|organizer=Riot Games
+|organizer-link=https://playvalorant.com/
+|prizepoolusd=
+|type=Offline
+|country=Brazil
+|city=São Paulo
+|format=
+|sdate=2026-12-17
+|edate=2026-12-18
+|patch=
+|web=https://valorantesports.com
+|rulebook=
+|twitter=
+|twitch=valorant_americas
+|instagram=
+|youtube=@valorant_americas
+|facebook=ValorantEsports
+|kick=valorant_americas
+|team_number=3
+|map1=
+|map2=
+|map3=
+|map4=
+|map5=
+|map6=
+|map7=
+|next=VCT/2027/Americas/Kickoff{{!}}Kickoff
+}}
+
+==About==
+===Format===
+* '''Group Stage''': December ''17<sup>th</sup>'', 2026
+** 3-team Single Round-Robin format
+** All matches are {{Abbr/Bo3}}
+** {{Bgcolortext|up|Top 2 teams}} advance to the ''Grand Final''
+* '''Grand Final''': December ''18<sup>th</sup>'', 2026
+** The match is {{Abbr/Bo5}}
+** {{Bgcolortext|up|Winning team}} qualifies to {{LeagueIconSmall/vct americas|link=VCT/2027/Americas/Kickoff}} [[VCT/2027/Americas/Kickoff|VCT Americas: Kickoff]]
+
+===Prize Pool===
+{{TeamPrizePool|prizesummary=n
+|qualifies1=VCT/2027/Americas/Kickoff|qualifies1name=Kickoff
+|{{Slot|qualified1=true}}
+}}
+
+
+==Participants==
+{{TeamParticipants
+|{{Opponent||qualification={{Qualification|method=qual|page=VCT/2027/Americas/Kickoff/North_America|text=North America|placement=2}}
+  |players={{Persons
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+
+    |{{Person||role=Head Coach|type=staff}}
+	|{{Person||role=Assistant Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent||qualification={{Qualification|method=qual|page=VCT/2027/Americas/Kickoff/Brazil|text=Brazil|placement=2}}
+  |players={{Persons
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+
+    |{{Person||role=Head Coach|type=staff}}
+	|{{Person||role=Assistant Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent||qualification={{Qualification|method=qual|page=VCT/2027/Americas/Kickoff/Latin_America|text=LATAM|placement=2}}
+  |players={{Persons
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+
+    |{{Person||role=Head Coach|type=staff}}
+	|{{Person||role=Assistant Coach|type=staff}}
+  }}
+}}
+}}
+
+==Results==
+==={{Stage|Group Stage}}===
+{{GroupTableLeague|title=Group Stage|width=400px|edate=December 17, 2026 - 18:40 {{Abbr/CT}}
+|tiebreaker1=series|tiebreaker2=h2h series|tiebreaker3=diff games|tiebreaker4=diff
+|pbg1=up|pbg2=up|pbg3=down
+|tournament=VCL/2027/Americas/Kickoff/LCQ
+|bg1=|team1=tbd
+|bg2=|team2=tbd
+|bg3=|team3=tbd
+}}
+{{Matchlist|id=S98oeq5Ho2|title=Group Stage Matches|width=400px|attached=true|collapsed=false|matchsection=Group Stage
+|M1header=December 17, 2026
+|M1={{Match}}
+|M2={{Match}}
+|M3={{Match}}
+}}
+
+==={{Stage|Grand Final}}===
+{{SingleMatch|id=zLlas2GQs5|width=500|matchsection=Grand Final
+|R1M1={{Match}}
+}}
+
+==Broadcast==
+===Talent===
+
+
+===Streams===
+
+
+==Additional Data==
+===Country Representation===
+{{Country representation}}
+
+==References==
+{{Reflist}}
+<br>
+{{VALORANT Champions Tour Navbox/2027|kickoff}}

@@ -1,0 +1,14 @@
+{
+  "name": "vct-season-tree",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Whole-season VCT tournament tree, generated from Liquipedia",
+  "scripts": {
+    "update": "node scripts/update.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "node-html-parser": "^7.0.1"
+  }
+}

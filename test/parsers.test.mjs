@@ -1,0 +1,80 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { readPage, templates } from '../src/wikitext.mjs';
+import { readHtml } from '../src/html.mjs';
+
+const fx = (n) => fs.readFileSync(new URL(`./fixtures/${n}`, import.meta.url), 'utf8');
+const wikiFixtures = fs.readdirSync(new URL('./fixtures/', import.meta.url)).filter((f) => f.endsWith('.wiki'));
+
+test('template parser keeps nested templates and links inside parameters', () => {
+  const [t] = templates('{{A|x={{B|y=[[P|q]]}}|{{C}}|z=1}}');
+  assert.equal(t.name, 'A');
+  assert.equal(t.named.x, '{{B|y=[[P|q]]}}');
+  assert.deepEqual(t.positional, ['{{C}}']);
+  assert.equal(t.named.z, '1');
+});
+
+test('participant lists match the infobox team count when both are filled in', () => {
+  let checked = 0;
+  for (const f of wikiFixtures) {
+    const r = readPage(f, fx(f));
+    if (!r.infobox?.teamCount || !r.participants.length || r.participants.length < r.infobox.teamCount / 2) continue;
+    assert.equal(r.participants.length, r.infobox.teamCount, f);
+    checked++;
+  }
+  assert.ok(checked >= 5, `only ${checked} pages checked`);
+});
+
+test('prize-pool slots are contiguous from 1st place and qualify only to real page titles', () => {
+  for (const f of wikiFixtures) {
+    const { slots } = readPage(f, fx(f)).prizePool;
+    slots.forEach((s, i) => {
+      assert.equal(s.from, i === 0 ? 1 : slots[i - 1].to + 1, f);
+      assert.ok(s.to >= s.from, f);
+      s.qualifies.forEach((q) => assert.match(q, /\S/, f));
+    });
+  }
+});
+
+test('every qualification source names a page or is an invite', () => {
+  for (const f of wikiFixtures) for (const p of readPage(f, fx(f)).participants) {
+    if (p.source.kind === 'event') assert.ok(p.source.page, f);
+  }
+});
+
+const htmlFixtures = fs.readdirSync(new URL('./fixtures/', import.meta.url)).filter((f) => f.endsWith('.html'));
+const walk = (n, fn, parent = null) => { fn(n, parent); n.children.forEach((c) => walk(c, fn, n)); };
+
+test('bracket trees: decided matches have one winner, and the winner plays in the next match', () => {
+  let matches = 0;
+  for (const f of htmlFixtures) for (const s of readHtml(fx(f)).stages.filter((s) => s.type === 'bracket')) {
+    for (const root of s.roots) walk(root, (m, parent) => {
+      matches++;
+      const winners = m.opps.filter((o) => o.win);
+      if (m.finished) assert.equal(winners.length, 1, `${f}: ${JSON.stringify(m.opps)}`);
+      if (parent && winners.length === 1 && parent.opps.some((o) => o.team)) {
+        assert.ok(parent.opps.some((o) => o.team === winners[0].team), `${f}: ${winners[0].team} should play in the next match`);
+      }
+    });
+  }
+  assert.ok(matches > 0);
+});
+
+test('bracket champion is the prize pool winner', () => {
+  for (const f of htmlFixtures) {
+    const r = readHtml(fx(f));
+    const brackets = r.stages.filter((s) => s.type === 'bracket');
+    const first = r.placements.find((p) => p.place === '1')?.team;
+    if (!brackets.length || !first) continue;
+    const root = brackets.at(-1).roots[0];
+    assert.equal(root.opps.find((o) => o.win)?.team, first, f);
+  }
+});
+
+test('placements list every team once', () => {
+  for (const f of htmlFixtures) {
+    const teams = readHtml(fx(f)).placements.map((p) => p.team).filter(Boolean);
+    assert.equal(new Set(teams).size, teams.length, f);
+  }
+});

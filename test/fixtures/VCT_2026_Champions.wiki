@@ -1,0 +1,792 @@
+{{DISPLAYTITLE:VALORANT Champions 2026}}
+{{VCT Champions Navbox}}
+{{VALORANT Champions Tour Navbox/2026}}
+{{Tabs static
+|name1=Overview|link1=VCT/2026/Champions
+|name2=Statistics|link2=VCT/2026/Champions/Statistics
+|name3=Qualification|link3=VCT/2026/Champions/Qualification
+|name4=Additional Content|link4=VCT/2026/Champions/Additional Content
+}}
+{{Infobox league
+|liquipediatier=S-Tier
+|publishertier=highlighted
+|name=VALORANT Champions 2026
+|shortname=VCT Champions 2026
+|tickername=Champions 2026
+|caption=生死无暇 (FRAG OR DIE)
+|image=VCT Champions Shanghai 2026 allmode.png
+|icon=VCT Champions logo.png
+|series=VALORANT Champions Tour
+|abbreviation=VCT
+|series2=V26 Tour
+|organizer=Riot Games
+|organizer-link=https://playvalorant.com/
+|sponsor=[https://aws.amazon.com/ AWS]
+|sponsor2=[http://www.coinbase.com Coinbase]
+|sponsor3=[http://www.esportsworldcup.com Esports World Cup]
+|sponsor4=[https://www.globant.com/ Globant]
+|sponsor5=[http://www.hyperxgaming.com HyperX]
+|sponsor6=[https://www.priceless.com Mastercard]
+|sponsor7=[https://www.oneplus.com/ OnePlus]
+|sponsor8=[https://www.redbull.com/ Red Bull]
+|sponsor9=[https://secretlab.co/ Secretlab]
+|sponsor10=[https://www.verizon.com/5g/ Verizon]
+|prizepoolusd=2,250,000
+|type=Offline
+|country=China
+|city=Shanghai
+|venue1=Mercedes-Benz Arena|venue1link=https://www.mercedes-benzarena.com/en|venue1desc=Top 4
+|venue2=Jing'an Sports Center|venue2link=|venue2desc=Group Stage & Playoffs
+|format=
+|patch=13.05
+|sdate=2026-09-24
+|edate=2026-10-18
+|web=https://valorantesports.com
+|rulebook=https://cdn.sanity.io/files/dsfx7636/news_live/b476c425bfe9d5235d438ade60674e3e4cac36a9.pdf
+|twitter=ValorantEsports
+|twitch=VALORANT
+|instagram=valorantesports
+|tiktok=valorantesports
+|facebook=ValorantEsports
+|youtube=channel/UCA1d3HFGFUmkKr2JIUA5Vlw
+|kick=valorant
+|vlr=2766
+|map1=Abyss
+|map2=Ascent
+|map3=Split
+|map4=Sunset
+|map5=Summit
+|map6=Haven
+|map7=Lotus
+|team_number=16
+|previous=VCT/2025/Champions{{!}}Champions 2025
+|previous2=VCT/2026/Stage 2/Masters{{!}}Masters London
+|next=VCT/2027/Champions{{!}}Champions 2027
+|next2=
+}}
+
+==About==
+'''VALORANT Champions 2026''' (Also known as ''VCT Champions'') is the crowning event of the VALORANT esports calendar. It is also the prestigious event of the {{LeagueIconSmall/v26 tour|link=}} '''V26 Tour''' (''V26无畏巡回'' in Chinese), a year-long roadshow festival where {{LeagueIconSmall/custom|icon=VCT Red logo.png}} '''VCT''' events are held in China.
+===Format===
+* '''Group Stage:''' ''September 24th - October 4th, 2026''
+** Four Double-Elimination Format (GSL) Groups
+*** Each group has 4 teams
+*** All matches are {{Abbr/Bo3}}
+** {{Bgcolortext|up|Top 2 teams}} from each group advance to the '''Playoffs'''
+** Draw for Group Stage was done live at São Paulo Suhai Music Hall after the end of Americas Stage 2 Grand Final by {{player|Nick Weatherlow|flag=us}} & {{player|Tonello|flag=br}}
+{{GeneralCollapsibleStart|contentClass=generic-border|title=Detailed information about Group Stage Draw}}<div class="table-responsive">
+
+* 16 Teams are divided into 4 pools as per their seeding.
+** '''Pool 1''' and '''Pool 2''' consists of teams that qualified through Stage 2 with '''Pool 3''' and '''Pool 4''' consists of team that qualified through Championship Points.
+*** '''Pool 1''' consists of '''#1''' - {{Team|100 Thieves}}, {{Team|TYLOO}}, {{Team|Karmine Corp}} & {{Team|Global Esports}}.
+*** '''Pool 2''' consists of '''#2''' - {{Team|LOUD}}, {{Team|JD Gaming}}, {{Team|Team Liquid}} & {{Team|Nongshim RedForce}}.
+*** '''Pool 3''' consists of '''Points #1''' - {{Team|NRG}}, {{Team|EDward Gaming}}, {{Team|FUT Esports}} & {{Team|Paper Rex}}.
+*** '''Pool 4''' consists of '''Points #2''' - {{Team|G2 Esports}}, {{Team|XLG Esports}}, {{Team|Team Vitality}} & {{Team|T1}}.
+* One team from each Pool will be seeded to each group.
+* No Regional Match-ups are allowed.
+</div>{{GeneralCollapsibleEnd}}
+
+*'''Playoffs:''' ''October 7th - 18th, 2026''
+** 8-team Double-Elimination bracket
+** All matches ''(excl. Lower Bracket Final and Grand Final)'' are {{Abbr/Bo3}}
+** Lower Bracket Final and Grand Final are {{Abbr/Bo5}}
+** Draw for Playoffs was done live at Jing'an Sports Center after the completion of Group Stage by {{player|Valora|flag=cn}} & {{player|James P|flag=us}}.
+
+===Prize Pool===
+{{TeamPrizePool
+|{{Slot|usdprize=1,000,000}}
+|{{Slot|usdprize=400,000}}
+|{{Slot|usdprize=250,000}}
+|{{Slot|usdprize=130,000}}
+|{{Slot|usdprize=85,000|count=2}}
+|{{Slot|usdprize=50,000|count=2}}
+|{{Slot|usdprize=30,000|count=4}}
+|{{Slot|usdprize=20,000|count=4}}
+|adjacentContent=
+	{{AwardPrizePool|noprize=y
+		|{{Slot|award=MVP|{{SoloOpponent|erde|team=LOUD}}}}
+	}}
+}}
+
+===Schedule===
+{{Toggle bracket start|tournament=VCT/2026/Champions|sdate=2025-09-18|button2Text=Hide schedule|matchpage=true}}{{Toggle bracket end}}
+
+==Participants==
+{{TeamParticipantsControls|showplayerinfo=true}}
+{{TeamParticipants
+|{{Opponent|100 Thieves|qualification={{Qualification|method=qual|page=VCT/2026/Americas League/Stage 2|text=Americas Stage 2|placement=1}}
+  |players={{Persons
+    |{{Person|Asuna}}
+    |{{Person|Cryocells}}
+    |{{Person|Timotino}}
+    |{{Person|vora|role=Captain}}
+    |{{Person|bang}}
+	
+    |{{Person|Nbs|role=head coach|type=staff|trophies=1}}
+    |{{Person|d00mbr0s|role=assistant coach|type=staff}}
+	|{{Person|Kaimera|role=Analyst|type=staff}}
+  }}
+}}
+|{{Opponent|TYLOO|qualification={{Qualification|method=qual|page=VCT/2026/China League/Stage 2|text=China Stage 2|placement=1}}
+  |players={{Persons
+    |{{Person|slowly}}
+    |{{Person|Scales}}
+    |{{Person|Splash}}
+    |{{Person|Erv}}
+    |{{Person|SiuFatBB|role=Captain}}
+	|{{Person|xihe|flag=cn|status=sub|played=false}}
+	
+    |{{Person|hypnotizing|role=head coach|type=staff}}
+    |{{Person|Billyo|role=assistant coach|type=staff}}
+  }}
+}}
+|{{Opponent|Karmine Corp|qualification={{Qualification|method=qual|page=VCT/2026/EMEA League/Stage 2|text=EMEA Stage 2|placement=1}}
+  |players={{Persons
+    |{{Person|avez|role=Captain}}
+    |{{Person|SUYGETSU}}
+    |{{Person|dos9}}
+    |{{Person|LêwN}}
+    |{{Person|N4RRATE}}
+	
+    |{{Person|ZE1SH|role=head coach|type=staff}}
+    |{{Person|simoz|role=assistant coach|type=staff}}
+  }}
+}}
+|{{Opponent|Global Esports|qualification={{Qualification|method=qual|page=VCT/2026/Pacific League/Stage 2|text=Pacific Stage 2|placement=1}}
+  |players={{Persons
+    |{{Person|Kr1stal}}
+    |{{Person|UdoTan}}
+    |{{Person|autumn|link=autumn (Australian player)}}
+    |{{Person|xavi8k|role=Captain}}
+    |{{Person|PatMen}}
+	
+    |{{Person|Platoon|link=Platoon (Canadian coach)|role=head coach|type=staff}}
+    |{{Person|Aimix|role=assistant coach|type=staff}}
+	|{{Person|Fields|role=Analyst|type=staff}}
+  }}
+}}
+|{{Opponent|LOUD|qualification={{Qualification|method=qual|page=VCT/2026/Americas League/Stage 2|text=Americas Stage 2|placement=2}}
+  |players={{Persons
+    |{{Person|lukxo}}
+    |{{Person|Darker}}
+    |{{Person|erde|role=Captain}}
+    |{{Person|tkzin}}
+    |{{Person|DaviH}}
+	
+    |{{Person|Romanilly|role=head coach|type=staff}}
+    |{{Person|Bati|role=assistant coach|type=staff}}
+	|{{Person|balax|role=analyst|type=staff}}
+  }}
+}}
+|{{Opponent|JD Gaming|qualification={{Qualification|method=qual|page=VCT/2026/China League/Stage 2|text=China Stage 2|placement=2}}
+  |players={{Persons
+    |{{Person|jkuro}}
+    |{{Person|Yuicaw}}
+    |{{Person|zhe}}
+    |{{Person|BerLIN|role=Captain}}
+    |{{Person|crownfisher|flag=cn}}
+	
+    |{{Person|bail|role=head coach|type=staff}}
+    |{{Person|desire|role=assistant coach|type=staff|flag=cn}}
+	|{{Person|zard|role=analyst|type=staff|flag=kr}}
+  }}
+}}
+|{{Opponent|Team Liquid|qualification={{Qualification|method=qual|page=VCT/2026/EMEA League/Stage 2|text=EMEA Stage 2|placement=2}}
+  |players={{Persons
+    |{{Person|nAts|role=Captain}}
+    |{{Person|kamo}}
+    |{{Person|Kicks}}
+    |{{Person|trexx}}
+	|{{Person|GSR}}
+	
+    |{{Person|LohaN|role=head coach|type=staff}}
+    |{{Person|yaotziN|role=assistant coach|type=staff}}
+  }}
+}}
+|{{Opponent|Nongshim RedForce|qualification={{Qualification|method=qual|page=VCT/2026/Pacific League/Stage 2|text=Pacific Stage 2|placement=2}}
+  |players={{Persons
+    |{{Person|Xross}}
+    |{{Person|Dambi}}
+    |{{Person|Francis|role=Captain}}
+    |{{Person|Ivy|link=Ivy (Korean player)}}
+    |{{Person|Rb}}
+	
+	|{{Person|SilKanoN|role=head coach|type=staff}}
+	|{{Person|sungmin|role=coach|type=staff}}
+	|{{Person|yoman|role=coach|type=staff}}
+  }}
+}}
+|{{Opponent|NRG|qualification={{Qualification|method=qual|page=VCT/2026/Championship_Points/Americas|text=Americas Points|placement=3}}
+  |players={{Persons
+    |{{Person|Ethan|trophies=2|role=Captain}}
+    |{{Person|mada|trophies=1}}
+    |{{Person|brawk|trophies=1}}
+    |{{Person|skuba|trophies=1}}
+    |{{Person|keiko}}
+	
+    |{{Person|bonkar|trophies=1|role=head coach|type=staff}}
+    |{{Person|mitch|role=assistant coach|type=staff}}
+  }}
+}}
+|{{Opponent|EDward Gaming|qualification={{Qualification|method=qual|page=VCT/2026/Championship_Points/China|text=China Points|placement=3}}
+  |players={{Persons
+    |{{Person|CHICHOO|trophies=1}}
+    |{{Person|nobody|trophies=1|role=Captain}}
+    |{{Person|ZmjjKK|trophies=1}}
+    |{{Person|Smoggy|trophies=1}}
+    |{{Person|stew}}
+	|{{Person|Jieni7|status=sub|played=false}}
+	
+    |{{Person|Autumn|role=head coach|type=staff}}
+    |{{Person|indigo|role=assistant coach|type=staff}}
+	|{{Person|signed|role=assistant coach|type=staff}}
+  }}
+}}
+|{{Opponent|FUT Esports|qualification={{Qualification|method=qual|page=VCT/2026/Championship_Points/EMEA|text=EMEA Points|placement=3}}
+  |players={{Persons
+    |{{Person|yetujey}}
+    |{{Person|xeus}}
+    |{{Person|KROSTALY}}
+    |{{Person|s0pp}}
+    |{{Person|sociablEE|role=Captain}}
+	
+    |{{Person|Vlad|role=head coach|type=staff}}
+    |{{Person|Bambino|role=assistant coach|type=staff}}
+  }}
+}}
+|{{Opponent|Paper Rex|qualification={{Qualification|method=qual|page=VCT/2026/Championship_Points/Pacific|text=Pacific Points|placement=3}}
+  |players={{Persons
+    |{{Person|d4v41|role=Captain}}
+    |{{Person|f0rsakeN}}
+    |{{Person|something}}
+    |{{Person|Jinggg}}
+    |{{Person|invy}}
+	
+    |{{Person|alecks|role=head coach|type=staff}}
+    |{{Person|Wendler|role=assistant coach|type=staff}}
+	|{{Person|Anderzz|role=Strategic Consultant|type=staff}}
+  }}
+}}
+|{{Opponent|G2 Esports|qualification={{Qualification|method=qual|page=VCT/2026/Championship_Points/Americas|text=Americas Points|placement=4}}
+  |players={{Persons
+    |{{Person|trent}}
+    |{{Person|valyn|role=Captain}}
+    |{{Person|leaf}}
+    |{{Person|jawgemo|trophies=1}}
+    |{{Person|babybay}}
+	
+    |{{Person|JoshRT|role=head coach|type=staff}}
+    |{{Person|shhhack|role=assistant coach|type=staff}}
+  }}
+}}
+|{{Opponent|XLG Esports|qualification={{Qualification|method=qual|page=VCT/2026/Championship_Points/China|text=China Points|placement=4}}
+  |players={{Persons
+    |{{Person|Rarga}}
+    |{{Person|happywei}}
+    |{{Person|NoMan}}
+    |{{Person|Lysoar}}
+    |{{Person|WsLeo|role=Captain}}
+	|{{Person|Sharks|flag=cn|status=sub|played=false}}
+	
+    |{{Person|hvoya|role=head coach|type=staff}}
+    |{{Person|steady|role=assistant coach|type=staff}}
+  }}
+}}
+|{{Opponent|Team Vitality|qualification={{Qualification|method=qual|page=VCT/2026/Championship_Points/EMEA|text=EMEA Points|placement=4}}
+  |players={{Persons
+    |{{Person|Derke}}
+    |{{Person|Sayonara}}
+    |{{Person|Chronicle}}
+    |{{Person|Jamppi|role=Captain}}
+    |{{Person|PROFEK}}
+	
+    |{{Person|PAL|role=head coach|type=staff}}
+    |{{Person|Scuttt|role=assistant coach|type=staff}}
+	|{{Person|slk|role=Analyst|type=staff}}
+  }}
+}}
+|{{Opponent|T1||qualification={{Qualification|method=qual|page=VCT/2026/Championship_Points/Pacific|text=Pacific Points|placement=4}}
+  |players={{Persons
+    |{{Person|iZu}}
+    |{{Person|stax}}
+    |{{Person|Meteor}}
+    |{{Person|BuZz}}
+    |{{Person|Munchkin|role=Captain}}
+	
+    |{{Person|KDG|role=head coach|type=staff}}
+    |{{Person|CheongGak|role=assistant coach|type=staff}}
+  }}
+}}
+}}
+
+==Results==
+==={{Stage|Group Stage}}===
+{{Toggle group start|state=show}}
+{{box|start|padding=2em|max-width=1000px}}
+===={{HiddenSort|Group A}}====
+<section begin="Group A"/>
+{{GroupStandings|title=Group A|width=400px|edate=October 4, 2026 - 23:55 {{Abbr/CST}}
+|tiebreakers={{Json|matchwins|ml.matchwins}}
+|bg=1-2=up, 3-4=down
+|matchgroups=CHAMP26GrA
+}}<section end="Group A"/>
+{{Matchlist|id=CHAMP26GrA|title=Group A Matches|width=400px|gsl=winnersfirst|attached=true|matchsection=Group Stage|collapsed=true
+|M1={{Match}}
+|M2={{Match}}
+|M3={{Match}}
+|M4={{Match}}
+|M5={{Match}}
+}}
+{{box|break|padding=2em}}
+
+===={{HiddenSort|Group B}}====
+<section begin="Group B"/>
+{{GroupStandings|title=Group B|width=400px|edate=October 4, 2026 - 23:55 {{Abbr/CST}}
+|tiebreakers={{Json|matchwins|ml.matchwins}}
+|bg=1-2=up, 3-4=down
+|matchgroups=CHAMP26GrB
+}}<section end="Group B"/>
+{{Matchlist|id=CHAMP26GrB|title=Group B Matches|width=400px|gsl=winnersfirst|attached=true|matchsection=Group Stage|collapsed=true
+|M1={{Match}}
+|M2={{Match}}
+|M3={{Match}}
+|M4={{Match}}
+|M5={{Match}}
+}}
+{{box|break|padding=2em}}
+
+===={{HiddenSort|Group C}}====
+<section begin="Group C"/>
+{{GroupStandings|title=Group C|width=400px|edate=October 4, 2026 - 23:55 {{Abbr/CST}}
+|tiebreakers={{Json|matchwins|ml.matchwins}}
+|bg=1-2=up, 3-4=down
+|matchgroups=CHAMP26GrC
+}}<section end="Group C"/>
+{{Matchlist|id=CHAMP26GrC|title=Group C Matches|width=400px|gsl=winnersfirst|attached=true|matchsection=Group Stage|collapsed=true
+|M1={{Match}}
+|M2={{Match}}
+|M3={{Match}}
+|M4={{Match}}
+|M5={{Match}}
+}}
+{{box|break|padding=2em}}
+
+===={{HiddenSort|Group D}}====
+<section begin="Group D"/>
+{{GroupStandings|title=Group D|width=400px|edate=October 4, 2026 - 23:55 {{Abbr/CST}}
+|tiebreakers={{Json|matchwins|ml.matchwins}}
+|bg=1-2=up, 3-4=down
+|matchgroups=CHAMP26GrD
+}}<section end="Group D"/>
+{{Matchlist|id=CHAMP26GrD|title=Group D Matches|width=400px|gsl=winnersfirst|attached=true|matchsection=Group Stage|collapsed=true
+|M1={{Match}}
+|M2={{Match}}
+|M3={{Match}}
+|M4={{Match}}
+|M5={{Match}}
+}}
+{{box|end|padding=2em}}
+{{Toggle group end}}
+
+==={{Stage|Playoffs}}===
+{{Bracket|Bracket/8U4L2DSL1D|id=CHAMP26PLF|matchsection=Playoffs
+
+<!-- Upper Bracket Quarterfinals -->
+|R1M1={{Match}}
+|R1M2={{Match}}
+|R1M3={{Match}}
+|R1M4={{Match}}
+
+<!-- Upper Bracket Semifinals -->
+|R2M1={{Match}}
+|R2M2={{Match}}
+
+<!-- Upper Bracket Final -->
+|R4M1={{Match}}
+
+<!-- Lower Bracket Round 1 -->
+|R1M5={{Match}}
+|R1M6={{Match}}
+
+<!-- Lower Bracket Quarterfinals -->
+|R2M3={{Match}}
+|R2M4={{Match}}
+
+<!-- Lower Bracket Semifinal -->
+|R3M1={{Match}}
+
+<!-- Lower Bracket Final -->
+|R4M2={{Match}}
+
+<!-- Grand Final -->
+|R5M1={{Match}}
+}}
+
+==Broadcast==
+===Talent===
+{{Tabs dynamic|name1=English Broadcast|name2=Americas Broadcast|name3=EMEA Broadcasts|name4=Pacific Broadcasts|This=1}}
+{{Tabs dynamic/tab|1}}
+{{box|start|padding=0.5em}}
+{{BroadcasterCard
+|position=Host|lang=English
+|b1=ChubbyNinja
+|b2=Goldenboy
+}}
+{{BroadcasterCard
+|position=Stage Host|lang=English
+|b1=Echotsin
+|b2=Valora
+}}
+{{BroadcasterCard
+|position=Interviewer|lang=English
+|b1=Mikafabs
+|b2=Valinaaa
+}}
+{{BroadcasterCard
+|position=Analyst|lang=English
+|b1=aEvilcat
+|b2=Ender
+|b3=kaquka
+|b4=meL
+}}
+{{BroadcasterCard
+|position=Guest|lang=English
+|b1=ZE1SH
+|b2=valyn
+}}
+{{box|break|padding=0.5em}}
+{{BroadcasterCard
+|position=Commentator|lang=English
+|b1=Achilios
+|b2=Bren
+|b3=Paperthin
+|b4=Sideshow
+|b5=Uber
+|b6=Wyatt
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Producer|lang=English
+|b1=Alberto De la Rosa
+|b2=
+|b3=
+}}
+{{BroadcasterCard
+|position=Observer|lang=English
+|b1=prius
+|b2=sapphiRe
+|b3=Tiie
+|b4=Yehty
+}}
+{{BroadcasterCard
+|position=Replay Operator|lang=English
+|b1=Melania Balazs
+|b2=
+|b3=
+|b4=
+|b5=
+}}
+{{BroadcasterCard
+|position=Graphics Operator|lang=English
+|b1=
+}}
+{{BroadcasterCard
+|position=Stats Producer|lang=English
+|b1=spvce
+}}
+{{box|end}}
+{{Tabs dynamic/tab|2}}
+{{box|start|padding=1em}}
+{{BroadcasterCard
+|position=Brazilian Host|lang=Portuguese
+|b1=Melão
+|b2=Tayhuhu
+}}
+{{BroadcasterCard
+|position=Brazilian Commentator|lang=Portuguese
+|b1=Canedo
+|b2=Vecet
+|b3=xrm 
+|b4=spacca
+}}
+{{BroadcasterCard
+|position=Brazilian Analyst|lang=Portuguese
+|b1=napeR
+|b2=Nyang
+}}
+{{BroadcasterCard
+|position=Brazilian Interviewer|lang=Portuguese
+|b1=Tonello
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=LATAM Host |lang=Spanish
+|b1=Gatotowsky
+}}
+{{BroadcasterCard
+|position=LATAM Commentator & Analyst |lang=Spanish
+|title=LATAM Commentators & Analysts
+|b1=RkT
+|b2=KEVHO
+|b3=URI
+|b4=Nosfeh
+|b5=uLISES
+|b6=7Mitssu
+}}
+{{BroadcasterCard
+|position=LATAM Interviewer |lang=Spanish
+|b1=Dryad
+}}
+{{box|end}}
+{{Tabs dynamic/tab|3}}
+{{box|start|padding=1em}}
+{{BroadcasterCard
+|position=French Host|lang=French
+|b1=Sellycats
+|b2=ItsIno
+}}
+{{BroadcasterCard
+|position=French Commentator|lang=French
+|b1=ERO G
+|b2=APO
+|b3=Jawed
+|b4=thebigfiz
+|b5=bramz
+|b6=ItsIno
+|b7=Sellycats
+|b8=Loupiote
+}}
+{{BroadcasterCard
+|position=French Interviewer|lang=French
+|b1=Loupiote
+}}
+{{BroadcasterCard
+|position=French Producer|lang=French
+|b1=Nakredor
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Turkish Commentator|lang=Turkish
+|b1=Gtrst
+|b2=sw4y
+|b3=Hetze
+|b4=Karahan
+|b5=Meseka
+|b6=Noeldayi
+|b7=root|b7link=root (Turkish caster)
+}}
+{{box|end}}
+{{Tabs dynamic/tab|4}}
+{{box|start|padding=1em}}
+{{BroadcasterCard
+|position=Korean Caster|lang=Korean
+|b1=Kim Su-hyeon
+|b2=Jeong Yong-geom
+|b3=Chae Min-joon
+}}
+{{BroadcasterCard
+|position=Korean Interviewer & Translator|lang=Korean
+|b1=JennLee
+|b2=Bella
+}}
+{{BroadcasterCard
+|position=Korean Commentator|lang=Korean
+|b1=DONGJIN
+|b2=BINBON
+|b3=Locomotive
+|b4=Jung In-ho
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Japanese Commentator|lang=Japanese
+|b1=TORANECO
+|b2=Kaiki Kawano
+|b3=Taiga Kishi
+|b4=OooDa
+|b5=yukishiro
+|b6=yue
+|b7=Retloff
+}}
+{{BroadcasterCard
+|position=Japanese Translator|lang=Japanese
+|b1=MIZUKA
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Chinese Host & Translator|lang=Chinese
+|title=Chinese Hosts & Translators:
+|b1=Vera|b1link=Vera (Chinese host)
+}}
+{{BroadcasterCard
+|position=Chinese Translator|lang=Chinese
+|b1=Lisa |b1link=Lisa (Chinese host) 
+}}
+{{BroadcasterCard
+|position=Chinese Commentator|lang=Chinese
+|b1=Nai8
+|b2=Saki
+|b3=Alan|b3link=Alan (Chinese commentator)
+|b4=TianShi
+|b5=1703
+|b6=Zhou Tunma
+|b7=Vivi
+|b8=ADing
+|b9=BaiYang
+|b10=ChengKai
+|b11=NOC
+|b12=KriyuR
+|b13=Starcy
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Indonesian Host|lang=Indo
+|b1=Abigail
+|b2=Donna Visca
+|b3=Momochan
+|b4=Nona Berlian
+}}
+{{BroadcasterCard
+|position=Indonesian Commentator & Analyst|lang=Indo
+|title=Indonesian Commentators & Analysts:
+|b1=Frostmisty
+|b2=Son
+|b3=Daveee
+|b4=Rere Bredel|b4link=Bredel
+|b5=Kompoo
+|b6=Jamalism|b6link=Jamalismcast
+|b7=Realize
+|b8=Yanto Kocul|b8link=Kocul
+|b9=Bella Heartfire
+}}
+{{BroadcasterCard
+|position=Indonesian Guest
+|b1=
+|b2=
+|b3=
+|b4=
+|b5=
+|b6=
+|b7=
+|b8=
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Thai Host & Analyst|lang=Thai
+|title=Thai Hosts & Analysts:
+|b1=
+|b2=
+|b3=
+|b4=
+}}
+{{BroadcasterCard
+|position=Thai Commentator|lang=Thai
+|b1=
+|b2=
+|b3=
+|b4=
+|b5=
+|b6=
+|b7=
+|b8=
+}}
+{{box|break|padding=1em}}
+<!--{{BroadcasterCard
+|position=Filipino Host & Analyst|lang=Filipino
+|title=Filipino Hosts & Analysts:
+|b1=
+|b2=
+}}
+{{BroadcasterCard
+|position=Filipino Commentator|lang=Filipino 
+|b1=
+|b2=
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Vietnamese Host |lang=Vietnamese
+|b1=
+|b2=
+}}-->
+{{BroadcasterCard
+|position=Vietnamese Host|lang=Vietnamese
+|b1=Trịnh Long
+}}
+{{BroadcasterCard
+|position=Vietnamese Commentators & Analysts|lang=Vietnamese
+|b1=Cường OT
+|b2=Gnourt
+|b3=Husky Man
+|b4=Luasg
+|b5=Ngon Phuong
+|b6=Sinh Toxic
+|b7=Trịnh Long
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Taiwanese Commentator|lang=Taiwanese
+|b1=
+|b2=
+|b3=
+|b4=
+|b5=
+|b6=
+|b7=
+|b8=
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Hindi Commentator|lang=Hindi
+|b1=|b1link=
+|b2=|b2link=
+|b3=
+|b4=
+}}
+{{box|end}}
+{{Tabs dynamic/end}}
+
+===Streams===
+{{box|start|padding=2em}}
+{{Streams|title=Primary
+|lang1=usuk  |twitch1=valorant
+             |youtube1=@ValorantEsports
+			 |tiktok1=@valorantesports/live
+			 |2tiktok1=@valorant/live
+			 |3tiktok1=@valesportsna/live
+			 |kick1=valorant
+}}
+{{box|break}}
+{{Streams|title=Secondary
+|lang1=ptbr		|twitch1=valorant_br |youtube1=@valesportsbr |tiktok1=@valesportsbr/live|kick1=valorant_br
+|lang2=esmx		|1twitch2=valorant_la |youtube2=@VALORANTEsportsLA|kick2=valorant_la
+|lang3=fr		|twitch3=valorant_fr |youtube3=@VALORANTChallengersFr
+|lang4=es		|twitch4=valorant_es
+|lang5=tr		|twitch5=valorant_tur |youtube5=@VALORANTChallengersTR|kick5=valorant_tur
+|lang6=kr		|youtube6=@ValorantEsportsKR |afreeca6=valorant |chzzk6=4e10683fd32d6fb6d38924cb9bf483a3
+|lang7=cn		|twitch7=valorantesports_cn |youtube7=@VALORANTEsportsCN |huya7=660679 |bilibili7=22908869 |stream7=https://vct.qq.com/live.html |2stream7=https://weibo.com/7552587338 |douyin7=62239548500 |kuaishou7=kuaishou_valorant
+|lang8=jp		|twitch8=valorant_jpn |youtube8=VALORANTjp
+|lang9=ph		|twitch9=valorant_ph |youtube9=@VALORANTEsportsPH |facebook9=valorantesportsPH
+|lang10=th		|twitch10=valorant_th |youtube10=@VALORANTEsportsTH |afreeca10=valorantth |tiktok10=@valorantth/live
+|lang11=id		|twitch11=valorant_id |youtube11=VALORANTEsportsIndonesia |soop11=valorantid |tiktok11=@valorantesportsid/live
+|lang12=vn		|youtube12=@VALORANTChampionsTourVietnam |stream12=https://play.onlive.vn/valorant |tiktok12=@valorantesportsvn/live
+|lang13=tw		|twitch13=valorant_tw |youtube13=@VALORANTEsportsTW |soop13=valoranttw
+|lang14=hk		|huya14=18524970|stream14=https://www.mytvsuper.com/en/live/81|2stream14=https://www.mytvsuper.com/en/live/84
+}}
+{{box|end}}
+
+==Additional Data==
+===Country Representation===
+{{Country representation}}
+
+===Announcements===
+<!--* {{ExternalMediaLink
+|mediatype=announcement
+|date=2025-08-??
+|link=https://valorantesports.com/news/everything-you-need-to-know-champions-paris
+|title=Everything You Need to Know: Champions Paris
+|by=VALORANT Esports
+|of=Riot Games
+|language=usuk
+}}-->
+
+==References==
+{{Reflist}}

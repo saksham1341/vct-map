@@ -1,0 +1,151 @@
+{{DISPLAYTITLE:VCT 2026: Americas Championship Points Standings}}
+{{VALORANT Champions Tour Navbox/2026}}
+{{Tabs static
+|name1=Overview|link1=VCT/2026/Championship Points
+|name2=Americas|link2=VCT/2026/Championship Points/Americas
+|name3=China|link3=VCT/2026/Championship Points/China
+|name4=EMEA|link4=VCT/2026/Championship Points/EMEA
+|name5=Pacific|link5=VCT/2026/Championship Points/Pacific
+}}
+
+{{box|start|padding=2em}}
+==Americas Standings==
+<onlyinclude>{{Template:RankingsTable
+|ranking-name=VCT_2026_Ranking
+<!--HISTORICAL-->
+|stage-btn-width=150
+|historical=true
+|stage1name=Kickoff
+|stage1cutoff=1
+|stage2name=Masters 1
+|stage2cutoff=2
+|stage3name=Stage 1
+|stage3cutoff=3
+|stage4name=Masters 2
+|stage4cutoff=4
+|stage5name=Stage 2
+|stage5cutoff=5
+|current-stage=5
+<!--END OF HISTORICAL-->
+<!--SETUP-->
+|started=true
+|unique=
+|cutafter=
+|autoqual=true
+<!--END OF SETUP-->
+|tournament1=VCT 2026: Americas Kickoff
+|tournament1name=[[VCT/2026/Americas League/Kickoff|Kickoff]]
+|tournament1finished=true
+|tournament2=VCT 2026: Stage 1 Masters - Santiago
+|tournament2name=[[VCT/2026/Stage 1/Masters|Masters 1]]
+|tournament2finished=true
+|tournament3=VCT 2026: Americas League Stage 1 
+|tournament3name=[[VCT/2026/Americas League/Stage 1|Stage 1]]
+|tournament3finished=true
+|tournament4=VCT 2026: Stage 2 Masters - London
+|tournament4name=[[VCT/2026/Stage 2/Masters|Masters 2]]
+|tournament4finished=true
+|tournament5=VCT 2026: Americas League Stage 2 
+|tournament5name=[[VCT/2026/Americas League/Stage 2|Stage 2]]
+|tournament5finished=true
+|team1={{RankingsTableRow|100 Thieves|bg=seedup|q5=y}}
+|team2={{RankingsTableRow|Cloud9|bg=down}}
+|team3={{RankingsTableRow|Evil Geniuses|bg=down|points5=2}}
+|team4={{RankingsTableRow|FURIA|bg=down|points5=0}}
+|team5={{RankingsTableRow|G2 Esports|display={{team|G2 Esports}} <sup>'''A'''</sup>|bg=up|points2=2|points4=0|points5=7|hiddenpoints1=-1}}
+|team6={{RankingsTableRow|KRÜ Esports|bg=down|points5=1}}
+|team7={{RankingsTableRow|LOUD|bg=seedup|q5=y}}
+|team8={{RankingsTableRow|Leviatán|bg=down|points5=4}}
+|team9={{RankingsTableRow|MIBR|bg=down|points5=3}}
+|team10={{RankingsTableRow|NRG|bg=up|points2=3|points4=0|points5=10}}
+|team11={{RankingsTableRow|Sentinels|bg=down}}
+|team12={{RankingsTableRow|ENVY|display={{team|ENVY}} <sup>'''A'''</sup>|bg=down|points5=1}}
+
+|pbg1=seedup
+|pbg2=seedup
+|pbg3=up
+|pbg4=up
+|pbg5=down
+|pbg6=down
+|pbg7=down
+|pbg8=down
+|pbg9=down
+|pbg10=down
+|pbg11=down
+|pbg12=down
+
+<!-- DO NOT TOUCH THIS SECTION -->
+|concept=Prizepoint_subobjects_vct_masters
+|header-height=120
+|limit={{{limit|}}}
+|minified={{{minified|}}}
+|custom-header={{{custom-header|}}}
+|width={{{width|}}}
+|extra={{{extra|}}}
+}}
+<!--END OF DO NOT TOUCH -->
+</onlyinclude>
+{{box|break|padding=2em}}
+
+==Points==
+{{legend|seedup=y|up=y|stay=y|down=y|active=y|sup=y|margin-top=20
+|seeduptitle='''Qualified to''' [[File:VCT Champions logo.png|x25px|link=VCT/2026/Champions]] [[VCT/2026/Champions|'''Champions''']] '''through''' [[File:VCT 2023 Americas League allmode.png|x25px|link=VCT/2026/Americas League/Stage 2]] [[VCT/2026/Americas League/Stage 2|'''Stage 2''']]
+|uptitle='''Qualified to''' [[File:VCT Champions logo.png|x25px|link=VCT/2026/Champions]] [[VCT/2026/Champions|'''Champions''']]
+|staytitle='''Can't qualify through Points but may qualify through''' [[File:VCT 2023 Americas League allmode.png|x25px|link=VCT/2026/Americas League/Stage 2]] [[VCT/2026/Americas League/Stage 2|'''Stage 2''']]
+|downtitle='''Did not qualify'''
+|activetitle='''Minimum Secured Points'''
+|suptitle='''<sup><big>A</big></sup>&nbsp;&nbsp;[[VCL/2025/Ascension/Americas|Ascension team]]'''
+}}
+<div class="table-responsive">
+{| class="wikitable" style="text-align:center;"
+! colspan="2"|Tournament
+! colspan="6" width="400px"|Points
+|-
+!#
+! Applicable<br>Tournament
+|{{Placement|1}}
+|{{Placement|2}}
+|{{Placement|3}}
+|{{Placement|4}}
+|{{Placement|5-6}}
+|width="150px"|'''Regular Season Match Victory'''
+|-
+!1
+|style="text-align:left;|[[File:VCT 2023 Americas League allmode.png|x25px|link=VCT/2026/Americas League/Kickoff]] [[VCT/2026/Americas League/Kickoff|Kickoff]]
+|4||3||2||1||-||-
+|-
+!2
+|style="text-align:left;|[[File:VCT Masters logo.png|x25px|link=VCT/2026/Stage 1/Masters]] [[VCT/2026/Stage 1/Masters|Masters Santiago]]
+|6||4||3||2||1||-
+|-
+!3
+|style="text-align:left;|[[File:VCT 2023 Americas League allmode.png|x25px|link=VCT/2026/Americas League/Stage 1]] [[VCT/2026/Americas League/Stage 1|Stage 1]]
+|6||4||3||2||-||1
+|-
+!4
+|style="text-align:left;|[[File:VCT Masters logo.png|x25px|link=VCT/2026/Stage 2/Masters]] [[VCT/2026/Stage 2/Masters|Masters London]]
+|8||6||5||4||3||-
+|-
+!5
+|style="text-align:left;|[[File:VCT 2023 Americas League allmode.png|x25px|link=VCT/2026/Americas League/Stage 2]] [[VCT/2026/Americas League/Stage 2|Stage 2]]
+|[[File:VCT Champions logo.png|24px|link=VCT/2026/Champions]]||[[File:VCT Champions logo.png|24px|link=VCT/2026/Champions]]||5||4||-||1
+|}
+</div>
+{{box|end}}
+
+==Tiebreaker Process==
+'''Note:''' Criterias 9–11 do not apply to ties involving three or more Teams.
+# Final standings from Stage 2
+# Final standings from Masters 2
+# Final standings from Stage 1
+# Final standings from Masters 1
+# Final standings from Kickoff
+# Total year/season Match Wins (excluding Global Events, Playoffs and Kickoff)
+# Total year/season Map Differential (excluding Global Events, Playoffs and Kickoff)
+# Total year/season Round Differential (excluding Global Events, Playoffs and Kickoff)
+# Head-to-head Match score
+# Head-to-head Map differential
+# Head-to-head Round differential
+
+==References==
+{{Reflist}}

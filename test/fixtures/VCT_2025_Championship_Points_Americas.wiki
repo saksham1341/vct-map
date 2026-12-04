@@ -1,0 +1,150 @@
+{{DISPLAYTITLE:VCT 2025: Americas Championship Points Standings}}
+{{VALORANT Champions Tour Navbox/2025}}
+{{Tabs static
+|name1=Overview|link1=VCT/2025/Championship Points
+|name2=Americas|link2=VCT/2025/Championship Points/Americas
+|name3=China|link3=VCT/2025/Championship Points/China
+|name4=EMEA|link4=VCT/2025/Championship Points/EMEA
+|name5=Pacific|link5=VCT/2025/Championship Points/Pacific
+}}
+
+{{box|start|padding=2em}}
+==Americas Standings==
+<onlyinclude>{{Template:RankingsTable
+|ranking-name=VCT_2025_Ranking
+<!--HISTORICAL-->
+|stage-btn-width=150
+|historical=true
+|stage1name=Kickoff
+|stage1cutoff=1
+|stage2name=Masters 1
+|stage2cutoff=2
+|stage3name=Stage 1
+|stage3cutoff=3
+|stage4name=Masters 2
+|stage4cutoff=4
+|stage5name=Stage 2
+|stage5cutoff=5
+|current-stage=5
+<!--END OF HISTORICAL-->
+<!--SETUP-->
+|started=true
+|unique=
+|cutafter=
+|autoqual=true
+<!--END OF SETUP-->
+|tournament1=VCT 2025: Americas Kickoff
+|tournament1name=[[VCT/2025/Americas League/Kickoff|Kickoff]]
+|tournament1finished=true
+|tournament2=VCT 2025: Stage 1 Masters - Bangkok
+|tournament2name=[[VCT/2025/Stage 1/Masters|Masters 1]]
+|tournament2finished=true
+|tournament3=VCT 2025: Americas League Stage 1 
+|tournament3name=[[VCT/2025/Americas League/Stage 1|Stage 1]]
+|tournament3finished=true
+|tournament4=VCT 2025: Stage 2 Masters - Toronto
+|tournament4name=[[VCT/2025/Stage 2/Masters|Masters 2]]
+|tournament4finished=true
+|tournament5=VCT 2025: Americas League Stage 2 
+|tournament5name=[[VCT/2025/Americas League/Stage 2|Stage 2]]
+|tournament5finished=true
+|team1={{RankingsTableRow|100 Thieves|bg=down}}
+|team2={{RankingsTableRow|Cloud9|bg=down}}
+|team3={{RankingsTableRow|Evil Geniuses|bg=down}}
+|team4={{RankingsTableRow|FURIA|bg=down}}
+|team5={{RankingsTableRow|G2 Esports|display={{team|G2 Esports}} <sup>'''A'''</sup>|bg=seedup|q5=y}}
+|team6={{RankingsTableRow|KRÜ Esports|bg=down}}
+|team7={{RankingsTableRow|LOUD|bg=down}}
+|team8={{RankingsTableRow|Leviatán|bg=down}}
+|team9={{RankingsTableRow|MIBR|hiddenpoints5=1|bg=up}}
+|team10={{RankingsTableRow|NRG|bg=seedup|q5=y}}
+|team11={{RankingsTableRow|Sentinels|bg=up}}
+|team12={{RankingsTableRow|2GAME Esports|display={{team|2GAME Esports}} <sup>'''A'''</sup>|bg=down}}
+
+|pbg1=seedup
+|pbg2=seedup
+|pbg3=up
+|pbg4=up
+|pbg5=down
+|pbg6=down
+|pbg7=down
+|pbg8=down
+|pbg9=down
+|pbg10=down
+|pbg11=down
+|pbg12=down
+
+<!-- DO NOT TOUCH THIS SECTION -->
+|concept=Prizepoint_subobjects_vct_masters
+|header-height=120
+|limit={{{limit|}}}
+|minified={{{minified|}}}
+|custom-header={{{custom-header|}}}
+|width={{{width|}}}
+|extra={{{extra|}}}
+}}
+<!--END OF DO NOT TOUCH -->
+</onlyinclude>
+{{box|break|padding=2em}}
+
+==Points==
+{{legend|seedup=y|up=y|stay=y|down=y|active=y|sup=y|margin-top=20
+|seeduptitle='''Qualified to''' [[File:VCT Champions logo.png|x25px|link=VCT/2025/Champions]] [[VCT/2025/Champions|'''Champions''']] '''through''' [[File:VCT 2023 Americas League allmode.png|x25px|link=VCT/2025/Americas League/Stage 2]] [[VCT/2025/Americas League/Stage 2|'''Stage 2''']]
+|uptitle='''Qualified to''' [[File:VCT Champions logo.png|x25px|link=VCT/2025/Champions]] [[VCT/2025/Champions|'''Champions''']]
+|staytitle='''Can't qualify through Points but may qualify through''' [[File:VCT 2023 Americas League allmode.png|x25px|link=VCT/2025/Americas League/Stage 2]] [[VCT/2025/Americas League/Stage 2|'''Stage 2''']]
+|downtitle='''Did not qualify'''
+|activetitle='''Minimum Secured Points'''
+|suptitle='''<sup><big>A</big></sup>&nbsp;&nbsp;[[VCT/2025#Rules_for_Teams_Qualified_from_Ascension|Ascension team]]'''
+}}
+{| class="wikitable" style="text-align:center;"
+! colspan="2"|Tournament
+! colspan="6" width="400px"|Points
+|-
+!#
+! Applicable<br>Tournament
+|{{Placement|1}}
+|{{Placement|2}}
+|{{Placement|3}}
+|{{Placement|4}}
+|{{Placement|5-6}}
+|width="150px"|'''Regular Season Match Victory'''
+|-
+!1
+|style="text-align:left;|[[File:VCT 2023 Americas League allmode.png|x25px|link=VCT/2025/Americas League/Kickoff]] [[VCT/2025/Americas League/Kickoff|Kickoff]]
+|3||2||1||1||-||-
+|-
+!2
+|style="text-align:left;|[[File:VCT Masters logo.png|x25px|link=VCT/2025/Stage 1/Masters]] [[VCT/2025/Stage 1/Masters|Masters Bangkok]]
+|5||3||2||1||-||-
+|-
+!3
+|style="text-align:left;|[[File:VCT 2023 Americas League allmode.png|x25px|link=VCT/2025/Americas League/Stage 1]] [[VCT/2025/Americas League/Stage 1|Stage 1]]
+|5||3||2||1||-||1
+|-
+!4
+|style="text-align:left;|[[File:VCT Masters logo.png|x25px|link=VCT/2025/Stage 2/Masters]] [[VCT/2025/Stage 2/Masters|Masters Toronto]]
+|7||5||4||3||2||-
+|-
+!5
+|style="text-align:left;|[[File:VCT 2023 Americas League allmode.png|x25px|link=VCT/2025/Americas League/Stage 2]] [[VCT/2025/Americas League/Stage 2|Stage 2]]
+|[[File:VCT Champions logo.png|24px|link=VCT/2025/Champions]]||[[File:VCT Champions logo.png|24px|link=VCT/2025/Champions]]||4||3||-||1
+|-
+|}
+{{box|end}}
+
+==Tiebreaker Process==
+'''Tiebreakers involving 2 teams:''' 
+# Kickoff, Stage 1 Group Stage & Playoffs, Stage 2 Group Stage & Playoffs, and any 2025 VCT Masters head-to-head Match record
+# Kickoff, Stage 1 Group Stage & Playoffs, Stage 2 Group Stage & Playoffs, and any 2025 VCT Masters head-to-head Map differential
+# Kickoff, Stage 1 Group Stage & Playoffs, Stage 2 Group Stage & Playoffs, and any 2025 VCT Masters head-to-head Round differential
+# Overall VCT Americas regular season standings at the end of Stage 2
+# A {{Abbr/Bo1}} Match is held
+'''Tiebreakers involving 3 or more teams:''' 
+# Stage 1 Group Stage & Stage 2 Group Stage head-to-head Match record
+# Stage 1 Group Stage & Stage 2 Group Stage Map differential
+# Stage 1 Group Stage & Stage 2 Group Stage Round differential
+# Overall VCT Americas regular season standings at the end of Stage 2
+# A {{Abbr/Bo1}} Match is held
+
+==References==
+{{Reflist}}

@@ -1,0 +1,334 @@
+{{DISPLAYTITLE:VCT 2027: EMEA Kickoff: Europe - Qualifier Playoffs}}
+{{VALORANT Champions Tour Navbox/2027/Kickoff}}
+{{Tabs static
+|name1=Qualifier Playoffs|link1=VCT/2027/EMEA/Kickoff/Europe
+|name2=Qualifier 1|link2=VCT/2027/EMEA/Kickoff/Europe/Qualifier_1
+|name3=Qualifier 2|link3=VCT/2027/EMEA/Kickoff/Europe/Qualifier_2
+}}
+{{Tabs static
+|name1=Overview|link1=VCT/2027/EMEA/Kickoff/Europe
+|name2=Swiss Stage|link2=VCT/2027/EMEA/Kickoff/Europe/Swiss_Stage
+|name3=Statistics|link3=VCT/2027/EMEA/Kickoff/Europe/Statistics
+}}
+{{Infobox league
+|liquipediatier=A-Tier
+|publishertier=sponsored
+|name=VCT 2027: EMEA Kickoff: Europe - Qualifier Playoffs
+|shortname=VCT '27 EMEA: Kickoff Europe
+|tickername=VCT EMEA: Kickoff EU
+|caption=
+|image=VCT 2027 EMEA Kickoff - Europe lightmode.png
+|imagedark=VCT 2027 EMEA Kickoff - Europe darkmode.png
+|icon=VCT 2024 EMEA League lightmode.png
+|icondark=VCT 2024 EMEA League darkmode.png
+|series=VALORANT Champions Tour
+|abbreviation=VCT
+|organizer=Riot Games
+|organizer-link=https://playvalorant.com/
+|prizepoolusd=
+|type=Online
+|country=Europe
+|format=
+|sdate=2026-11-25
+|edate=2026-12-05
+|patch=13.10
+|web=https://valorantesports.com
+|rulebook=https://drive.google.com/file/d/1feyVy9oP7g7ELbciQQZ9lMMtSyTGTLrK/view
+|twitter=vct_emea
+|twitch=valorant_emea
+|instagram=vctemea
+|tiktok=valorantesportsemea
+|facebook=ValorantEsports
+|kick=valorant_emea
+|youtube=@vctemea
+|team_number=16
+|map1=Abyss
+|map2=Bind
+|map3=Corrode
+|map4=Haven
+|map5=Lotus
+|map6=Summit
+|map7=Sunset
+|previous=VCT/2027/EMEA/Kickoff/Europe/Qualifier_1{{!}}Qualifier 1
+|previous2=VCT/2027/EMEA/Kickoff/Europe/Qualifier_2{{!}}Qualifier 2
+|next=VCT/2027/EMEA/Kickoff{{!}}Kickoff
+}}
+
+==About==
+===Format===
+* '''Swiss Stage:'''  November ''25<sup>th</sup>'' - November ''29<sup>th</sup>'', 2026
+** 16-team Swiss System format
+** Invited teams will face qualified teams in Round 1
+** All matches are {{Abbr/Bo3}}
+** {{Bgcolortext|up|Teams that reach 3 wins}} advance to the ''Single Elimination''
+** {{Bgcolortext|down|Teams that reach 3 losses}} are eliminated
+
+* '''Single-Elimination:''' December ''3<sup>rd</sup>'' - December ''5<sup>th</sup>, 2026''
+** 2 Single-Elimination bracket groups
+** Teams with 3-0 records will face 3-2 teams in separate groups
+** All matches ''(excl. Finals)'' are {{Abbr/Bo3}}
+** Winners of each group qualified to [[VCT/2027/EMEA/Kickoff|VCT EMEA Kickoff]]
+** Finals are {{Abbr/Bo5}}
+
+===Prize Pool===
+{{TeamPrizePool|prizesummary=n
+|tournament1=VCT/2027/EMEA/Kickoff/Europe/Swiss Stage
+|tournament2=#Single-Elimination
+|qualifies1=VCT/2027/EMEA/Kickoff|qualifies1name=Kickoff
+|{{Slot|count=2|qualified1=true}}
+}}
+
+==Participants==
+{{TeamParticipants|showplayerinfo=true
+|{{Opponent|UCAM Esports Club|qualification={{Qualification|method=invite|text=Invited}}
+  |players={{Persons
+    |{{Person|BULD}}
+    |{{Person|Filu}}
+    |{{Person|Flickless}}
+    |{{Person|kamyk}}
+    |{{Person|waddle}}
+
+    |{{Person|Bromas|role=Head Coach|type=staff}}
+  }}
+}}
+|{{Opponent|Eintracht Frankfurt|qualification={{Qualification|method=invite|text=Invited}}
+  |players={{Persons
+    |{{Person|azury}}
+    |{{Person|musashi}}
+    |{{Person|Fizzy}}
+    |{{Person|foe}}
+    |{{Person|bipo}}
+	
+	|{{Person|Amcar|flag=de|status=sub|played=false|type=staff}}
+
+    |{{Person|TonY|role=head coach|type=staff}}
+    |{{Person|Fields|role=assistant coach|type=staff}}
+  }}
+}}
+|{{Opponent|MIR|qualification={{Qualification|method=invite|text=Invited}}
+  |players={{Persons
+    |{{Person|reblyik}}
+    |{{Person|Bishepss}}
+    |{{Person|innersavage|flag=ru}}
+    |{{Person|kospa1n}}
+    |{{Person|xserten}}
+	
+    |{{Person|pops|role=coach|type=staff}}
+  }}
+}}
+|{{Opponent|Joblife|qualification={{Qualification|method=invite|text=Invited}}
+  |players={{Persons
+    |{{Person|westside}}
+    |{{Person|WanZeru}}
+    |{{Person|Sevire}}
+    |{{Person|hoody}}
+    |{{Person|al0rante}}
+
+    |{{Person|Pakko|role=Head Coach|type=staff}}
+  }}
+}}
+|{{Opponent|NAVI Junior|qualification={{Qualification|method=invite|text=Invited}}
+  |players={{Persons
+    |{{Person|avey}}
+    |{{Person|Darxcio}}
+    |{{Person|Javelin}}
+    |{{Person|Kolosha}}
+    |{{Person|sizovskyy}}
+
+    |{{Person|Johnta|role=Head Coach|type=staff}}
+  }}
+}}
+|{{Opponent|Mandatory|qualification={{Qualification|method=invite|text=Invited}}
+  |players={{Persons
+    |{{Person|Veqaj}}
+    |{{Person|starxo}}
+    |{{Person|runneR}}
+    |{{Person|Kicks}}
+    |{{Person|MiniBoo}}
+	
+	|{{Person|CyvOph|flag=fr|status=sub|played=false|type=staff}}
+	|{{Person|HyP|flag=fr|status=sub|played=false|type=staff}}
+
+    |{{Person|Larsson|role=Head Coach|type=staff}}
+	|{{Person|SKAZZ|role=Assistant Coach|type=staff}}
+  }}
+}}
+|{{Opponent|GIANTX|qualification={{Qualification|method=invite|text=Invited}}
+  |players={{Persons
+    |{{Person|globeX}}
+    |{{Person|sickrey}}
+    |{{Person|Vitie}}
+    |{{Person|WACKIE}}
+    |{{Person|ZachKappa}}
+
+    |{{Person|Aska|role=Head Coach|type=staff}}
+	|{{Person|jtay|role=Assistant Coach|type=staff}}
+  }}
+}}
+|{{Opponent|Enterprise Esports|qualification={{Qualification|method=invite|text=Invited}}
+  |players={{Persons
+    |{{Person|iluri}}
+    |{{Person|koshmaras}}
+    |{{Person|rexxtoned}}
+    |{{Person|Shin}}
+    |{{Person|stonezy}}
+
+    |{{Person|thinkii|role=Head Coach|type=staff}}
+	|{{Person|ZaeS|role=Assistant Coach|type=staff}}
+  }}
+}}
+|{{Opponent|Aurora Gaming|qualification={{Qualification|method=qual|page=VCT/2027/EMEA/Kickoff/Europe/Qualifier_1|text=Qualifier 1|placement=1}}
+  |players={{Persons
+    |{{Person|Boo}}
+    |{{Person|B1SK}}
+    |{{Person|chiwa}}
+    |{{Person|trexx}}
+    |{{Person|Derke}}
+	
+	|{{Person|hvoya|role=Head Coach|type=staff}}
+  }}
+}}
+|{{Opponent|F9 EICAR|qualification={{Qualification|method=qual|page=VCT/2027/EMEA/Kickoff/Europe/Qualifier_1|text=Qualifier 1|placement=2}}
+  |players={{Persons
+    |{{Person|TITOUNE}}
+    |{{Person|Kajuks}}
+    |{{Person|Yohpa}}
+    |{{Person|Poeth}}
+    |{{Person|H1ber}}
+	
+	|{{Person|FinalMoment|flag=nl|role=Head Coach|type=staff}}
+  }}
+}}
+|{{Opponent|xXxMasterProMegaTeamxXx|qualification={{Qualification|method=qual|page=VCT/2027/EMEA/Kickoff/Europe/Qualifier_1|text=Qualifier 1|placement=3-4}}
+  |players={{Persons
+    |{{Person|adore|flag=se}}
+    |{{Person|Michel|flag=es}}
+    |{{Person|moner|flag=ru}}
+    |{{Person|ORI4K|flag=fr}}
+    |{{Person|shawN|link=shawN (Belgian player)|flag=be}}
+	
+    |{{Person|Hocky|flag=uk|role=head coach|type=staff}}
+  }}
+}}
+|{{Opponent|Pixel Lumina|qualification={{Qualification|method=qual|page=VCT/2027/EMEA/Kickoff/Europe/Qualifier_1|text=Qualifier 1|placement=3-4}}
+  |players={{Persons
+    |{{Person|MOLSI}}
+    |{{Person|Chadi}}
+    |{{Person|nataNk}}
+    |{{Person|Kamisseq}}
+    |{{Person|Saiz}}
+	
+	|{{Person|victorsoN|role=coach|type=staff}}
+  }}
+}}
+|{{Opponent|CGN Esports|qualification={{Qualification|method=qual|page=VCT/2027/EMEA/Kickoff/Europe/Qualifier_2|text=Qualifier 2|placement=1}}
+  |players={{Persons
+    |{{Person|Vince}}
+    |{{Person|samed}}
+    |{{Person|Wolfen}}
+    |{{Person|SerialKiller}}
+    |{{Person|shinnok}}
+
+    |{{Person|Kapio|role=head coach|type=staff}}
+  }}
+}}
+|{{Opponent|Barca Esports|qualification={{Qualification|method=qual|page=VCT/2027/EMEA/Kickoff/Europe/Qualifier_2|text=Qualifier 2|placement=2}}
+  |players={{Persons
+    |{{Person|Fit1nho}}
+    |{{Person|purp0}}
+    |{{Person|Proxh}}
+    |{{Person|MONSTEERR}}
+    |{{Person|Pa1ze}}
+	
+    |{{Person|meisoN|role=head coach|type=staff}}
+    |{{Person|xikii|role=assistant coach|type=staff}}
+  }}
+}}
+|{{Opponent|WIP Esports|qualification={{Qualification|method=qual|page=VCT/2027/EMEA/Kickoff/Europe/Qualifier_2|text=Qualifier 2|placement=3-4}}
+  |players={{Persons
+    |{{Person|Vorwenn}}
+    |{{Person|mepeezy}}
+    |{{Person|TakaS}}
+    |{{Person|Jesse}}
+    |{{Person|wtex}}
+	
+    |{{Person|Celo|role=head coach|type=staff}}
+    |{{Person|Lobat|flag=fr|role=analyst|type=staff}}
+	|{{Person|Rober|role=assistant coach|type=staff}}
+
+  }}
+}}
+|{{Opponent|la Masia|qualification={{Qualification|method=qual|page=VCT/2027/EMEA/Kickoff/Europe/Qualifier_2|text=Qualifier 2|placement=3-4}}
+  |players={{Persons
+    |{{Person|soren}}
+    |{{Person|izana}}
+    |{{Person|Nayte}}
+    |{{Person|Lux9}}
+    |{{Person|askoo}}
+
+    |{{Person|Nanochon|role=head coach|type=staff}}
+  }}
+}}
+}}
+
+==Results==
+{{LPDB storage|false}}
+{{Box|start|padding=2em}}
+{{#section:VCT/2027/EMEA/Kickoff/Europe/Swiss_Stage|Standings}}
+{{box|end}}
+<br/>
+: ''For detailed match results, [[/Swiss_Stage|click here]].''
+{{LPDB storage|true}}
+==={{Stage|Single-Elimination}}===
+{{box|start}}
+====Group A====
+{{Bracket|Bracket/4-1Q|id=2XQaRKnorv|matchWidth=180|qualifiedHeader=Qualified to Kickoff
+
+<!-- Semifinals -->
+|R1M1={{Match}}
+|R1M2={{Match}}
+
+<!-- Grand Final -->
+|R2M1={{Match}}
+}}
+{{box|break|padding=2em}}
+====Group B====
+{{Bracket|Bracket/4-1Q|id=WzOV367hdP|matchWidth=180|qualifiedHeader=Qualified to Kickoff
+
+<!-- Semifinals -->
+|R1M1={{Match}}
+|R1M2={{Match}}
+
+<!-- Grand Final -->
+|R2M1={{Match}}
+}}
+{{box|end}}
+
+==Broadcast==
+===Talent===
+{{box|start|padding=1em}}
+{{BroadcasterCard
+|position=Commentator
+|b1=Lothar
+|b2=Limonify|b2name=Gamze Baytosun
+|b3=Hazza
+|b4=Kairo
+|b5=EKO
+}}
+{{box|end}}
+
+===Streams===
+{{box|start|padding=1em}}
+{{Streams|title=Primary
+|lang1=usuk|twitch1=valorant_emea|youtube1=@vctemea|kick1=valorant_emea
+}}
+{{box|end|padding=1em}}
+
+==Additional Data==
+===Country Representation===
+{{Country representation}}
+
+==References==
+{{Reflist}}
+<br>
+{{VALORANT Champions Tour Navbox/2027|kickoff}}

@@ -1,0 +1,309 @@
+{{DISPLAYTITLE:VCT 2027: Pacific Kickoff}}
+{{VALORANT Champions Tour Navbox/2027/Kickoff}}
+{{Tabs static
+|name1=Overview|link1=VCT/2027/Pacific/Kickoff
+|name2=Statistics|link2=VCT/2027/Pacific/Kickoff/Statistics
+}} 
+{{Infobox league
+|liquipediatier=S-Tier
+|publishertier=sponsored
+|name=VCT 2027: Pacific Kickoff
+|shortname=VCT '27 Pacific Kickoff 
+|tickername=VCT Pacific Kickoff
+|caption=
+|image=VCT Pacific League Kickoff full allmode.png
+|icon=VCT 2023 Pacific League allmode.png
+|series=VALORANT Champions Tour
+|abbreviation=VCT
+|organizer=Riot Games
+|organizer-link=https://playvalorant.com/
+|sponsor=[https://zowie.benq.com/en-ap/index.html/ ZOWIE]
+|sponsor2=[https://www.acer.com/us-en/predator Predator]
+|sponsor3=[https://intel.com/ intel]
+|sponsor4=[https://www.pulsar.gg/ pulsar]
+|sponsor5=[https://electronics.sony.com/t/inzone-gaming-gear?srsltid=AfmBOooiKedTphbpy4Ssmhx50UaQUHM5YibPs_EtN9QbH0yEomgB8MDm INZONE]
+|sponsor6=[https://www.redbull.com Red Bull]
+|prizepoolusd=
+|type=Offline
+|country=Thailand
+|city=Bangkok
+|venue=centralwOrld LIVE
+|format=
+|sdate=2027-01-11
+|edate=2027-01-31
+|patch=
+|web=https://valorantesports.com
+|youtube=@VCTPacific
+|twitter=VCTPacific
+|tiktok=vctpacific
+|twitch=valorant_pacific
+|instagram=vctpacific
+|facebook=vctpacific
+|kick=valorant_pacific
+|team_number=12
+|map1=
+|map2=
+|map3=
+|map4=
+|map5=
+|map6=
+|map7=
+|previous=VCT/2026/Pacific League/Stage 2{{!}}2026: Stage 2
+|next=VCT/2027/Pacific/Cup 1{{!}}2027: Cup 1
+|next2=VCT/2027/Stage 1/Masters{{!}}Masters Seoul
+}}
+
+==About==
+===Format===
+* '''Playoffs:'''	
+** Triple-Elimination bracket	
+** All matches ''(excl. {{Abbr|UB|Upper Bracket}} Final, {{Abbr|MB|Middle  Bracket}} Final & {{Abbr|LB|Lower Bracket}} Final)'' are {{Abbr/Bo3}}	
+** {{Abbr|UB|Upper Bracket}} Final, {{Abbr|MB|Middle  Bracket}} Final & {{Abbr|LB|Lower Bracket}} Final are {{Abbr/Bo5}}
+
+* '''Skirmish Side Selection:''' <ref>{{cite web|url=https://x.com/ValorantEsports/status/2011453254891110603|title=Starting at Kickoff, equally seeded VCT matches will use a skill-based standard for side selection.|date=2026-01-14|author=[[Riot Games]]}}</ref>
+** Before the start of a match, each team submits a starting player to represent the team
+** The two players face off in a 1v1 in the in-game [[Skirmish]] game mode
+** Abilities are disabled, only guns can be used
+** First player to reach five rounds wins the Skirmish
+** Winner player grants their team the choice to be the starting team or the second team in the Map Veto
+** This method may also be used to determine seeding
+
+===Prize Pool===
+{{TeamPrizePool|points=vctpacific2027|prizesummary=n
+|qualifies1=VCT/2027/Stage 1/Masters|qualifies1name=Masters Seoul|qualifies1icon=VCT Masters icon allmode.png
+|{{Slot|qualified1=true|points=}}
+|{{Slot|qualified1=true|points=}}
+|{{Slot|qualified1=true|points=}}
+|{{Slot|points=}}
+|{{Slot|points=}}
+|{{Slot|points=}}
+|{{Slot|points=|count=2}}
+|{{Slot|points=|count=2}}
+|{{Slot|points=|count=2}}
+}}
+
+==Participants==
+{{TeamParticipants|showplayerinfo=true
+|{{Opponent|T1|qualification={{Qualification|method=invite|page=VCT/2027/Partnered_Teams#Pacific|text=Partner Team}}
+  |players={{Persons
+    |{{Person|stax}}
+    |{{Person|BuZz}}
+    |{{Person|iZu}}
+    |{{Person|crashies}}
+    |{{Person|TenZ}}
+
+    |{{Person|Sacy|role=Head Coach|type=staff}}
+	|{{Person|sungmin|role=Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent|Paper Rex|qualification={{Qualification|method=invite|page=VCT/2027/Partnered_Teams#Pacific|text=Partner Team}}
+  |players={{Persons
+    |{{Person|f0rsakeN}}
+    |{{Person|something}}
+    |{{Person|invy}}
+    |{{Person|PatMen}}
+    |{{Person|primmie}}
+
+    |{{Person|alecks|role=Head Coach|type=staff}}
+	|{{Person||role=Assistant Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent|Gen.G Esports|qualification={{Qualification|method=invite|page=VCT/2027/Partnered_Teams#Pacific|text=Partner Team}}
+  |players={{Persons
+    |{{Person|t3xture}}
+    |{{Person|Karon}}
+    |{{Person|Dambi}}
+    |{{Person|MaKo}}
+    |{{Person|Ray|link=Ray (Korean_player)}}
+
+    |{{Person|solo|role=Head Coach|type=staff}}
+	|{{Person|HSK|role=Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent|FULL SENSE|qualification={{Qualification|method=invite|page=VCT/2027/Partnered_Teams#Pacific|text=Partner Team}}
+  |players={{Persons
+    |{{Person|seph1roth}}
+    |{{Person|killua}}
+    |{{Person|JitboyS}}
+    |{{Person|Leviathan|link=Leviathan (Thai player)}}
+    |{{Person|ara}}
+    |{{Person|Kr1stal}}
+
+    |{{Person|Crws|role=Head Coach|type=staff}}
+	|{{Person|THEELUVFAMILY|link=THEE|role=Assistant Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent|ZETA DIVISION|qualification={{Qualification|method=invite|page=VCT/2027/Partnered_Teams#Pacific|text=Partner Team}}
+  |players={{Persons
+    |{{Person|eKo}}
+    |{{Person|Absol}}
+    |{{Person|SyouTa}}
+    |{{Person|KEN}}
+    |{{Person|yatsuka}}
+
+    |{{Person|Astell|role=Head Coach|type=staff}}
+	|{{Person|JUNiOR|role=Assistant Coach|type=staff}}
+	|{{Person|XQQ|role=Coach|type=staff}}
+	|{{Person|gya9|role=Analyst|type=staff}}
+  }}
+}}
+
+|{{Opponent|Rex Regum Qeon|qualification={{Qualification|method=invite|page=VCT/2027/Partnered_Teams#Pacific|text=Partner Team}}
+  |players={{Persons
+    |{{Person|Jemkin}}
+    |{{Person|monyet}}
+    |{{Person|xffero}}
+    |{{Person|}}
+    |{{Person|}}
+
+    |{{Person||role=Head Coach|type=staff}}
+	|{{Person||role=Assistant Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent|Crazy Raccoon|qualification={{Qualification|method=invite|page=VCT/2027/Partnered_Teams#Pacific|text=Partner Team}}
+  |players={{Persons
+    |{{Person|Meiy}}
+    |{{Person|SugarZ3ro}}
+    |{{Person|CLZ}}
+    |{{Person|Aace}}
+    |{{Person|Akame}}
+
+    |{{Person|Vorz|role=Head Coach|type=staff}}
+	|{{Person|NorthernLights|role=Assistant Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent|GAM Esports|qualification={{Qualification|method=invite|page=VCT/2027/Partnered_Teams#Pacific|text=Partner Team}}
+  |players={{Persons
+    |{{Person|crazyguy}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+
+    |{{Person||role=Head Coach|type=staff}}
+	|{{Person||role=Assistant Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent||qualification={{Qualification|method=qual|page=VCT/2027/Pacific/Kickoff/Korea|text=Korea Qualifier|placement=1}}
+  |players={{Persons
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+
+    |{{Person||role=Head Coach|type=staff}}
+	|{{Person||role=Assistant Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent||qualification={{Qualification|method=qual|page=VCT/2027/Pacific/Kickoff/Japan|text=Japan Qualifier|placement=1}}
+  |players={{Persons
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+
+    |{{Person||role=Head Coach|type=staff}}
+	|{{Person||role=Assistant Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent||qualification={{Qualification|method=qual|page=VCT/2027/Pacific/Kickoff/SEA|text=Southeast Asia Qualifier|placement=1}}
+  |players={{Persons
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+
+    |{{Person||role=Head Coach|type=staff}}
+	|{{Person||role=Assistant Coach|type=staff}}
+  }}
+}}
+
+|{{Opponent||qualification={{Qualification|method=qual|page=VCT/2027/Pacific/Kickoff/LCQ|text=Last Chance Qualifier|placement=1}}
+  |players={{Persons
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+    |{{Person|}}
+
+    |{{Person||role=Head Coach|type=staff}}
+	|{{Person||role=Assistant Coach|type=staff}}
+  }}
+}}
+}}
+
+==Results==
+{{Bracket|Bracket/8L4DSS-1Q-U-8L2DSL1D-1Q-U-4L4DSL2D-1Q|id=HcoZJSVLZ1|matchWidth=170|matchsection=Knockouts
+<!-- Upper Bracket Round 1 -->	
+|R1M1={{Match}}	
+|R1M2={{Match}}
+|R1M3={{Match}}
+|R1M4={{Match}}	
+<!-- Upper Bracket Quarterfinals -->	
+|R2M1={{Match}}	
+|R2M2={{Match}}	
+|R2M3={{Match}}	
+|R2M4={{Match}}	
+<!-- Upper Bracket Semifinals -->	
+|R4M1={{Match}}	
+|R4M2={{Match}}
+<!-- Upper Bracket Final -->	
+|R7M1={{Match}}	
+<!-- Mid Bracket Round 1 -->	
+|R2M5={{Match}}	
+|R2M6={{Match}}
+|R2M7={{Match}}	
+|R2M8={{Match}}	
+<!-- Mid Bracket Round 2 -->	
+|R3M1={{Match}}	
+|R3M2={{Match}}	
+<!-- Mid Bracket Quarterfinal -->	
+|R4M3={{Match}}	
+|R4M4={{Match}}	
+<!-- Mid Bracket Semifinal -->	
+|R6M1={{Match}}	
+<!-- Mid Bracket Final -->	
+|R7M2={{Match}}
+<!-- Lower Bracket Round 1 -->	
+|R2M9={{Match}}	
+|R2M10={{Match}}	
+<!-- Lower Bracket Round 2 -->
+|R3M3={{Match}}	
+|R3M4={{Match}}	
+<!-- Lower Bracket Round 3 -->	
+|R4M5={{Match}}	
+|R4M6={{Match}}
+<!-- Lower Bracket Quarterfinals -->	
+|R5M1={{Match}}		
+<!-- Lower Bracket Semifinal -->
+|R6M2={{Match}}	
+<!-- Lower Bracket Final -->
+|R7M3={{Match}}
+	
+}}
+==Broadcast==
+===Talent===
+
+
+===Streams===
+
+==Additional Data==
+===Country Representation===
+{{Country representation}}
+
+==References==
+{{Reflist}}
+<br>
+{{VALORANT Champions Tour Navbox/2027|kickoff}}

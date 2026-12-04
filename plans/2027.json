@@ -1,0 +1,479 @@
+{
+ "season": 2027,
+ "about": "Events Riot has announced but Liquipedia has no page for yet. Liquipedia data always wins once a page exists.",
+ "sources": [
+  [
+   "Strafe — VCT 2027 explained",
+   "https://www.strafe.com/news/read/valorant-vct-2027-explained-format-schedule-open-qualifiers-prize-money-and-locations/"
+  ],
+  [
+   "The Spike — VCT 2027 locations",
+   "https://www.thespike.gg/valorant/news/all-valorant-champions-tour-2027-locations/9008"
+  ],
+  [
+   "rib.gg — VCT 2027 explained",
+   "https://rib.gg/news/14"
+  ],
+  [
+   "Sheep Esports — VCT Americas 2027 format",
+   "https://www.sheepesports.com/en/articles/riot-games-details-the-vct-americas-format-ahead-of-2027/en"
+  ]
+ ],
+ "events": [
+  {
+   "page": "VCT/2027/Stage 1/Masters",
+   "name": "VALORANT Masters Seoul 2027",
+   "short": "Masters Seoul",
+   "kind": "masters",
+   "sdate": "2027-02-20",
+   "edate": "2027-03-07",
+   "city": "Seoul",
+   "country": "South Korea",
+   "teamCount": 12,
+   "awardsPoints": true,
+   "projected": "masters12",
+   "notes": [
+    "Field: top 3 from each territory's Kickoff (12 teams). One earlier report gave Mar 3 as the end date."
+   ]
+  },
+  {
+   "page": "VCT/2027/Stage 2/Masters",
+   "name": "VALORANT Masters València 2027",
+   "short": "Masters València",
+   "kind": "masters",
+   "sdate": "2027-06-05",
+   "edate": "2027-06-20",
+   "city": "València",
+   "country": "Spain",
+   "teamCount": 12,
+   "awardsPoints": true,
+   "projected": "masters12",
+   "notes": [
+    "Field: top 3 from each territory's Cup 1 (12 teams)."
+   ]
+  },
+  {
+   "page": "VCT/2027/Champions",
+   "name": "VALORANT Champions 2027",
+   "short": "Champions Austin",
+   "kind": "champions",
+   "sdate": "2027-09-16",
+   "edate": "2027-10-10",
+   "city": "Austin",
+   "country": "United States",
+   "teamCount": 16,
+   "projected": "champions16",
+   "notes": [
+    "Field: per territory, top 2 from Cup 2 and top 2 on championship points. Held alongside the Game Changers Championship."
+   ]
+  },
+  {
+   "page": "VCT/2027/Americas/Open Qualifiers 2",
+   "name": "Americas Open Qualifiers (cycle 2)",
+   "short": "Americas Open Qualifiers · 2",
+   "region": "Americas",
+   "kind": "qualifier",
+   "sdate": "2027-02-15",
+   "edate": "2027-04-20",
+   "notes": [
+    "Online regional open qualifiers that run alongside Masters Seoul; they feed Cup 1. Field, dates and spots not published yet."
+   ],
+   "flows": [
+    "VCT/2027/Americas/Cup 1"
+   ]
+  },
+  {
+   "page": "VCT/2027/Americas/Cup 1",
+   "name": "Americas Cup 1",
+   "short": "Americas Cup 1",
+   "region": "Americas",
+   "kind": "cup",
+   "sdate": "2027-04-29",
+   "edate": "2027-05-23",
+   "city": "Mexico City",
+   "country": "Mexico",
+   "awardsPoints": true,
+   "notes": [
+    "LAN bracket event with a finals weekend. Field size and bracket not published yet."
+   ],
+   "qualifies": [
+    {
+     "from": 1,
+     "to_place": 3,
+     "to": "VCT/2027/Stage 2/Masters"
+    }
+   ],
+   "flows": [
+    "VCT/2027/Americas/Cup 2"
+   ]
+  },
+  {
+   "page": "VCT/2027/Americas/Open Qualifiers 3",
+   "name": "Americas Open Qualifiers (cycle 3)",
+   "short": "Americas Open Qualifiers · 3",
+   "region": "Americas",
+   "kind": "qualifier",
+   "sdate": "2027-06-01",
+   "edate": "2027-07-25",
+   "notes": [
+    "Online regional open qualifiers that run alongside Masters València; they feed Cup 2."
+   ],
+   "flows": [
+    "VCT/2027/Americas/Cup 2"
+   ]
+  },
+  {
+   "page": "VCT/2027/Americas/Cup 2",
+   "name": "Americas Cup 2",
+   "short": "Americas Cup 2",
+   "region": "Americas",
+   "kind": "cup",
+   "sdate": "2027-08-05",
+   "edate": "2027-08-29",
+   "city": "Rio de Janeiro",
+   "country": "Brazil",
+   "awardsPoints": true,
+   "notes": [
+    "Last regional stage before Champions. Field size and bracket not published yet."
+   ],
+   "qualifies": [
+    {
+     "from": 1,
+     "to_place": 2,
+     "to": "VCT/2027/Champions"
+    }
+   ]
+  },
+  {
+   "page": "VCT/2027/Championship Points/Americas",
+   "name": "Americas Championship Points",
+   "short": "Americas Points",
+   "region": "Americas",
+   "kind": "points",
+   "sdate": "2027-01-11",
+   "edate": "2027-08-29",
+   "notes": [
+    "Top 2 on points go to Champions. How a team already qualified via Cup 2 is skipped is not published; next-best assumed."
+   ],
+   "qualifies": [
+    {
+     "from": 1,
+     "to_place": 2,
+     "to": "VCT/2027/Champions"
+    }
+   ]
+  },
+  {
+   "page": "VCT/2027/Americas/Kickoff",
+   "flows": [
+    "VCT/2027/Americas/Cup 1"
+   ]
+  },
+  {
+   "page": "VCT/2027/EMEA/Open Qualifiers 2",
+   "name": "EMEA Open Qualifiers (cycle 2)",
+   "short": "EMEA Open Qualifiers · 2",
+   "region": "EMEA",
+   "kind": "qualifier",
+   "sdate": "2027-02-15",
+   "edate": "2027-04-20",
+   "notes": [
+    "Online regional open qualifiers that run alongside Masters Seoul; they feed Cup 1. Field, dates and spots not published yet."
+   ],
+   "flows": [
+    "VCT/2027/EMEA/Cup 1"
+   ]
+  },
+  {
+   "page": "VCT/2027/EMEA/Cup 1",
+   "name": "EMEA Cup 1",
+   "short": "EMEA Cup 1",
+   "region": "EMEA",
+   "kind": "cup",
+   "sdate": "2027-04-29",
+   "edate": "2027-05-23",
+   "city": "Warsaw",
+   "country": "Poland",
+   "awardsPoints": true,
+   "notes": [
+    "LAN bracket event with a finals weekend. Field size and bracket not published yet."
+   ],
+   "qualifies": [
+    {
+     "from": 1,
+     "to_place": 3,
+     "to": "VCT/2027/Stage 2/Masters"
+    }
+   ],
+   "flows": [
+    "VCT/2027/EMEA/Cup 2"
+   ]
+  },
+  {
+   "page": "VCT/2027/EMEA/Open Qualifiers 3",
+   "name": "EMEA Open Qualifiers (cycle 3)",
+   "short": "EMEA Open Qualifiers · 3",
+   "region": "EMEA",
+   "kind": "qualifier",
+   "sdate": "2027-06-01",
+   "edate": "2027-07-25",
+   "notes": [
+    "Online regional open qualifiers that run alongside Masters València; they feed Cup 2."
+   ],
+   "flows": [
+    "VCT/2027/EMEA/Cup 2"
+   ]
+  },
+  {
+   "page": "VCT/2027/EMEA/Cup 2",
+   "name": "EMEA Cup 2",
+   "short": "EMEA Cup 2",
+   "region": "EMEA",
+   "kind": "cup",
+   "sdate": "2027-08-05",
+   "edate": "2027-08-29",
+   "city": "Istanbul",
+   "country": "Türkiye",
+   "awardsPoints": true,
+   "notes": [
+    "Last regional stage before Champions. Field size and bracket not published yet."
+   ],
+   "qualifies": [
+    {
+     "from": 1,
+     "to_place": 2,
+     "to": "VCT/2027/Champions"
+    }
+   ]
+  },
+  {
+   "page": "VCT/2027/Championship Points/EMEA",
+   "name": "EMEA Championship Points",
+   "short": "EMEA Points",
+   "region": "EMEA",
+   "kind": "points",
+   "sdate": "2027-01-11",
+   "edate": "2027-08-29",
+   "notes": [
+    "Top 2 on points go to Champions. How a team already qualified via Cup 2 is skipped is not published; next-best assumed."
+   ],
+   "qualifies": [
+    {
+     "from": 1,
+     "to_place": 2,
+     "to": "VCT/2027/Champions"
+    }
+   ]
+  },
+  {
+   "page": "VCT/2027/EMEA/Kickoff",
+   "flows": [
+    "VCT/2027/EMEA/Cup 1"
+   ]
+  },
+  {
+   "page": "VCT/2027/Pacific/Open Qualifiers 2",
+   "name": "Pacific Open Qualifiers (cycle 2)",
+   "short": "Pacific Open Qualifiers · 2",
+   "region": "Pacific",
+   "kind": "qualifier",
+   "sdate": "2027-02-15",
+   "edate": "2027-04-20",
+   "notes": [
+    "Online regional open qualifiers that run alongside Masters Seoul; they feed Cup 1. Field, dates and spots not published yet."
+   ],
+   "flows": [
+    "VCT/2027/Pacific/Cup 1"
+   ]
+  },
+  {
+   "page": "VCT/2027/Pacific/Cup 1",
+   "name": "Pacific Cup 1",
+   "short": "Pacific Cup 1",
+   "region": "Pacific",
+   "kind": "cup",
+   "sdate": "2027-04-29",
+   "edate": "2027-05-23",
+   "city": "Manila",
+   "country": "Philippines",
+   "awardsPoints": true,
+   "notes": [
+    "LAN bracket event with a finals weekend. Field size and bracket not published yet."
+   ],
+   "qualifies": [
+    {
+     "from": 1,
+     "to_place": 3,
+     "to": "VCT/2027/Stage 2/Masters"
+    }
+   ],
+   "flows": [
+    "VCT/2027/Pacific/Cup 2"
+   ]
+  },
+  {
+   "page": "VCT/2027/Pacific/Open Qualifiers 3",
+   "name": "Pacific Open Qualifiers (cycle 3)",
+   "short": "Pacific Open Qualifiers · 3",
+   "region": "Pacific",
+   "kind": "qualifier",
+   "sdate": "2027-06-01",
+   "edate": "2027-07-25",
+   "notes": [
+    "Online regional open qualifiers that run alongside Masters València; they feed Cup 2."
+   ],
+   "flows": [
+    "VCT/2027/Pacific/Cup 2"
+   ]
+  },
+  {
+   "page": "VCT/2027/Pacific/Cup 2",
+   "name": "Pacific Cup 2",
+   "short": "Pacific Cup 2",
+   "region": "Pacific",
+   "kind": "cup",
+   "sdate": "2027-08-12",
+   "edate": "2027-08-29",
+   "city": "Tokyo",
+   "country": "Japan",
+   "awardsPoints": true,
+   "notes": [
+    "Last regional stage before Champions. Field size and bracket not published yet."
+   ],
+   "qualifies": [
+    {
+     "from": 1,
+     "to_place": 2,
+     "to": "VCT/2027/Champions"
+    }
+   ]
+  },
+  {
+   "page": "VCT/2027/Championship Points/Pacific",
+   "name": "Pacific Championship Points",
+   "short": "Pacific Points",
+   "region": "Pacific",
+   "kind": "points",
+   "sdate": "2027-01-11",
+   "edate": "2027-08-29",
+   "notes": [
+    "Top 2 on points go to Champions. How a team already qualified via Cup 2 is skipped is not published; next-best assumed."
+   ],
+   "qualifies": [
+    {
+     "from": 1,
+     "to_place": 2,
+     "to": "VCT/2027/Champions"
+    }
+   ]
+  },
+  {
+   "page": "VCT/2027/Pacific/Kickoff",
+   "flows": [
+    "VCT/2027/Pacific/Cup 1"
+   ]
+  },
+  {
+   "page": "VCT/2027/China/Open Qualifiers 2",
+   "name": "China Open Qualifiers (cycle 2)",
+   "short": "China Open Qualifiers · 2",
+   "region": "China",
+   "kind": "qualifier",
+   "sdate": "2027-02-15",
+   "edate": "2027-04-20",
+   "notes": [
+    "Online regional open qualifiers that run alongside Masters Seoul; they feed Cup 1. Field, dates and spots not published yet."
+   ],
+   "flows": [
+    "VCT/2027/China/Cup 1"
+   ]
+  },
+  {
+   "page": "VCT/2027/China/Cup 1",
+   "name": "China Cup 1",
+   "short": "China Cup 1",
+   "region": "China",
+   "kind": "cup",
+   "sdate": "2027-04-29",
+   "edate": "2027-05-23",
+   "city": "Wuhan",
+   "country": "China",
+   "awardsPoints": true,
+   "notes": [
+    "LAN bracket event with a finals weekend. Field size and bracket not published yet."
+   ],
+   "qualifies": [
+    {
+     "from": 1,
+     "to_place": 3,
+     "to": "VCT/2027/Stage 2/Masters"
+    }
+   ],
+   "flows": [
+    "VCT/2027/China/Cup 2"
+   ]
+  },
+  {
+   "page": "VCT/2027/China/Open Qualifiers 3",
+   "name": "China Open Qualifiers (cycle 3)",
+   "short": "China Open Qualifiers · 3",
+   "region": "China",
+   "kind": "qualifier",
+   "sdate": "2027-06-01",
+   "edate": "2027-07-25",
+   "notes": [
+    "Online regional open qualifiers that run alongside Masters València; they feed Cup 2."
+   ],
+   "flows": [
+    "VCT/2027/China/Cup 2"
+   ]
+  },
+  {
+   "page": "VCT/2027/China/Cup 2",
+   "name": "China Cup 2",
+   "short": "China Cup 2",
+   "region": "China",
+   "kind": "cup",
+   "sdate": "2027-08-05",
+   "edate": "2027-08-29",
+   "city": "Shanghai",
+   "country": "China",
+   "awardsPoints": true,
+   "notes": [
+    "Last regional stage before Champions. Field size and bracket not published yet."
+   ],
+   "qualifies": [
+    {
+     "from": 1,
+     "to_place": 2,
+     "to": "VCT/2027/Champions"
+    }
+   ]
+  },
+  {
+   "page": "VCT/2027/Championship Points/China",
+   "name": "China Championship Points",
+   "short": "China Points",
+   "region": "China",
+   "kind": "points",
+   "sdate": "2027-01-11",
+   "edate": "2027-08-29",
+   "notes": [
+    "Top 2 on points go to Champions. How a team already qualified via Cup 2 is skipped is not published; next-best assumed."
+   ],
+   "qualifies": [
+    {
+     "from": 1,
+     "to_place": 2,
+     "to": "VCT/2027/Champions"
+    }
+   ]
+  },
+  {
+   "page": "VCT/2027/China/Kickoff",
+   "flows": [
+    "VCT/2027/China/Cup 1"
+   ]
+  }
+ ]
+}

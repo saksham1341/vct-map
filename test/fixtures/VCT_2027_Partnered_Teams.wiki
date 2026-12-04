@@ -1,0 +1,306 @@
+{{DISPLAYTITLE:VALORANT Champions Tour 2027 - Partnered Teams}}
+{{Tabs static
+|name1=Overview|link1=VCT/2027
+|name2=Partnered Teams|link2=VCT/2027/Partnered Teams
+}}
+
+==List of Partnered Teams==
+
+===[[File:VCT 2023 Americas League allmode.png|x30px]] Americas===
+<div class="table-responsive>
+{| class="sortable wikitable"
+|- style="text-align: center;"
+! scope="col" text-align: left;"| '''Headquarters'''
+! scope="col" | '''Team Name'''
+! scope="col" | '''Owner'''
+! scope="col" | '''Type'''
+! scope="col" | '''First Season'''
+! scope="col" | '''Last Season'''
+|-
+! scope="row" style="text-align: left;" | {{Flag|us}} '''Los Angeles'''
+| {{Team|100 Thieves}} <ref>{{cite web|url=https://x.com/100T_VAL/status/2112257487592423424|title=Four unforgettable years, culminating in two regional championships, an EWC world title, and a podium finish at VALORANT Champions Shanghai.|date=2026-10-19|author='''100 Thieves'''}}</ref>
+| 100 Thieves, LLC.
+| Partner
+| 2023
+| -
+|-
+! scope="row" style="text-align: left;" | {{Flag|de}} '''Berlin'''
+| {{Team|G2 Esports}} <ref>{{cite web|url=https://x.com/G2VALORANT/status/2112205104908746870|title=Did you expect anything else?|date=2026-10-19|author='''G2 Esports'''}}</ref>
+| G Esports Holding GmbH
+| Partner
+| 2024<sup>*</sup>
+| -
+|-
+! scope="row" style="text-align: left;" | {{Flag|ar}} '''Buenos Aires'''
+| {{Team|KRÜ Esports}} <ref>{{cite web|url=https://x.com/KRUesports/status/2111973287500698006|title=Llevamos acá desde el primer día y esta historia aún no termina.|trans_title=We've been here since day one, and this story still isn't over.|language={{Flag|es}} Spanish|date=2026-10-19|author='''KRÜ Esports'''}}</ref>
+| Slak Esports Europa S.L.
+| Partner
+| 2023
+| -
+|-
+! scope="row" style="text-align: left;" | {{Flag|ar}} '''Buenos Aires'''
+| {{Team|Leviatán}} <ref>{{cite web|url=https://x.com/LeviatanGG/status/2112212221082132869|title=¡SOMOS EQUIPO PARTNER DE #VCTAmericas!|trans_title=WE ARE A PARTNER TEAM FOR #VCTAmericas!|language={{Flag|es}} Spanish|date=2026-10-19|author='''Leviatán'''}}</ref>
+| Leviatán
+| Partner
+| 2023
+| -
+|-
+! scope="row" style="text-align: left;" | {{Flag|br}} '''São Paulo'''
+| {{Team|LOUD}} <ref>{{cite web|url=https://x.com/LOUDgg/status/2111973707602145652|title=Uma nova LOUD, um novo capítulo e o mesmo compromisso de representar o Brasil no mais alto nível.|trans_title=A new LOUD, a new chapter and the same commitment to representing Brazil at the highest level.|language={{Flag|pt}} Portugese|date=2026-10-19|author='''LOUD'''}}</ref>
+| LOUD Ltd.
+| Partner
+| 2023
+| -
+|-
+! scope="row" style="text-align: left;" | {{Flag|br}} '''São Paulo'''
+| {{Team|MIBR}} <ref>{{cite web|url=https://x.com/MIBR/status/2112287799231791597|title=Representar o Brasil nos palcos internacionais faz parte da nossa história, sabemos o peso disso e estamos aqui pra carregar esse legado no VALORANT.|trans_title=Representing Brazil on the international stage is part of our history; we understand the weight of that, and we are here to carry this legacy forward in VALORANT.|language={{flag|ptbr}} Portuguese|date=2026-10-19|author='''MIBR'''}}</ref>
+| Spun Mídia
+| Partner
+| 2023
+| -
+|-
+! scope="row" style="text-align: left;" | {{Flag|us}} '''Los Angeles'''
+| {{Team|NRG}} <ref>{{cite web|url=https://x.com/NRGgg/status/2112663882200445299|title=NRG is here to stay.|date=2026-10-20|author='''NRG'''}}</ref>
+| Hard Carry Gaming, Inc.
+| Partner
+| 2023
+| -
+|-
+! scope="row" style="text-align: left;" | {{Flag|us}} '''Los Angeles'''
+| {{Team|Sentinels}} <ref>{{cite web|url=https://x.com/Sentinels/status/2111974851175162108|title=IT WOULDN'T BE VALORANT WITHOUT SENTINELS|date=2026-10-19|author='''Sentinels'''}}</ref>
+| Sentinels Corporation
+| Partner
+| 2023
+| -
+|-
+|}</div>
+{{Note|*|[[G2 Esports]] ascended in 2024 and made partner in 2027.}}<br>
+
+===[[File:VCT_China_allmode.png|x30px]] China===
+<div class="table-responsive>
+{| class="sortable wikitable"
+|- style="text-align: center;"
+! scope="col" style="text-align: left;"| '''Headquarters'''
+! scope="col" | '''Team Name'''
+! scope="col" | '''Owner'''
+! scope="col" | '''Type'''
+! scope="col" | '''First Season'''
+! scope="col" | '''Last Season'''
+|-
+! scope="row" style="text-align: left;" | {{Flag|cn}} '''Chengdu'''
+| {{Team|All Gamers}} <ref>{{cite web|url=https://weibo.com/7876248894/RnnsUoQ9Q|title=很荣幸，AG无畏契约能够成为VCT CN 2027+合作伙伴队伍。我们将继续深耕，敢打敢拼，坚守初心，不负万众期待。赤心所向，势在荣光，AG无畏契约加油！|trans_title=We are honored that AG VALORANT has been named a VCT CN 2027+ partner team. We will continue to work hard, fight with determination, stay true to our original aspirations, and live up to everyone’s expectations. With our hearts set on victory, glory is within our grasp—Go, AG VALORANT!|language={{Flag|cn}} Chinese|date=2026-10-19|author='''All Gamers'''}}</ref>
+| Orinno Capital
+| Partner
+| 2024
+| -
+|-
+! scope="row" style="text-align: left;" | {{Flag|cn}} '''Guangzhou'''
+| {{Team|Bilibili Gaming}} <ref>{{cite web|url=https://weibo.com/7871626559/RnoHJ9qPA|title=三载鏖战，胜负皆为印记。从 2024 到 2026，BLG 有幸身为 VCT CN 大家庭的一员，并肩参与无畏契约 CN 赛区的成长，在这片赛场留下属于 BLG 的竞技故事。|trans_title=Three years of fierce competition—both victories and defeats have left their mark. From 2024 to 2026, BLG has had the privilege of being part of the VCT CN family, contributing to the growth of the VALORANT CN region and leaving its own competitive legacy on this stage.|language={{Flag|cn}} Chinese|date=2026-10-19|author='''Bilibili Gaming'''}}</ref>
+| Bilibili, Inc.
+| Partner
+| 2024
+| -
+|-
+! scope="row" style="text-align: left;" | {{Flag|cn}} '''Shanghai'''
+| {{Team|EDward Gaming}} <ref>{{cite web|url=https://x.com/EDG_Edward/status/2112110534183264603|title=It is a great honor to announce that EDG is now a VCT CN 2027+ Partner Team!|date=2026-10-19|author='''EDward Gaming'''}}</ref>
+| SUPERGEN Inc.
+| Partner
+| 2024
+| -
+|-
+! scope="row" style="text-align: left;" | {{Flag|cn}} '''Beijing'''
+| {{Team|JD Gaming}} <ref>{{cite web|url=https://x.com/JDGaming/status/2112105200043659475|title=We are proud to announce that JD GAMING is officially a VCT CN 2027+ Partner Team!|date=2026-10-19|author='''JD Gaming'''}}</ref>
+| JD.com, Inc.
+| Partner
+| 2024
+| -
+|-
+! scope="row" style="text-align: left;" | {{Flag|cn}} '''Shenzhen'''
+| {{Team|Trace Esports}} <ref>{{cite web|url=https://x.com/TraceEsports_/status/2112061181871710398|title=It is our great honor that Trace Esports has become a Partner Team for VCT CN 2027+.|date=2026-10-19|author='''Trace Esports'''}}</ref>
+| Trace Culture
+| Partner
+| 2024
+| -
+|-
+! scope="row" style="text-align: left;" | {{Flag|cn}} '''Hangzhou'''
+| {{Team|TYLOO}} <ref>{{cite web|url=https://x.com/Tyloo_val/status/2112037988876390768|title=Bidding farewell to past glories, embarking on a brand-new journey.|date=2026-10-19|author='''TYLOO'''}}</ref>
+| Tailu Technology Ltd.
+| Partner
+| 2024
+| -
+|-
+! scope="row" style="text-align: left;" | {{Flag|cn}} '''Beijing'''
+| {{Team|Weibo Gaming}} <ref>{{cite web|url=https://x.com/WBGEsports/status/2112032409814470820|title=Gathering sparks, strive to shape our destiny; One precise shot seals the deal, fearless to answer the call! Weibo Gaming Esports Club is officially a Partner Team for VCT CN 2027!|date=2026-10-19|author='''Weibo Gaming'''}}</ref>
+| Weibo Corporation
+| Partner
+| 2027
+| -
+|-
+! scope="row" style="text-align: left;" | {{Flag|cn}} '''Harbin'''
+| {{Team|XLG Esports}} <ref name="XLG Esports VCT Partner announcement">{{cite web|url=https://weibo.com/7885361795/RnnsoxjzJ|title=我们很高兴地向大家宣布：即日起，XLG无畏契约分部正式成为VCT CN 2027+合作伙伴队伍！|trans_title=We are pleased to announce that, effective immediately, the XLG VALORANT division has officially become a VCT CN 2027+ partner team!|language={{Flag|cn}} Chinese|date=2026-10-19|author='''XI LAI GAMING'''}}</ref>
+| XILONG INT
+| Partner
+| 2025<sup>1</sup>
+| -
+|-
+! scope="row" style="text-align: left;" | {{Flag|cn}} '''Beijing'''
+| {{Team|Dragon Ranger Gaming}} <ref name="DRG VCT Partner announcement">{{cite web|url=https://x.com/valesports_cn/status/2114320225424519343|title=THE KING OF THRESHOLD.|date=2026-10-25|author='''VALORANT Champions Tour CN'''}}</ref>
+| Renren Sports Culture
+| Guest
+| 2024<sup>2</sup>
+| -
+|-
+! scope="row" style="text-align: left;" | {{Flag|hk}} '''Hong Kong'''
+| {{Team|Nova Esports}} <ref name="NOVA VCT Partner announcement">{{cite web|url=https://x.com/valesports_cn/status/2116850895778664839|title=The stars still shine.|date=2026-11-01|author='''VALORANT Champions Tour CN'''}}</ref>
+| Imperium Group
+| Guest
+| 2024<sup>3</sup>
+| -
+|-
+|}</div>
+{{Note|1|[[XLG Esports]] ascended in 2025 and made partner in 2027.}} <ref name="XLG Esports VCT Partner announcement"/><br>
+{{Note|2|[[Dragon Ranger Gaming]] ascended in 2024, retained their qualification in 2025 via [[VCL/2025/Ascension/China|Ascension]], and became a guest partner in 2027 via [[VCL/2026/Threshold/China|Threshold]].}} <ref name="DRG VCT Partner announcement"/><br>
+{{Note|3|[[Nova Esports]] became partner in 2024, retained the status until 2026, and became a guest partner in 2027 via [[VCL/2026/Threshold/China|Threshold]].}} <ref name="NOVA VCT Partner announcement "/>
+
+==={{Template:LeagueIconSmall/vct emea 2024}} EMEA===
+<div class="table-responsive>
+{| class="sortable wikitable"
+|- style="text-align: center;"
+! scope="col" style="text-align: left;"| '''Headquarters'''
+! scope="col" | '''Team Name'''
+! scope="col" | '''Owner'''
+! scope="col" | '''Type'''
+! scope="col" | '''First Season'''
+! scope="col" | '''Last Season'''
+|-
+! scope="row" style="text-align: left;" | {{Flag|tr}} '''Istanbul'''
+| {{Team|BBL Esports}} <ref>{{cite web|url=https://x.com/BBL_esports/status/2111994362745761886|title=Four years, countless memories, and an adventure that will never fade from our minds.|date=2026-10-19|author='''BBL Esports'''}}</ref>
+| BBL Esports
+| Partner
+| 2023
+| -
+|-
+! scope="row" style="text-align: left;" | {{Flag|uk}} '''London'''
+| {{Team|Fnatic}} <ref>{{cite web|url=https://x.com/FNATIC/status/2112208800778207421|title=Obviously.|date=2026-10-19|author='''Fnatic'''}}</ref>
+| Fnatic Ltd.
+| Partner
+| 2023
+| -
+|-
+! scope="row" style="text-align: left;" | {{Flag|tr}} '''Istanbul'''
+| {{Team|FUT Esports}} <ref>{{cite web|url=https://x.com/FUTesportsgg/status/2112197091334230354|title=We are ready for new adventures.|date=2026-10-19|author='''FUT Esports'''}}</ref>
+| Futbolist Sportif Hizmetler A.Ş.
+| Partner
+| 2023
+| -
+|-
+! scope="row" style="text-align: left;" | {{Flag|fr}} '''Paris'''
+| {{Team|Gentle Mates}} <ref>{{cite web|url=https://x.com/gentlemates/status/2112190837954412958|title=L’AVENTURE CONTINUE SUR VALORANT !|trans_title=THE ADVENTURE CONTINUES ON VALORANT!|language={{Flag|fr}} French|date=2026-10-19|author='''Gentle Mates'''}}</ref>
+| OZI S.A.
+| Partner
+| 2024<sup>*</sup>
+| -
+|-
+! scope="row" style="text-align: left;" | {{Flag|fr}} '''Paris'''
+| {{Team|Karmine Corp}} <ref>{{cite web|url=https://x.com/KarmineCorp/status/2112192434645897310|title=On reste.|date=2026-10-19|author='''Karmine Corp'''}}</ref>
+| Karmine Corp SAS
+| Partner
+| 2023
+| -
+|-
+! scope="row" style="text-align: left;" | {{Flag|es}} '''Madrid'''
+| {{Team|Team Heretics}} <ref>{{cite web|url=https://x.com/HereticsVal/status/2111972881018302570|title=We are so back.|date=2026-10-19|author='''Team Heretics'''}}</ref>
+| HERETICS HOLDINGS SL
+| Partner
+| 2023
+| -
+|-
+! scope="row" style="text-align: left;" | {{Flag|nl}} '''Utrecht'''
+| {{Team|Team Liquid}} <ref>{{cite web|url=https://x.com/LiquidValorant/status/2112133849673281563|title=WE’RE IN!!!|date=2026-10-19|author='''Team Liquid'''}}</ref>
+| Competitive eSports LLC
+| Partner
+| 2023
+| -
+|-
+! scope="row" style="text-align: left;" | {{Flag|fr}} '''Paris'''
+| {{Team|Team Vitality}} <ref>{{cite web|url=https://x.com/TeamVitalityVAL/status/2112127863340339352|title=We are incredibly excited to announce that we have been accepted as VALORANT PARTNERS for the next two years.|date=2026-10-19|author='''Team Vitality'''}}</ref>
+| Team Vitality
+| Partner
+| 2023
+| -
+|-
+|}</div>
+{{Note|*|[[Gentle Mates]] ascended in 2024 and made partner in 2026.}}<br>
+
+===[[File:VCT 2023 Pacific League allmode.png|x30px]] Pacific===
+<div class="table-responsive>
+{| class="sortable wikitable"
+|- style="text-align: center;"
+! scope="col" style="text-align: left;"| '''Headquarters'''
+! scope="col" | '''Team Name'''
+! scope="col" | '''Owner'''
+! scope="col" | '''Type'''
+! scope="col" | '''First Season'''
+! scope="col" | '''Last Season'''
+|-
+! scope="row" style="text-align: left;" | {{Flag|jp}} '''Tokyo'''
+| {{Team|Crazy Raccoon}} <ref>{{cite web|url=https://x.com/crazyraccoon406/status/2112548170773520557|title=Crazy Raccoon has been selected as a VCT 2027 partner team!|author='''Crazy Raccoon'''|date=2026-10-20}}</ref>
+| Samurai Kobo Co., Ltd.
+| Partner
+| 2027<sup>*</sup>
+| -
+|-
+! scope="row" style="text-align: left;" | {{Flag|th}} '''Nonthaburi'''
+| {{Team|FULL SENSE}}<ref>{{cite web|url=https://x.com/fullsense_gg/status/2112863198579917294|title=THE ROAD TO VCT 2027 STARTS HERE|author='''FULL SENSE'''|date=2026-10-21}}</ref>
+| FULL SENSE Esports Co., Ltd.
+| Partner
+| 2026
+| -
+|-
+! scope="row" style="text-align: left;" | {{Flag|vn}} '''Ho Chi Minh City'''
+| {{Team|GAM Esports}} <ref>{{cite web|url=https://x.com/GAMesportsVN/status/2112504712755040506|title=GAM ESPORTS OFFICIALLY JOINS VCT 2027 AS A PARTNER TEAM!|author='''GAM Esports'''|date=2026-10-20}}</ref>
+| GAM Entertainment
+| Partner
+| 2027
+| -
+|-
+! scope="row" style="text-align: left;" | {{Flag|kr}} '''Seoul'''
+| {{Team|Gen.G Esports}} <ref>{{cite web|url=https://x.com/geng_gold/status/2112378923942396351|title=SECURED.🔒|author='''Gen.G Esports'''|date=2026-10-20}}</ref>
+| KSV eSports Delaware Inc.
+| Partner
+| 2023
+| -
+|-
+! scope="row" style="text-align: left;" | {{Flag|sg}} '''Singapore'''
+| {{Team|Paper Rex}} <ref>{{cite web|url=https://x.com/pprxteam/status/2112519198475702575|title=our application was 104 pages|author='''Paper Rex'''|date=2026-10-20}}</ref>
+| IMPLS Entertainment Pte Ltd.
+| Partner
+| 2023
+| -
+|-
+! scope="row" style="text-align: left;" | {{Flag|id}} '''Jakarta'''
+| {{Team|Rex Regum Qeon}} <ref>{{cite web|url=https://x.com/teamrrqofficial/status/2112046085040398838|title=WE ARE SO BACK!|date=2026-10-19|author='''Rex Regum Qeon'''}}</ref>
+| PT. Qeon Interactive 
+| Partner
+| 2023
+| -
+|-
+! scope="row" style="text-align: left;" | {{Flag|kr}} '''Seoul'''
+| {{Team|T1}}<ref>{{cite web|url=https://x.com/T1/status/2112834094094819353|title=We secured our spot as a VCT Pacific Partner Team for 2027-2028! 🔥|date=2026-10-21|author='''T1'''}}</ref>
+| SK Telecom CS T1 Co., Ltd.
+| Partner
+| 2023
+| -
+|-
+! scope="row" style="text-align: left;" | {{Flag|jp}} '''Tokyo'''
+| {{Team|ZETA DIVISION}} <ref>{{cite web|url=https://x.com/zetadivision/status/2112136994436637013|title=ZETA DIVISION SELECTED AS A VCT PARTNER TEAM. Onward to 2027.|date=2026-10-19|author='''ZETA DIVISION'''}}</ref>
+| GANYMEDE, Inc.
+| Partner
+| 2023
+| -
+|-
+|}</div>
+{{Note|*|[[Crazy Raccoon]] made a comprehensive business partnership agreement with [[DetonatioN FocusMe]] from 2024 to 2026 and made a partner in 2027 by a private team.}}<br>
+
+==Additional Content==
+===Announcements===

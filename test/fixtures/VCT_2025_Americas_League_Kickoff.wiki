@@ -1,0 +1,519 @@
+{{DISPLAYTITLE:VCT 2025: Americas Kickoff}}
+{{VALORANT Champions Tour Navbox/2025/Kickoff}}
+{{Tabs static
+|name1=Overview|link1=VCT/2025/Americas League/Kickoff
+|name2=Statistics|link2=VCT/2025/Americas League/Kickoff/Statistics
+|name3=Additional Content|link3=VCT/2025/Americas League/Kickoff/Additional Content
+}}
+{{Infobox league
+|liquipediatier=S-Tier
+|publishertier=sponsored
+|name=VCT 2025: Americas Kickoff
+|shortname=VCT '25 Americas Kickoff
+|tickername=VCT Americas Kickoff
+|image=VCT Americas League Kickoff full allmode.png
+|icon=VCT 2023 Americas League allmode.png
+|series=VALORANT Champions Tour
+|abbreviation=VCT
+|organizer= Riot Games
+|organizer-link=https://playvalorant.com/
+|sponsor=[https://www.redbull.com/ Red Bull]
+|sponsor2=[https://secretlab.co/ Secretlab]
+|sponsor3=[https://www.verizon.com/5g/ Verizon]
+|sponsor4=[https://www.ibuypower.com/ iBUYPOWER]
+|sponsor5=[https://www.samsung.com/us/ Samsung]
+|sponsor6=[https://www.pulsar.gg/ Pulsar]
+|type=Offline
+|country=United States
+|city=Los Angeles
+|venue=Riot Games Arena
+|format=Double-Elimination ({{Abbr/Bo3}} & {{Abbr/Bo5}})
+|sdate=2025-01-16
+|edate=2025-02-08
+|patch=10.00
+|epatch=10.01
+|bracket=
+|rulebook=
+|web=https://valorantesports.com/tournament/113486393732009628
+|twitter=valesportsna
+|twitch=valorant_americas
+|instagram=valorantesportsna
+|youtube=@valorant_americas
+|facebook=ValorantEsports
+|team_number=12
+|map1=Abyss
+|map2=Bind
+|map3=Fracture
+|map4=Haven
+|map5=Lotus
+|map6=Pearl
+|map7=Split
+|previous=VCT/2024/Americas League/Stage 2{{!}}2024: Stage 2
+|next=VCT/2025/Americas League/Stage 1{{!}}2025: Stage 1
+|next2=VCT/2025/Stage 1/Masters{{!}}Masters Bangkok
+}}
+
+==About==
+===Broadcast Talent===
+{{Tabs dynamic|name1=English Broadcast|name2=Brazilian Broadcast|name3=Hispanic Broadcast|This=1}}
+{{Tabs dynamic/tab|1}}
+{{box|start|padding=1em}}
+{{BroadcasterCard
+|position=Host|lang=English
+|b1=Goldenboy
+|b2=Soe
+}}
+{{BroadcasterCard
+|position=Interviewer|lang=English
+|b1=Elisabeth
+|b2=Smix
+|b3=Dryad
+}}
+{{BroadcasterCard
+|position=Guest|lang=English
+|b1=alexis
+|b2=meL
+|b3=mle
+|b4=zap
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Commentator & Analyst
+|title='''Commentators & Analysts'''|lang=English
+|b1=aEvilcat
+|b2=Babybay
+|b3=Bren
+|b4=EsportsDoug
+|b5=Ender
+|b6=sgares
+|b7=Sideshow
+|b8=Uber
+|b9=Vansilli
+|b10=Wyatt
+|b11=Rivington
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Observer|lang=English
+|b1=prius
+|b2=sapphiRe
+|b3=Tiie
+|b4=Vflight
+|b5=Yehty
+}}
+{{BroadcasterCard
+|position=Stats Producer|lang=English
+|b1=spvce
+}}
+{{BroadcasterCard
+|position=Replay Operators|lang=English
+|b1=spvce
+|b2=furtive
+}}
+{{BroadcasterCard
+|position=Graphics Operator|lang=English
+|b1=Imppulse
+|b2=anniepoo
+}}
+{{box|end}}
+{{Tabs dynamic/tab|2}}
+{{box|start|padding=1em}}
+{{BroadcasterCard
+|position=Brazilian Host|lang=Portuguese
+|b1=Melão
+}}
+{{BroadcasterCard
+|position=Brazilian Commentator|lang=Portuguese
+|b1=Tonello
+|b2=xrm
+|b3=Vecet|b3name=Arthur Nogueira|b3flag=br
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Brazilian Analyst|lang=Portuguese
+|b1=napeR 
+|b2=Nyang
+|b3=spacca
+|b4=Tayhuhu
+}}
+{{box|end}}
+{{Tabs dynamic/tab|3}}
+{{box|start|padding=1em}}
+{{BroadcasterCard
+|position=Spanish Host |lang=Spanish
+|b1=Gatotowsky
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Spanish Desk Host & Analyst|lang=Spanish
+|title='''Spanish Desk Hosts & Analysts'''
+|b1=Dryad
+|b2=RkT
+|b3=
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Spanish Commentator|lang=Spanish
+|title='''Spanish Commentators'''
+|b1=Cantor
+|b2=KEVHO
+|b3=7Mitssu
+|b4=Nosfeh
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Spanish Stats Producer|lang=Spanish
+|title='''Spanish Stats Producer'''
+|b1=CakeDeNata
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Spanish Producer|lang=Spanish
+|title='''Spanish Producer'''
+|b1=chipzzz
+|b2=
+}}
+{{box|end}}
+{{Tabs dynamic/end}}
+
+===Format===
+* '''Playoffs:'''
+** Double-Elimination bracket
+** All matches ''(excl. Lower Bracket Final and Grand Final)'' are {{Abbr/Bo3}}
+** Lower Bracket Final and Grand Final are {{Abbr/Bo5}}
+{{GeneralCollapsibleStart|contentClass=generic-border|title=Detailed information about Playoffs Draw}}<div class="table-responsive">
+
+* 12 Teams are divided into 2 pools as per their placement in the last season.
+* Teams that participated at Champions 2024 Seoul are seeded in Pool 1.
+** '''Pool 1''' consists of {{Team|KRÜ Esports}}, {{Team|Sentinels}}, {{Team|G2 Esports}} & {{Team|LEV}}.
+** '''Pool 2''' consists of {{Team|EG}}, {{Team|LOUD}}, {{Team|MIBR}}, {{Team|100T}}, {{Team|NRG}}, {{Team|Cloud9}}, {{Team|2Game Esports}} & {{Team|FURIA}}.
+* Pool 1 gets a bye round getting into the ''Playoffs''.
+* Pool 2 plays against the same teams from the same Pool.
+</div>{{GeneralCollapsibleEnd}}
+
+===Prize Pool===
+{{TeamPrizePool|points=vctame2025|prizesummary=n
+|qualifies1=VCT/2025/Stage_1/Masters|qualifies1name=Masters Bangkok
+|{{Slot|qualified1=true|points=3}}
+|{{Slot|qualified1=true|points=2}}
+|{{Slot|points=1}}
+|{{Slot|points=1}}
+|{{Slot|points=0|count=2}}
+|{{Slot|points=0|count=2}}
+|{{Slot|points=0|count=4}}
+|adjacentContent=<div>
+{{MVPTable|cutafter=3|margin=false
+|title=Americas MVPs
+|tournament={{PAGENAME}}
+}}</div>
+}}
+
+===Schedule===
+{{Toggle bracket start|tournament=VCT/2025/Americas_League/Kickoff|sdate=2024-01-16|button2Text=Hide schedule|sortround=true|matchpage=true}}
+{{Toggle bracket end}}
+
+==Participants==
+{{TeamCardToggleButton|playerinfo=true}}
+{{TeamCard columns start|cols=4|height=190}}
+{{TeamCard
+|team=100 Thieves
+|p1=Asuna
+|p2=Cryocells
+|p3=eeiu
+|p4=Boostio
+|p5=Zander
+|t2title=Staff
+|t2c1=Zikz|t2c1pos=head coach
+|t2c2=frenya|t2c2pos=assistant coach
+|t2c3=rudi|t2c3pos=assistant coach
+|t2c4=Kaimera|t2c4pos=analyst
+|qualifier=Partner Team
+|inotes={{NoteBig
+|n1=August 7th - '''[[100 Thieves]]''' part ways with {{player|Mikes|flag=us}}. <ref>{{cite web|url=https://x.com/100T_VAL/status/1821229918799458347|title=Goodbyes are never easy, this one is no exception|date=2024-08-07|author='''[[100 Thieves]]'''}}</ref>
+|n2=October 3rd - '''[[100 Thieves]]''' part ways with {{player|bang|flag=us}}. <ref>{{cite web|url=https://x.com/100T_VAL/status/1841931253408580064|title=Thank you for everything, @bangzerra|date=2024-10-03|author='''[[100 Thieves]]'''}}</ref>
+|n3=October 8th - '''[[100 Thieves]]''' sign {{player|Zander|flag=ca}}. <ref>{{cite web|url=https://x.com/100T_VAL/status/1843728161579905130|title=Locked and Reloaded|date=2024-10-08|author='''[[100 Thieves]]'''}}</ref>
+|n4=November 5th - '''[[100 Thieves]]''' sign {{player|frenya|flag=ru}} and {{player|rudi|flag=uk}} as an assistant coaches. <ref>{{cite web|url=https://x.com/100T_VAL/status/1853859945802059932|title=The finishing touch|date=2024-11-05|author='''[[100 Thieves]]'''}}</ref>
+}}
+}}
+{{TeamCard
+|team=Cloud9
+|p1=Xeppaa
+|p2=OXY
+|p3=v1c
+|p4=mitch
+|p5=neT
+|t2title=Staff
+|t2c1=Immi|t2c1pos=head coach
+|t2c2=GUGLi|t2c2pos=assistant coach
+|qualifier=Partner Team
+|inotes={{NoteBig
+|n1=August 10th - '''[[Cloud9]]''' bench {{player|vanity|flag=us}}. <ref>{{cite web|url=https://x.com/C9VAL/status/1822347283683283128|title=An update on the Cloud9 VALORANT Roster|date=2024-08-10|author='''[[Cloud9]]'''}}</ref>
+|n2=October 7th - '''[[Cloud9]]''' part ways with {{player|vanity|flag=us}} and {{player|runi|flag=us}}. <ref>{{cite web|url=https://x.com/C9VAL/status/1843365756463132766|title=Today we officially announce the departures of @vanityxz and @runiVL from the Cloud9 VALORANT roster.|date=2024-10-07|author='''[[Cloud9]]'''}}</ref>
+|n3=October 8th - '''[[Cloud9]]''' sign {{player|Rossy|flag=us}} and {{player|v1c|flag=us}}. <ref>{{cite web|url=https://x.com/C9VAL/status/1843818662479966569|title=Meet the 2025 Cloud9 VALORANT Roster|date=2024-10-08|author='''[[Cloud9]]'''}}</ref>
+|n4=December 2nd - '''[[Cloud9]]''' part ways with {{player|Rossy|flag=us}} and sign {{player|mitch|flag=us}}. <ref>{{cite web|url=https://x.com/C9VAL/status/1863768084621766684|title=Our statement on Rossy's departure from the Cloud9 VALORANT team|date=2024-12-02|author='''[[Cloud9]]'''}}</ref><ref>{{cite web|url=https://x.com/C9VAL/status/1863769304556015845|title=Welcome back @mitchfps|date=2024-12-02|author='''[[Cloud9]]'''}}</ref>
+|n5=December 11th - '''[[Cloud9]]''' bench {{player|moose|flag=ca}}. <ref>{{cite web|url=https://x.com/C9VAL/status/1867064372922814812|title=Cloud9 VALORANT Roster Update|date=2024-12-11|author='''[[Cloud9]]'''}}</ref>
+|n6=December 19th - '''[[Cloud9]]''' sign {{player|neT|flag=us}}. <ref>{{cite web|url=https://x.com/C9VAL/status/1869850192167743745|title=Sometimes you just need to see the full picture|date=2024-12-19|author='''[[Cloud9]]'''}}</ref>
+}}
+}}
+{{TeamCard
+|team=Evil Geniuses
+|p1=Derrek
+|p2=NaturE
+|p3=supamen
+|p4=icy
+|p5=yay
+|t2title=Staff
+|t2c1=potter|t2c1link=potter (American player)|t2c1pos=head coach
+|t2c2=pho|t2c2pos=assistant coach
+|qualifier=Partner Team
+|inotes={{NoteBig
+|n1=October 4th - '''[[Evil Geniuses]]''' part ways with {{player|jawgemo|flag=us}}. <ref>{{cite web|url=https://x.com/EvilGeniuses/status/1842263419329888466|title=After two incredible years with the dawg, today we say goodbye to @jawgemo|date=2024-10-04|author='''[[Evil Geniuses]]'''}}</ref>
+|n2=October 25th - '''[[Evil Geniuses]]''' part ways with {{player|Apotheon|flag=ca}}. <ref>{{cite web|url=https://x.com/EvilGeniuses/status/1849873565472129140|title=@ApothVal is off to his next journey.|date=2024-10-25|author='''[[Evil Geniuses]]'''}}</ref>
+|n3=December 20th - '''[[Evil Geniuses]]''' sign {{player|icy|flag=us}} and {{player|yay|flag=us}}. <ref>{{cite web|url=https://x.com/EvilGeniuses/status/1870182384437465282|title=We're welcoming back @icyJL!|date=2024-12-20|author='''[[Evil Geniuses]]'''}}</ref><ref>{{cite web|url=https://x.com/EvilGeniuses/status/1870197480639635780|title=El Diablo's home. Welcome to EG, @yay.|date=2024-12-20|author='''[[Evil Geniuses]]'''}}</ref>
+}}
+}}
+{{TeamCard
+|team=FURIA
+|p1=khalil
+|p2=mwzera
+|p3=havoc
+|p4=heat
+|p5=raafa 
+|s1=add3r|s1result=true
+|s2=bdog|s2result=true
+|s3=jakee|s3result=true
+|s4=penny|s4result=true
+|s5=stellar|s5result=true
+|t3title=Staff
+|t3c1=peu|t3c1pos=head coach
+|t3c2=lukzera|t3c2pos=assistant coach
+|qualifier=Partner Team
+|inotes={{NoteBig
+|n1=September 6th - '''[[FURIA]]''' allowed {{player|Koy|flag=br}} to explore his options. <ref>{{cite web|url=https://x.com/Koyfps/status/1832135241554596309|title=Salve Pessoal, a Furia está com outros planos para a temporada 2025 e me liberou para ouvir novas oportunidades|trans_title=Hi everyone, Furia has other plans for the 2025 season and has freed me up to listen to new opportunities|language={{Flag|ptbr}} Portuguese|date=2024-09-06|author='''[[Koy]]'''}}</ref>
+|n2=September 26th - '''[[FURIA]]''' allowed {{player|nzr|flag=ar}} to explore his options. <ref>{{cite web|url=https://x.com/Nozwer/status/1839413866973073470|title=Sigo bajo contrato con @FURIA, pero se me liberó para escuchar propuestas para la próxima temporada|trans_title=I'm still under contract with @FURIA, but I'm free to listen to proposals for the next season.|language={{Flag|ptbr}} Portuguese|date=2024-09-26|author='''[[nzr]]'''}}</ref>
+|n3=October 17th - '''[[FURIA]]''' part ways with {{player|xand|flag=br}} and {{player|Koy|flag=br}}. <ref>{{cite web|url=https://x.com/FURIA/status/1846929193205948913|title=Hoje a #FURIAVAL se despede do @xandfps e do @Koyfps em sua line-up e staff ativa.|trans_title=Today #FURIAVAL says goodbye to @xandfps and @Koyfps in its line-up and active staff.|language={{Flag|ptbr}} Portuguese|date=2024-10-17|author='''[[FURIA]]'''}}</ref>
+|n4=November 22nd - '''[[FURIA]]''' part ways with {{player|nzr|flag=ar}}. <ref>{{cite web|url=https://x.com/FURIA/status/1859975285132972103|title=Hoje nos despedimos do nosso manito @Nozwer!|trans_title=Today we say goodbye to our little man @Nozwer!|language={{Flag|ptbr}} Portuguese|date=2024-11-22|author='''[[FURIA]]'''}}</ref>
+|n5=December 9th - '''[[FURIA]]''' sign {{player|heat|flag=br}}, {{player|raafa|flag=br}} and {{player|peu|flag=br}}, with the latter joining as a head coach. <ref>{{cite web|url=https://x.com/FURIA/status/1866151938514878804|title=Que demora hein|trans_title=What a delay huh|language={{Flag|ptbr}} Portuguese|date=2024-12-09|author='''[[FURIA]]'''}}</ref>
+|n6=January 16th - '''[[FURIA]]''' has announced five substitute roster members because Brazilian players are unable to compete in the tournament due to visa issues. <ref>{{cite web|url=https://x.com/FURIA_USA/status/1880046422147621264|date=2025-01-16|title=The Super Subs we need for tomorrow's #VCTAmericas Kickoff |author='''[[FURIA]]'''}}</ref>
+}}
+}}
+{{TeamCard
+|team=KRÜ Esports
+|p1=Melser
+|p2=keznitdeuS
+|p3=Shyy
+|p4=adverso
+|p5=Mazino
+|t2title=Staff
+|t2c1=Atom|t2c1pos=head coach
+|t2c2=ddx|t2c2pos=strategic coach
+|qualifier=Partner Team
+|inotes={{NoteBig
+|n1=September 10th - '''[[KRÜ Esports]]''' allowed {{player|heat|flag=br}} to explore his options. <ref>{{cite web|url=https://x.com/heatfps/status/1833604641399181614|title=I’m open to explore new opportunities as a Restricted F/A|date=2024-09-10|author='''[[heat]]'''}}</ref>
+|n2=November 5th - '''[[KRÜ Esports]]''' part ways with {{player|heat|flag=br}}. <ref>{{cite web|url=https://x.com/KRUesports/status/1853867646518710581|title=Hoy nos toca despedir a @heatfps después de una año juntos|trans_title=Today we say goodbye to @heatfps after a year together|language={{Flag|esmx}} Spanish|date=2024-11-05|author='''[[KRÜ Esports]]'''}}</ref>
+|n3=November 6th - '''[[KRÜ Esports]]''' sign {{player|adverso|flag=cl}} and {{player|Mazino|flag=cl}}. <ref>{{cite web|url=https://x.com/KRUesports/status/1854252933405192652|title=NUESTROS REPRESENTANTES PARA #VCTAmericas|trans_title=OUR REPRESENTATIVES FOR #VCTAmericas|language={{Flag|esmx}} Spanish|date=2024-11-06|author='''[[KRÜ Esports]]'''}}</ref>
+}}
+}}
+{{TeamCard
+|team=Leviatán
+|p1=kiNgg
+|p2=tex
+|p3=C0M
+|p4=Demon1
+|p5=nataNk
+|t2title=Staff
+|t2c1=itopata|t2c1pos=head coach
+|t2c2=Desmo|t2c2pos=assistant coach
+|qualifier=Partner Team
+|inotes={{NoteBig
+|n1=August 29th - '''[[Leviatán]]''' part ways with {{player|juv3nile|flag=us}}. <ref>{{cite web|url=https://x.com/juv3nileow/status/1829196182083776884|title=Post Champs Free Agent. LFT coaching any region|date=2024-08-29|author='''[[juv3nile]]'''}}</ref>
+|n2=September 3rd - '''[[Leviatán]]''' allowed {{player|Mazino|flag=cl}} to explore his options. <ref>{{cite web|url=https://x.com/Mazinofps/status/1831087840664707320|title=My contract with Leviatan is coming to an end soon, and even if we are exploring an extension, I've also been allowed to explore all my options as a Restricted Free Agent|date=2024-09-03|author='''[[Mazino]]'''}}</ref>
+|n3=October 7th - '''[[Leviatán]]''' part ways with {{player|Mazino|flag=cl}}. <ref>{{cite web|url=https://x.com/LeviatanGG/status/1843396005443842091|title=Te deseamos lo mejor en el futuro @Mazinofps|trans_title=We wish you all the best for the future @Mazinofps|language={{Flag|ar}} Spanish|date=2024-10-07|author='''[[Leviatán]]'''}}</ref>
+|n4=October 11th - '''[[Leviatán]]''' sign {{player|Demon1|flag=us}}. <ref>{{cite web|url=https://x.com/LeviatanGG/status/1844874627945988594|title=OFICIALMENTE ESTAMOS ENDEMONIADOS|trans_title=WE ARE OFFICIALLY POSSESSED|language={{Flag|esmx}} Spanish|date=2024-10-11|author='''[[Leviatán]]'''}}</ref>
+|n5=November 27th - '''[[Leviatán]]''' part ways with {{player|aspas|flag=br}}. <ref>{{cite web|url=https://x.com/LeviatanGG/status/1861875908308599150|title=Toca despedirnos de aspas, uno de los jugadores más importantes que vistió la camiseta de LEVIATÁN|trans_title=It's time to say goodbye to Aspas, one of the most important players who wore the LEVIATÁN shirt|language={{Flag|esmx}} Spanish|date=2024-11-27|author='''[[Leviatán]]'''}}</ref>
+|n6=December 7th - '''[[Leviatán]]''' sign {{player|nataNk|flag=fr}}. <ref>{{cite web|url=https://x.com/LeviatanGG/status/1865487227779764231|title=Bienvenue @nataNk1wnl|trans_title=Welcome @nataNk1wnl|language={{Flag|esmx}} Spanish|date=2024-12-07|author='''[[Leviatán]]'''}}</ref>
+|n7=December 13th - '''[[Leviatán]]''' sign {{player|Desmo|flag=dk}} as an assistant coach. <ref>{{cite web|url=https://x.com/LeviatanGG/status/1867680918388998207|title=BIENVENIDO DESMO|trans_title=WELCOME DESMO|language={{Flag|esmx}} Spanish|date=2024-12-13|author='''[[Leviatán]]'''}}</ref>
+}}
+}}
+{{TeamCard
+|team=LOUD
+|p1=cauanzin
+|p2=tuyz
+|p3=pANcada
+|p4=dgzin
+|p5=v1nNy
+|s1=lukxo
+|t3title=Staff
+|t3c1=stk|t3c1pos=head coach
+|t3c2=mat|t3c2pos=assistant coach
+|qualifier=Partner Team
+|inotes={{NoteBig
+|n1=August 9th - '''[[LOUD]]''' part ways with {{player|peu|flag=br}}. <ref>{{cite web|url=https://x.com/peu_lg/status/1822014871472591192|title=Não continuarei no projeto da Loud para 2025|trans_title=I will not continue with the Loud project for 2025|language={{Flag|ptbr}} Portuguese|date=2024-08-09|author='''[[peu]]'''}}</ref>
+|n2=September 5th - '''[[LOUD]]''' allowed {{player|Saadhak|flag=ar}} to explore his options. <ref>{{cite web|url=https://www.threads.net/@loudgg/post/C_jZCeIOzwc|title=Hoje, em comum acordo, ajustamos o contrato do Saadhak de 2025 para 2024, deixando-o disponível para ouvir novas propostas|trans_title=Today, by mutual agreement, we adjusted Saadhak's contract from 2025 to 2024, leaving him available to listen to new proposals|language={{Flag|ptbr}} Portuguese|date=2024-09-05|author='''[[LOUD]]'''}}</ref>
+|n3=October 16th - '''[[LOUD]]''' part ways with {{player|Less|flag=br}}. <ref>{{cite web|url=https://x.com/LOUDgg/status/1846672665819730018|title=Hoje nos despedimos de um ídolo e campeão mundial pela LOUD.|trans_title=Today we say goodbye to an idol and world champion for LOUD.|language={{Flag|ptbr}} Portuguese|date=2024-10-16|author='''[[LOUD]]'''}}</ref>
+|n4=November 16th - '''[[LOUD]]''' sign {{player|dgzin|flag=br}} and {{player|v1nNy|flag=br}}. <ref>{{cite web|url=https://x.com/LOUDgg/status/1857908161086107745|title=O pANcada e Amigos 2.0 oficialmente está completo.|trans_title=The pANcada e Amigos 2.0 is officially complete.|language={{Flag|ptbr}} Portuguese|date=2024-11-16|author='''[[LOUD]]'''}}</ref>
+|n5=November 16th - '''[[LOUD]]''' sign {{player|mat|flag=br}} as an assistant coach and promote {{player|stk|flag=br}} to a head coach position. <ref>{{cite web|url=https://x.com/matvlrr/status/1866215403988611076|title=Permaneço na LOUD.|trans_title=I'm still at LOUD.|language={{Flag|ptbr}} Portuguesee|date=2024-12-09|author='''[[LOUD]]'''}}</ref><ref>{{cite web|url=https://x.com/stkvlr/status/1866217408962363681|title=Mat chegou agregando muito pro time|trans_title=Mat arrived adding a lot to the team|language={{Flag|ptbr}} Portuguesee|date=2024-12-09|author='''[[LOUD]]'''}}</ref>
+|n6=January 15th - '''[[LOUD]]''' sign {{player|lukxo|flag=br}}. <ref>{{cite web|url=https://x.com/LOUDgg/status/1879650060583227399|title=A LOUD VALORANT oficialmente está completa!|trans_title=LOUD VALORANT is officially complete!|language={{Flag|ptbr}} Portuguese|author='''[[LOUD]]'''|date=2025-01-15}}</ref>
+}}
+}}
+{{TeamCard
+|team=MIBR
+|p1=artziN
+|p2=xenom
+|p3=cortezia
+|p4=nzr
+|p5=aspas
+|t2title=Staff
+|t2c1=fRoD|t2c1pos=head coach
+|t2c2=Iara|t2c2pos=analyst
+|qualifier=Partner Team
+|inotes={{NoteBig
+|n1=November 22nd - '''[[MIBR]]''' part ways with {{player|liazzi|flag=br}}, {{player|mazin|flag=br}}, {{player|Palla|flag=br}} and {{player|rich|flag=br}}. <ref>{{cite web|url=https://x.com/MIBR/status/1860020424454685075|title=Hoje nos despedimos oficialmente dos players, @liazzifps, @mazinfps, @Pallavlr e @richvlr.|trans_title=Today we officially said goodbye to the players, @liazzifps, @mazinfps, @Pallavlr and @richvlr.|language={{Flag|ptbr}} Portuguese|date=2024-11-22|author='''[[MIBR]]'''}}</ref>
+|n2=November 24th - '''[[MIBR]]''' sign {{player|xenom|flag=br}}. <ref>{{cite web|url=https://x.com/MIBR/status/1860820722924265581|title=Seja muito bem-vindo, @xenomzin|trans_title=Welcome, @xenomzin|language={{Flag|ptbr}} Portuguese|date=2024-11-24|author='''[[MIBR]]'''}}</ref>
+|n3=November 25th - '''[[MIBR]]''' sign {{player|cortezia|flag=br}}. <ref>{{cite web|url=https://x.com/MIBR/status/1861153008735654287|title=Sua hora chegou, @corteziafps! O #VCTAmericas 2025 te espera!|trans_title=Your time has come, @corteziafps! The #VCTAmericas 2025 awaits you!|language={{Flag|ptbr}} Portuguese|date=2024-11-25|author='''[[MIBR]]'''}}</ref>
+|n4=November 26th - '''[[MIBR]]''' sign {{player|nzr|flag=ar}}. <ref>{{cite web|url=https://x.com/MIBR/status/1861515307073847457|title=Bienvenido, @Nozwer!|trans_title=Welcome, @Nozwer!|language={{Flag|ptbr}} Portuguese|date=2024-11-26|author='''[[MIBR]]'''}}</ref>
+|n5=November 27th - '''[[MIBR]]''' sign {{player|aspas|flag=br}}. <ref>{{cite web|url=https://x.com/MIBR/status/1861877729613815929|title=O MELHOR DO MUNDO É MIBR|trans_title=THE BEST IN THE WORLD IS MIBR|language={{Flag|ptbr}} Portuguese|date=2024-11-27|author='''[[MIBR]]'''}}</ref>
+}}
+}}
+{{TeamCard
+|team=NRG
+|p1=Ethan
+|p2=FNS
+|p3=s0m
+|p4=mada
+|p5=Verno
+|t2title=Staff
+|t2c1=bonkar|t2c1pos=head coach
+|t2c2=Strong|t2c2pos=assistant coach
+|qualifier=Partner Team
+|inotes={{NoteBig
+|n1=July 15th - '''[[NRG]]''' part ways with {{player|Chet|link=Chet (American coach)|flag=us}}, {{player|Victor|flag=us}} and {{player|vladk0r|flag=ru}}. <ref>{{cite web|url=https://x.com/NRGgg/status/1813000597773205983|title=VCT Roster Update: Today, we have decided to release @victorwong and @chetsingh from the NRG VALORANT roster|date=2024-07-15|author='''[[NRG]]'''}}</ref><ref>{{cite web|url=https://x.com/vladk0r_vlr/status/1813041193455886682|title=LFT - any region any position|date=2024-07-15|author='''[[vladk0r]]'''}}</ref>
+|n2=July 16th - '''[[NRG]]''' part ways with {{player|yeboislays|flag=ca}}. <ref>{{cite web|url=https://x.com/yeboislays1/status/1813266282315457013|title=NRG has decided to part ways with me as of yesterday|date=2024-07-16|author='''[[yeboislays]]'''}}</ref>
+|n3=September 3rd - '''[[NRG]]''' allowed {{player|crashies|flag=us}} to explore his options. <ref>{{cite web|url=https://x.com/NRGcurrent/status/1831067949635137707|title=crashies has been allowed to explore his options as an unrestricted free agent|date=2024-09-03|author='''[[NRG]]'''}}</ref>
+|n4=October 8th - '''[[NRG]]''' part ways with {{player|crashies|flag=us}}. <ref>{{cite web|url=https://x.com/NRGgg/status/1843788466917892183|title=Today we say farewell to @crashies as his contract with NRG expires|date=2024-10-08|author='''[[NRG]]'''}}</ref>
+|n5=October 9th - '''[[NRG]]''' part ways with {{player|Demon1|flag=us}}. <ref>{{cite web|url=https://x.com/NRGgg/status/1844121417039929698|title=He's too good to keep on the bench, so we're giving him the chance to shine elsewhere|date=2024-10-09|author='''[[NRG]]'''}}</ref>
+|n6=October 10th - '''[[NRG]]''' part ways with {{player|Tanizhq|flag=us}} and sign {{player|mada|flag=ca}}, {{player|Verno|flag=us}} and {{player|bonkar|flag=se}} as a head coach. <ref>{{cite web|url=https://x.com/Tanizhq/status/1844465739992006997|title=Unfortuantely with this news, I am now LFT for the 2025 Season|date=2024-10-10|author='''[[Tanizhq]]'''}}</ref><ref>{{cite web|url=https://x.com/NRGgg/status/1844475491626963351|title=NRG VALORANT 2025 ROSTER|date=2024-10-10|author='''[[NRG]]'''}}</ref><ref>{{cite web|url=https://x.com/NRGgg/status/1844456616252395531|title=Next season is about to go bonkers|date=2024-10-10|author='''[[NRG]]'''}}</ref>
+|n7=October 22nd - '''[[NRG]]''' sign {{player|Strong|flag=uk}} as an assistant coach. <ref>{{cite web|url=https://x.com/NRGgg/status/1848803904777293976|title=New firepower behind the scenes|date=2024-10-22|author='''[[NRG]]'''}}</ref>
+}}
+}}
+{{TeamCard
+|team=Sentinels
+|p1=zekken
+|p2=johnqt
+|p3=Zellsis
+|p4=bang
+|p5=N4RRATE
+|t2title=Staff
+|t2c1=kaplan|t2c1pos=head coach
+|t2c2=GUNTER|t2c2pos=assistant coach
+|qualifier=Partner Team
+|inotes={{NoteBig
+|n1=September 7th - '''[[Sentinels]]''' part ways with {{player|DrewSpark|flag=uk}}. <ref>{{cite web|url=https://x.com/DrewSparkR6/status/1832524410944962792|title=LFT for VCT 2025|date=2024-09-07|author='''[[DrewSpark]]'''}}</ref>
+|n2=September 14th - '''[[Sentinels]]''' part ways with {{player|TenZ|flag=ca}}. <ref>{{cite web|url=https://x.com/Sentinels/status/1835061137416818701|title=Forever the face of Valorant|date=2024-09-14|author='''[[Sentinels]]'''}}</ref>
+|n3=September 15th - '''[[Sentinels]]''' part ways with {{player|Sacy|flag=br}}. <ref>{{cite web|url=https://x.com/Sentinels/status/1835408722564440498|title=The veteran heart that took us to the top, retiring as a Sentinel|date=2024-09-15|author='''[[Sentinels]]'''}}</ref>
+|n4=October 7th - '''[[Sentinels]]''' sign {{player|bang|flag=us}} and {{player|N4RRATE|flag=us}}. <ref>{{cite web|url=https://x.com/Sentinels/status/1843418707244265495|title=Heist of the century|date=2024-10-07|author='''[[Sentinels]]'''}}</ref><ref>{{cite web|url=https://x.com/Sentinels/status/1843383963198599191|title=@N4RRATE is coming home|date=2024-10-07|author='''[[Sentinels]]'''}}</ref>
+|n5=October 8th - '''[[Sentinels]]''' part ways with {{player|curry|flag=us}}. <ref>{{cite web|url=https://x.com/ScanVCT/status/1843705451197735308|title=RAHUL "Curry" NEMANI has been removed from SENTINELS|date=2024-10-08|author='''[[VCT Contract Updates]]'''}}</ref>
+|n6=October 18th - '''[[Sentinels]]''' sign {{player|GUNTER|flag=uk}} as an assistant coach. <ref>{{cite web|url=https://x.com/Sentinels/status/1847355859468505549|title=@Gunterispenguin is our new assistant coach|date=2024-10-18|author='''[[Sentinels]]'''}}</ref>
+}}
+}}
+{{TeamCard
+|team=G2 Esports
+|p1=JonahP
+|p2=trent
+|p3=valyn
+|p4=leaf
+|p5=jawgemo
+|t2title=Staff
+|t2c1=JoshRT|t2c1pos=head coach
+|t2c2=shhhack|t2c2pos=assistant coach
+|qualifier=[[VCL/2023/Ascension/Americas|Ascension 2023]]
+|inotes={{NoteBig
+|n1=September 26th - '''[[G2 Esports]]''' part ways with {{player|icy|flag=us}}. <ref>{{cite web|url=https://x.com/G2VALORANT/status/1839394524931805474|title=Today we part ways with the coldest man in VCT, @icyJL|date=2024-09-26|author='''[[G2 Esports]]'''}}</ref>
+|n2=October 7th - '''[[G2 Esports]]''' sign {{player|jawgemo|flag=us}}. <ref>{{cite web|url=https://x.com/G2VALORANT/status/1843352872236302614|title=WE GOT THAT JAWG IN US|date=2024-10-07|author='''[[G2 Esports]]'''}}</ref>
+}}
+}}
+{{TeamCard
+|team=2GAME Esports
+|p1=lz 
+|p2=pryze
+|p3=silentzz 
+|p4=zap 
+|p5=gobera
+|s1=spikeziN
+|t3title=Staff
+|t3c1=faithz0r|t3c1pos=head coach
+|t3c2=Yushi|t3c2pos=assistant coach
+|qualifier=[[VCL/2024/Ascension/Americas|Ascension 2024]]
+|inotes={{NoteBig
+|n1=November 11th - '''[[2GAME Esports]]''' sign {{player|gobera|flag=br}}. <ref>{{cite web|url=https://x.com/2gameesports_br/status/1855994506220360044|title=bem-vindo, Gobera!|trans_title=welcome, Gobera!|language={{Flag|ptbr}} Portuguese|date=2024-11-11|author='''[[2GAME Esports]]'''}}</ref>
+}}
+}}
+{{TeamCard columns end}}
+
+==Results==
+{{Bracket|Bracket/8L4DSSU8L2DSL1D|id=Kh9lL4S3zh|matchsection=Playoffs
+
+<!-- Upper Bracket Round 1 -->
+|R1M1={{Match}}
+|R1M2={{Match}}
+|R1M3={{Match}}
+|R1M4={{Match}}
+
+<!-- Upper Bracket Quarterfinals -->
+|R2M1={{Match}}
+|R2M2={{Match}}
+|R2M3={{Match}}
+|R2M4={{Match}}
+
+<!-- Upper Bracket Semifinals -->
+|R4M1={{Match}}
+|R4M2={{Match}}
+
+<!-- Upper Bracket Final -->
+|R6M1={{Match}}
+
+<!-- Lower Bracket Round 1 -->
+|R2M5={{Match}}
+|R2M6={{Match}}
+|R2M7={{Match}}
+|R2M8={{Match}}
+
+<!-- Lower Bracket Round 2 -->
+|R3M1={{Match}}
+|R3M2={{Match}}
+
+<!-- Lower Bracket Quarterfinals -->
+|R4M3={{Match}}
+|R4M4={{Match}}
+
+<!-- Lower Bracket Semifinal -->
+|R5M1={{Match}}
+
+<!-- Lower Bracket Final -->
+|R6M2={{Match}}
+
+<!-- Grand Final -->
+|R7M1={{Match}}
+}}
+
+==Additional Data==
+===Country Representation===
+{{Country representation}}
+
+==Additional Content==
+===Streams===
+{{box|start|padding=2em}}
+{{Streams|title=Primary
+|lang1=usuk          |twitch1=valorant_americas
+                     |youtube1=@valorant_americas
+}}
+{{Streams|title=Secondary
+|lang1=br|twitch1=valorant_br|youtube1=@valorantesportsbr
+|lang2=esmx|twitch2=valorant_la|youtube2=@VALORANTEsportsLA|trovo2=valesports_la
+}}
+{{box|end}}
+
+==References==
+{{Reflist}}
+<br>
+{{VALORANT Champions Tour Navbox/2025|kickoff}}

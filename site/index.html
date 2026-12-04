@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VCT Season Tree</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><b>VCT <span id="seasonTitle"></span> · THE WHOLE SEASON AS ONE TREE</b><span id="subtitle">loading…</span></div>
+  <div class="legend">
+    <span><i></i>qualification</span>
+    <span><i class="planned"></i>announced, no page yet</span>
+    <span><i class="pts"></i>championship points</span>
+    <span><i class="flow"></i>open / merit route</span>
+  </div>
+  <div class="ctrls">
+    <select id="season" aria-label="Season"></select>
+    <button id="tProj" aria-pressed="true" title="Show or hide projected formats">Projected</button>
+    <button id="zIn" title="Zoom in">+</button><button id="zOut" title="Zoom out">−</button>
+    <button id="zFit" title="Fit the whole season (0)">Fit</button>
+    <button id="about">About</button>
+  </div>
+</header>
+<div id="stage"><svg id="svg"><g id="vp"><g id="bg"></g><g id="edges"></g><g id="nodes"></g></g></svg></div>
+<aside id="drawer" hidden></aside>
+<div id="modal" hidden><div class="mbox"><button class="x" id="mClose">✕</button><div id="mHead"></div><div class="mscroll"><svg id="msvg"></svg></div></div></div>
+<div class="hint">Drag to pan · scroll to zoom · hover a team to follow it through the season · click an event for details</div>
+<script src="app.js" type="module"></script>
+</body>
+</html>
