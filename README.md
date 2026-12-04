@@ -3,6 +3,10 @@
 One zoomable tree per VCT season: every qualifier, Kickoff, league stage / Cup, Masters, points race and Champions,
 wired together by real qualification slots, with brackets and standings filled in from Liquipedia.
 
+**Live at [vct.sxm.li](https://vct.sxm.li)**
+
+![Zooming into the 2027 season, then following the 2025 champion's road to the title into the Champions bracket](docs/demo.gif)
+
 ```
 node scripts/update.mjs 2025 2027   # rebuild site/data/<season>.json from Liquipedia
 npx serve site                      # or any static server; open http://localhost:3000/#2027
