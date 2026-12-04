@@ -545,9 +545,11 @@ function axisHTML(sc) {
   let html = '';
   if (hi > lo) {
     // pin the coarser unit we're inside, unless its own bold tick is on screen or the next one is about to take over
-    if (major && toX(sc.t0) < 30) { const m0 = floorTo(major, lo); if (toX(Math.max(m0, sc.t0)) < 30 && toX(nextOf(major, m0)) > 130) html += `<span class="pin">${majLabel(m0)}</span>`; }
+    let pinned = false;
+    if (major && toX(sc.t0) < 30) { const m0 = floorTo(major, lo); if (toX(Math.max(m0, sc.t0)) < 30 && toX(nextOf(major, m0)) > 130) { pinned = true; html += `<span class="pin">${majLabel(m0)}</span>`; } }
     for (let t = floorTo(minor, lo); t <= hi; t = nextOf(minor, t)) {
       const x = toX(t);
+      if (pinned && x < 80) continue; // under the pinned label
       const starts = major && (floorTo(major, t) === t || t === floorTo(minor, sc.t0));
       const nowX = toX(S.replay ? S.replay.t : Date.now());
       const label = minor === 'year' || (nowX - x > 0 && nowX - x < 40) ? '' : unitLabel(minor, t); // TODAY's line would cut it
