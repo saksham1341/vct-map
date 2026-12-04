@@ -572,7 +572,7 @@ const stage = $('stage');
 const drag = { on: false, moved: 0, last: null };
 /* Bounded navigation: you can't zoom out past the whole map fitting the view, can't pan the map out of view,
    and can't zoom in past the single smallest thing under the cursor filling the view. */
-const VIEW = () => ({ x0: 30, y0: 98, x1: innerWidth - 16, y1: innerHeight - 40 }); // free area between the chrome
+const VIEW = () => ({ x0: 30, y0: 98, x1: innerWidth - 16 - (drawer && !drawer.hidden ? drawer.offsetWidth + 16 : 0), y1: innerHeight - 40 }); // free area between the chrome
 const kFit = () => { const v = VIEW(); return Math.min((v.x1 - v.x0) / WORLD.w, (v.y1 - v.y0) / WORLD.h); };
 function clampView() {
   const v = VIEW();
