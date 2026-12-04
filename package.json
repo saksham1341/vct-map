@@ -10,7 +10,7 @@
     "watch": "node scripts/watch.mjs",
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "seed": "node scripts/seed.mjs"
+    "seed": "node --env-file-if-exists=.live.env scripts/seed.mjs"
   },
   "dependencies": {
     "node-html-parser": "^7.0.1"
