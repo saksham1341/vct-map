@@ -42,7 +42,7 @@ jobs:
         env:
           LIVE_URL: https://vct.sxm.li
           PUBLISH_TOKEN: ${{ secrets.PUBLISH_TOKEN }}
-        # with nothing carried over (first run, or the cache expired), the watcher takes the page renders the site keeps
+        # pages not carried over (first run, emptied cache) come from the page renders the site keeps
         run: node scripts/watch.mjs --for "${{ inputs.minutes || '12' }}m"
 
       - if: always()

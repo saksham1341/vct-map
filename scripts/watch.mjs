@@ -45,14 +45,14 @@ async function send(season, data) {
   log(`published ${season}: ${res.status} ${await res.text()}`);
 }
 
-// starting with nothing (a fresh machine, or an emptied cache): take the renders the live site keeps instead of
-// rendering every page again at one per 30 s; only pages edited since then render
-if (live && !store.get('state')) {
+// pages this store lacks (a fresh machine, an emptied or partial cache): take the renders the live site keeps instead
+// of rendering them again at one per 30 s; only pages edited since then render
+if (live) {
   const res = await fetch(`${live}/api/admin/pages`, { headers: { authorization: `Bearer ${process.env.PUBLISH_TOKEN}` } }).catch((e) => ({ ok: false, status: e.message }));
   if (res.ok) {
     let added = 0;
     for (const p of await res.json()) if (!store.get(`page:${p.title}`)) { const { title, ...v } = p; store.put(`page:${title}`, v); added++; }
-    log(`took ${added} page renders from the live site`);
+    if (added) log(`took ${added} page renders from the live site`);
   } else log(`couldn't take page renders from the live site (${res.status}); rendering them`);
 }
 
