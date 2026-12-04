@@ -83,7 +83,7 @@ export function infobox(text) {
   return {
     name: stripMarkup(n.name), shortname: stripMarkup(n.shortname), tickername: stripMarkup(n.tickername),
     tier: stripMarkup(n.liquipediatier), tiertype: stripMarkup(n.liquipediatiertype) || null,
-    sdate: n.sdate || n.date || null, edate: n.edate || n.date || null,
+    sdate: normDate(n.sdate || n.date), edate: normDate(n.edate || n.date),
     city: stripMarkup(n.city) || null, country: stripMarkup(n.country) || null, venue: stripMarkup(n.venue) || null,
     type: stripMarkup(n.type) || null, teamCount: Number(n.team_number) || null,
     prizepool: n.prizepoolusd || null,
@@ -171,4 +171,12 @@ export function readPage(title, text) {
 export function expandPageNames(title, text) {
   const base = title.includes('/') ? title.slice(0, title.lastIndexOf('/')) : title;
   return String(text).replace(/\{\{\s*(FULLPAGENAME|PAGENAME|BASEPAGENAME)\s*\}\}/g, (_, w) => (w === 'BASEPAGENAME' ? base : title));
+}
+
+/** Infobox dates as YYYY-MM-DD; unpadded parts are padded, unknown parts (?? / missing) give null. */
+export function normDate(v) {
+  const m = String(v ?? '').trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if (!m) return null;
+  const out = `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+  return Number.isNaN(Date.parse(out + 'T00:00:00Z')) ? null : out;
 }

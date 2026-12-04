@@ -9,7 +9,7 @@ const txt = (p, x, y, s, a = {}) => { const t = el('text', { x, y, ...a }, p); t
 const fit = (s, w, px = 6.3) => { s = String(s ?? ''); const n = Math.floor(w / px); return s.length > n ? s.slice(0, Math.max(1, n - 1)) + '…' : s; };
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const color = (region) => `var(--${region ?? 'global'})`;
-const fmtDate = (d) => (d ? new Date(d + 'T00:00:00Z').toLocaleDateString('en', { month: 'short', day: 'numeric', timeZone: 'UTC' }) : '');
+const fmtDate = (d) => (d && !Number.isNaN(Date.parse(d + 'T00:00:00Z')) ? new Date(d + 'T00:00:00Z').toLocaleDateString('en', { month: 'short', day: 'numeric', timeZone: 'UTC' }) : '');
 const range = (ev) => (ev.sdate ? `${fmtDate(ev.sdate)} – ${fmtDate(ev.edate)}` : 'dates TBA');
 function wrap(s, maxChars, maxLines = 2) {
   const words = String(s).split(/\s+/); const lines = [''];
@@ -119,6 +119,8 @@ function drawToday(bg) {
   const x = timeX(t);
   if (x == null) return;
   el('line', { x1: x, x2: x, y1: -20, y2: S.lay.height + 20, class: 'today' }, bg);
+  const day = new Date(t).toLocaleDateString('en', { day: 'numeric', month: 'short', timeZone: 'UTC' }).toUpperCase();
+  txt(bg, x + 6, 8, `${S.replay ? '' : 'TODAY · '}${day}`, { class: 'mono todaylbl', 'font-size': S.mode === 'overview' ? 20 : 12 });
 }
 /** x position of a moment in time, interpolated through the column date spans. */
 function timeX(t) {
@@ -509,8 +511,9 @@ function updateOverlays() {
     if (x + w < 0 || x > innerWidth) return '';
     const s = new Date(sp.s + 'T00:00:00Z'), e = new Date(sp.e + 'T00:00:00Z');
     const m = (d) => d.toLocaleDateString('en', { month: 'short', timeZone: 'UTC' }).toUpperCase();
-    const label = m(s) === m(e) ? m(s) : `${m(s)}–${m(e)}`;
-    return `<span style="left:${Math.max(4, x)}px">${label} <i>${s.getUTCFullYear()}</i></span>`;
+    const ys = s.getUTCFullYear(), ye = e.getUTCFullYear();
+    const label = ys !== ye ? `${m(s)} <i>${ys}</i> – ${m(e)} <i>${ye}</i>` : m(s) === m(e) ? `${m(s)} <i>${ys}</i>` : `${m(s)}–${m(e)} <i>${ys}</i>`;
+    return `<span style="left:${Math.max(4, x)}px;max-width:${Math.max(40, w + (S.mode === 'overview' ? K.TCOLGAP : K.COLGAP) * k - 8)}px">${label}</span>`;
   }).join('');
   const ln = $('lanes');
   ln.innerHTML = L.lanes.map((l) => {
@@ -611,7 +614,8 @@ function renderStrip() {
   const parts = [];
   if (champ?.winner) parts.push(`Season complete · <b class="gold" data-sfollow="${esc(champ.winner)}">★ ${esc(champ.winner)}</b> won ${esc(champ.short)}`, `<button data-sact="road">Road to the title</button>`, `<button data-sact="replay">Replay the season</button>`);
   else {
-    if (live.length) parts.push(`<span class="live">● Live:</span> ${live.map((e) => `<a data-sev="${esc(e.id)}">${esc(e.short)}</a>`).join(', ')}`);
+    if (live.length > 2) parts.push(`<span class="live">●</span> <a data-sact="next">${live.length} events live</a>`);
+    else if (live.length) parts.push(`<span class="live">● Live:</span> ${live.map((e) => `<a data-sev="${esc(e.id)}">${esc(e.short)}</a>`).join(', ')}`);
     if (next) parts.push(`Next: <a data-sev="${esc(next.id)}">${esc(next.short)}</a> ${days > 0 ? `in ${days} day${days > 1 ? 's' : ''}` : 'starting'}`);
     parts.push(`<button data-sact="next">What's next ▸</button>`);
   }

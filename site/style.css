@@ -171,3 +171,5 @@ ol.path li{margin-bottom:6px}
 .card.sel>rect.body,.tile.sel>rect.body{stroke:#fff;stroke-width:2.2}
 .dim .sel .node,.following .sel .node{opacity:1}
 ol.road{padding-left:20px;margin:0 0 12px}ol.road li{margin-bottom:4px}ol.road li::marker{color:var(--gold)}
+text.todaylbl{fill:var(--accent);font-weight:700;letter-spacing:.08em}
+#axis span{overflow:hidden;text-overflow:ellipsis}

@@ -95,18 +95,21 @@ export function standingsLayout(stage) {
 }
 export const blockLayout = (s) => (s.type === 'bracket' ? bracketLayout(s) : standingsLayout(s));
 
-/** Column for every event: after everything that feeds it, and after main events that ended before it starts. */
+/** Column for every event: after everything that feeds it, and after events that ended before it starts (see slack). */
 export function columns(events, edges) {
   const col = new Map(events.map((e) => [e.id, 0]));
   const t = (d) => (d ? Date.parse(d) : NaN);
-  const mains = events.filter((e) => MAIN.has(e.kind) && !e.external && e.edate);
+  const dated = events.filter((e) => !e.external && e.kind !== 'points' && e.sdate && e.edate);
+  // main events order everything strictly; other events only push later ones that start over a week after they end,
+  // so runs of short back-to-back qualifiers share a column instead of each taking one
+  const slack = (a) => (MAIN.has(a.kind) ? 0 : 7 * 864e5);
   for (let iter = 0; iter < 200; iter++) {
     let changed = false;
     const bump = (id, v) => { if (col.has(id) && col.get(id) < v) { col.set(id, v); changed = true; } };
     for (const e of edges) if (col.has(e.from)) bump(e.to, col.get(e.from) + 1);
     for (const b of events) {
       if (b.external || b.kind === 'points' || !b.sdate) continue;
-      for (const a of mains) if (a !== b && t(a.edate) < t(b.sdate)) bump(b.id, col.get(a.id) + 1);
+      for (const a of dated) if (a !== b && t(a.edate) + slack(a) < t(b.sdate)) bump(b.id, col.get(a.id) + 1);
     }
     if (!changed) break;
   }

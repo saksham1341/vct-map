@@ -86,3 +86,12 @@ test('stage pages written with page-name magic words resolve to real titles', as
   for (const p of r.prizePool.stagePages) assert.ok(!p.includes('{{'), p);
   assert.ok(r.prizePool.stagePages.every((p) => p.startsWith('A/B/')));
 });
+
+test('infobox dates come out as valid YYYY-MM-DD or null', async () => {
+  const { infobox } = await import('../src/wikitext.mjs');
+  for (const raw of ['2026-12-1', '2026-1-05', '2026-12-??', '', 'TBA', '2026-02-30']) {
+    const { sdate } = infobox(`{{Infobox league|name=X|sdate=${raw}}}`);
+    if (sdate !== null) { assert.match(sdate, /^\d{4}-\d\d-\d\d$/); assert.ok(!Number.isNaN(Date.parse(sdate + 'T00:00:00Z'))); }
+  }
+  assert.ok(infobox('{{Infobox league|name=X|sdate=2026-12-1}}').sdate);
+});

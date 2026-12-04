@@ -53,3 +53,14 @@ test('an event that starts after a main event ends is placed to its right', () =
     if (['stage', 'masters'].includes(a.kind) && a.edate < b.sdate) assert.ok(node.get(a.id).x < node.get(b.id).x, `${a.id} before ${b.id}`);
   }
 });
+
+test('an event starting more than a week after another ends is never placed left of it', () => {
+  for (let seed = 1; seed <= 10; seed++) {
+    const s = randomSeason(seed);
+    const lay = layoutSeason(s);
+    const node = new Map(lay.nodes.map((n) => [n.ev.id, n]));
+    for (const a of s.events) for (const b of s.events) {
+      if (Date.parse(a.edate) + 7 * 864e5 < Date.parse(b.sdate)) assert.ok(node.get(a.id).x < node.get(b.id).x, `seed ${seed}: ${a.id} before ${b.id}`);
+    }
+  }
+});
