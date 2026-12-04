@@ -643,7 +643,27 @@ $('tPick').onclick = (e) => {
   if (S.pickem && S.mode === 'overview') setMode('detail');
   const keep = { k, tx, ty }; render(); k = keep.k; tx = keep.tx; ty = keep.ty; apply(); updatePickBar();
 };
-$('followInput').addEventListener('change', (e) => { const v = e.target.value.trim(); const t = allTeams(S.raw).find((x) => x.toLowerCase() === v.toLowerCase()); if (t) follow(t, { fly: true }); });
+/** Best team for what was typed: exact name, then a name starting with it, then a name containing it. */
+function matchTeam(v) {
+  const q = v.trim().toLowerCase(); if (!q) return null;
+  const teams = allTeams(S.raw);
+  return teams.find((x) => x.toLowerCase() === q) || teams.find((x) => x.toLowerCase().startsWith(q)) || teams.find((x) => x.toLowerCase().includes(q)) || null;
+}
+const followInput = $('followInput');
+followInput.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter') return;
+  e.preventDefault();
+  const t = matchTeam(followInput.value);
+  if (t) { follow(t, { fly: true }); followInput.blur(); } else followInput.classList.add('nomatch');
+});
+// picking a suggestion from the list fills the box in one step (no keystroke): follow straight away
+followInput.addEventListener('input', (e) => {
+  followInput.classList.remove('nomatch');
+  if (e.inputType && e.inputType !== 'insertReplacementText') return;
+  const t = allTeams(S.raw).find((x) => x === followInput.value);
+  if (t) { follow(t, { fly: true }); followInput.blur(); }
+});
+followInput.addEventListener('change', () => { const t = allTeams(S.raw).find((x) => x === followInput.value); if (t && t !== S.follow) follow(t, { fly: true }); });
 $('followClear').onclick = () => follow(null, { open: false });
 $('about').onclick = () => showDrawer(`<h2>About this tree</h2>
   <p>Every event, slot and result comes from <a href="https://liquipedia.net/valorant/Main_Page" target="_blank" rel="noopener">Liquipedia</a>: participant lists say where each team qualified from, prize pools say which places qualify where, and brackets and standings are read from the rendered pages. It rebuilds itself on a schedule, so new pages, formats and results appear without code changes.</p>
@@ -694,8 +714,9 @@ async function load(season, deep = null) {
   drawer.hidden = true;
   S.mode = 'overview'; $('back').hidden = true;
   render(); fitAll(); updatePickBar(); renderPanel(); renderStrip();
-  if (deep?.kind === 'team' && deep.value) follow(deep.value, { fly: true });
+  if (deep?.kind === 'team' && deep.value && allTeams(S.raw).includes(deep.value)) follow(deep.value, { fly: true });
   else if (deep?.kind === 'event' && deep.value) { setMode('detail', innerWidth / 2, innerHeight / 2, deep.value); openEvent(deep.value); }
+  if (!S.follow) followInput.value = '';
   setHash();
 }
 (async () => {
@@ -705,7 +726,7 @@ async function load(season, deep = null) {
     sel.innerHTML = idx.seasons.slice().reverse().map((s) => `<option>${s}</option>`).join('');
     const deep = readHash();
     const want = idx.seasons.includes(deep.season) ? deep.season : Math.max(...idx.seasons);
-    sel.value = want; sel.onchange = () => load(sel.value);
+    sel.value = want; sel.onchange = () => load(sel.value, S.follow ? { kind: 'team', value: S.follow } : null);
     await load(want, deep);
   } catch (err) {
     console.error(err);
