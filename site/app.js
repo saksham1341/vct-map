@@ -39,7 +39,7 @@ function drawBlock(g, ev, stage, si, lay, x, y) {
   if (stage.type === 'standings') {
     el('rect', { class: 'body', x, y, width: lay.w, height: lay.h, rx: 8 }, b);
     txt(b, x + 12, y + 17, fit(stage.title || 'Standings', lay.w - 80, 7), { 'font-size': 12, 'font-weight': 700 });
-    if (proj) txt(b, x + lay.w - 8, y + 16, 'PROJECTED', { 'font-size': 8.5, class: 'mono', 'text-anchor': 'end', fill: '#f3c97a' });
+    if (proj) txt(b, x + lay.w - 8, y + 16, 'LIKELY FORMAT', { 'font-size': 8.5, class: 'mono', 'text-anchor': 'end', fill: '#f3c97a' });
     stage.rows.forEach((r, i) => {
       const ry = y + 26 + i * K.ROW;
       const rg = el('g', { class: 'row node', 'data-team': r.team || null }, b);
@@ -54,7 +54,7 @@ function drawBlock(g, ev, stage, si, lay, x, y) {
     if (stage.note) txt(b, x + 12, y + 26 + stage.rows.length * K.ROW + 14, stage.note, { 'font-size': 10.5, fill: 'var(--muted)' });
     return b;
   }
-  txt(b, x, y + 14, fit(stage.title || 'Bracket', 400, 7) + (proj ? '  · PROJECTED' : ''), { 'font-size': 12, 'font-weight': 700, fill: proj ? '#f3c97a' : '#e9e6e1' });
+  txt(b, x, y + 14, fit(stage.title || 'Bracket', 400, 7) + (proj ? '  · LIKELY FORMAT (not announced yet)' : ''), { 'font-size': 12, 'font-weight': 700, fill: proj ? '#f3c97a' : '#e9e6e1' });
   for (const l of lay.links) {
     const a = { x: x + l.from.x + l.from.w, y: y + l.from.y + l.from.h / 2 }, c = { x: x + l.to.x, y: y + l.to.y + l.to.h / 2 };
     const mx = (a.x + c.x) / 2;
@@ -234,7 +234,15 @@ function eventsOfTeam(team) {
   }
   return ids;
 }
+function markSelected() {
+  svg.querySelectorAll('.sel').forEach((n) => n.classList.remove('sel'));
+  if (drawer.hidden || !S.openEvent) return;
+  const n = S.lay.nodes.find((x) => x.id === S.openEvent || x.members?.some((m) => m.id === S.openEvent));
+  n?.el.classList.add('sel');
+  $('nodes').querySelectorAll(`.blk[data-ev="${CSS.escape(S.openEvent)}"]`).forEach((b) => b.classList.add('sel'));
+}
 function applyFollow() {
+  markSelected();
   svg.classList.toggle('following', Boolean(S.follow));
   svg.querySelectorAll('.fl').forEach((n) => n.classList.remove('fl'));
   if (!S.follow) return;
@@ -296,7 +304,7 @@ drawer.addEventListener('click', (e) => {
   const a = e.target.closest('[data-act]'); if (!a) return;
   const v = a.getAttribute('data-v');
   ({
-    close: () => { drawer.hidden = true; setHash(); },
+    close: () => { drawer.hidden = true; markSelected(); setHash(); },
     expand: () => toggleExpand(v),
     stages: () => openStages(byId().get(v)),
     follow: () => follow(v, { fly: true }),
@@ -308,6 +316,7 @@ drawer.addEventListener('click', (e) => {
 function openEvent(id) {
   const ev = byId().get(id); if (!ev) return;
   S.openEvent = id; setHash();
+  setTimeout(markSelected);
   const chips = [ev.region ?? 'International', ev.planned ? 'announced' : ev.status, ev.projectedNote ? 'projected format' : null, ev.tier].filter(Boolean)
     .map((c) => `<span class="chip ${/projected|announced/.test(c) ? 'proj' : c}">${esc(c)}</span>`).join('');
   const kv = [['When', range(ev)], ['Where', [ev.city, ev.country].filter(Boolean).join(', ')], ['Teams', ev.teamCount || ev.entrants.length || '']]
@@ -434,7 +443,7 @@ function setReplayTime(t) {
   $('rSlider').value = t;
   const keep = { k, tx, ty };
   render(); k = keep.k; tx = keep.tx; ty = keep.ty; apply();
-  renderPanel();
+  renderPanel(); renderStrip();
 }
 function playReplay(on) {
   S.replay.playing = on;
@@ -452,7 +461,7 @@ function stopReplay() {
   clearInterval(replayTimer);
   S.replay = null; S.data = S.raw;
   $('replay').hidden = true;
-  const keep = { k, tx, ty }; render(); k = keep.k; tx = keep.tx; ty = keep.ty; apply(); renderPanel();
+  const keep = { k, tx, ty }; render(); k = keep.k; tx = keep.tx; ty = keep.ty; apply(); renderPanel(); renderStrip();
 }
 $('rPlay').onclick = () => playReplay(!S.replay.playing);
 $('rSlider').oninput = (e) => { playReplay(false); setReplayTime(Number(e.target.value)); };
@@ -525,7 +534,7 @@ function setMode(mode, sx = innerWidth / 2, sy = innerHeight / 2, focusId = null
   const anchor = focusId ? S.lay.nodes.find((n) => n.id === focusId || n.members?.some((m) => m.id === focusId)) : nodeAt(sx, sy);
   const evId = focusId || anchor?.ev?.id || anchor?.members?.[0]?.id;
   S.mode = mode;
-  $('tMode').textContent = mode === 'overview' ? 'Detail view' : 'Overview';
+  $('back').hidden = mode === 'overview';
   render();
   const target = S.lay.nodes.find((n) => n.id === evId || n.members?.some((m) => m.id === evId));
   k = mode === 'detail' ? 0.62 : 0.45;
@@ -535,8 +544,6 @@ function setMode(mode, sx = innerWidth / 2, sy = innerHeight / 2, focusId = null
 function zoomAt(f, cx, cy) {
   const nk = Math.max(0.02, Math.min(3, k * f));
   tx = cx - (cx - tx) * nk / k; ty = cy - (cy - ty) * nk / k; k = nk; apply();
-  if (S.mode === 'detail' && k < 0.2) setMode('overview', cx, cy);
-  else if (S.mode === 'overview' && k > 1.15) setMode('detail', cx, cy);
 }
 let anim = null;
 function flyTo(nk, ntx, nty, ms = 650) {
@@ -556,9 +563,10 @@ function flyToEvents(ids, maxK = 1.2) {
   if (!ns.length) return;
   const x0 = Math.min(...ns.map((n) => n.x)), y0 = Math.min(...ns.map((n) => n.y));
   const x1 = Math.max(...ns.map((n) => n.x + n.w)), y1 = Math.max(...ns.map((n) => n.y + n.h));
-  const W = innerWidth - 120, H = innerHeight - 200;
+  const right = drawer.hidden ? 0 : drawer.offsetWidth + 16;
+  const W = innerWidth - 120 - right, H = innerHeight - 200;
   const nk = Math.min(maxK, W / (x1 - x0 + 80), H / (y1 - y0 + 80));
-  flyTo(nk, 60 + (W - (x1 - x0) * nk) / 2 - x0 * nk, 120 + (H - (y1 - y0) * nk) / 2 - y0 * nk);
+  flyTo(nk, 60 + (W - (x1 - x0) * nk) / 2 - x0 * nk, 140 + (H - (y1 - y0) * nk) / 2 - y0 * nk);
 }
 stage.addEventListener('wheel', (e) => { e.preventDefault(); stopTour(); cancelAnimationFrame(anim); zoomAt(Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY); }, { passive: false });
 stage.addEventListener('pointerdown', (e) => { if (e.button !== 0) return; stopTour(); cancelAnimationFrame(anim); drag.on = true; drag.moved = 0; drag.last = [e.clientX, e.clientY]; stage.classList.add('drag'); stage.setPointerCapture(e.pointerId); });
@@ -571,7 +579,7 @@ stage.addEventListener('pointerup', (e) => {
   const pick = hit?.closest('[data-pick]');
   if (pick && S.pickem) return togglePick(JSON.parse(pick.getAttribute('data-pick')));
   const tile = hit?.closest('.tile');
-  if (tile) { const n = S.lay.nodes.find((x) => x.id === tile.getAttribute('data-id')); const id = n.ev?.id || n.members[0].id; setMode('detail', e.clientX, e.clientY, id); if (n.ev) openEvent(id); return; }
+  if (tile) { const n = S.lay.nodes.find((x) => x.id === tile.getAttribute('data-id')); const id = n.ev?.id || n.members[0].id; setMode('detail', e.clientX, e.clientY, id); clearHL(); if (n.ev) openEvent(id); flyToEvents(n.ev ? [id] : n.members.map((m) => m.id), 1.1); return; }
   const team = hit?.closest('[data-team]');
   if (team) return follow(team.getAttribute('data-team') === S.follow ? null : team.getAttribute('data-team'));
   const card = hit?.closest('.card');
@@ -583,12 +591,39 @@ stage.addEventListener('pointerup', (e) => {
   }
 });
 
+/* ---------- status strip: one line on where the season stands ---------- */
+function goOverview() { stopTour(); drawer.hidden = true; setMode('overview'); fitAll(); setHash(); }
+function renderStrip() {
+  const d = S.data, now = S.replay ? S.replay.t : Date.now();
+  const evs = d.events.filter((e) => !e.external);
+  const champ = evs.find((e) => e.kind === 'champions');
+  const live = evs.filter((e) => e.status === 'live' && e.kind !== 'points');
+  const next = evs.filter((e) => e.status === 'upcoming' && e.sdate).sort((a, b) => a.sdate.localeCompare(b.sdate))[0];
+  const days = next ? Math.ceil((Date.parse(next.sdate) - now) / 864e5) : 0;
+  const parts = [];
+  if (champ?.winner) parts.push(`Season complete · <b class="gold" data-sfollow="${esc(champ.winner)}">★ ${esc(champ.winner)}</b> won ${esc(champ.short)}`, `<button data-sact="road">Road to the title</button>`, `<button data-sact="replay">Replay the season</button>`);
+  else {
+    if (live.length) parts.push(`<span class="live">● Live:</span> ${live.map((e) => `<a data-sev="${esc(e.id)}">${esc(e.short)}</a>`).join(', ')}`);
+    if (next) parts.push(`Next: <a data-sev="${esc(next.id)}">${esc(next.short)}</a> ${days > 0 ? `in ${days} day${days > 1 ? 's' : ''}` : 'starting'}`);
+    parts.push(`<button data-sact="next">What's next ▸</button>`);
+  }
+  $('strip').innerHTML = parts.join('<span class="sep"></span>');
+}
+$('strip').addEventListener('click', (e) => {
+  const a = e.target.closest('[data-sact]');
+  if (a) return ({ road: roadToTitle, replay: startReplay, next: () => { $('panel').hidden = false; renderPanel(); } })[a.getAttribute('data-sact')]();
+  const ev = e.target.closest('[data-sev]'); if (ev) { const id = ev.getAttribute('data-sev'); setMode('detail', innerWidth / 2, innerHeight / 2, id); flyToEvents([id], 0.8); openEvent(id); return; }
+  const f = e.target.closest('[data-sfollow]'); if (f) follow(f.getAttribute('data-sfollow'), { fly: true });
+});
+
 /* ---------- header controls ---------- */
 $('zIn').onclick = () => stopTour() || zoomAt(1.3, innerWidth / 2, innerHeight / 2);
 $('zOut').onclick = () => stopTour() || zoomAt(1 / 1.3, innerWidth / 2, innerHeight / 2);
 $('zFit').onclick = () => { stopTour(); cancelAnimationFrame(anim); fitAll(); };
-$('tMode').onclick = () => { stopTour(); setMode(S.mode === 'overview' ? 'detail' : 'overview'); fitAll(); };
-$('tProj').onclick = (e) => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on); svg.classList.toggle('hidep', !on); };
+$('back').onclick = goOverview;
+$('menuBtn').onclick = (e) => { e.stopPropagation(); $('menu').hidden = !$('menu').hidden; };
+addEventListener('click', (e) => { if (!e.target.closest('.menuwrap')) $('menu').hidden = true; });
+$('menu').addEventListener('click', (e) => { if (e.target.closest('button')) $('menu').hidden = true; });
 $('tNext').onclick = () => { $('panel').hidden = !$('panel').hidden; renderPanel(); };
 $('tReplay').onclick = () => stopTour() || (S.replay ? stopReplay() : startReplay());
 $('tPick').onclick = (e) => {
@@ -596,13 +631,12 @@ $('tPick').onclick = (e) => {
   if (S.pickem && S.mode === 'overview') setMode('detail');
   const keep = { k, tx, ty }; render(); k = keep.k; tx = keep.tx; ty = keep.ty; apply(); updatePickBar();
 };
-$('tRoad').onclick = roadToTitle;
 $('followInput').addEventListener('change', (e) => { const v = e.target.value.trim(); const t = allTeams(S.raw).find((x) => x.toLowerCase() === v.toLowerCase()); if (t) follow(t, { fly: true }); });
 $('followClear').onclick = () => follow(null, { open: false });
 $('about').onclick = () => showDrawer(`<h2>About this tree</h2>
   <p>Every event, slot and result comes from <a href="https://liquipedia.net/valorant/Main_Page" target="_blank" rel="noopener">Liquipedia</a>: participant lists say where each team qualified from, prize pools say which places qualify where, and brackets and standings are read from the rendered pages. It rebuilds itself on a schedule, so new pages, formats and results appear without code changes.</p>
   <p><b>Getting around.</b> Zoomed out you see the season as tiles; zoom in (or click a tile) for every team and slot. Double-click a regional event to unfold its bracket in place. Click any team to follow it through the season.</p>
-  <p>Events Riot has announced but Liquipedia has no page for yet have dashed outlines, and unpublished formats are marked <b>PROJECTED</b>.</p>
+  <p>Events Riot has announced but Liquipedia has no page for yet have dashed outlines, and formats Riot hasn't published yet are drawn in their most likely shape and marked <b>LIKELY FORMAT</b>; the real bracket replaces them as soon as Liquipedia has it.</p>
   <p class="muted">${esc(S.raw.attribution)}. Generated ${esc(new Date(S.raw.generated).toUTCString())}.</p>
   ${S.raw.sources.length ? `<p><b>Announcement sources</b></p><ul>${S.raw.sources.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>` : ''}`);
 addEventListener('keydown', (e) => {
@@ -610,7 +644,12 @@ addEventListener('keydown', (e) => {
   if (e.key === '0') fitAll();
   if (e.key === '/') { e.preventDefault(); $('followInput').focus(); }
   if (e.key === ' ' && S.replay) { e.preventDefault(); playReplay(!S.replay.playing); }
-  if (e.key === 'Escape') { drawer.hidden = true; $('modal').hidden = true; }
+  if (e.key === 'Escape') {
+    if (!$('modal').hidden) $('modal').hidden = true;
+    else if (!drawer.hidden) { drawer.hidden = true; markSelected(); setHash(); }
+    else if (!$('panel').hidden) $('panel').hidden = true;
+    else if (S.mode === 'detail') goOverview();
+  }
 });
 addEventListener('resize', () => { fitAll(); });
 
@@ -639,11 +678,10 @@ async function load(season, deep = null) {
   const done = evs.filter((e) => e.status === 'done').length;
   const champ = evs.find((e) => e.kind === 'champions');
   $('subtitle').textContent = `${evs.length} events · ${done} finished${champ?.winner ? ` · champion: ${champ.winner}` : ''} · data: Liquipedia, updated ${new Date(S.raw.generated).toUTCString().slice(5, 22)} UTC`;
-  $('tRoad').hidden = !champ?.winner;
   $('teamlist').innerHTML = allTeams(S.raw).map((t) => `<option value="${esc(t)}">`).join('');
   drawer.hidden = true;
-  S.mode = 'overview'; $('tMode').textContent = 'Detail view';
-  render(); fitAll(); updatePickBar(); renderPanel();
+  S.mode = 'overview'; $('back').hidden = true;
+  render(); fitAll(); updatePickBar(); renderPanel(); renderStrip();
   if (deep?.kind === 'team' && deep.value) follow(deep.value, { fly: true });
   else if (deep?.kind === 'event' && deep.value) { setMode('detail', innerWidth / 2, innerHeight / 2, deep.value); openEvent(deep.value); }
   setHash();
@@ -657,7 +695,6 @@ async function load(season, deep = null) {
     const want = idx.seasons.includes(deep.season) ? deep.season : Math.max(...idx.seasons);
     sel.value = want; sel.onchange = () => load(sel.value);
     await load(want, deep);
-    if (!localStorage.getItem('vct-seen-intro')) { $('panel').hidden = false; renderPanel(); localStorage.setItem('vct-seen-intro', '1'); }
   } catch (err) {
     console.error(err);
     document.body.insertAdjacentHTML('beforeend', `<div class="empty">Could not load season data (${esc(err.message)}).</div>`);

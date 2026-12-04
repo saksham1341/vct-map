@@ -140,3 +140,33 @@ ol.path li{margin-bottom:6px}
 #replay{position:fixed;left:50%;transform:translateX(-50%);bottom:44px;z-index:6;display:flex;align-items:center;gap:12px;background:#12151cf2;border:1px solid var(--line);border-radius:10px;padding:8px 14px;width:min(720px,90vw)}
 #replay input{flex:1;accent-color:var(--accent)}
 #rDate{font:700 14px var(--mono);min-width:170px;text-align:right}
+
+/* ---- calm default ---- */
+.edge{opacity:.16}
+.edge.major{opacity:.4;stroke-width:2}
+.overview .edge{opacity:.14}
+.overview .edge.major{opacity:.38}
+.edge.points{opacity:.08}
+#strip{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:10px;font-size:13px;color:#cfd3dc;background:#12151ce6;border:1px solid var(--line);border-radius:20px;padding:5px 8px 5px 16px;white-space:nowrap}
+#strip:empty{display:none}
+#strip button{border-radius:14px;padding:4px 10px}
+#strip a{color:#fff;font-weight:600;cursor:pointer;text-decoration:underline dotted #ffffff55}
+#strip .gold{color:var(--gold);cursor:pointer}
+#strip .live{color:#ff8b7a;font-weight:700}
+#strip .sep{width:1px;height:16px;background:var(--line)}
+#axis{top:100px}
+#back{position:fixed;left:34px;top:100px;z-index:5;border-radius:16px;padding:6px 12px;background:#12151ce6}
+#back[hidden],#menu[hidden]{display:none}
+.menuwrap{position:relative}
+#menuBtn{font-size:16px;line-height:1;padding:4px 12px}
+#menu{position:absolute;right:0;top:36px;display:flex;flex-direction:column;gap:2px;background:#12151cf7;border:1px solid var(--line);border-radius:8px;padding:6px;min-width:180px;z-index:9}
+#menu button{text-align:left;border:none;background:none;padding:8px 10px}
+#menu button:hover{background:var(--card-hi)}
+#menu button[aria-pressed=true]::after{content:"  on";color:var(--accent);font:600 10px var(--mono)}
+#zoomctl{position:fixed;right:20px;bottom:48px;z-index:5;display:flex;gap:4px}
+#zoomctl button{padding:4px 10px}
+#panel{top:140px}
+#pickbar{top:104px}
+.node.sel,.dim .node.sel,.following .node.sel{opacity:1}
+.card.sel>rect.body,.tile.sel>rect.body{stroke:#fff;stroke-width:2.2}
+.dim .sel .node,.following .sel .node{opacity:1}

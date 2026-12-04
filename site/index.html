@@ -16,17 +16,19 @@
   </div>
   <div class="ctrls">
     <select id="season" aria-label="Season"></select>
-    <button id="tMode" title="Switch between season overview and full detail">Detail view</button>
-    <button id="tRoad" title="Follow the champion's path">Road to the title</button>
-    <button id="tNext" title="What's on now and next">Next up</button>
-    <button id="tReplay" title="Replay the season day by day">Replay</button>
-    <button id="tPick" aria-pressed="false" title="Pick winners of unplayed matches">Pick'em</button>
-    <button id="tProj" aria-pressed="true" title="Show or hide projected formats">Projected</button>
-    <button id="zIn" title="Zoom in">+</button><button id="zOut" title="Zoom out">−</button>
-    <button id="zFit" title="Fit the whole season (0)">Fit</button>
-    <button id="about">About</button>
+    <div class="menuwrap"><button id="menuBtn" aria-haspopup="true" title="More">⋯</button>
+      <div id="menu" hidden>
+        <button id="tNext">What's next</button>
+        <button id="tReplay">Replay the season</button>
+        <button id="tPick" aria-pressed="false">Pick'em</button>
+        <button id="about">About this tree</button>
+      </div>
+    </div>
   </div>
 </header>
+<div id="strip"></div>
+<button id="back" hidden>← Season overview</button>
+<div id="zoomctl"><button id="zIn" title="Zoom in">+</button><button id="zOut" title="Zoom out">−</button><button id="zFit" title="Fit (0)">Fit</button></div>
 <div id="axis"></div>
 <div id="lanes"></div>
 <div id="stage"><svg id="svg"><g id="vp"><g id="bg"></g><g id="edges"></g><g id="nodes"></g></g></svg></div>
@@ -39,7 +41,7 @@
   <span><i></i>qualification</span><span><i class="major"></i>to Masters / Champions</span>
   <span><i class="planned"></i>announced, no page yet</span><span><i class="pts"></i>points</span><span><i class="flow"></i>open route</span>
 </div>
-<div class="hint">Scroll to zoom (tiles ↔ detail) · click a team to follow it · double-click an event to unfold its bracket</div>
+<div class="hint">Click an event to open it · click a team to follow it · Esc to go back</div>
 <script src="app.js" type="module"></script>
 </body>
 </html>
