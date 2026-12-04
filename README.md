@@ -29,17 +29,18 @@ aren't published are drawn from `src/projections.mjs` and marked PROJECTED.
 
 ## Staying live
 
-`scripts/watch.mjs` keeps the data current as fast as Liquipedia's API rules allow:
+The watcher (`src/pipeline.mjs`) keeps the data current as fast as Liquipedia's API rules allow:
 
 - once a minute, one `recentchanges` query lists every edit on the wiki since the last one;
 - a result is entered on a match page (`Match:ID_<bracket>_R01-M001`): the event or stage page showing that bracket
-  renders again; an edit to an event/stage page, or a new page under a season, reads that season's graph again;
+  renders again; an edit to an event/stage page, or a new page under a season, reads that season's structure again;
 - an edited page renders again 5 and 15 min later — map scores and agents are filled in from Riot's data when the
   page renders, often a little after the result is saved; other pages of live events refresh every 30 min as a safety
   net (Liquipedia asks not to re-request unchanged data);
-- when a season's data changes it is written and `--publish` runs (at most once a minute).
+- a season that changed is sent to the live site, which pushes just the changed events to every open page over a
+  WebSocket (`site/patch.js`). A page that was offline catches up on reconnect.
 
-So a result reaches the site about a minute or two after it is saved on Liquipedia, plus 30 s per page that changed.
+So a result reaches readers about a minute or two after it is saved on Liquipedia, plus 30 s per page that changed.
 
 ## Liquipedia API etiquette
 
@@ -51,7 +52,16 @@ Data is CC-BY-SA 3.0 from Liquipedia; the site credits it.
 
 ## Deploying
 
-- `.github/workflows/watch.yml` runs the watcher on GitHub Actions, one run at a time for ~5h40m each, queued hourly so
-  they follow each other. Each publish replaces the single commit on the `data` branch (no history pile-up) and starts
-  `.github/workflows/deploy.yml`, which publishes `site/` from `main` with that data to GitHub Pages.
-- Use a public repository: Actions minutes are free for public repositories, and a watcher runs around the clock.
+- **Cloudflare** (`wrangler.jsonc`, `worker/index.js`): one Worker serves the site (`site/` as static assets) and the
+  data: `GET /api/data/<season>.json`, the WebSocket `/api/live/<season>`, and `POST /api/publish/<season>` for the
+  watcher (secret `PUBLISH_TOKEN`). Each season lives in a Durable Object that stores it event by event, keeps the
+  last 100 changes for pages that reconnect, and pushes changes to open pages. Free plan: SQLite-backed objects,
+  hibernating WebSockets. Deploy: `npx wrangler deploy` (or connect the repository in Cloudflare's dashboard).
+- **GitHub Actions** (`.github/workflows/watch.yml`) runs the watcher, one run at a time for ~5h40m each, queued hourly
+  so they follow each other, and sends changes to the Worker (`LIVE_URL`, `PUBLISH_TOKEN`). Free on a public
+  repository, and one IP per run, as Liquipedia asks.
+- The watcher can also run inside the Worker (`WATCH=on`: one step per alarm). It is off: requests from a Worker leave
+  from Cloudflare's shared addresses rather than one IP, and the largest pages need ~85 MB to parse (limit 128 MB).
+- Locally: `npx wrangler dev` (put `PUBLISH_TOKEN=...` in `.dev.vars`), then
+  `LIVE_URL=http://localhost:8787 PUBLISH_TOKEN=... node scripts/watch.mjs`. Without the Worker, any static server on
+  `site/` works with `site/data` (pages check for new data every minute).

@@ -1,5 +1,6 @@
 import { K, layoutSeason, blockLayout, ordinal, teamColor, fmtDate, range, F_MD } from './layout.js';
 import { agentRole, agentCode, ROLE_COLOR } from './agents.js';
+import { applyPatch } from './patch.js';
 import { asOf, seasonSpan, teamSeason, allTeams, upcomingMatches, scorePicks, slotNames, matchKey, allMatches } from './season-view.js';
 
 /* ---------- tiny DOM helpers ---------- */
@@ -1198,13 +1199,17 @@ addEventListener('hashchange', () => {
 });
 
 /* ---------- boot ---------- */
+// where data comes from: the live site ('api/': data plus pushed changes) or a plain static copy ('')
+const LIVE = { base: '', ws: null, v: 0, season: null, retry: 1e3 };
 async function fetchSeason(season) {
-  const res = await fetch(`data/${season}.json`, { cache: 'no-cache' });
+  const res = await fetch(`${LIVE.base}data/${season}.json`, { cache: 'no-cache' });
   if (!res.ok) throw new Error(`no data for ${season}`);
-  return res.json();
+  return { data: await res.json(), v: Number(res.headers.get('x-version')) || 0 };
 }
 async function load(season, deep = null, preloaded = null) {
-  S.raw = (await preloaded) || await fetchSeason(season); S.data = S.raw;
+  const got = (await preloaded) || await fetchSeason(season);
+  S.raw = got.data; S.data = S.raw;
+  connectLive(S.raw.season, got.v);
   foldEverything(); S.follow = null; S.step = null; S.replay = null; clearInterval(replayTimer); $('replay').hidden = true;
   S.picks = JSON.parse(localStorage.getItem(`vct-picks-${season}`) || '{}');
   $('seasonTitle').textContent = S.raw.season;
@@ -1229,11 +1234,11 @@ function setSubtitle() {
 const LIVE_EVERY = 60e3;
 let liveBusy = false;
 async function checkLive() {
-  if (document.hidden || liveBusy || !S.raw) return;
+  if (LIVE.base || document.hidden || liveBusy || !S.raw) return; // the live site pushes changes instead
   liveBusy = true;
   try {
     const season = S.raw.season;
-    const fresh = await fetchSeason(season);
+    const { data: fresh } = await fetchSeason(season);
     if (S.raw?.season === season && fresh.generated !== S.raw.generated) swapData(fresh);
   } catch { /* offline or mid-deploy: try again next time */ } finally { liveBusy = false; }
 }
@@ -1253,12 +1258,43 @@ function swapData(fresh) {
   if (!teamMenu.hidden) openTeamMenu();
 }
 setInterval(checkLive, LIVE_EVERY);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) checkLive(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { checkLive(); if (LIVE.base && !LIVE.ws && S.raw) connectLive(S.raw.season, LIVE.v); } });
+
+/* the live site pushes each change as a patch (site/patch.js) over a WebSocket; a gap or a 'reload' fetches it all again */
+function connectLive(season, v) {
+  LIVE.v = v; LIVE.season = season;
+  if (LIVE.ws) { const old = LIVE.ws; LIVE.ws = null; old.close(); }
+  if (!LIVE.base) return;
+  const url = new URL(`${LIVE.base}live/${season}?v=${v}`, location.href);
+  url.protocol = url.protocol === 'https:' ? 'wss:' : 'ws:';
+  const ws = new WebSocket(url);
+  LIVE.ws = ws;
+  ws.onopen = () => { LIVE.retry = 1e3; };
+  ws.onmessage = (e) => {
+    if (LIVE.ws !== ws || S.raw?.season !== season || e.data === 'pong') return;
+    const m = JSON.parse(e.data);
+    if (m.type === 'patch' && m.v === LIVE.v + 1) { LIVE.v = m.v; swapData(applyPatch(S.raw, m.patch)); }
+    else if (m.type === 'reload' || (m.type === 'patch' && m.v > LIVE.v + 1)) resync(season);
+  };
+  ws.onclose = () => {
+    if (LIVE.ws !== ws) return;
+    LIVE.ws = null;
+    if (document.hidden) return; // reconnects when the tab is shown again
+    setTimeout(() => { if (!LIVE.ws && LIVE.season === season) connectLive(season, LIVE.v); }, LIVE.retry);
+    LIVE.retry = Math.min(30e3, LIVE.retry * 2);
+  };
+}
+async function resync(season) {
+  try { const { data, v } = await fetchSeason(season); if (S.raw?.season !== season) return; LIVE.v = v; swapData(data); }
+  catch { /* the next change or reconnect tries again */ }
+}
 
 (async () => {
   try {
     const boot = window.__boot; // requests index.html already started
-    const idx = boot ? await boot.idx : await (await fetch('data/index.json', { cache: 'no-cache' })).json();
+    const got = boot ? await boot.idx : { data: await (await fetch('data/index.json', { cache: 'no-cache' })).json(), base: '' };
+    LIVE.base = got.base;
+    const idx = got.data;
     const sel = $('season');
     sel.innerHTML = idx.seasons.slice().reverse().map((s) => `<option>${s}</option>`).join('');
     const deep = readHash();

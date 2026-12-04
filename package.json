@@ -6,9 +6,15 @@
   "description": "Whole-season VCT tournament tree, generated from Liquipedia",
   "scripts": {
     "update": "node scripts/update.mjs",
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "watch": "node scripts/watch.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
   },
   "dependencies": {
     "node-html-parser": "^7.0.1"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.0"
   }
 }

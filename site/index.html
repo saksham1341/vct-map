@@ -6,16 +6,21 @@
 <title>VCT Season Tree</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='3' width='10' height='10' transform='rotate(45 8 8)' fill='%23FF4655'/%3E%3C/svg%3E">
 <script>
-// start the data requests before the app's modules arrive (same season choice as app.js); app.js picks them up
+// start the data requests before the app's modules arrive (same season choice as app.js); app.js picks them up.
+// The live site serves data at api/data/ (worker/index.js); a plain static copy at data/.
 (() => {
-  const get = (u) => fetch(u, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(`no data for ${u}`); return r.json(); });
+  const get = (u) => fetch(u, { cache: 'no-cache' }).then((r) => {
+    if (!r.ok || !(r.headers.get('content-type') || '').includes('json')) throw new Error(`no data at ${u}`);
+    return r.json().then((data) => ({ data, v: Number(r.headers.get('x-version')) || 0 }));
+  });
   const want = Number(location.hash.slice(1).split('/')[0]) || null;
   const guess = want || Number(document.documentElement.dataset.latest) || null; // written by scripts/update.mjs
-  const idx = get('data/index.json');
-  const early = guess ? get(`data/${guess}.json`).catch(() => null) : null;
+  const idx = get('api/data/index.json').then((x) => (x.data.seasons.length ? { ...x, base: 'api/' } : Promise.reject()))
+    .catch(() => get('data/index.json').then((x) => ({ ...x, base: '' })));
+  const early = guess ? get(`api/data/${guess}.json`).catch(() => get(`data/${guess}.json`)).catch(() => null) : null;
   const data = idx.then((i) => {
-    const s = i.seasons.includes(want) ? want : Math.max(...i.seasons);
-    return Promise.resolve(s === guess ? early : null).then((d) => [s, d || get(`data/${s}.json`)]);
+    const s = i.data.seasons.includes(want) ? want : Math.max(...i.data.seasons);
+    return Promise.resolve(s === guess ? early : null).then((d) => [s, d || get(`${i.base}data/${s}.json`)]);
   });
   idx.catch(() => {}); data.catch(() => {});
   window.__boot = { idx, data };

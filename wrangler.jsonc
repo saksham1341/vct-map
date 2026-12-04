@@ -1,0 +1,28 @@
+// Cloudflare Worker: the site (site/ as static assets), season data, live updates and (WATCH=on) the watcher.
+// Deploy: npx wrangler deploy. Secrets: npx wrangler secret put PUBLISH_TOKEN.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "vct-season-tree",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": "./site", "binding": "ASSETS" },
+  "durable_objects": {
+    "bindings": [
+      { "name": "SEASON", "class_name": "Season" },
+      { "name": "HUB", "class_name": "Hub" },
+      { "name": "WATCHER", "class_name": "LiveWatcher" }
+    ]
+  },
+  // SQLite-backed objects: the kind the Workers Free plan offers
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Season", "Hub", "LiveWatcher"] }],
+  "triggers": { "crons": ["* * * * *"] },
+  "vars": {
+    // the watcher runs here only when "on" (see README: Liquipedia asks for one IP at a time)
+    "WATCH": "off",
+    "SEASONS": "2025,2026,2027",
+    "LP_USER_AGENT": "vct-season-tree/1.0 (https://vct.sxm.li)"
+  },
+  "routes": [{ "pattern": "vct.sxm.li", "custom_domain": true }],
+  "observability": { "enabled": true }
+}

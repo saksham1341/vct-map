@@ -1,13 +1,13 @@
 name: Watch Liquipedia
-# Keeps the season data current as fast as Liquipedia's API rules allow (see scripts/watch.mjs): one watcher runs at a
-# time for up to ~5h40m; the hourly schedule queues the next one, so they follow each other with a minute or two gap.
+# The watcher (scripts/watch.mjs) as fast as Liquipedia's API rules allow, sending each changed season to the live site
+# (the Cloudflare Worker), which pushes it to open pages. One run at a time for ~5h40m; the hourly schedule queues
+# the next one, so they follow each other with a minute or two gap. Free on a public repository.
 on:
   schedule:
     - cron: '7 * * * *'
   workflow_dispatch: {}
 permissions:
-  contents: write   # push the data branch
-  actions: write    # start the deploy workflow
+  contents: read
 concurrency: { group: watch, cancel-in-progress: false }
 jobs:
   watch:
@@ -19,10 +19,7 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm test
-      # start from what is live: the data branch (once it exists)
-      - name: Live data
-        run: if git fetch --depth=1 origin data 2>/dev/null; then git archive FETCH_HEAD | tar -x -C site/data; fi
-      # rendered pages + the recent-changes position carry over between runs
+      # stored pages + the recent-changes position carry over between runs
       - uses: actions/cache/restore@v4
         with:
           path: cache
@@ -31,11 +28,9 @@ jobs:
       - name: Watch
         env:
           LP_USER_AGENT: ${{ vars.LP_USER_AGENT }}
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          git config user.name "season-tree-bot"
-          git config user.email "season-tree-bot@users.noreply.github.com"
-          node scripts/watch.mjs --for 340m --publish "bash scripts/publish.sh" 2>&1 | tee watch.log
+          LIVE_URL: ${{ vars.LIVE_URL }}
+          PUBLISH_TOKEN: ${{ secrets.PUBLISH_TOKEN }}
+        run: node scripts/watch.mjs --for 340m 2>&1 | tee watch.log
       - uses: actions/cache/save@v4
         if: always()
         with:

@@ -14,7 +14,7 @@ export const normTitle = (t) => {
 
 export class LiquipediaClient {
   constructor({ userAgent, cacheDir = null, log = () => {} } = {}) {
-    this.ua = userAgent || process.env.LP_USER_AGENT || 'vct-season-tree/0.1 (non-commercial fan project)';
+    this.ua = userAgent || globalThis.process?.env?.LP_USER_AGENT || 'vct-season-tree/0.1 (non-commercial fan project)';
     this.cacheDir = cacheDir;
     this.log = log;
     this.lastQuery = 0;
