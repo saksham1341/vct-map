@@ -329,7 +329,7 @@ line.mline.gutter{stroke:var(--hair-2);stroke-dasharray:4 6}
 
 /* team picker list (replaces the browser's own datalist popup) */
 .follow{position:relative}
-#teamMenu{position:absolute;left:0;top:40px;width:300px;max-height:min(62vh,560px);overflow-y:auto;background:var(--ink-2);border:1px solid var(--hair-2);border-top:2px solid var(--red);padding:4px 0 6px;z-index:9;scrollbar-width:thin;scrollbar-color:var(--faint) transparent;box-shadow:0 18px 40px #0008}
+#teamMenu{position:absolute;left:0;top:40px;width:300px;max-height:min(62vh,560px);overflow-y:auto;background:var(--ink-2);border:1px solid var(--hair-2);border-top:2px solid var(--red);padding:4px 0 6px;z-index:9;box-shadow:0 18px 40px #0008}
 #teamMenu[hidden]{display:none}
 #teamMenu .tgroup{position:sticky;top:-4px;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:9px 14px 5px;margin-top:2px;background:var(--ink-2);font:700 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--c);border-left:2px solid var(--c)}
 #teamMenu .tgroup span{color:var(--faint);letter-spacing:.04em}
@@ -355,3 +355,14 @@ line.mline.gutter{stroke:var(--hair-2);stroke-dasharray:4 6}
 #teamMenu .fclear{margin-left:6px;padding:3px 8px;font:600 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--bone);background:none;border:1px solid var(--red);clip-path:none;cursor:pointer}
 #teamMenu .fclear:hover{background:var(--red)}
 #teamMenu{width:330px}
+
+/* scrollbars: a narrow square bar on a dark track; red while held or hovered (Chromium / Safari draw the full style,
+   Firefox only takes colours and width) */
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:var(--ink-2);border-left:1px solid var(--hair)}
+::-webkit-scrollbar-thumb{background:var(--faint);border:2px solid var(--ink-2);border-radius:0}
+::-webkit-scrollbar-thumb:hover{background:var(--muted)}
+::-webkit-scrollbar-thumb:active{background:var(--red)}
+::-webkit-scrollbar-corner{background:var(--ink-2)}
+::-webkit-scrollbar-button{display:none}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:var(--faint) var(--ink-2)}}
