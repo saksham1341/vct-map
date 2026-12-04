@@ -137,10 +137,13 @@ export class LiveWatcher extends DurableObject {
   }
   async start() { if ((await this.ctx.storage.getAlarm()) == null) await this.ctx.storage.setAlarm(Date.now()); }
 
-  /** Every stored page render, for a watcher elsewhere starting with nothing (scripts/watch.mjs): [{ title, ... }]. */
-  async pages() {
+  /**
+   * Every stored page render, for a watcher elsewhere that lacks them (scripts/watch.mjs): [{ title, ... }] as JSON.
+   * Built here and passed through by the Worker untouched: ~2 MB of JSON is more CPU than a free Worker request gets.
+   */
+  async fetch() {
     const rows = await this.ctx.storage.list({ prefix: 'page:' });
-    return [...rows].map(([k, v]) => ({ title: k.slice(5), ...v }));
+    return json([...rows].map(([k, v]) => ({ title: k.slice(5), ...v })));
   }
 
   /** What the watcher is doing: next wake-up, last step, recent log lines. Nothing secret. */
@@ -213,7 +216,7 @@ export default {
     if (kind === 'live' && room) return room.fetch(req);
     if (kind === 'admin' && file === 'pages' && req.method === 'GET') {
       if (!env.PUBLISH_TOKEN || req.headers.get('authorization') !== `Bearer ${env.PUBLISH_TOKEN}`) return json({ error: 'not allowed' }, { status: 401 });
-      return json(await env.WATCHER.get(env.WATCHER.idFromName('watcher')).pages());
+      return env.WATCHER.get(env.WATCHER.idFromName('watcher')).fetch(req);
     }
     if (kind === 'admin' && file === 'seed' && req.method === 'POST') {
       if (!env.PUBLISH_TOKEN || req.headers.get('authorization') !== `Bearer ${env.PUBLISH_TOKEN}`) return json({ error: 'not allowed' }, { status: 401 });
