@@ -1,0 +1,26 @@
+name: Deploy site
+# The site from main with the newest data from the data branch (written by the watcher).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.deploy.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Newest data
+        run: |
+          if git fetch --depth=1 origin data 2>/dev/null; then git archive FETCH_HEAD | tar -x -C site/data; fi
+          latest=$(ls site/data | sed -n 's/^\([0-9]\{4\}\)\.json$/\1/p' | sort | tail -1)
+          sed -i "s/data-latest=\"[0-9]*\"/data-latest=\"$latest\"/" site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - id: deploy
+        uses: actions/deploy-pages@v4

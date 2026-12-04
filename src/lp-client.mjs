@@ -84,19 +84,39 @@ export class LiquipediaClient {
     return out;
   }
 
+  /**
+   * Every edit and new page since `since` (ISO time), oldest first: [{ rcid, ns, title, timestamp }]. One request covers
+   * up to 500 edits wiki-wide, so polling this is the cheap way to learn what changed. Namespace 130 holds the match
+   * pages (Match:ID_<bracket>_R01-M001), where results are entered; 0 is the main namespace (event and stage pages).
+   */
+  async recentChanges(since, namespaces = [0, 130]) {
+    const out = [];
+    let cont = {};
+    do {
+      const j = await this.#get({ action: 'query', list: 'recentchanges', rcprop: 'title|timestamp|ids', rctype: 'edit|new',
+        rcnamespace: namespaces.join('|'), rcdir: 'newer', rcstart: since, rclimit: '500', ...cont }, 'query');
+      out.push(...j.query.recentchanges.map((c) => ({ rcid: c.rcid, ns: c.ns, title: c.title, timestamp: c.timestamp })));
+      cont = j.continue || null;
+    } while (cont);
+    return out;
+  }
+
   /** Rendered HTML of a page. Cached on disk; re-parsed when the revision changes or the copy is older than maxAgeMs
    *  (match results can land on separate match pages without a new revision of the event page). */
-  async html(title, { revid = null, maxAgeMs = Infinity } = {}) {
+  async html(title, opts = {}) { return (await this.render(title, opts)).html; }
+
+  /** Like html(), with when that render was made: { html, at }. `force` renders again whatever the cache holds. */
+  async render(title, { revid = null, maxAgeMs = Infinity, force = false } = {}) {
     const key = cacheKey(title);
-    if (this.cacheDir) {
+    if (this.cacheDir && !force) {
       const hit = await readCache(this.cacheDir, key);
-      if (hit && hit.revid === revid && Date.now() - hit.at < maxAgeMs) return hit.html;
+      if (hit && hit.revid === revid && Date.now() - hit.at < maxAgeMs) return { html: hit.html, at: hit.at };
     }
     this.log(`  parse ${title}`);
     const j = await this.#get({ action: 'parse', page: title, prop: 'text', disablelimitreport: '1', disableeditsection: '1' }, 'parse');
-    const html = j.parse.text;
-    if (this.cacheDir) await writeCache(this.cacheDir, key, { title, revid, at: Date.now(), html });
-    return html;
+    const html = j.parse.text, at = Date.now();
+    if (this.cacheDir) await writeCache(this.cacheDir, key, { title, revid, at, html });
+    return { html, at };
   }
 }
 

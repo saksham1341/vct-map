@@ -27,16 +27,31 @@ So when Liquipedia publishes a format, a bracket, a result or a new qualifier pa
 Masters València, Champions Austin). They are drawn dashed; once the page exists, Liquipedia's data wins. Formats that
 aren't published are drawn from `src/projections.mjs` and marked PROJECTED.
 
+## Staying live
+
+`scripts/watch.mjs` keeps the data current as fast as Liquipedia's API rules allow:
+
+- once a minute, one `recentchanges` query lists every edit on the wiki since the last one;
+- a result is entered on a match page (`Match:ID_<bracket>_R01-M001`): the event or stage page showing that bracket
+  renders again; an edit to an event/stage page, or a new page under a season, reads that season's graph again;
+- an edited page renders again 5 and 15 min later — map scores and agents are filled in from Riot's data when the
+  page renders, often a little after the result is saved; other pages of live events refresh every 30 min as a safety
+  net (Liquipedia asks not to re-request unchanged data);
+- when a season's data changes it is written and `--publish` runs (at most once a minute).
+
+So a result reaches the site about a minute or two after it is saved on Liquipedia, plus 30 s per page that changed.
+
 ## Liquipedia API etiquette
 
-`src/lp-client.mjs` follows Liquipedia's API rules: gzip, ≤1 request / 2 s, `action=parse` ≤1 / 30 s, backoff on 429.
-Set `LP_USER_AGENT="your-app/1.0 (your contact)"` so Liquipedia can reach you. Rendered pages are cached in
-`cache/html` and only re-fetched when the page revision changes, or every 30 min while an event is live (results can
-land on match pages without a new revision of the event page). A cold run takes ~50 min (parse limit); warm runs a few.
+`src/lp-client.mjs` follows Liquipedia's [API terms](https://liquipedia.net/api-terms-of-use): one IP, gzip, ≤1 request
+/ 2 s, `action=parse` ≤1 / 30 s, backoff on 429. Set `LP_USER_AGENT="your-app/1.0 (your contact)"` so Liquipedia can
+reach you. Rendered pages are cached in `cache/html`. A cold build (`scripts/update.mjs`) takes ~50 min (parse limit).
 
 Data is CC-BY-SA 3.0 from Liquipedia; the site credits it.
 
 ## Deploying
 
-`.github/workflows/update.yml` runs the update every 2 hours on GitHub Actions (cache persisted between runs),
-commits changed data and publishes `site/` to GitHub Pages.
+- `.github/workflows/watch.yml` runs the watcher on GitHub Actions, one run at a time for ~5h40m each, queued hourly so
+  they follow each other. Each publish replaces the single commit on the `data` branch (no history pile-up) and starts
+  `.github/workflows/deploy.yml`, which publishes `site/` from `main` with that data to GitHub Pages.
+- Use a public repository: Actions minutes are free for public repositories, and a watcher runs around the clock.

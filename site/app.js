@@ -1203,10 +1203,7 @@ async function load(season, deep = null, preloaded = null) {
   foldEverything(); S.follow = null; S.step = null; S.replay = null; clearInterval(replayTimer); $('replay').hidden = true;
   S.picks = JSON.parse(localStorage.getItem(`vct-picks-${season}`) || '{}');
   $('seasonTitle').textContent = S.raw.season;
-  const evs = S.raw.events.filter((e) => !e.external);
-  const done = evs.filter((e) => e.status === 'done').length;
-  const champ = evs.find((e) => e.kind === 'champions');
-  $('subtitle').textContent = `${evs.length} events · ${done} finished · data from Liquipedia, updated ${new Date(S.raw.generated).toUTCString().slice(5, 22)} UTC`;
+  setSubtitle();
   closeTeamMenu();
   closeAllTabs();
   render(); fitAll(); updatePickBar(); renderPanel(); renderStrip();
@@ -1216,6 +1213,43 @@ async function load(season, deep = null, preloaded = null) {
   if (!S.follow) followInput.value = '';
   setHash();
 }
+function setSubtitle() {
+  const evs = S.raw.events.filter((e) => !e.external);
+  const done = evs.filter((e) => e.status === 'done').length;
+  $('subtitle').textContent = `${evs.length} events · ${done} finished · data from Liquipedia, updated ${new Date(S.raw.generated).toUTCString().slice(5, 22)} UTC`;
+}
+
+/* ---------- live: while the tab is visible, re-check this season's data file (our own host, never Liquipedia) ---------- */
+// the file is rewritten only when the data changes, so a new `generated` means new data; unchanged files revalidate cheaply
+const LIVE_EVERY = 60e3;
+let liveBusy = false;
+async function checkLive() {
+  if (document.hidden || liveBusy || !S.raw) return;
+  liveBusy = true;
+  try {
+    const season = S.raw.season;
+    const fresh = await fetchSeason(season);
+    if (S.raw?.season === season && fresh.generated !== S.raw.generated) swapData(fresh);
+  } catch { /* offline or mid-deploy: try again next time */ } finally { liveBusy = false; }
+}
+/** New data for the same season, everything the reader has open kept: view, folds, followed team, tabs, replay. */
+function swapData(fresh) {
+  S.raw = fresh;
+  S.data = S.replay ? asOf(S.raw, S.replay.t) : S.raw;
+  if (S.step) {
+    const cur = S.step.ids[S.step.i];
+    S.step.ids = teamSeason(S.data, S.step.team).events.map((r) => r.id);
+    S.step.i = S.step.ids.indexOf(cur);
+    renderSteps();
+  }
+  const keep = { k, tx, ty };
+  render(); k = keep.k; tx = keep.tx; ty = keep.ty; apply();
+  setSubtitle(); updatePickBar(); renderPanel(); renderStrip(); refreshTab(); markSelected();
+  if (!teamMenu.hidden) openTeamMenu();
+}
+setInterval(checkLive, LIVE_EVERY);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkLive(); });
+
 (async () => {
   try {
     const boot = window.__boot; // requests index.html already started

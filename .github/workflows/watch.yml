@@ -1,0 +1,43 @@
+name: Watch Liquipedia
+# Keeps the season data current as fast as Liquipedia's API rules allow (see scripts/watch.mjs): one watcher runs at a
+# time for up to ~5h40m; the hourly schedule queues the next one, so they follow each other with a minute or two gap.
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch: {}
+permissions:
+  contents: write   # push the data branch
+  actions: write    # start the deploy workflow
+concurrency: { group: watch, cancel-in-progress: false }
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm test
+      # start from what is live: the data branch (once it exists)
+      - name: Live data
+        run: if git fetch --depth=1 origin data 2>/dev/null; then git archive FETCH_HEAD | tar -x -C site/data; fi
+      # rendered pages + the recent-changes position carry over between runs
+      - uses: actions/cache/restore@v4
+        with:
+          path: cache
+          key: lp-cache-${{ github.run_id }}
+          restore-keys: lp-cache-
+      - name: Watch
+        env:
+          LP_USER_AGENT: ${{ vars.LP_USER_AGENT }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "season-tree-bot"
+          git config user.email "season-tree-bot@users.noreply.github.com"
+          node scripts/watch.mjs --for 340m --publish "bash scripts/publish.sh" 2>&1 | tee watch.log
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: cache
+          key: lp-cache-${{ github.run_id }}
