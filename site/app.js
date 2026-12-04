@@ -1,4 +1,5 @@
 import { K, layoutSeason, blockLayout, ordinal, teamColor } from './layout.js';
+import { agentRole, agentCode, ROLE_COLOR } from './agents.js';
 import { asOf, seasonSpan, teamSeason, allTeams, upcomingMatches, scorePicks, slotNames, matchKey, allMatches } from './season-view.js';
 
 /* ---------- tiny DOM helpers ---------- */
@@ -53,23 +54,43 @@ let byIdFor = null, byIdMap = null; // events by id, rebuilt only when S.data is
 const byId = () => (byIdFor === S.data ? byIdMap : (byIdFor = S.data, byIdMap = new Map(S.data.events.map((e) => [e.id, e]))));
 
 /* ---------- stage blocks (main canvas + modal) ---------- */
-const halvesText = (hs) => {
-  const reg = hs.slice(0, 2).map((h) => (h.side === 'atk' ? 'A' : 'D') + h.n).join(' ');
-  return hs.length > 2 ? `${reg} OT${hs.slice(2).reduce((a, h) => a + h.n, 0)}` : reg;
-};
-/** An unfolded match's maps: name + score, then per team its agents and its attack/defense halves. */
+/** A text element made of differently styled runs: [[text, attrs], ...]. */
+function runs(p, x, y, parts, a = {}) {
+  const t = el('text', { x, y, ...a }, p);
+  for (const [str, at] of parts) { const s2 = el('tspan', at || {}, t); s2.textContent = str; }
+  return t;
+}
+const tip = (g, s2) => { const t = el('title', {}, g); t.textContent = s2; };
+/** An unfolded match's maps: name + score, then per team its lineup (role-coloured agent chips) and rounds per half. */
 function drawMaps(mg, m, mx, my) {
   m.node.maps.forEach((map, i) => {
     const y0 = my + K.MROW * 2 + K.MAPTOP + i * K.MAPH;
     el('line', { x1: mx + 6, x2: mx + m.w - 6, y1: y0 - 2, y2: y0 - 2, stroke: 'var(--hair)' }, mg);
     const played = map.scores[0] != null && map.scores[1] != null;
-    txt(mg, mx + 8, y0 + 11, fit(map.name, m.w - 60, 6.2), { 'font-size': 10.5, class: 'disp' });
-    txt(mg, mx + m.w - 8, y0 + 11, played ? `${map.scores[0]}–${map.scores[1]}` : '—', { 'font-size': 10.5, class: 'mono', 'text-anchor': 'end' });
+    txt(mg, mx + 8, y0 + 11, fit(map.name, m.w - 60, 6.2), { 'font-size': 10.5, class: 'disp', fill: played ? 'var(--bone)' : 'var(--muted)' });
+    if (played) {
+      const sc = (t) => [String(map.scores[t]), { fill: map.winner === t ? 'var(--bone)' : 'var(--muted)', 'font-weight': map.winner === t ? 700 : 500 }];
+      runs(mg, mx + m.w - 8, y0 + 11, [sc(0), ['–', { fill: 'var(--faint)' }], sc(1)], { 'font-size': 10.5, class: 'mono', 'text-anchor': 'end' });
+    } else txt(mg, mx + m.w - 8, y0 + 11, 'not played', { 'font-size': 8, class: 'mono', 'text-anchor': 'end', fill: 'var(--faint)' });
     [0, 1].forEach((t) => {
-      const ty0 = y0 + 24 + t * 13, won = map.winner === t, team = m.node.opps[t]?.team;
-      if (team) el('circle', { cx: mx + 10, cy: ty0 - 3, r: 2.2, fill: teamColor(team) }, mg);
-      txt(mg, mx + 16, ty0, fit(map.agents[t].join(' '), m.w - 72, 3.5), { 'font-size': 7.6, fill: won ? 'var(--bone-2)' : 'var(--muted)' });
-      if (map.halves[t].length) txt(mg, mx + m.w - 8, ty0, halvesText(map.halves[t]), { 'font-size': 8.2, class: 'mono', 'text-anchor': 'end', fill: won ? 'var(--bone)' : 'var(--muted)' });
+      const cy = y0 + 21 + t * 13, won = map.winner === t, team = m.node.opps[t]?.team;
+      if (team) el('circle', { cx: mx + 10, cy: cy + 0.5, r: 2.2, fill: teamColor(team) }, mg);
+      map.agents[t].slice(0, 5).forEach((a, j) => {
+        const c = ROLE_COLOR[agentRole(a)], cx = mx + 16 + j * 19;
+        const ag = el('g', { class: 'agent' }, mg);
+        el('rect', { x: cx, y: cy - 4.5, width: 17, height: 10, fill: c, 'fill-opacity': won ? 0.22 : 0.12, stroke: c, 'stroke-opacity': won ? 0.9 : 0.45, 'stroke-width': 0.6 }, ag);
+        txt(ag, cx + 8.5, cy + 3, agentCode(a), { 'font-size': 6.2, class: 'mono', 'text-anchor': 'middle', fill: c, 'fill-opacity': won ? 1 : 0.7 });
+        tip(ag, `${a}${agentRole(a) ? ` · ${agentRole(a)}` : ''}`);
+      });
+      const hs = map.halves[t];
+      if (hs.length) {
+        const side = (h) => [String(h.n), { fill: h.side === 'atk' ? 'var(--red)' : 'var(--win)', 'fill-opacity': won ? 1 : 0.6 }];
+        const parts = [side(hs[0]), [' ', {}], ...(hs[1] ? [side(hs[1])] : [])];
+        const ot = hs.slice(2).reduce((a, h) => a + h.n, 0);
+        if (hs.length > 2) parts.push([` +${ot}`, { fill: 'var(--muted)' }]);
+        const ht = runs(mg, mx + m.w - 8, cy + 3, parts, { 'font-size': 8.4, class: 'mono', 'text-anchor': 'end' });
+        tip(ht, hs.map((h, k2) => `${k2 >= 2 ? 'overtime ' : ''}${h.side === 'atk' ? 'attack' : 'defense'} ${h.n}`).join(' · '));
+      }
     });
   });
 }
@@ -416,29 +437,41 @@ function openEvent(id) {
   const chips = [ev.region ?? 'International', ev.planned ? 'announced' : ev.status, ev.projectedNote ? 'projected format' : null, ev.tier].filter(Boolean)
     .map((c) => `<span class="chip ${/projected|announced/.test(c) ? 'proj' : c}">${esc(c)}</span>`).join('');
   const kv = [['When', range(ev)], ['Where', [ev.city, ev.country].filter(Boolean).join(', ')], ['Teams', ev.teamCount || ev.entrants.length || '']]
-    .filter(([, v]) => v).map(([k2, v]) => `<dt>${k2}</dt><dd>${esc(v)}</dd>`).join('');
+    .filter(([, v]) => v).map(([k2, v]) => `<div><span>${k2}</span><b>${esc(v)}</b></div>`).join('');
   const evs = byId();
-  const quals = ev.places.filter((p) => p.qualifies.length && evs.has(p.qualifies[0])).map((p) => `<li>${ordinal(p.place)}${p.team ? ` · <a href="#" data-act="follow" data-v="${esc(p.team)}">${esc(p.team)}</a>` : ''} → <a href="#" data-act="event" data-v="${esc(p.qualifies[0])}">${esc(evs.get(p.qualifies[0]).short)}</a></li>`).join('');
-  const podium = (ev.placements || []).slice(0, 4).filter((p) => p.team).map((p) => `<li>${esc(p.place)} · <a href="#" data-act="follow" data-v="${esc(p.team)}">${esc(p.team)}</a></li>`).join('');
+  const teamLink = (t) => `<i class="dot" style="background:${teamColor(t)}"></i><a href="#" data-act="follow" data-v="${esc(t)}">${esc(t)}</a>`;
+  const quals = ev.places.filter((p) => p.qualifies.length && evs.has(p.qualifies[0])).map((p) => `<div class="qrow"><span class="pl">${ordinal(p.place)}</span><span class="who">${p.team ? teamLink(p.team) : '<span class="muted">to be decided</span>'}</span><span class="to">→ <a href="#" data-act="event" data-v="${esc(p.qualifies[0])}">${esc(evs.get(p.qualifies[0]).short)}</a></span></div>`).join('');
+  const podium = (ev.placements || []).slice(0, 4).filter((p) => p.team).map((p) => `<div class="prow"><span class="medal ${medal(p.place)}">${esc(placeLabel(p.place))}</span>${teamLink(p.team)}</div>`).join('');
   const canExpand = ev.stages.length > 0 && !ev.external;
-  showDrawer(`<h2>${esc(ev.name)}</h2><div class="chips">${chips}</div><dl>${kv}</dl>
+  showDrawer(`<h2>${esc(ev.name)}</h2><div class="chips">${chips}</div><div class="facts">${kv}</div>
     ${ev.winner ? `<div class="winner" data-act="follow" data-v="${esc(ev.winner)}">★ ${esc(ev.winner)}</div>` : ''}
     <div class="btns">
       ${canExpand ? `<button data-act="expand" data-v="${esc(ev.id)}">${(S.fold.get(ev.id) || 0) >= 2 ? 'Collapse bracket' : 'Expand bracket in tree'}</button>` : ''}
       ${ev.stages.length ? `<button data-act="stages" data-v="${esc(ev.id)}">Open bracket</button>` : ''}
       ${ev.url ? `<a class="btnlink" href="${esc(ev.url)}" target="_blank" rel="noopener">Liquipedia ↗</a>` : ''}
     </div>
-    ${podium ? `<p><b>Final standings</b></p><ul>${podium}</ul>` : ''}
-    ${quals ? `<p><b>Qualification</b></p><ul>${quals}</ul>` : ''}
+    ${podium ? `<p><b>Final standings</b></p><div class="rows">${podium}</div>` : ''}
+    ${quals ? `<p><b>Qualification</b></p><div class="rows">${quals}</div>` : ''}
     ${ev.projectedNote ? `<p>${esc(ev.projectedNote)}</p>` : ''}${ev.notes.map((n) => `<p>${esc(n)}</p>`).join('')}
     ${ev.planned ? '<p class="muted">Liquipedia has no page for this event yet; it is drawn from Riot\'s announcement and fills in automatically once the page exists.</p>' : ''}`);
 }
+/** "1" -> 1st, "3-4" -> 3rd–4th (Liquipedia place strings). */
+function placeLabel(p) {
+  const m = String(p ?? '').match(/^(\d+)(?:\s*[-–]\s*(\d+))?$/);
+  return m ? (m[2] ? `${ordinal(+m[1])}–${ordinal(+m[2])}` : ordinal(+m[1])) : String(p ?? '');
+}
+const medal = (p) => ({ 1: 'm1', 2: 'm2', 3: 'm3' })[String(p ?? '').match(/^\d+/)?.[0]] || '';
+/** Wins–losses with a bar; empty when nothing was played. */
+const wlBar = (w, l, big = false) => (w + l ? `<span class="wl${big ? ' big' : ''}"><b>${w}–${l}</b><span class="bar"><i style="width:${(100 * w / (w + l)).toFixed(1)}%"></i></span>${big ? `<span class="pct">${Math.round(100 * w / (w + l))}%</span>` : ''}</span>` : '');
 function openTeam(team) {
   const s = teamSeason(S.data, team);
   const rows = s.events.map((r) => {
-    const res = r.kind === 'points' ? (r.points === 'Q' || r.points == null ? 'qualified on points' : `${r.points} pts`) : [r.placement ? `${r.placement}` : null, r.w + r.l ? `${r.w}–${r.l}` : null].filter(Boolean).join(' · ');
-    const q = r.qualified.map((id) => byId().get(id)?.short).filter(Boolean).map((x) => `→ ${esc(x)}`).join(' ');
-    return `<li><a href="#" data-act="event" data-v="${esc(r.id)}">${esc(r.short)}</a> <span class="muted">${esc(res)}</span> ${q ? `<span class="qual">${q}</span>` : ''}</li>`;
+    const ev = byId().get(r.id);
+    const res = r.kind === 'points'
+      ? `<span class="chip pts">${r.points === 'Q' || r.points == null ? 'qualified on points' : `${esc(r.points)} pts`}</span>`
+      : `${r.placement ? `<span class="medal ${medal(r.placement)}">${esc(placeLabel(r.placement))}</span>` : ''}${wlBar(r.w, r.l)}`;
+    const q = r.qualified.map((id) => byId().get(id)?.short).filter(Boolean).map((x) => `<span class="qchip">→ ${esc(x)}</span>`).join('');
+    return `<div class="srow${r.status === 'live' ? ' live' : ''}"><span class="when">${esc(ev?.sdate ? fmtDate(ev.sdate) : r.sdate ? fmtDate(r.sdate) : '')}</span><div><a href="#" data-act="event" data-v="${esc(r.id)}">${esc(r.short)}</a><div class="meta">${res}${q}</div></div></div>`;
   }).join('');
   const last = s.events.filter((r) => r.kind !== 'points').at(-1);
   const evs = byId();
@@ -449,10 +482,11 @@ function openTeam(team) {
   }).join('') : '';
   const target = s.road.length ? evs.get(s.road.at(-1).id)?.short : null;
   showDrawer(`<h2><span class="swatch" style="background:${teamColor(team)}"></span>${esc(team)}</h2>
-    <div class="chips">${s.champion ? '<span class="chip gold">★ champion</span>' : ''}<span class="chip">${s.events.length} events</span><span class="chip">series ${s.w}–${s.l}</span></div>
+    <div class="chips">${s.champion ? '<span class="chip gold">★ champion</span>' : ''}<span class="chip">${s.events.length} events</span></div>
+    ${s.w + s.l ? `<div class="statline"><span>Series</span>${wlBar(s.w, s.l, true)}</div>` : ''}
     ${last && !s.champion ? `<p class="muted">Season ended at ${esc(last.short)}${last.placement ? ` (${esc(last.placement)})` : ''}.</p>` : ''}
     ${road ? `<p><b>${s.champion ? 'Road to the title' : `How they reached ${esc(target)}`}</b></p><ol class="road">${road}</ol>` : ''}
-    <p><b>Season</b></p><ol class="path">${rows}</ol>
+    <p><b>Season</b></p><div class="season">${rows}</div>
     <div class="btns"><button data-act="unfollow">Stop following</button></div>
     <p class="muted">Series record: every played bracket match plus group-stage match records, each match counted once.</p>`);
 }
@@ -532,7 +566,7 @@ function renderPanel() {
   P.innerHTML = withHead('pclose', `<h3>${champ?.winner ? `Season complete` : live.length ? 'Happening now' : 'Coming up'}</h3>
     ${champ?.winner ? `<div class="winner" data-pfollow="${esc(champ.winner)}">★ ${esc(champ.winner)}</div><div class="btns"><button data-act="road">Road to the title</button><button data-act="replay">Replay the season</button></div>` : ''}
     ${live.map((e) => `<div class="pi live" data-pev="${esc(e.id)}"><b>● ${esc(e.short)}</b><span>${esc(range(e))}</span></div>`).join('')}
-    ${matches.length ? `<h4>Next matches</h4>${matches.map(({ ev, m }) => `<div class="pi" data-pev="${esc(ev.id)}"><b>${esc(m.opps.map((o) => o.team || o.label || 'TBD').join(' vs '))}</b><span>${esc(ev.short)} · ${esc(fmtT(m.time))}</span></div>`).join('')}` : ''}
+    ${matches.length ? `<h4>Next matches</h4>${matches.map(({ ev, m }) => `<div class="pi" data-pev="${esc(ev.id)}"><b>${m.opps.map((o) => `${o.team ? `<i class="dot" style="background:${teamColor(o.team)}"></i>` : ''}${esc(o.team || o.label || 'TBD')}`).join(' <span class="vs">vs</span> ')}</b><span>${esc(ev.short)} · ${esc(fmtT(m.time))}</span></div>`).join('')}` : ''}
     ${upcoming.length ? `<h4>Next events</h4>${upcoming.map((e) => `<div class="pi" data-pev="${esc(e.id)}"><b>${esc(e.short)}</b><span>${days(e.sdate) > 0 ? `in ${days(e.sdate)} days` : 'starting'} · ${esc(range(e))}</span></div>`).join('')}` : ''}
     ${!champ?.winner && open ? `<p class="muted">${open} qualification slots still open.</p>` : ''}
     ${sc.made ? `<h4>Your picks</h4><p>${sc.made} made · <span class="ok">${sc.right} right</span> · <span class="bad">${sc.wrong} wrong</span></p>` : ''}`);
@@ -680,12 +714,13 @@ function axisHTML(sc) {
     if (toX(Math.max(start, sc.t0)) < 30 && toX(nextStart) > 130) pinned = ctx(start, lvl);
   }
   // labels never overlap: bold year/month starts are placed first, other labels only where there's room
+  const firstMonth = floorTo('month', sc.t0);
   for (const t of ticks) {
-    const lead = t.ms && t.level !== 'month' && t.level !== 'year' ? 9 : 0; // bold "APR 2026"
+    const lead = t.ms && t.level !== 'month' && t.level !== 'year' ? 9 // bold "APR 2026"
+      : t.level === 'month' && (t.ys || t.t === firstMonth) ? 5 : 0; // bold "2026 JAN"
     t.w = 14 + 7.4 * ((t.level === 'day' ? 2 : t.label.length) + lead);
   }
   const isStart = (t) => t.ms || t.level === 'year';
-  const firstMonth = floorTo('month', sc.t0);
   const kept = [];
   const free = (t) => kept.every((o) => t.x + t.w <= o.x || o.x + o.w <= t.x);
   for (const t of ticks.filter(isStart)) if (free(t)) kept.push(t);
