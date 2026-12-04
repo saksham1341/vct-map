@@ -1,0 +1,69 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { layoutSeason } from '../site/layout.js';
+import { asOf, teamSeason, scorePicks, allMatches, matchKey, slotNames, seasonSpan } from '../site/season-view.js';
+
+// real season output as an oracle-free input: invariants only, no literals about its contents
+const season = JSON.parse(readFileSync(new URL('../site/data/2025.json', import.meta.url)));
+
+test('overview: every event sits in exactly one tile, tiles never overlap, links run left to right', () => {
+  const lay = layoutSeason(season, { mode: 'overview' });
+  const count = new Map();
+  for (const n of lay.nodes) for (const ev of n.members || [n.ev]) count.set(ev.id, (count.get(ev.id) || 0) + 1);
+  for (const ev of season.events) assert.equal(count.get(ev.id), 1, ev.id);
+  const n = lay.nodes;
+  for (let i = 0; i < n.length; i++) for (let j = i + 1; j < n.length; j++) {
+    const a = n[i], b = n[j];
+    assert.ok(!(a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h), `${a.id} overlaps ${b.id}`);
+  }
+  for (const l of lay.links) assert.ok(l.a.x < l.b.x, `${l.from} -> ${l.to}`);
+});
+
+test('detail with every event expanded still has no overlaps', () => {
+  const lay = layoutSeason(season, { mode: 'detail', expanded: new Set(season.events.map((e) => e.id)) });
+  const boxes = lay.nodes.flatMap((n) => [{ id: n.id, x: n.x, y: n.y, w: n.w, h: n.h }]);
+  for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
+    const a = boxes[i], b = boxes[j];
+    assert.ok(!(a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h), `${a.id} overlaps ${b.id}`);
+  }
+});
+
+test('asOf: nothing decided after t, and the end of the season reproduces the final results', () => {
+  const { start, end } = seasonSpan(season);
+  for (const t of [start, (start + end) / 2, end - 864e5 * 20]) {
+    const v = asOf(season, t);
+    for (const { m } of allMatches(v)) if (m.time && m.time > t) assert.ok(!m.opps.some((o) => o.win || o.score != null));
+    for (const ev of v.events) if (!ev.external && ev.sdate && Date.parse(ev.sdate) > t) { assert.equal(ev.winner, null); assert.equal(ev.status, 'upcoming'); }
+  }
+  const last = asOf(season, end + 864e5 * 30);
+  for (const ev of season.events) assert.equal(last.events.find((e) => e.id === ev.id).winner, ev.winner);
+});
+
+test('teamSeason: totals are the sum of its events and events are in date order', () => {
+  const champ = season.events.find((e) => e.kind === 'champions').winner;
+  const s = teamSeason(season, champ);
+  assert.ok(s.champion);
+  const nonPoints = s.events.filter((e) => e.kind !== 'points');
+  assert.equal(s.w, nonPoints.reduce((a, e) => a + e.w, 0));
+  assert.equal(s.l, nonPoints.reduce((a, e) => a + e.l, 0));
+  const dates = s.events.map((e) => e.sdate || 'z');
+  assert.deepEqual(dates, [...dates].sort());
+});
+
+test('pick scoring: picking every real winner is all right, picking every loser is all wrong', () => {
+  const decided = allMatches(season).filter(({ m }) => m.opps.some((o) => o.win) && m.opps.every((o) => o.team));
+  const good = {}, bad = {};
+  for (const { ev, si, path, m } of decided) {
+    good[matchKey(ev.id, si, path)] = m.opps.find((o) => o.win).team;
+    bad[matchKey(ev.id, si, path)] = m.opps.find((o) => !o.win).team;
+  }
+  assert.deepEqual(scorePicks(season, good), { made: decided.length, right: decided.length, wrong: 0 });
+  assert.deepEqual(scorePicks(season, bad), { made: decided.length, right: 0, wrong: decided.length });
+});
+
+test('slotNames: an empty slot is filled with the pick made in the match feeding it', () => {
+  const m = { opps: [{ team: null, label: null }, { team: 'B' }], children: [{ opps: [{ team: 'X' }, { team: 'Y' }], children: [] }] };
+  const r = slotNames(m, '0', (p) => (p === '0.0' ? 'Y' : null));
+  assert.deepEqual(r, { names: ['Y', 'B'], picked: [true, false] });
+});

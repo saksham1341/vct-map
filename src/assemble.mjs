@@ -69,7 +69,7 @@ export function assemble(graph, pages, { now = Date.now(), sources = [] } = {}) 
       id: ev.id, name: ev.name, short: ev.short, region: ev.region, kind: ev.kind, tier: ev.tier,
       sdate: ev.sdate, edate: ev.edate, city: ev.city, country: ev.country, teamCount: ev.teamCount,
       url: ev.exists ? lpUrl(ev.page) : null, planned: Boolean(ev.planned), external: ev.external,
-      winner, entrants, places, stages, awardsPoints: ev.awardsPoints,
+      winner, entrants, places, placements: ev.external ? [] : p.placements, stages, awardsPoints: ev.awardsPoints,
       points: p.points ? p.points.slice(0, 12) : null,
       notes: ev.notes || [], projectedNote,
     };

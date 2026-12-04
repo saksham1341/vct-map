@@ -1,10 +1,37 @@
 // Pure layout for a season JSON (no DOM). Used by app.js and by the unit tests.
+// Two modes share the same columns, so switching between them keeps your place:
+//   detail   – event cards with entrant/placement rows; brackets inline for global or expanded events
+//   overview – big readable tiles; crowded clusters of qualifiers collapse into one group tile
 export const K = { W: 240, HEAD: 50, ROW: 20, DIV: 8, PAD: 8, COLGAP: 110, STACKGAP: 22, LANEPAD: 34, BLOCKGAP: 46,
-  MW: 176, MROW: 20, MGAPY: 14, MCOLGAP: 34, MAX_ENTRANTS: 16 };
+  MW: 176, MROW: 20, MGAPY: 14, MCOLGAP: 34, MAX_ENTRANTS: 16,
+  TW: 300, TH: 168, GTW: 400, GTH: 230, TCOLGAP: 90, TSTACKGAP: 26, TLANEPAD: 40, GROUP_MIN: 3 };
 
 export const LANE_ORDER = ['Americas', 'EMEA', null, 'Pacific', 'China'];
 const MAIN = new Set(['kickoff', 'stage', 'cup', 'masters', 'champions']);
 export const ordinal = (n) => n + (['th', 'st', 'nd', 'rd'][(n % 100 - 20) % 10] || ['th', 'st', 'nd', 'rd'][n % 100] || 'th');
+
+/** Stable colour per team (hue from a string hash). */
+export function teamColor(team) {
+  let h = 2166136261;
+  for (const c of String(team)) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return `hsl(${((h >>> 0) % 360)}, 70%, 64%)`;
+}
+
+function ctxFor(data) {
+  const byId = new Map(data.events.map((e) => [e.id, e]));
+  const out = new Map(), inn = new Map();
+  for (const e of data.edges) { (out.get(e.from) || out.set(e.from, []).get(e.from)).push(e); (inn.get(e.to) || inn.set(e.to, []).get(e.to)).push(e); }
+  return {
+    byId, out, inn, has: (id) => byId.has(id), short: (id) => byId.get(id)?.short || id.split('/').pop(),
+    teamFromTargets: (id, place) => {
+      for (const e of out.get(id) || []) {
+        const t = byId.get(e.to)?.entrants.find((x) => x.from?.event === id && x.from?.place === place && x.team);
+        if (t) return t.team;
+      }
+      return null;
+    },
+  };
+}
 
 /** Rows shown on an event card. */
 export function cardRows(ev, ctx) {
@@ -18,11 +45,9 @@ export function cardRows(ev, ctx) {
   }
   const top = rows.length;
   if (ev.points) ev.points.slice(0, 8).forEach((p, i) => rows.push({ type: 'points', team: p.team, label: p.team, tag: p.points != null ? `${p.points} PTS` : p.mark === 'Q' ? 'QUALIFIED' : p.mark, rank: i + 1 }));
-  // placements that lead somewhere (plus the winner)
   const outPlaces = new Map();
-  const known = (id) => ctx.has(id);
   for (const p of ev.places) {
-    const qualifies = p.qualifies.filter(known);
+    const qualifies = p.qualifies.filter(ctx.has);
     if (!qualifies.length && (p.place !== 1 || ev.external)) continue; // only places that lead into this tree (plus the winner)
     outPlaces.set(p.place, { ...p, qualifies });
   }
@@ -40,28 +65,29 @@ export function cardHeight(r) {
   return K.HEAD + r.rows.length * K.ROW + (r.divider != null ? K.DIV : 0) + K.PAD;
 }
 
-/** Bracket tree -> positioned matches. Leaves top to bottom in Liquipedia's order; parents centred on children. */
+/** Bracket tree -> positioned matches. Leaves top to bottom in Liquipedia's order; parents centred on children.
+ *  Every match gets a stable path ("0", "0.1", ...) used for pick'em keys. */
 export function bracketLayout(stage) {
-  let roots = stage.roots.flatMap((r) => (r.opps ? [r] : r.children));
+  const roots = stage.roots.flatMap((r, i) => (r.opps ? [[r, String(i)]] : r.children.map((c, j) => [c, `${i}.${j}`])));
   const depth = (n) => 1 + Math.max(0, ...n.children.filter((c) => c.opps).map(depth));
-  const maxD = Math.max(1, ...roots.map(depth));
+  const maxD = Math.max(1, ...roots.map(([r]) => depth(r)));
   const MH = K.MROW * 2, SLOT = MH + K.MGAPY, COLW = K.MW + K.MCOLGAP;
   const matches = [], links = [];
   let leaf = 0;
-  const place = (n, d) => {
-    const kids = n.children.filter((c) => c.opps);
-    const ys = kids.map((c) => place(c, d + 1));
+  const put = (n, d, path) => {
+    const kids = n.children.map((c, i) => [c, `${path}.${i}`]).filter(([c]) => c.opps);
+    const placed = kids.map(([c, p]) => put(c, d + 1, p));
+    const ys = placed.map((m) => m.y);
     const y = ys.length ? (Math.min(...ys) + Math.max(...ys)) / 2 : (leaf++) * SLOT;
-    const m = { node: n, x: (maxD - d) * COLW, y, w: K.MW, h: MH };
+    const m = { node: n, path, x: (maxD - d) * COLW, y, w: K.MW, h: MH, kids: placed };
     matches.push(m);
-    kids.forEach((c, i) => links.push({ from: matches.find((x) => x.node === c), to: m }));
-    return y;
+    placed.forEach((c) => links.push({ from: c, to: m }));
+    return m;
   };
-  roots.forEach((r) => { place(r, 1); leaf += 0.5; });
+  roots.forEach(([r, p]) => { put(r, 1, p); leaf += 0.5; });
   const top = 26;
   matches.forEach((m) => (m.y += top));
-  const h = top + Math.ceil(leaf) * SLOT;
-  return { w: maxD * COLW - K.MCOLGAP, h, matches, links };
+  return { w: maxD * COLW - K.MCOLGAP, h: top + Math.ceil(leaf) * SLOT, matches, links };
 }
 
 export function standingsLayout(stage) {
@@ -88,73 +114,74 @@ export function columns(events, edges) {
   return new Map([...col].map(([id, c]) => [id, used.indexOf(c)]));
 }
 
-export function layoutSeason(data) {
-  const byId = new Map(data.events.map((e) => [e.id, e]));
-  const out = new Map(), inn = new Map();
-  for (const e of data.edges) { (out.get(e.from) || out.set(e.from, []).get(e.from)).push(e); (inn.get(e.to) || inn.set(e.to, []).get(e.to)).push(e); }
-  const ctx = {
-    out, has: (id) => byId.has(id), short: (id) => byId.get(id)?.short || id.split('/').pop(),
-    teamFromTargets: (id, place) => {
-      for (const e of out.get(id) || []) {
-        const t = byId.get(e.to)?.entrants.find((x) => x.from?.event === id && x.from?.place === place && x.team);
-        if (t) return t.team;
-      }
-      return null;
-    },
-  };
-  const col = columns(data.events, data.edges);
-  const laneKey = (e) => (e.external ? e.region ?? null : e.region ?? null);
-  const lanesPresent = LANE_ORDER.filter((r) => data.events.some((e) => laneKey(e) === r));
-  for (const e of data.events) if (!lanesPresent.includes(laneKey(e))) lanesPresent.push(laneKey(e));
+function lanesOf(events) {
+  const present = LANE_ORDER.filter((r) => events.some((e) => (e.region ?? null) === r));
+  for (const e of events) if (!present.includes(e.region ?? null)) present.push(e.region ?? null);
+  return present;
+}
 
-  // measure nodes
+/** Stack nodes per (lane, column); returns lanes with y/h and sets n.x / n.y. */
+function arrange(nodes, laneKeys, colGap, stackGap, lanePad) {
+  const ncol = Math.max(0, ...nodes.map((n) => n.col)) + 1;
+  const colW = Array(ncol).fill(0);
+  nodes.forEach((n) => (colW[n.col] = Math.max(colW[n.col], n.w)));
+  const colX = []; let x = 0;
+  for (let c = 0; c < ncol; c++) { colX.push(x); x += colW[c] + colGap; }
+  const stacks = new Map();
+  for (const n of nodes) { const k = `${n.lane}|${n.col}`; (stacks.get(k) || stacks.set(k, []).get(k)).push(n); }
+  for (const s of stacks.values()) s.sort((a, b) => (a.sort || '').localeCompare(b.sort || '') || a.name.localeCompare(b.name));
+  const tall = (s) => s.reduce((h, n) => h + n.h + stackGap, -stackGap);
+  const laneH = new Map(laneKeys.map((l) => [l, 120]));
+  for (const s of stacks.values()) laneH.set(s[0].lane, Math.max(laneH.get(s[0].lane), tall(s) + 2 * lanePad));
+  const lanes = []; let y = 0;
+  for (const l of laneKeys) { lanes.push({ region: l, y, h: laneH.get(l) }); y += laneH.get(l); }
+  for (const s of stacks.values()) {
+    const lane = lanes.find((L) => L.region === s[0].lane);
+    let yy = lane.y + (lane.region == null ? (lane.h - tall(s)) / 2 : lanePad);
+    for (const n of s) { n.x = colX[n.col]; n.y = yy; yy += n.h + stackGap; }
+  }
+  return { lanes, colX, colW, width: x - colGap, height: y };
+}
+
+/** Date span of each column (for the month axis and the "today" marker). */
+function colSpans(events, col, ncol) {
+  const spans = Array.from({ length: ncol }, () => ({ s: null, e: null }));
+  for (const ev of events) {
+    if (ev.external || !ev.sdate || ev.kind === 'points') continue;
+    const sp = spans[col.get(ev.id)];
+    if (!sp.s || ev.sdate < sp.s) sp.s = ev.sdate;
+    if (!sp.e || ev.edate > sp.e) sp.e = ev.edate;
+  }
+  return spans;
+}
+
+/** A link into a global event or the final is part of the season's main path. */
+const isMajor = (ctx, e) => e.kind === 'qual' && ['masters', 'champions'].includes(ctx.byId.get(e.to)?.kind);
+
+export function layoutSeason(data, { mode = 'detail', expanded = new Set() } = {}) {
+  return mode === 'overview' ? layoutOverview(data) : layoutDetail(data, expanded);
+}
+
+function layoutDetail(data, expanded) {
+  const ctx = ctxFor(data);
+  const col = columns(data.events, data.edges);
   const nodes = data.events.map((ev) => {
     const cr = cardRows(ev, ctx);
     const ch = cardHeight(cr);
-    const inline = ev.region == null && !ev.external && ev.stages.length > 0;
-    const blocks = inline ? ev.stages.map((s) => ({ stage: s, lay: blockLayout(s) })) : [];
+    const inline = ev.stages.length > 0 && ((ev.region == null && !ev.external) || expanded.has(ev.id));
+    const blocks = inline ? ev.stages.map((s, i) => ({ stage: s, index: i, lay: blockLayout(s) })) : [];
     let bx = K.W + K.BLOCKGAP;
     blocks.forEach((b) => { b.dx = bx; bx += b.lay.w + K.BLOCKGAP; });
-    const w = blocks.length ? bx - K.BLOCKGAP : K.W;
-    const h = Math.max(ch, ...blocks.map((b) => b.lay.h));
-    return { ev, rows: cr.rows, divider: cr.divider, cardH: ch, blocks, w, h, col: col.get(ev.id), lane: laneKey(ev) };
+    return { kind: 'card', id: ev.id, ev, name: ev.short, sort: ev.sdate, rows: cr.rows, divider: cr.divider, cardH: ch, blocks,
+      w: blocks.length ? bx - K.BLOCKGAP : K.W, h: Math.max(ch, ...blocks.map((b) => b.lay.h)), col: col.get(ev.id), lane: ev.region ?? null };
   });
-
-  // columns: widths; lanes: heights from the tallest stack
-  const ncol = Math.max(0, ...nodes.map((n) => n.col)) + 1;
-  const colW = Array(ncol).fill(K.W);
-  nodes.forEach((n) => (colW[n.col] = Math.max(colW[n.col], n.w)));
-  const colX = []; let x = 0;
-  for (let c = 0; c < ncol; c++) { colX.push(x); x += colW[c] + K.COLGAP; }
-  const stacks = new Map();
-  for (const n of nodes) {
-    const k = `${n.lane}|${n.col}`;
-    (stacks.get(k) || stacks.set(k, []).get(k)).push(n);
-  }
-  for (const s of stacks.values()) s.sort((a, b) => (a.ev.sdate || '').localeCompare(b.ev.sdate || '') || a.ev.short.localeCompare(b.ev.short));
-  const laneH = new Map(lanesPresent.map((l) => [l, 120]));
-  for (const [k, s] of stacks) {
-    const l = s[0].lane;
-    laneH.set(l, Math.max(laneH.get(l), s.reduce((h, n) => h + n.h + K.STACKGAP, -K.STACKGAP) + 2 * K.LANEPAD));
-  }
-  const lanes = []; let y = 0;
-  for (const l of lanesPresent) { lanes.push({ region: l, y, h: laneH.get(l) }); y += laneH.get(l); }
-  for (const [, s] of stacks) {
-    const lane = lanes.find((L) => L.region === s[0].lane);
-    const total = s.reduce((h, n) => h + n.h + K.STACKGAP, -K.STACKGAP);
-    let yy = lane.y + (lane.region == null ? (lane.h - total) / 2 : K.LANEPAD);
-    for (const n of s) { n.x = colX[n.col]; n.y = yy; yy += n.h + K.STACKGAP; }
-  }
-
-  // rows get absolute positions
+  const geo = arrange(nodes, lanesOf(data.events), K.COLGAP, K.STACKGAP, K.LANEPAD);
   for (const n of nodes) {
     let ry = n.y + K.HEAD;
     n.rows.forEach((r, i) => { if (i === n.divider) ry += K.DIV; r.x = n.x; r.y = ry; r.w = K.W; r.h = K.ROW; ry += K.ROW; });
     n.blocks.forEach((b) => { b.x = n.x + b.dx; b.y = n.y; });
   }
-
-  // links between events, anchored on the exact rows where possible
-  const nodeOf = new Map(nodes.map((n) => [n.ev.id, n]));
+  const nodeOf = new Map(nodes.map((n) => [n.id, n]));
   const used = new Set();
   const links = [];
   for (const e of data.edges) {
@@ -169,7 +196,49 @@ export function layoutSeason(data) {
     const sx = A.blocks.length ? A.x + A.w : A.x + K.W;
     const a = srow ? { x: sx, y: srow.y + K.ROW / 2 } : { x: sx, y: A.y + K.HEAD / 2 };
     const b = drow ? { x: B.x, y: drow.y + K.ROW / 2 } : { x: B.x, y: B.y + K.HEAD / 2 };
-    links.push({ edge: e, a, b, srow, drow, team: drow?.team || srow?.team || null });
+    links.push({ edge: e, from: A.id, to: B.id, a, b, srow, drow, team: drow?.team || srow?.team || null, major: isMajor(ctx, e) });
   }
-  return { nodes, lanes, colX, colW, width: x - K.COLGAP, height: y, links };
+  return { mode: 'detail', nodes, links, ...geo, spans: colSpans(data.events, col, geo.colX.length), col };
+}
+
+function layoutOverview(data) {
+  const ctx = ctxFor(data);
+  const col = columns(data.events, data.edges);
+  // collapse crowded qualifier / prior-season clusters into one group tile per (lane, column, kind)
+  const buckets = new Map();
+  for (const ev of data.events) {
+    const minor = ev.external ? 'external' : ev.kind === 'qualifier' ? 'qualifier' : null;
+    const key = minor ? `${ev.region ?? null}|${col.get(ev.id)}|${minor}` : ev.id;
+    (buckets.get(key) || buckets.set(key, []).get(key)).push(ev);
+  }
+  const tileOf = new Map();
+  const nodes = [];
+  for (const [key, evs] of buckets) {
+    const groups = evs.length >= K.GROUP_MIN ? [evs] : evs.map((e) => [e]);
+    for (const g of groups) {
+      const ev = g[0];
+      const global = ev.region == null && !ev.external;
+      const n = g.length > 1
+        ? { kind: 'group', id: `group:${key}`, members: g, name: ev.external ? `${g.length} feeder events` : `${g.length} open qualifiers`, sort: g.map((x) => x.sdate || '').sort()[0] }
+        : { kind: 'tile', id: ev.id, ev, name: ev.short, sort: ev.sdate };
+      Object.assign(n, { w: global ? K.GTW : K.TW, h: global ? K.GTH : K.TH, col: col.get(ev.id), lane: ev.region ?? null });
+      nodes.push(n);
+      g.forEach((x) => tileOf.set(x.id, n));
+    }
+  }
+  const geo = arrange(nodes, lanesOf(data.events), K.TCOLGAP, K.TSTACKGAP, K.TLANEPAD);
+  const agg = new Map();
+  for (const e of data.edges) {
+    const A = tileOf.get(e.from), B = tileOf.get(e.to);
+    if (!A || !B || A === B) continue;
+    const k = `${A.id}|${B.id}|${e.kind}`;
+    if (!agg.has(k)) agg.set(k, { edge: { kind: e.kind, planned: Boolean(e.planned) }, from: A.id, to: B.id, A, B, count: 0, teams: new Set(), major: isMajor(ctx, e) });
+    const l = agg.get(k);
+    l.count++;
+    l.edge.planned = l.edge.planned && Boolean(e.planned);
+    const t = e.kind === 'qual' && e.place != null ? ctx.byId.get(e.to)?.entrants.find((x) => x.from?.event === e.from && x.from?.place === e.place)?.team : null;
+    if (t) l.teams.add(t);
+  }
+  const links = [...agg.values()].map((l) => ({ ...l, a: { x: l.A.x + l.A.w, y: l.A.y + l.A.h / 2 }, b: { x: l.B.x, y: l.B.y + l.B.h / 2 } }));
+  return { mode: 'overview', nodes, links, tileOf, ...geo, spans: colSpans(data.events, col, geo.colX.length), col };
 }

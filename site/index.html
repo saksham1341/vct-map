@@ -9,24 +9,37 @@
 <body>
 <header>
   <div class="brand"><b>VCT <span id="seasonTitle"></span> · THE WHOLE SEASON AS ONE TREE</b><span id="subtitle">loading…</span></div>
-  <div class="legend">
-    <span><i></i>qualification</span>
-    <span><i class="planned"></i>announced, no page yet</span>
-    <span><i class="pts"></i>championship points</span>
-    <span><i class="flow"></i>open / merit route</span>
+  <div class="follow">
+    <input id="followInput" list="teamlist" placeholder="Follow a team…  ( / )" autocomplete="off" spellcheck="false">
+    <button id="followClear" hidden title="Stop following">✕</button>
+    <datalist id="teamlist"></datalist>
   </div>
   <div class="ctrls">
     <select id="season" aria-label="Season"></select>
+    <button id="tMode" title="Switch between season overview and full detail">Detail view</button>
+    <button id="tRoad" title="Follow the champion's path">Road to the title</button>
+    <button id="tNext" title="What's on now and next">Next up</button>
+    <button id="tReplay" title="Replay the season day by day">Replay</button>
+    <button id="tPick" aria-pressed="false" title="Pick winners of unplayed matches">Pick'em</button>
     <button id="tProj" aria-pressed="true" title="Show or hide projected formats">Projected</button>
     <button id="zIn" title="Zoom in">+</button><button id="zOut" title="Zoom out">−</button>
     <button id="zFit" title="Fit the whole season (0)">Fit</button>
     <button id="about">About</button>
   </div>
 </header>
+<div id="axis"></div>
+<div id="lanes"></div>
 <div id="stage"><svg id="svg"><g id="vp"><g id="bg"></g><g id="edges"></g><g id="nodes"></g></g></svg></div>
+<div id="pickbar" hidden></div>
+<aside id="panel" hidden></aside>
 <aside id="drawer" hidden></aside>
+<div id="replay" hidden><button id="rPlay">▶</button><input id="rSlider" type="range"><b id="rDate"></b><button id="rClose" title="Back to today">✕</button></div>
 <div id="modal" hidden><div class="mbox"><button class="x" id="mClose">✕</button><div id="mHead"></div><div class="mscroll"><svg id="msvg"></svg></div></div></div>
-<div class="hint">Drag to pan · scroll to zoom · hover a team to follow it through the season · click an event for details</div>
+<div class="legend">
+  <span><i></i>qualification</span><span><i class="major"></i>to Masters / Champions</span>
+  <span><i class="planned"></i>announced, no page yet</span><span><i class="pts"></i>points</span><span><i class="flow"></i>open route</span>
+</div>
+<div class="hint">Scroll to zoom (tiles ↔ detail) · click a team to follow it · double-click an event to unfold its bracket</div>
 <script src="app.js" type="module"></script>
 </body>
 </html>

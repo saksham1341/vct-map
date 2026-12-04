@@ -1,5 +1,7 @@
-import { K, layoutSeason, blockLayout, ordinal } from './layout.js';
+import { K, layoutSeason, blockLayout, ordinal, teamColor } from './layout.js';
+import { asOf, seasonSpan, teamSeason, allTeams, upcomingMatches, scorePicks, slotNames, matchKey, allMatches } from './season-view.js';
 
+/* ---------- tiny DOM helpers ---------- */
 const NS = 'http://www.w3.org/2000/svg';
 const $ = (id) => document.getElementById(id);
 const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) if (a[k] != null) e.setAttribute(k, a[k]); p && p.appendChild(e); return e; };
@@ -9,13 +11,31 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 const color = (region) => `var(--${region ?? 'global'})`;
 const fmtDate = (d) => (d ? new Date(d + 'T00:00:00Z').toLocaleDateString('en', { month: 'short', day: 'numeric', timeZone: 'UTC' }) : '');
 const range = (ev) => (ev.sdate ? `${fmtDate(ev.sdate)} – ${fmtDate(ev.edate)}` : 'dates TBA');
+function wrap(s, maxChars, maxLines = 2) {
+  const words = String(s).split(/\s+/); const lines = [''];
+  for (const w of words) {
+    const cur = lines[lines.length - 1];
+    if ((cur + ' ' + w).trim().length <= maxChars || !cur) lines[lines.length - 1] = (cur + ' ' + w).trim();
+    else if (lines.length < maxLines) lines.push(w);
+    else { lines[lines.length - 1] = fit(cur + ' ' + w, maxChars, 1); break; }
+  }
+  return lines;
+}
 
-let DATA = null, LAY = null;
+/* ---------- state ---------- */
+const S = {
+  raw: null, data: null, lay: null, mode: 'overview', expanded: new Set(), follow: null,
+  pickem: false, picks: {}, replay: null, // replay = { t, playing, span }
+};
+const svg = $('svg'), vp = $('vp');
+let k = 1, tx = 0, ty = 0;
+let WORLD = { x: 0, y: 0, w: 1, h: 1 };
+const byId = () => new Map(S.data.events.map((e) => [e.id, e]));
 
-/* ---------- stage blocks (shared by main canvas and modal) ---------- */
-function drawBlock(g, stage, lay, x, y) {
+/* ---------- stage blocks (main canvas + modal) ---------- */
+function drawBlock(g, ev, stage, si, lay, x, y) {
   const proj = stage.projected;
-  const b = el('g', { class: `blk node${proj ? ' proj' : ''}` }, g);
+  const b = el('g', { class: `blk node${proj ? ' proj' : ''}`, 'data-ev': ev.id }, g);
   if (stage.type === 'standings') {
     el('rect', { class: 'body', x, y, width: lay.w, height: lay.h, rx: 8 }, b);
     txt(b, x + 12, y + 17, fit(stage.title || 'Standings', lay.w - 80, 7), { 'font-size': 12, 'font-weight': 700 });
@@ -24,207 +44,622 @@ function drawBlock(g, stage, lay, x, y) {
       const ry = y + 26 + i * K.ROW;
       const rg = el('g', { class: 'row node', 'data-team': r.team || null }, b);
       el('rect', { x: x + 2, y: ry, width: lay.w - 4, height: K.ROW }, rg);
-      if (r.status === 'up') el('rect', { x: x + 2, y: ry + 3, width: 3, height: K.ROW - 6, fill: 'var(--win)' }, b);
+      if (r.status === 'up' || r.status === 'seedup') el('rect', { x: x + 2, y: ry + 3, width: 3, height: K.ROW - 6, fill: 'var(--win)' }, b);
       if (r.status === 'down') el('rect', { x: x + 2, y: ry + 3, width: 3, height: K.ROW - 6, fill: '#a0545a' }, b);
       txt(rg, x + 12, ry + 14, r.rank ?? '·', { 'font-size': 10, class: 'mono', fill: 'var(--muted)' });
-      txt(rg, x + 32, ry + 14, fit(r.team || r.label, lay.w - 100), { 'font-size': 11.5, fill: r.team ? '#e9e6e1' : '#aab0bd' });
+      if (r.team) el('circle', { cx: x + 31, cy: ry + 10, r: 3, fill: teamColor(r.team) }, rg);
+      txt(rg, x + 39, ry + 14, fit(r.team || r.label, lay.w - 105), { 'font-size': 11.5, fill: r.team ? '#e9e6e1' : '#aab0bd' });
       if (r.record) txt(rg, x + lay.w - 8, ry + 14, r.record, { 'font-size': 10, class: 'mono', 'text-anchor': 'end', fill: 'var(--muted)' });
     });
     if (stage.note) txt(b, x + 12, y + 26 + stage.rows.length * K.ROW + 14, stage.note, { 'font-size': 10.5, fill: 'var(--muted)' });
     return b;
   }
-  // bracket
   txt(b, x, y + 14, fit(stage.title || 'Bracket', 400, 7) + (proj ? '  · PROJECTED' : ''), { 'font-size': 12, 'font-weight': 700, fill: proj ? '#f3c97a' : '#e9e6e1' });
   for (const l of lay.links) {
     const a = { x: x + l.from.x + l.from.w, y: y + l.from.y + l.from.h / 2 }, c = { x: x + l.to.x, y: y + l.to.y + l.to.h / 2 };
     const mx = (a.x + c.x) / 2;
     el('path', { class: 'edge inner', d: `M${a.x},${a.y} H${mx} V${c.y} H${c.x}` }, b);
   }
+  const pickOf = (path) => S.picks[matchKey(ev.id, si, path)];
   for (const m of lay.matches) {
     const mg = el('g', { class: `match node${m.node.projected ? ' proj' : ''}` }, b);
     const mx = x + m.x, my = y + m.y;
     el('rect', { class: 'body', x: mx, y: my, width: m.w, height: m.h, rx: 5 }, mg);
     el('line', { x1: mx, x2: mx + m.w, y1: my + K.MROW, y2: my + K.MROW, stroke: '#ffffff12' }, mg);
     const decided = m.node.opps?.some((o) => o.win);
+    const { names, picked } = S.pickem ? slotNames(m.node, m.path, pickOf) : { names: m.node.opps.map((o) => o.team || o.label || null), picked: [] };
+    const myPick = pickOf(m.path);
     (m.node.opps || []).slice(0, 2).forEach((o, i) => {
-      const og = el('g', { class: `opp node${decided ? (o.win ? ' win' : ' lose') : ''}`, 'data-team': o.team || null }, mg);
+      const name = names[i];
+      const isPick = S.pickem && !decided && myPick && name === myPick;
+      const pickable = S.pickem && !decided && name && !/^(Loser|Winner) /.test(name);
+      const og = el('g', { class: `opp node${decided ? (o.win ? ' win' : ' lose') : ''}${isPick ? ' pick' : ''}${pickable ? ' pickable' : ''}`, 'data-team': o.team || null,
+        'data-pick': pickable ? JSON.stringify([ev.id, si, m.path, name]) : null }, mg);
       el('rect', { x: mx, y: my + i * K.MROW, width: m.w, height: K.MROW, fill: 'transparent' }, og);
-      const name = o.team || o.label || 'TBD';
-      txt(og, mx + 8, my + i * K.MROW + 14, fit(name, m.w - 34, 6), { class: 't', 'font-size': 11, fill: o.team ? '#e9e6e1' : '#8b91a1' });
+      if (o.team) el('circle', { cx: mx + 7, cy: my + i * K.MROW + 10, r: 2.6, fill: teamColor(o.team) }, og);
+      const label = (isPick ? '✓ ' : '') + (name || 'TBD');
+      txt(og, mx + 14, my + i * K.MROW + 14, fit(label, m.w - 40, 6), { class: 't', 'font-size': 11, fill: o.team ? '#e9e6e1' : isPick || picked[i] ? 'var(--pickc)' : '#8b91a1', 'font-style': picked[i] ? 'italic' : null });
       if (o.score != null) txt(og, mx + m.w - 8, my + i * K.MROW + 14, o.score, { 'font-size': 11, class: 'mono', 'text-anchor': 'end', fill: o.win ? '#fff' : '#9097a6' });
     });
-    if (m.node.bestOf) txt(mg, mx + m.w, my - 3, `Bo${m.node.bestOf}`, { 'font-size': 8.5, class: 'mono', 'text-anchor': 'end', fill: 'var(--faint)' });
+    if (S.pickem && decided && myPick) {
+      const ok = m.node.opps.find((o) => o.win); const right = ok && (ok.team === myPick || ok.label === myPick);
+      txt(mg, mx + m.w - 4, my - 3, right ? '✓ pick' : '✗ pick', { 'font-size': 9, class: 'mono', 'text-anchor': 'end', fill: right ? 'var(--win)' : '#e07b7b' });
+    } else if (m.node.bestOf) txt(mg, mx + m.w, my - 3, `Bo${m.node.bestOf}`, { 'font-size': 8.5, class: 'mono', 'text-anchor': 'end', fill: 'var(--faint)' });
   }
   return b;
 }
 
-/* ---------- main canvas ---------- */
+/* ---------- main render ---------- */
 function render() {
   const bg = $('bg'), ge = $('edges'), gn = $('nodes');
   bg.replaceChildren(); ge.replaceChildren(); gn.replaceChildren();
-  LAY = layoutSeason(DATA);
-  const W = LAY.width;
-  LAY.lanes.forEach((l, i) => {
-    el('rect', { x: -260, y: l.y, width: W + 520, height: l.h, fill: l.region == null ? '#f0624d08' : i % 2 ? 'var(--lane-b)' : 'var(--lane-a)' }, bg);
-    const cx = -200, cy = l.y + l.h / 2;
-    txt(bg, cx, cy, (l.region ?? 'International').toUpperCase(), { 'font-size': 26, 'font-weight': 700, fill: color(l.region), 'letter-spacing': '.12em', 'text-anchor': 'middle', transform: `rotate(-90 ${cx} ${cy})` });
-  });
-  // month markers along the top: earliest start date in each column
-  LAY.colX.forEach((x, c) => {
-    const evs = LAY.nodes.filter((n) => n.col === c && n.ev.sdate && !n.ev.external).map((n) => n.ev.sdate).sort();
-    el('line', { x1: x - 40, x2: x - 40, y1: -70, y2: LAY.height, stroke: '#ffffff0a' }, bg);
-    if (evs.length) txt(bg, x, -30, new Date(evs[0] + 'T00:00:00Z').toLocaleDateString('en', { month: 'short', year: 'numeric', timeZone: 'UTC' }).toUpperCase(), { 'font-size': 18, class: 'mono', fill: 'var(--muted)', 'letter-spacing': '.08em' });
-  });
-
-  for (const l of LAY.links) {
+  S.lay = layoutSeason(S.data, { mode: S.mode, expanded: S.expanded });
+  const L = S.lay;
+  svg.classList.toggle('overview', S.mode === 'overview');
+  L.lanes.forEach((l, i) => el('rect', { x: -400, y: l.y, width: L.width + 800, height: l.h, fill: l.region == null ? '#f0624d08' : i % 2 ? 'var(--lane-b)' : 'var(--lane-a)' }, bg));
+  L.colX.forEach((x) => el('line', { x1: x - (S.mode === 'overview' ? K.TCOLGAP : K.COLGAP) / 2, x2: x - (S.mode === 'overview' ? K.TCOLGAP : K.COLGAP) / 2, y1: 0, y2: L.height, stroke: '#ffffff08' }, bg));
+  drawToday(bg);
+  for (const l of L.links) {
     const { a, b } = l;
     const dx = Math.max(50, (b.x - a.x) * 0.5);
-    const p = el('path', { d: `M${a.x},${a.y} C${a.x + dx},${a.y} ${b.x - dx},${b.y} ${b.x},${b.y}`, class: `edge ${l.edge.kind}${l.edge.planned ? ' planned' : ''}` }, ge);
-    p.__link = l;
+    const width = S.mode === 'overview' ? (l.edge.kind === 'qual' ? 2 + Math.log2(l.count + 1) * 1.6 : 2) : null;
+    const p = el('path', { d: `M${a.x},${a.y} C${a.x + dx},${a.y} ${b.x - dx},${b.y} ${b.x},${b.y}`,
+      class: `edge ${l.edge.kind}${l.edge.planned ? ' planned' : ''}${l.major ? ' major' : ''}`, 'stroke-width': width }, ge);
     l.el = p;
   }
+  if (S.mode === 'overview') drawOverview(gn); else drawDetail(gn, ge);
+  const pad = S.mode === 'overview' ? 60 : 40;
+  WORLD = { x: -pad, y: -pad, w: L.width + 2 * pad, h: L.height + 2 * pad };
+  applyFollow();
+  updateOverlays();
+}
 
-  for (const n of LAY.nodes) {
+function drawToday(bg) {
+  const t = S.replay ? S.replay.t : Date.now();
+  const x = timeX(t);
+  if (x == null) return;
+  el('line', { x1: x, x2: x, y1: -20, y2: S.lay.height + 20, class: 'today' }, bg);
+}
+/** x position of a moment in time, interpolated through the column date spans. */
+function timeX(t) {
+  const L = S.lay;
+  const pts = [];
+  L.spans.forEach((sp, c) => { if (sp.s) { pts.push([Date.parse(sp.s), L.colX[c]]); pts.push([Date.parse(sp.e) + 864e5, L.colX[c] + L.colW[c]]); } });
+  pts.sort((a, b) => a[0] - b[0]);
+  if (!pts.length || t < pts[0][0] || t > pts.at(-1)[0]) return null;
+  for (let i = 1; i < pts.length; i++) if (t <= pts[i][0]) {
+    const [t0, x0] = pts[i - 1], [t1, x1] = pts[i];
+    return t1 === t0 ? x1 : x0 + (x1 - x0) * (t - t0) / (t1 - t0);
+  }
+  return null;
+}
+
+function statusChip(ev) {
+  if (ev.planned) return ['ANNOUNCED', '#f3c97a'];
+  if (ev.external) return [String(ev.sdate || '').slice(0, 4) || 'PRIOR', 'var(--muted)'];
+  if (ev.status === 'live') return ['● LIVE', '#ff8b7a'];
+  if (ev.status === 'done') return ['DONE', 'var(--win)'];
+  return ['UPCOMING', 'var(--muted)'];
+}
+
+function drawOverview(gn) {
+  for (const n of S.lay.nodes) {
+    const g = el('g', { class: `tile node ${n.kind}`, 'data-id': n.id }, gn);
+    n.el = g;
+    const ev = n.ev || n.members[0];
+    const glob = n.w === K.GTW;
+    const champ = ev.kind === 'champions';
+    const region = ev.region;
+    el('rect', { class: 'body', x: n.x, y: n.y, width: n.w, height: n.h, rx: 14, style: `--c:${color(region)}` }, g);
+    el('rect', { x: n.x, y: n.y, width: 8, height: n.h, rx: 4, fill: color(region) }, g);
+    if (champ) el('rect', { x: n.x - 4, y: n.y - 4, width: n.w + 8, height: n.h + 8, rx: 16, fill: 'none', stroke: 'var(--gold)', 'stroke-width': 4 }, g);
+    const f = glob ? 1.25 : 1;
+    if (n.kind === 'group') {
+      const starts = n.members.map((m) => m.sdate).filter(Boolean).sort(), ends = n.members.map((m) => m.edate).filter(Boolean).sort();
+      wrap(n.name, 16).forEach((line, i) => txt(g, n.x + 24, n.y + 44 + i * 32, line, { 'font-size': 28, 'font-weight': 700 }));
+      txt(g, n.x + 24, n.y + 112, starts.length ? `${fmtDate(starts[0])} – ${fmtDate(ends.at(-1))}` : '', { 'font-size': 17, fill: 'var(--muted)' });
+      const done = n.members.filter((m) => m.status === 'done').length;
+      txt(g, n.x + 24, n.y + 144, `${done}/${n.members.length} finished · zoom in for each`, { 'font-size': 15, fill: 'var(--muted)' });
+      continue;
+    }
+    const [chip, chipC] = statusChip(ev);
+    txt(g, n.x + n.w - 16, n.y + 30, chip, { 'font-size': 14 * f, class: 'mono', 'text-anchor': 'end', fill: chipC });
+    const title = wrap(ev.short, glob ? 15 : 13);
+    title.forEach((line, i) => txt(g, n.x + 24, n.y + 40 * f + i * 32 * f, line, { 'font-size': 28 * f, 'font-weight': 800 }));
+    const ty0 = n.y + 40 * f + title.length * 32 * f;
+    txt(g, n.x + 24, ty0 + 2, fit([range(ev), ev.city].filter(Boolean).join(' · '), n.w - 40, 8.6 * f), { 'font-size': 16 * f, fill: 'var(--muted)' });
+    let yy = ty0 + 38 * f;
+    if (ev.winner) {
+      const wg = el('g', { 'data-team': ev.winner }, g);
+      txt(wg, n.x + 24, yy, `★ ${fit(ev.winner, n.w - 70, 13 * f)}`, { 'font-size': 23 * f, 'font-weight': 700, fill: champ ? 'var(--gold)' : '#fff' });
+      yy += 30 * f;
+    }
+    // where this event leads
+    const outs = new Map();
+    for (const p of ev.places) for (const q of p.qualifies) { if (!outs.has(q)) outs.set(q, []); outs.get(q).push(p.team); }
+    const known = byId();
+    for (const [q, teams] of outs) {
+      if (!known.has(q) || yy > n.y + n.h - 10) continue;
+      const names = teams.filter(Boolean);
+      const label = `→ ${known.get(q).short}: ${names.length ? names.join(', ') : `${teams.length} spot${teams.length > 1 ? 's' : ''}`}`;
+      txt(g, n.x + 24, yy, fit(label, n.w - 40, 8 * f), { 'font-size': 15 * f, fill: '#cfd3dc' });
+      yy += 22 * f;
+    }
+    if (ev.kind === 'points' && ev.points) {
+      const top = ev.points.slice(0, 3).map((p) => `${p.team}${p.points != null ? ` ${p.points}` : ' Q'}`).join(' · ');
+      txt(g, n.x + 24, yy, fit(top, n.w - 40, 8), { 'font-size': 15, fill: 'var(--pts)' });
+    }
+  }
+}
+
+function drawDetail(gn, ge) {
+  for (const n of S.lay.nodes) {
     const ev = n.ev;
     const g = el('g', { class: `card node${ev.planned ? ' planned' : ''}${ev.external ? ' external' : ''}`, 'data-id': ev.id }, gn);
     n.el = g;
     el('rect', { class: 'body', x: n.x, y: n.y, width: K.W, height: n.cardH, rx: 8 }, g);
     el('rect', { x: n.x, y: n.y, width: 4, height: n.cardH, rx: 2, fill: color(ev.region) }, g);
     const champ = ev.kind === 'champions';
-    if (champ) el('rect', { x: n.x, y: n.y, width: K.W, height: n.cardH, rx: 8, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2 }, g);
-    txt(g, n.x + 14, n.y + 21, fit(ev.short, K.W - 70, 7.4), { 'font-size': 13.5, 'font-weight': 700 });
+    if (champ) el('rect', { x: n.x, y: n.y, width: K.W, height: n.cardH, rx: 8, fill: 'none', stroke: 'var(--gold)', 'stroke-width': 2 }, g);
+    const canExpand = ev.region != null && ev.stages.length > 0;
+    txt(g, n.x + 14, n.y + 21, (canExpand ? (S.expanded.has(ev.id) ? '▾ ' : '▸ ') : '') + fit(ev.short, K.W - 80, 7.4), { 'font-size': 13.5, 'font-weight': 700 });
     txt(g, n.x + 14, n.y + 38, fit([range(ev), ev.city].filter(Boolean).join(' · '), K.W - 24, 5.9), { 'font-size': 10.5, fill: 'var(--muted)' });
-    const chip = ev.planned ? ['ANNOUNCED', '#f3c97a'] : ev.status === 'live' ? ['LIVE', '#ff8b7a'] : ev.status === 'done' ? ['DONE', 'var(--win)'] : ev.external ? [String(ev.sdate || '').slice(0, 4), 'var(--muted)'] : ['UPCOMING', 'var(--muted)'];
-    txt(g, n.x + K.W - 8, n.y + 16, chip[0], { 'font-size': 8.5, class: 'mono', 'text-anchor': 'end', fill: chip[1] });
+    const [chip, chipC] = statusChip(ev);
+    txt(g, n.x + K.W - 8, n.y + 16, chip, { 'font-size': 8.5, class: 'mono', 'text-anchor': 'end', fill: chipC });
     if (n.divider != null) { const dy = n.rows[n.divider].y - K.DIV / 2; el('line', { x1: n.x + 10, x2: n.x + K.W - 10, y1: dy, y2: dy, stroke: '#ffffff22', 'stroke-dasharray': '3 3' }, g); }
     for (const r of n.rows) {
       const rg = el('g', { class: `row node ${r.type}${r.q ? ' q' : ''}`, 'data-team': r.team || null }, g);
       r.el = rg;
       el('rect', { x: r.x + 4, y: r.y, width: r.w - 4, height: r.h }, rg);
+      if (r.team) el('circle', { cx: r.x + 12, cy: r.y + 10, r: 3, fill: teamColor(r.team) }, rg);
       const strong = r.type === 'place';
-      const fill = r.team ? (strong ? '#fff' : '#d8dbe2') : '#8b91a1';
-      txt(rg, r.x + 14, r.y + 14, fit(r.label, r.w - (r.tag ? 86 : 26), 6.1), { 'font-size': 11.3, 'font-weight': strong ? 600 : 400, fill, 'font-style': r.type === 'info' ? 'italic' : null });
+      txt(rg, r.x + 20, r.y + 14, fit(r.label, r.w - (r.tag ? 92 : 30), 6.1), { 'font-size': 11.3, 'font-weight': strong ? 600 : 400, fill: r.team ? (strong ? '#fff' : '#d8dbe2') : '#8b91a1', 'font-style': r.type === 'info' ? 'italic' : null });
       if (r.tag) txt(rg, r.x + r.w - 8, r.y + 14, fit(r.tag, 78, 5.6), { 'font-size': 8.8, class: 'mono', 'text-anchor': 'end', fill: r.tag === 'SLOT' || r.tag.startsWith('→') ? 'var(--accent)' : r.tag.endsWith('PTS') ? 'var(--pts)' : 'var(--muted)' });
     }
-    if (ev.winner && champ) txt(g, n.x + 14, n.y + n.cardH + 22, `★ ${ev.winner}`, { 'font-size': 16, 'font-weight': 700, fill: '#ffd27a' });
+    if (ev.winner && champ) txt(g, n.x + 14, n.y + n.cardH + 24, `★ ${ev.winner}`, { 'font-size': 18, 'font-weight': 800, fill: 'var(--gold)' });
     n.blocks.forEach((bk, i) => {
-      drawBlock(gn, bk.stage, bk.lay, bk.x, bk.y);
+      drawBlock(gn, ev, bk.stage, bk.index, bk.lay, bk.x, bk.y);
       const from = i === 0 ? { x: n.x + K.W, y: n.y + K.HEAD / 2 } : { x: n.blocks[i - 1].x + n.blocks[i - 1].lay.w, y: n.blocks[i - 1].y + 20 };
       const to = { x: bk.x, y: bk.y + 20 };
       el('path', { class: `edge inner${bk.stage.projected ? ' proj planned' : ''}`, d: `M${from.x},${from.y} C${from.x + 25},${from.y} ${to.x - 25},${to.y} ${to.x},${to.y}` }, ge);
     });
   }
-  WORLD = { x: -280, y: -70, w: LAY.width + 330, h: LAY.height + 90 };
 }
 
-/* ---------- highlighting ---------- */
-const svg = $('svg');
+/* ---------- following a team ---------- */
+function eventsOfTeam(team) {
+  const ids = new Set();
+  for (const ev of S.data.events) {
+    if (ev.entrants.some((x) => x.team === team) || (ev.placements || []).some((p) => p.team === team) || ev.winner === team || ev.points?.some((p) => p.team === team)) ids.add(ev.id);
+  }
+  return ids;
+}
+function applyFollow() {
+  svg.classList.toggle('following', Boolean(S.follow));
+  svg.querySelectorAll('.fl').forEach((n) => n.classList.remove('fl'));
+  if (!S.follow) return;
+  const team = S.follow;
+  svg.style.setProperty('--team', teamColor(team));
+  svg.querySelectorAll('[data-team]').forEach((n) => { if (n.getAttribute('data-team') === team) { n.classList.add('fl'); n.closest('.card,.blk,.match,.tile')?.classList.add('fl'); } });
+  const ids = eventsOfTeam(team);
+  if (S.mode === 'overview') {
+    for (const n of S.lay.nodes) if ((n.ev && ids.has(n.ev.id)) || n.members?.some((m) => ids.has(m.id))) n.el.classList.add('fl');
+    for (const l of S.lay.links) if (l.teams?.has(team)) l.el.classList.add('fl');
+  } else {
+    for (const n of S.lay.nodes) if (ids.has(n.id)) n.el.classList.add('fl');
+    for (const l of S.lay.links) if (l.team === team) l.el.classList.add('fl');
+  }
+}
+function follow(team, { open = true, fly = false } = {}) {
+  S.follow = team || null;
+  $('followInput').value = team || '';
+  $('followClear').hidden = !team;
+  applyFollow();
+  setHash();
+  if (team && open) openTeam(team);
+  if (team && fly) flyToEvents([...eventsOfTeam(team)]);
+}
+
+/* ---------- transient hover highlight ---------- */
 function clearHL() { svg.classList.remove('dim'); svg.querySelectorAll('.hl').forEach((n) => n.classList.remove('hl')); }
 function hlTeam(team) {
   clearHL(); svg.classList.add('dim');
-  svg.querySelectorAll('[data-team]').forEach((n) => { if (n.getAttribute('data-team') === team) { n.classList.add('hl'); n.closest('.card,.blk,.match')?.classList.add('hl'); } });
-  for (const l of LAY.links) if (l.team === team || (l.srow?.team === team)) { l.el.classList.add('hl'); }
+  svg.querySelectorAll('[data-team]').forEach((n) => { if (n.getAttribute('data-team') === team) { n.classList.add('hl'); n.closest('.card,.blk,.match,.tile')?.classList.add('hl'); } });
+  for (const l of S.lay.links) if (l.team === team || l.teams?.has(team)) l.el.classList.add('hl');
 }
-function hlEvent(id) {
+function hlNode(id) {
   clearHL(); svg.classList.add('dim');
-  const n = LAY.nodes.find((x) => x.ev.id === id); n.el.classList.add('hl');
-  for (const l of LAY.links) if (l.edge.from === id || l.edge.to === id) {
+  const n = S.lay.nodes.find((x) => x.id === id); if (!n) return;
+  n.el.classList.add('hl');
+  for (const l of S.lay.links) if (l.from === id || l.to === id) {
     l.el.classList.add('hl');
-    LAY.nodes.find((x) => x.ev.id === (l.edge.from === id ? l.edge.to : l.edge.from))?.el.classList.add('hl');
+    S.lay.nodes.find((x) => x.id === (l.from === id ? l.to : l.from))?.el.classList.add('hl');
   }
-  $('nodes').querySelectorAll('.blk,.match').forEach((b) => b.classList.add('hl'));
+  $('nodes').querySelectorAll(`.blk[data-ev="${CSS.escape(id)}"]`).forEach((b) => { b.classList.add('hl'); b.querySelectorAll('.match').forEach((m) => m.classList.add('hl')); });
 }
 $('nodes').addEventListener('mouseover', (e) => {
-  if (dragging) return;
+  if (drag.on) return;
   const t = e.target.closest('[data-team]');
   if (t) return hlTeam(t.getAttribute('data-team'));
-  const c = e.target.closest('.card');
-  if (c) hlEvent(c.getAttribute('data-id'));
+  const c = e.target.closest('.card,.tile');
+  if (c) hlNode(c.getAttribute('data-id'));
 });
 $('nodes').addEventListener('mouseleave', clearHL);
 
-/* ---------- drawer + modal ---------- */
+/* ---------- drawer: event + team ---------- */
 const drawer = $('drawer');
+function showDrawer(html) {
+  drawer.innerHTML = `<button class="x" data-act="close">✕</button>${html}`;
+  drawer.hidden = false;
+}
+drawer.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-act]'); if (!a) return;
+  const v = a.getAttribute('data-v');
+  ({
+    close: () => { drawer.hidden = true; setHash(); },
+    expand: () => toggleExpand(v),
+    stages: () => openStages(byId().get(v)),
+    follow: () => follow(v, { fly: true }),
+    event: () => { flyToEvents([v]); openEvent(v); },
+    unfollow: () => { follow(null); drawer.hidden = true; },
+    road: () => roadToTitle(),
+  })[a.getAttribute('data-act')]?.();
+});
 function openEvent(id) {
-  const ev = DATA.events.find((e) => e.id === id);
+  const ev = byId().get(id); if (!ev) return;
+  S.openEvent = id; setHash();
   const chips = [ev.region ?? 'International', ev.planned ? 'announced' : ev.status, ev.projectedNote ? 'projected format' : null, ev.tier].filter(Boolean)
     .map((c) => `<span class="chip ${/projected|announced/.test(c) ? 'proj' : c}">${esc(c)}</span>`).join('');
-  const kv = [['When', range(ev)], ['Where', [ev.city, ev.country].filter(Boolean).join(', ')], ['Teams', ev.teamCount || ev.entrants.length || ''], ['Winner', ev.winner || '']]
-    .filter(([, v]) => v).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
-  const quals = ev.places.filter((p) => p.qualifies.length).map((p) => `<li>${ordinal(p.place)}${p.team ? ` · ${esc(p.team)}` : ''} → ${esc(DATA.events.find((x) => x.id === p.qualifies[0])?.short || p.qualifies[0])}</li>`).join('');
-  drawer.innerHTML = `<button class="x" id="dClose">✕</button><h2>${esc(ev.name)}</h2><div class="chips">${chips}</div><dl>${kv}</dl>
-    ${ev.stages.length ? `<button class="btn" id="dStages">Show ${ev.stages.length > 1 ? 'all stages' : ev.stages[0].type === 'bracket' ? 'bracket' : 'standings'}</button>` : ''}
-    ${ev.url ? `<a class="btn" href="${esc(ev.url)}" target="_blank" rel="noopener">Liquipedia ↗</a>` : ''}
+  const kv = [['When', range(ev)], ['Where', [ev.city, ev.country].filter(Boolean).join(', ')], ['Teams', ev.teamCount || ev.entrants.length || '']]
+    .filter(([, v]) => v).map(([k2, v]) => `<dt>${k2}</dt><dd>${esc(v)}</dd>`).join('');
+  const evs = byId();
+  const quals = ev.places.filter((p) => p.qualifies.length && evs.has(p.qualifies[0])).map((p) => `<li>${ordinal(p.place)}${p.team ? ` · <a href="#" data-act="follow" data-v="${esc(p.team)}">${esc(p.team)}</a>` : ''} → <a href="#" data-act="event" data-v="${esc(p.qualifies[0])}">${esc(evs.get(p.qualifies[0]).short)}</a></li>`).join('');
+  const podium = (ev.placements || []).slice(0, 4).filter((p) => p.team).map((p) => `<li>${esc(p.place)} · <a href="#" data-act="follow" data-v="${esc(p.team)}">${esc(p.team)}</a></li>`).join('');
+  const canExpand = ev.region != null && ev.stages.length > 0;
+  showDrawer(`<h2>${esc(ev.name)}</h2><div class="chips">${chips}</div><dl>${kv}</dl>
+    ${ev.winner ? `<div class="winner" data-act="follow" data-v="${esc(ev.winner)}">★ ${esc(ev.winner)}</div>` : ''}
+    <div class="btns">
+      ${canExpand ? `<button data-act="expand" data-v="${esc(ev.id)}">${S.expanded.has(ev.id) ? 'Collapse bracket' : 'Expand bracket in tree'}</button>` : ''}
+      ${ev.stages.length ? `<button data-act="stages" data-v="${esc(ev.id)}">Open bracket</button>` : ''}
+      ${ev.url ? `<a class="btnlink" href="${esc(ev.url)}" target="_blank" rel="noopener">Liquipedia ↗</a>` : ''}
+    </div>
+    ${podium ? `<p><b>Final standings</b></p><ul>${podium}</ul>` : ''}
     ${quals ? `<p><b>Qualification</b></p><ul>${quals}</ul>` : ''}
     ${ev.projectedNote ? `<p>${esc(ev.projectedNote)}</p>` : ''}${ev.notes.map((n) => `<p>${esc(n)}</p>`).join('')}
-    ${ev.planned ? '<p>Liquipedia has no page for this event yet; it is shown from Riot\'s announcement and fills in automatically once the page exists.</p>' : ''}`;
-  drawer.hidden = false;
-  $('dClose').onclick = () => (drawer.hidden = true);
-  if ($('dStages')) $('dStages').onclick = () => openStages(ev);
+    ${ev.planned ? '<p class="muted">Liquipedia has no page for this event yet; it is drawn from Riot\'s announcement and fills in automatically once the page exists.</p>' : ''}`);
+}
+function openTeam(team) {
+  const s = teamSeason(S.data, team);
+  const rows = s.events.map((r) => {
+    const res = r.kind === 'points' ? (r.points === 'Q' || r.points == null ? 'qualified on points' : `${r.points} pts`) : [r.placement ? `${r.placement}` : null, r.w + r.l ? `${r.w}–${r.l}` : null].filter(Boolean).join(' · ');
+    const q = r.qualified.map((id) => byId().get(id)?.short).filter(Boolean).map((x) => `→ ${esc(x)}`).join(' ');
+    return `<li><a href="#" data-act="event" data-v="${esc(r.id)}">${esc(r.short)}</a> <span class="muted">${esc(res)}</span> ${q ? `<span class="qual">${q}</span>` : ''}</li>`;
+  }).join('');
+  const last = s.events.filter((r) => r.kind !== 'points').at(-1);
+  showDrawer(`<h2><span class="swatch" style="background:${teamColor(team)}"></span>${esc(team)}</h2>
+    <div class="chips">${s.champion ? '<span class="chip gold">★ champion</span>' : ''}<span class="chip">${s.events.length} events</span><span class="chip">series ${s.w}–${s.l}</span></div>
+    ${last && !s.champion ? `<p class="muted">Season ended at ${esc(last.short)}${last.placement ? ` (${esc(last.placement)})` : ''}.</p>` : ''}
+    <ol class="path">${rows}</ol>
+    <div class="btns"><button data-act="unfollow">Stop following</button></div>
+    <p class="muted">Series record counts every played bracket match and group-stage match record on Liquipedia.</p>`);
 }
 function openStages(ev) {
   const m = $('msvg'); m.replaceChildren();
   let x = 10, h = 0;
   const g = el('g', {}, m);
-  for (const s of ev.stages) { const lay = blockLayout(s); drawBlock(g, s, lay, x, 10); x += lay.w + 40; h = Math.max(h, lay.h); }
+  ev.stages.forEach((s, si) => { const lay = blockLayout(s); drawBlock(g, ev, s, si, lay, x, 10); x += lay.w + 40; h = Math.max(h, lay.h); });
   m.setAttribute('width', x); m.setAttribute('height', h + 20);
-  $('mHead').innerHTML = `${esc(ev.name)}<span>${esc(range(ev))}${ev.url ? ` · <a href="${esc(ev.url)}" target="_blank" rel="noopener" style="color:#9ccaff">Liquipedia ↗</a>` : ''}</span>`;
+  $('mHead').innerHTML = `${esc(ev.name)}<span>${esc(range(ev))}${ev.url ? ` · <a href="${esc(ev.url)}" target="_blank" rel="noopener">Liquipedia ↗</a>` : ''}</span>`;
   $('modal').hidden = false;
+  m.__ev = ev;
 }
 $('mClose').onclick = () => ($('modal').hidden = true);
 $('modal').onclick = (e) => { if (e.target.id === 'modal') $('modal').hidden = true; };
-$('msvg').addEventListener('mouseover', (e) => { const t = e.target.closest('[data-team]'); $('msvg').querySelectorAll('.hl').forEach((n) => n.classList.remove('hl')); if (t) $('msvg').querySelectorAll(`[data-team="${CSS.escape(t.getAttribute('data-team'))}"]`).forEach((n) => n.classList.add('hl')); });
-$('about').onclick = () => {
-  drawer.innerHTML = `<button class="x" id="dClose">✕</button><h2>About this tree</h2>
-  <p>Every event, slot and result comes from <a href="https://liquipedia.net/valorant/Main_Page" target="_blank" rel="noopener">Liquipedia</a>: participant lists say where each team qualified from, prize pools say which places qualify where, and brackets/standings are read from the rendered pages. The site rebuilds itself from Liquipedia on a schedule, so new pages, formats and results appear without code changes.</p>
-  <p>Events Riot has announced but Liquipedia has no page for yet are drawn with dashed outlines from a small season plan, and formats that are not published yet are marked <b>PROJECTED</b> (hide them with the Projected button).</p>
-  <p>${esc(DATA.attribution)}. Generated ${esc(new Date(DATA.generated).toUTCString())}.</p>
-  ${DATA.sources.length ? `<p><b>Announcement sources</b></p><ul>${DATA.sources.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>` : ''}`;
-  drawer.hidden = false; $('dClose').onclick = () => (drawer.hidden = true);
-};
-
-/* ---------- pan / zoom ---------- */
-const vp = $('vp'), stage = $('stage');
-let k = 1, tx = 0, ty = 0, dragging = false, moved = 0, last = null, WORLD = { x: 0, y: 0, w: 1, h: 1 };
-const apply = () => vp.setAttribute('transform', `translate(${tx},${ty}) scale(${k})`);
-function fitAll() { const W = innerWidth, H = innerHeight - 70; k = Math.min(W / WORLD.w, H / WORLD.h) * 0.98; tx = (W - WORLD.w * k) / 2 - WORLD.x * k; ty = 70 + (H - WORLD.h * k) / 2 - WORLD.y * k; apply(); }
-function zoomAt(f, cx, cy) { const nk = Math.max(0.03, Math.min(3, k * f)); tx = cx - (cx - tx) * nk / k; ty = cy - (cy - ty) * nk / k; k = nk; apply(); }
-stage.addEventListener('wheel', (e) => { e.preventDefault(); zoomAt(Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY); }, { passive: false });
-stage.addEventListener('pointerdown', (e) => { if (e.button !== 0) return; dragging = true; moved = 0; last = [e.clientX, e.clientY]; stage.classList.add('drag'); stage.setPointerCapture(e.pointerId); });
-stage.addEventListener('pointermove', (e) => { if (!dragging) return; const dx = e.clientX - last[0], dy = e.clientY - last[1]; moved += Math.abs(dx) + Math.abs(dy); tx += dx; ty += dy; last = [e.clientX, e.clientY]; apply(); });
-stage.addEventListener('pointerup', (e) => {
-  dragging = false; stage.classList.remove('drag');
-  if (moved < 5) { const hit = document.elementFromPoint(e.clientX, e.clientY)?.closest('.card'); if (hit) openEvent(hit.getAttribute('data-id')); }
+$('msvg').addEventListener('click', (e) => {
+  const p = e.target.closest('[data-pick]'); if (p) { togglePick(JSON.parse(p.getAttribute('data-pick'))); openStages(byId().get($('msvg').__ev.id)); return; }
+  const t = e.target.closest('[data-team]'); if (t) { $('modal').hidden = true; follow(t.getAttribute('data-team')); }
 });
-$('zIn').onclick = () => zoomAt(1.3, innerWidth / 2, innerHeight / 2);
-$('zOut').onclick = () => zoomAt(1 / 1.3, innerWidth / 2, innerHeight / 2);
-$('zFit').onclick = fitAll;
+
+function toggleExpand(id) {
+  if (S.mode !== 'detail') return;
+  const before = S.lay.nodes.find((n) => n.id === id);
+  S.expanded.has(id) ? S.expanded.delete(id) : S.expanded.add(id);
+  render();
+  const after = S.lay.nodes.find((n) => n.id === id);
+  if (before && after) { tx += (before.x - after.x) * k; ty += (before.y - after.y) * k; apply(); }
+  if (!drawer.hidden && S.openEvent === id) openEvent(id);
+}
+
+/* ---------- next up / season status panel ---------- */
+function renderPanel() {
+  const P = $('panel');
+  if (P.hidden) return;
+  const now = S.replay ? S.replay.t : Date.now();
+  const d = S.data;
+  const evs = d.events.filter((e) => !e.external);
+  const live = evs.filter((e) => e.status === 'live');
+  const upcoming = evs.filter((e) => e.status === 'upcoming' && e.sdate).sort((a, b) => a.sdate.localeCompare(b.sdate)).slice(0, 6);
+  const matches = upcomingMatches(d, now).slice(0, 10);
+  const champ = evs.find((e) => e.kind === 'champions');
+  const open = evs.filter((e) => e.status !== 'done').reduce((n, e) => n + e.entrants.filter((x) => !x.team).length, 0);
+  const days = (s) => Math.ceil((Date.parse(s) - now) / 864e5);
+  const fmtT = (t) => new Date(t).toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const sc = scorePicks(d, S.picks);
+  P.innerHTML = `<button class="x" data-act="pclose">✕</button>
+    <h3>${champ?.winner ? `Season complete` : live.length ? 'Happening now' : 'Coming up'}</h3>
+    ${champ?.winner ? `<div class="winner" data-pfollow="${esc(champ.winner)}">★ ${esc(champ.winner)}</div><div class="btns"><button data-act="road">Road to the title</button><button data-act="replay">Replay the season</button></div>` : ''}
+    ${live.map((e) => `<div class="pi live" data-pev="${esc(e.id)}"><b>● ${esc(e.short)}</b><span>${esc(range(e))}</span></div>`).join('')}
+    ${matches.length ? `<h4>Next matches</h4>${matches.map(({ ev, m }) => `<div class="pi" data-pev="${esc(ev.id)}"><b>${esc(m.opps.map((o) => o.team || o.label || 'TBD').join(' vs '))}</b><span>${esc(ev.short)} · ${esc(fmtT(m.time))}</span></div>`).join('')}` : ''}
+    ${upcoming.length ? `<h4>Next events</h4>${upcoming.map((e) => `<div class="pi" data-pev="${esc(e.id)}"><b>${esc(e.short)}</b><span>${days(e.sdate) > 0 ? `in ${days(e.sdate)} days` : 'starting'} · ${esc(range(e))}</span></div>`).join('')}` : ''}
+    ${!champ?.winner && open ? `<p class="muted">${open} qualification slots still open.</p>` : ''}
+    ${sc.made ? `<h4>Your picks</h4><p>${sc.made} made · <span class="ok">${sc.right} right</span> · <span class="bad">${sc.wrong} wrong</span></p>` : ''}`;
+}
+$('panel').addEventListener('click', (e) => {
+  const a = e.target.closest('[data-act]');
+  if (a) { ({ pclose: () => ($('panel').hidden = true), road: roadToTitle, replay: startReplay })[a.getAttribute('data-act')]?.(); return; }
+  const ev = e.target.closest('[data-pev]'); if (ev) { const id = ev.getAttribute('data-pev'); flyToEvents([id]); openEvent(id); return; }
+  const f = e.target.closest('[data-pfollow]'); if (f) follow(f.getAttribute('data-pfollow'), { fly: true });
+});
+
+/* ---------- road to the title (follow the champion + guided tour) ---------- */
+let tour = null;
+function roadToTitle() {
+  const champ = S.data.events.find((e) => e.kind === 'champions');
+  if (!champ?.winner) return;
+  follow(champ.winner, { open: true });
+  const path = teamSeason(S.data, champ.winner).events.map((r) => r.id);
+  if (S.mode !== 'overview') setMode('overview');
+  let i = 0;
+  clearInterval(tour);
+  const step = () => { if (i >= path.length) { clearInterval(tour); tour = null; flyToEvents(path); return; } flyToEvents([path[i++]], 0.9); };
+  step();
+  tour = setInterval(step, 1500);
+}
+const stopTour = () => { if (tour) { clearInterval(tour); tour = null; } };
+
+/* ---------- replay ---------- */
+let replayTimer = null;
+function startReplay() {
+  const span = seasonSpan(S.raw);
+  S.replay = { t: span.start, span, playing: false };
+  $('replay').hidden = false;
+  $('rSlider').min = span.start; $('rSlider').max = span.end; $('rSlider').step = 864e5; $('rSlider').value = span.start;
+  setReplayTime(span.start);
+  playReplay(true);
+}
+function setReplayTime(t) {
+  S.replay.t = t;
+  S.data = asOf(S.raw, t);
+  $('rDate').textContent = new Date(t).toLocaleDateString('en', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  $('rSlider').value = t;
+  const keep = { k, tx, ty };
+  render(); k = keep.k; tx = keep.tx; ty = keep.ty; apply();
+  renderPanel();
+}
+function playReplay(on) {
+  S.replay.playing = on;
+  $('rPlay').textContent = on ? '❚❚' : '▶';
+  clearInterval(replayTimer);
+  if (!on) return;
+  const step = (S.replay.span.end - S.replay.span.start) / 140;
+  replayTimer = setInterval(() => {
+    const t = Math.min(S.replay.span.end, S.replay.t + step);
+    setReplayTime(t);
+    if (t >= S.replay.span.end) playReplay(false);
+  }, 110);
+}
+function stopReplay() {
+  clearInterval(replayTimer);
+  S.replay = null; S.data = S.raw;
+  $('replay').hidden = true;
+  const keep = { k, tx, ty }; render(); k = keep.k; tx = keep.tx; ty = keep.ty; apply(); renderPanel();
+}
+$('rPlay').onclick = () => playReplay(!S.replay.playing);
+$('rSlider').oninput = (e) => { playReplay(false); setReplayTime(Number(e.target.value)); };
+$('rClose').onclick = stopReplay;
+
+/* ---------- pick'em ---------- */
+const picksKey = () => `vct-picks-${S.raw.season}`;
+function togglePick([evId, si, path, name]) {
+  const key = matchKey(evId, si, path);
+  if (S.picks[key] === name) delete S.picks[key]; else S.picks[key] = name;
+  localStorage.setItem(picksKey(), JSON.stringify(S.picks));
+  const keep = { k, tx, ty }; render(); k = keep.k; tx = keep.tx; ty = keep.ty; apply();
+  updatePickBar(); renderPanel();
+}
+function updatePickBar() {
+  const bar = $('pickbar');
+  bar.hidden = !S.pickem;
+  if (!S.pickem) return;
+  const open = allMatches(S.data).filter(({ m }) => !m.opps.some((o) => o.win)).length;
+  const sc = scorePicks(S.data, S.picks);
+  bar.innerHTML = open
+    ? `<b>Pick'em</b> · click a team in any unplayed match to pick the winner — picks carry forward through the bracket · ${sc.made} picks${sc.right + sc.wrong ? ` · <span class="ok">${sc.right} right</span> · <span class="bad">${sc.wrong} wrong</span>` : ''} <button data-act="clearpicks">Clear</button>`
+    : `<b>Pick'em</b> · every match this season has been played${sc.made ? ` · you got <span class="ok">${sc.right}</span> of ${sc.right + sc.wrong} right` : ''} — switch to the current season to make picks.`;
+}
+$('pickbar').addEventListener('click', (e) => {
+  if (e.target.closest('[data-act="clearpicks"]')) { S.picks = {}; localStorage.removeItem(picksKey()); const keep = { k, tx, ty }; render(); k = keep.k; tx = keep.tx; ty = keep.ty; apply(); updatePickBar(); }
+});
+
+/* ---------- overlays: pinned month axis + region labels ---------- */
+function updateOverlays() {
+  if (!S.lay) return;
+  const L = S.lay;
+  const ax = $('axis');
+  ax.innerHTML = L.spans.map((sp, c) => {
+    if (!sp.s) return '';
+    const x = L.colX[c] * k + tx, w = L.colW[c] * k;
+    if (x + w < 0 || x > innerWidth) return '';
+    const s = new Date(sp.s + 'T00:00:00Z'), e = new Date(sp.e + 'T00:00:00Z');
+    const m = (d) => d.toLocaleDateString('en', { month: 'short', timeZone: 'UTC' }).toUpperCase();
+    const label = m(s) === m(e) ? m(s) : `${m(s)}–${m(e)}`;
+    return `<span style="left:${Math.max(4, x)}px">${label} <i>${s.getUTCFullYear()}</i></span>`;
+  }).join('');
+  const ln = $('lanes');
+  ln.innerHTML = L.lanes.map((l) => {
+    const y0 = l.y * k + ty, y1 = (l.y + l.h) * k + ty;
+    const top = Math.max(y0, 70), bot = Math.min(y1, innerHeight);
+    if (bot - top < 30) return '';
+    return `<span style="top:${top}px;height:${bot - top}px;color:${color(l.region)}"><b>${(l.region ?? 'International').toUpperCase()}</b></span>`;
+  }).join('');
+}
+
+/* ---------- pan / zoom / modes ---------- */
+const stage = $('stage');
+const drag = { on: false, moved: 0, last: null };
+const apply = () => { vp.setAttribute('transform', `translate(${tx},${ty}) scale(${k})`); updateOverlays(); };
+function fitAll() { const W = innerWidth - 40, H = innerHeight - 120; k = Math.min(W / WORLD.w, H / WORLD.h); tx = 20 + (W - WORLD.w * k) / 2 - WORLD.x * k; ty = 100 + (H - WORLD.h * k) / 2 - WORLD.y * k; apply(); }
+function nodeAt(sx, sy) {
+  const wx = (sx - tx) / k, wy = (sy - ty) / k;
+  let best = null, bd = Infinity;
+  for (const n of S.lay.nodes) {
+    const dx = Math.max(n.x - wx, 0, wx - (n.x + n.w)), dy = Math.max(n.y - wy, 0, wy - (n.y + n.h));
+    const d = dx * dx + dy * dy;
+    if (d < bd) { bd = d; best = n; }
+  }
+  return best;
+}
+/** Switch between overview and detail, keeping the event under (sx, sy) in place. */
+function setMode(mode, sx = innerWidth / 2, sy = innerHeight / 2, focusId = null) {
+  if (S.mode === mode) return;
+  const anchor = focusId ? S.lay.nodes.find((n) => n.id === focusId || n.members?.some((m) => m.id === focusId)) : nodeAt(sx, sy);
+  const evId = focusId || anchor?.ev?.id || anchor?.members?.[0]?.id;
+  S.mode = mode;
+  $('tMode').textContent = mode === 'overview' ? 'Detail view' : 'Overview';
+  render();
+  const target = S.lay.nodes.find((n) => n.id === evId || n.members?.some((m) => m.id === evId));
+  k = mode === 'detail' ? 0.62 : 0.45;
+  if (target) { tx = sx - (target.x + Math.min(target.w, 300) / 2) * k; ty = sy - (target.y + Math.min(target.h, 200) / 2) * k; }
+  apply();
+}
+function zoomAt(f, cx, cy) {
+  const nk = Math.max(0.02, Math.min(3, k * f));
+  tx = cx - (cx - tx) * nk / k; ty = cy - (cy - ty) * nk / k; k = nk; apply();
+  if (S.mode === 'detail' && k < 0.2) setMode('overview', cx, cy);
+  else if (S.mode === 'overview' && k > 1.15) setMode('detail', cx, cy);
+}
+let anim = null;
+function flyTo(nk, ntx, nty, ms = 650) {
+  cancelAnimationFrame(anim);
+  const k0 = k, x0 = tx, y0 = ty, t0 = performance.now();
+  const ease = (p) => 1 - Math.pow(1 - p, 3);
+  const frame = (now) => {
+    const p = Math.min(1, (now - t0) / ms), e = ease(p);
+    k = k0 + (nk - k0) * e; tx = x0 + (ntx - x0) * e; ty = y0 + (nty - y0) * e; apply();
+    if (p < 1) anim = requestAnimationFrame(frame);
+  };
+  anim = requestAnimationFrame(frame);
+}
+function flyToEvents(ids, maxK = 1.2) {
+  const set = new Set(ids);
+  const ns = S.lay.nodes.filter((n) => set.has(n.id) || n.members?.some((m) => set.has(m.id)));
+  if (!ns.length) return;
+  const x0 = Math.min(...ns.map((n) => n.x)), y0 = Math.min(...ns.map((n) => n.y));
+  const x1 = Math.max(...ns.map((n) => n.x + n.w)), y1 = Math.max(...ns.map((n) => n.y + n.h));
+  const W = innerWidth - 120, H = innerHeight - 200;
+  const nk = Math.min(maxK, W / (x1 - x0 + 80), H / (y1 - y0 + 80));
+  flyTo(nk, 60 + (W - (x1 - x0) * nk) / 2 - x0 * nk, 120 + (H - (y1 - y0) * nk) / 2 - y0 * nk);
+}
+stage.addEventListener('wheel', (e) => { e.preventDefault(); stopTour(); cancelAnimationFrame(anim); zoomAt(Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY); }, { passive: false });
+stage.addEventListener('pointerdown', (e) => { if (e.button !== 0) return; stopTour(); cancelAnimationFrame(anim); drag.on = true; drag.moved = 0; drag.last = [e.clientX, e.clientY]; stage.classList.add('drag'); stage.setPointerCapture(e.pointerId); });
+stage.addEventListener('pointermove', (e) => { if (!drag.on) return; const dx = e.clientX - drag.last[0], dy = e.clientY - drag.last[1]; drag.moved += Math.abs(dx) + Math.abs(dy); tx += dx; ty += dy; drag.last = [e.clientX, e.clientY]; apply(); });
+let lastClick = { id: null, t: 0 };
+stage.addEventListener('pointerup', (e) => {
+  drag.on = false; stage.classList.remove('drag');
+  if (drag.moved >= 5) return;
+  const hit = document.elementFromPoint(e.clientX, e.clientY);
+  const pick = hit?.closest('[data-pick]');
+  if (pick && S.pickem) return togglePick(JSON.parse(pick.getAttribute('data-pick')));
+  const tile = hit?.closest('.tile');
+  if (tile) { const n = S.lay.nodes.find((x) => x.id === tile.getAttribute('data-id')); const id = n.ev?.id || n.members[0].id; setMode('detail', e.clientX, e.clientY, id); if (n.ev) openEvent(id); return; }
+  const team = hit?.closest('[data-team]');
+  if (team) return follow(team.getAttribute('data-team') === S.follow ? null : team.getAttribute('data-team'));
+  const card = hit?.closest('.card');
+  if (card) {
+    const id = card.getAttribute('data-id');
+    const now = performance.now();
+    if (lastClick.id === id && now - lastClick.t < 350) toggleExpand(id); else openEvent(id);
+    lastClick = { id, t: now };
+  }
+});
+
+/* ---------- header controls ---------- */
+$('zIn').onclick = () => stopTour() || zoomAt(1.3, innerWidth / 2, innerHeight / 2);
+$('zOut').onclick = () => stopTour() || zoomAt(1 / 1.3, innerWidth / 2, innerHeight / 2);
+$('zFit').onclick = () => { stopTour(); cancelAnimationFrame(anim); fitAll(); };
+$('tMode').onclick = () => { stopTour(); setMode(S.mode === 'overview' ? 'detail' : 'overview'); fitAll(); };
 $('tProj').onclick = (e) => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on); svg.classList.toggle('hidep', !on); };
-addEventListener('keydown', (e) => { if (e.key === '0') fitAll(); if (e.key === 'Escape') { drawer.hidden = true; $('modal').hidden = true; } });
-addEventListener('resize', fitAll);
+$('tNext').onclick = () => { $('panel').hidden = !$('panel').hidden; renderPanel(); };
+$('tReplay').onclick = () => stopTour() || (S.replay ? stopReplay() : startReplay());
+$('tPick').onclick = (e) => {
+  S.pickem = !S.pickem; e.currentTarget.setAttribute('aria-pressed', S.pickem);
+  if (S.pickem && S.mode === 'overview') setMode('detail');
+  const keep = { k, tx, ty }; render(); k = keep.k; tx = keep.tx; ty = keep.ty; apply(); updatePickBar();
+};
+$('tRoad').onclick = roadToTitle;
+$('followInput').addEventListener('change', (e) => { const v = e.target.value.trim(); const t = allTeams(S.raw).find((x) => x.toLowerCase() === v.toLowerCase()); if (t) follow(t, { fly: true }); });
+$('followClear').onclick = () => follow(null, { open: false });
+$('about').onclick = () => showDrawer(`<h2>About this tree</h2>
+  <p>Every event, slot and result comes from <a href="https://liquipedia.net/valorant/Main_Page" target="_blank" rel="noopener">Liquipedia</a>: participant lists say where each team qualified from, prize pools say which places qualify where, and brackets and standings are read from the rendered pages. It rebuilds itself on a schedule, so new pages, formats and results appear without code changes.</p>
+  <p><b>Getting around.</b> Zoomed out you see the season as tiles; zoom in (or click a tile) for every team and slot. Double-click a regional event to unfold its bracket in place. Click any team to follow it through the season.</p>
+  <p>Events Riot has announced but Liquipedia has no page for yet have dashed outlines, and unpublished formats are marked <b>PROJECTED</b>.</p>
+  <p class="muted">${esc(S.raw.attribution)}. Generated ${esc(new Date(S.raw.generated).toUTCString())}.</p>
+  ${S.raw.sources.length ? `<p><b>Announcement sources</b></p><ul>${S.raw.sources.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>` : ''}`);
+addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === '0') fitAll();
+  if (e.key === '/') { e.preventDefault(); $('followInput').focus(); }
+  if (e.key === ' ' && S.replay) { e.preventDefault(); playReplay(!S.replay.playing); }
+  if (e.key === 'Escape') { drawer.hidden = true; $('modal').hidden = true; }
+});
+addEventListener('resize', () => { fitAll(); });
+
+/* ---------- links: #2026, #2026/team/LOUD, #2026/event/<id> ---------- */
+function setHash() {
+  if (!S.raw) return;
+  let h = `#${S.raw.season}`;
+  if (S.follow) h += `/team/${encodeURIComponent(S.follow)}`;
+  else if (!drawer.hidden && S.openEvent) h += `/event/${encodeURIComponent(S.openEvent)}`;
+  history.replaceState(null, '', h);
+}
+function readHash() {
+  const [season, kind, ...rest] = location.hash.slice(1).split('/');
+  return { season: Number(season) || null, kind, value: rest.length ? decodeURIComponent(rest.join('/')) : null };
+}
 
 /* ---------- boot ---------- */
-async function load(season) {
+async function load(season, deep = null) {
   const res = await fetch(`data/${season}.json`, { cache: 'no-cache' });
   if (!res.ok) throw new Error(`no data for ${season}`);
-  DATA = await res.json();
-  $('seasonTitle').textContent = DATA.season;
-  const done = DATA.events.filter((e) => e.status === 'done' && !e.external).length, total = DATA.events.filter((e) => !e.external).length;
-  const champ = DATA.events.find((e) => e.kind === 'champions');
-  $('subtitle').textContent = `${total} events · ${done} finished${champ?.winner ? ` · champion: ${champ.winner}` : ''} · updated ${new Date(DATA.generated).toUTCString().slice(5, 22)} UTC · data: Liquipedia`;
+  S.raw = await res.json(); S.data = S.raw;
+  S.expanded = new Set(); S.follow = null; S.replay = null; clearInterval(replayTimer); $('replay').hidden = true;
+  S.picks = JSON.parse(localStorage.getItem(`vct-picks-${season}`) || '{}');
+  $('seasonTitle').textContent = S.raw.season;
+  const evs = S.raw.events.filter((e) => !e.external);
+  const done = evs.filter((e) => e.status === 'done').length;
+  const champ = evs.find((e) => e.kind === 'champions');
+  $('subtitle').textContent = `${evs.length} events · ${done} finished${champ?.winner ? ` · champion: ${champ.winner}` : ''} · data: Liquipedia, updated ${new Date(S.raw.generated).toUTCString().slice(5, 22)} UTC`;
+  $('tRoad').hidden = !champ?.winner;
+  $('teamlist').innerHTML = allTeams(S.raw).map((t) => `<option value="${esc(t)}">`).join('');
   drawer.hidden = true;
-  render(); fitAll();
-  history.replaceState(null, '', `#${DATA.season}`);
+  S.mode = 'overview'; $('tMode').textContent = 'Detail view';
+  render(); fitAll(); updatePickBar(); renderPanel();
+  if (deep?.kind === 'team' && deep.value) follow(deep.value, { fly: true });
+  else if (deep?.kind === 'event' && deep.value) { setMode('detail', innerWidth / 2, innerHeight / 2, deep.value); openEvent(deep.value); }
+  setHash();
 }
 (async () => {
   try {
     const idx = await (await fetch('data/index.json', { cache: 'no-cache' })).json();
     const sel = $('season');
     sel.innerHTML = idx.seasons.slice().reverse().map((s) => `<option>${s}</option>`).join('');
-    const want = Number(location.hash.slice(1)) || Math.max(...idx.seasons);
+    const deep = readHash();
+    const want = idx.seasons.includes(deep.season) ? deep.season : Math.max(...idx.seasons);
     sel.value = want; sel.onchange = () => load(sel.value);
-    await load(want);
+    await load(want, deep);
+    if (!localStorage.getItem('vct-seen-intro')) { $('panel').hidden = false; renderPanel(); localStorage.setItem('vct-seen-intro', '1'); }
   } catch (err) {
-    document.body.insertAdjacentHTML('beforeend', `<div class="empty">Could not load season data (${esc(err.message)}). Run <code>&nbsp;node scripts/update.mjs 2027&nbsp;</code> first.</div>`);
+    console.error(err);
+    document.body.insertAdjacentHTML('beforeend', `<div class="empty">Could not load season data (${esc(err.message)}).</div>`);
   }
 })();
