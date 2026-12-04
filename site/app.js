@@ -110,7 +110,10 @@ function drawBlock(g, ev, stage, si, lay, x, y) {
   for (const l of lay.links) {
     const a = { x: x + l.from.x + l.from.w, y: y + l.from.y + K.MROW }, c = { x: x + l.to.x, y: y + l.to.y + K.MROW };
     const mx = (a.x + c.x) / 2;
-    el('path', { class: 'edge inner', d: `M${a.x},${a.y} H${mx} V${c.y} H${c.x}` }, b);
+    // the wire carries the team that went from one match to the next, so following/hovering that team lights it
+    const next = new Set(l.to.node.opps.map((o) => o.team).filter(Boolean));
+    const went = l.from.node.opps.map((o) => o.team).filter((t) => t && next.has(t));
+    el('path', { class: 'edge inner wire', d: `M${a.x},${a.y} H${mx} V${c.y} H${c.x}`, 'data-team': went.length === 1 ? went[0] : null }, b);
   }
   const pickOf = (path) => S.picks[matchKey(ev.id, si, path)];
   for (const m of lay.matches) {
@@ -166,10 +169,13 @@ function render() {
     // a line touching a tile carries every slot between the two boxes: thicker the more it carries
     const width = l.thick ? (l.edge.kind === 'qual' ? 2 + Math.log2(l.count + 1) * 1.6 : 2) : null;
     const p = el('path', { d: `M${a.x},${a.y} C${a.x + dx},${a.y} ${b.x - dx},${b.y} ${b.x},${b.y}`,
-      class: `edge ${l.edge.kind}${l.edge.planned ? ' planned' : ''}${l.major ? ' major' : ''}${l.thick ? ' thick' : ''}`, 'stroke-width': width }, ge);
+      class: `edge ${l.edge.kind}${l.edge.planned ? ' planned' : ''}${l.major ? ' major' : ''}${l.thick ? ' thick' : ''}`, 'stroke-width': width }, l.inner ? null : ge);
     l.el = p;
   }
   for (const n of L.nodes) (n.kind === 'card' ? drawCard : drawTile)(gn, n);
+  // a team's path inside an unfolded card goes on the card's own background (the edge layer sits under the card body)
+  const cardOf = new Map(L.nodes.map((n) => [n.id, n]));
+  for (const l of L.links) if (l.inner) { const host = cardOf.get(l.from)?.el; host?.insertBefore(l.el, host.querySelector('.stripe')?.nextSibling ?? null); }
   const pad = 60;
   WORLD = { x: -pad, y: -pad, w: L.width + 2 * pad, h: L.height + 2 * pad };
   applyFollow();
