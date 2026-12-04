@@ -74,7 +74,10 @@ select option{background:var(--ink);color:var(--bone)}
 .menuwrap{position:relative}
 #menuBtn{font-size:16px;line-height:1;padding:5px 12px}
 #menu{position:absolute;right:0;top:38px;display:flex;flex-direction:column;background:var(--ink-2);border:1px solid var(--hair-2);border-top:2px solid var(--red);padding:4px;min-width:200px;z-index:9}
-#menu button{text-align:left;border:none;background:none;clip-path:none;padding:9px 10px}
+#menu button,#menu a{text-align:left;border:none;background:none;clip-path:none;padding:9px 10px}
+#menu a{font:600 13px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--bone);text-decoration:none}
+#menu a:hover{background:var(--panel-hi);color:var(--bone)}
+#menu a[hidden]{display:none}
 #menu button:hover{background:var(--panel-hi);color:var(--bone)}
 #menu button[aria-pressed=true]{background:none;color:var(--bone)}
 #menu button[aria-pressed=true]::after{content:" · on";color:var(--red)}

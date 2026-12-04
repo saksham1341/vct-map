@@ -1051,6 +1051,10 @@ function matchTeam(v) {
   const teams = allTeams(S.raw);
   return teams.find((x) => x.toLowerCase() === q) || teams.find((x) => x.toLowerCase().startsWith(q)) || teams.find((x) => x.toLowerCase().includes(q)) || null;
 }
+// the site's source repository (set data-repo on <html>); no link until it is set
+const REPO = document.documentElement.dataset.repo || '';
+if (REPO) { $('repoLink').href = REPO; $('repoLink').hidden = false; }
+
 /* ---------- team picker: a filterable list grouped by region, keyboard-driven (↑ ↓ Enter Esc) ---------- */
 const followInput = $('followInput'), teamMenu = $('teamMenu');
 const REGIONS = ['Americas', 'EMEA', 'Pacific', 'China'];
@@ -1154,6 +1158,7 @@ $('about').onclick = () => showTab('about', 'About', `<h2>About this tree</h2>
   <p>Every event, slot and result comes from <a href="https://liquipedia.net/valorant/Main_Page" target="_blank" rel="noopener">Liquipedia</a>: participant lists say where each team qualified from, prize pools say which places qualify where, and brackets and standings are read from the rendered pages. It rebuilds itself on a schedule, so new pages, formats and results appear without code changes.</p>
   <p><b>Getting around.</b> Zoomed out you see the season as tiles. Each one unfolds on its own: zoom into it (or click it) for its teams and slots, again (or EXPAND) for its brackets and tables, and into a match for its maps. Zooming back out folds them again; FOLD or Esc folds by hand. Click any team to follow it, then step through its season with ◀ ▶ or the arrow keys.</p>
   <p>Events Riot has announced but Liquipedia has no page for yet have dashed outlines, and formats Riot hasn't published yet are drawn in their most likely shape and marked <b>LIKELY FORMAT</b>; the real bracket replaces them as soon as Liquipedia has it.</p>
+  ${REPO ? `<p>The code is open source: <a href="${esc(REPO)}" target="_blank" rel="noopener">${esc(REPO.replace(/^https?:\/\//, ''))}</a>.</p>` : ''}
   <p class="muted">${esc(S.raw.attribution)}. Generated ${esc(new Date(S.raw.generated).toUTCString())}.</p>
   ${S.raw.sources.length ? `<p><b>Announcement sources</b></p><ul>${S.raw.sources.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>` : ''}`);
 addEventListener('keydown', (e) => {
