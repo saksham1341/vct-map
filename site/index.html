@@ -34,10 +34,10 @@
   <button id="back" hidden>← Season overview</button>
   <div id="strip"></div>
   <div class="follow">
-    <input id="followInput" list="teamlist" placeholder="Follow a team" autocomplete="off" spellcheck="false">
+    <input id="followInput" placeholder="Follow a team" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="teamMenu" aria-autocomplete="list">
     <button id="followClear" hidden title="Stop following">✕</button>
     <span id="steps" hidden><button id="stepPrev" title="Previous event of this team (←)" aria-label="Previous event">◀</button><span id="stepLabel"></span><button id="stepNext" title="Next event of this team (→)" aria-label="Next event">▶</button></span>
-    <datalist id="teamlist"></datalist>
+    <div id="teamMenu" role="listbox" aria-label="Teams" hidden></div>
   </div>
   <div class="ctrls">
     <select id="season" aria-label="Season"></select>

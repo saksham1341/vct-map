@@ -116,3 +116,11 @@ test('maps: halves add up to each map score, the map winner scored more, map win
     m.opps.forEach((o, i) => { if (/^\d+$/.test(o.score ?? '')) assert.equal(won[i], Number(o.score)); });
   }
 });
+
+test('names read from links to pages that do not exist yet are the plain names', () => {
+  for (const f of htmlFixtures) {
+    const raw = fx(f);
+    const out = JSON.stringify(readHtml(f.endsWith('.json') ? JSON.parse(raw).html : raw));
+    assert.ok(!/page does not exist/.test(out), f);
+  }
+});

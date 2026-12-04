@@ -8,7 +8,8 @@ const has = (el, c) => cls(el).split(/\s+/).includes(c);
 const kids = (el, c) => (el?.childNodes || []).filter((n) => n.nodeType === 1 && (!c || has(n, c)));
 const kid = (el, c) => kids(el, c)[0] || null;
 const text = (el) => (el ? el.text.replace(/\s+/g, ' ').trim() : '');
-const decode = (s) => String(s || '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&#160;|&nbsp;/g, ' ');
+// a link to a page that doesn't exist yet (a "red link") has the wiki's note appended to its title: not part of the name
+const decode = (s) => String(s || '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&#160;|&nbsp;/g, ' ').replace(/\s*\(page does not exist\)$/, '');
 const isTbd = (s) => !s || /^(tbd|tba|bye|definitely not tbd)$/i.test(s.trim());
 
 function walkFind(el, pred, out = []) {

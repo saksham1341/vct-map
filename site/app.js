@@ -1051,21 +1051,104 @@ function matchTeam(v) {
   const teams = allTeams(S.raw);
   return teams.find((x) => x.toLowerCase() === q) || teams.find((x) => x.toLowerCase().startsWith(q)) || teams.find((x) => x.toLowerCase().includes(q)) || null;
 }
-const followInput = $('followInput');
+/* ---------- team picker: a filterable list grouped by region, keyboard-driven (↑ ↓ Enter Esc) ---------- */
+const followInput = $('followInput'), teamMenu = $('teamMenu');
+const REGIONS = ['Americas', 'EMEA', 'Pacific', 'China'];
+let teamInfo = null, teamInfoOf = null; // per data: team -> { region, w, l, champ }
+function teamsInfo() {
+  if (teamInfoOf === S.data) return teamInfo;
+  const champ = S.data.events.find((e) => e.kind === 'champions')?.winner;
+  teamInfo = new Map(allTeams(S.raw).map((t) => {
+    const votes = new Map();
+    for (const ev of S.raw.events) if (ev.region && (ev.entrants.some((x) => x.team === t) || (ev.placements || []).some((x) => x.team === t))) votes.set(ev.region, (votes.get(ev.region) || 0) + 1);
+    const region = [...votes].sort((a, b) => b[1] - a[1])[0]?.[0] || null;
+    const s = teamSeason(S.data, t);
+    const kinds = new Set(S.raw.events.filter((ev) => ev.entrants.some((x) => x.team === t) || (ev.placements || []).some((x) => x.team === t)).map((ev) => ev.kind));
+    const level = kinds.has('masters') || kinds.has('champions') ? 'intl' : kinds.has('kickoff') || kinds.has('stage') || kinds.has('cup') ? 'league' : 'qual';
+    return [t, { region: REGIONS.includes(region) ? region : null, level, w: s.w, l: s.l, champ: t === champ }];
+  }));
+  teamInfoOf = S.data;
+  return teamInfo;
+}
+let menuItems = [], menuAt = -1;
+// filters: region (null = all, 'other' = no region) and level ('all' | 'league' = league or international | 'intl')
+const teamFilter = { region: null, level: 'all' };
+const LEVELS = [['all', 'All teams'], ['league', 'League'], ['intl', 'International']];
+const passLevel = (x, lv) => lv === 'all' || (lv === 'intl' ? x.level === 'intl' : x.level !== 'qual');
+const passRegion = (x, r) => r == null || (r === 'other' ? x.region == null : x.region === r);
+function filterBar(info, q) {
+  const pool = rankTeams(q).map((t) => info.get(t));
+  const chip = (kind, v, label, n, c) => `<button type="button" class="fchip" data-f="${kind}" data-v="${v ?? ''}" aria-pressed="${teamFilter[kind] === v}"${c ? ` style="--c:${c}"` : ''}>${esc(label)}<span>${n}</span></button>`;
+  const lv = LEVELS.map(([v, label]) => chip('level', v, label, pool.filter((x) => passRegion(x, teamFilter.region) && passLevel(x, v)).length)).join('');
+  const rg = [[null, 'All'], ...REGIONS.map((r) => [r, r]), ['other', 'Other']].map(([v, label]) => chip('region', v, label, pool.filter((x) => passLevel(x, teamFilter.level) && passRegion(x, v)).length, v && v !== 'other' ? color(v) : null)).join('');
+  return `<div class="fbar"><div class="frow">${lv}</div><div class="frow">${rg}</div></div>`;
+}
+function rankTeams(q) {
+  q = q.trim().toLowerCase();
+  const all = allTeams(S.raw);
+  if (!q) return all;
+  const score = (t) => { const x = t.toLowerCase(); return x === q ? 0 : x.startsWith(q) ? 1 : x.split(/\s+/).some((w) => w.startsWith(q)) ? 2 : x.includes(q) ? 3 : 9; };
+  return all.map((t) => [t, score(t)]).filter(([, sc]) => sc < 9).sort((a, b) => a[1] - b[1] || a[0].localeCompare(b[0])).map(([t]) => t);
+}
+function openTeamMenu() {
+  if (!S.raw) return;
+  const q = followInput.value === S.follow ? '' : followInput.value; // the box shows the followed team: list everyone
+  const info = teamsInfo();
+  const allRanked = rankTeams(q);
+  const ranked = allRanked.filter((t) => { const x = info.get(t); return passLevel(x, teamFilter.level) && passRegion(x, teamFilter.region); });
+  const hiddenByFilter = allRanked.length - ranked.length;
+  // no query: grouped by region; a query: best matches first, region shown per row
+  const groups = q.trim() ? [[null, ranked]] : [...REGIONS, null].map((r) => [r, ranked.filter((t) => info.get(t).region === r)]).filter(([, ts]) => ts.length);
+  menuItems = groups.flatMap(([, ts]) => ts);
+  menuAt = menuItems.length ? Math.max(0, menuItems.indexOf(S.follow)) : -1;
+  if (q.trim()) menuAt = menuItems.length ? 0 : -1;
+  const hi = (t) => { const k = q.trim() ? t.toLowerCase().indexOf(q.trim().toLowerCase()) : -1; return k < 0 ? esc(t) : `${esc(t.slice(0, k))}<mark>${esc(t.slice(k, k + q.trim().length))}</mark>${esc(t.slice(k + q.trim().length))}`; };
+  let idx = 0;
+  const filtered = teamFilter.level !== 'all' || teamFilter.region != null;
+  const none = hiddenByFilter && filtered
+    ? `<div class="tnone">${q.trim() ? `No team matches “${esc(q.trim())}” here.` : 'No teams here.'} <button type="button" class="fclear">Show ${hiddenByFilter} in all teams</button></div>`
+    : `<div class="tnone">No team matches “${esc(q.trim())}”</div>`;
+  teamMenu.innerHTML = filterBar(info, q) + (menuItems.length ? groups.map(([r, ts]) => `${q.trim() ? '' : `<div class="tgroup" style="--c:${color(r ?? 'other')}">${esc(r ?? 'Other')}<span>${ts.length}</span></div>`}${ts.map((t) => {
+    const x = info.get(t), i = idx++;
+    const rec = x.w + x.l ? `<span class="rec">${x.w}–${x.l}</span>` : '';
+    return `<div class="topt${t === S.follow ? ' cur' : ''}" role="option" id="topt${i}" data-i="${i}" aria-selected="${i === menuAt}"><i class="dot" style="background:${teamColor(t)}"></i><span class="nm">${hi(t)}</span>${x.champ ? '<span class="star" title="Champion">★</span>' : ''}${q.trim() && x.region ? `<span class="rg" style="color:${color(x.region)}">${esc(x.region)}</span>` : ''}${rec}</div>`;
+  }).join('')}`).join('') : none);
+  teamMenu.hidden = false; followInput.setAttribute('aria-expanded', 'true');
+  teamMenu.style.setProperty('--fbar-h', `${teamMenu.querySelector('.fbar').offsetHeight - 4}px`); // region headers stick under the filters
+  markMenu(true);
+}
+function markMenu(scroll) {
+  teamMenu.querySelectorAll('.topt').forEach((o) => o.setAttribute('aria-selected', String(+o.dataset.i === menuAt)));
+  const cur = teamMenu.querySelector(`#topt${menuAt}`);
+  if (cur) { followInput.setAttribute('aria-activedescendant', cur.id); if (scroll) cur.scrollIntoView({ block: 'nearest' }); } else followInput.removeAttribute('aria-activedescendant');
+}
+function closeTeamMenu() { teamMenu.hidden = true; followInput.setAttribute('aria-expanded', 'false'); followInput.removeAttribute('aria-activedescendant'); }
+function pickTeam(t) { closeTeamMenu(); if (t) { follow(t); followInput.blur(); } }
+followInput.addEventListener('focus', () => { followInput.select(); openTeamMenu(); });
+followInput.addEventListener('input', () => { followInput.classList.remove('nomatch'); openTeamMenu(); });
 followInput.addEventListener('keydown', (e) => {
-  if (e.key !== 'Enter') return;
-  e.preventDefault();
-  const t = matchTeam(followInput.value);
-  if (t) { follow(t); followInput.blur(); } else followInput.classList.add('nomatch');
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    if (teamMenu.hidden) return openTeamMenu();
+    if (!menuItems.length) return;
+    menuAt = (menuAt + (e.key === 'ArrowDown' ? 1 : -1) + menuItems.length) % menuItems.length; markMenu(true);
+  } else if (e.key === 'Enter') {
+    e.preventDefault();
+    const t = (!teamMenu.hidden && menuItems[menuAt]) || matchTeam(followInput.value);
+    if (t) pickTeam(t); else followInput.classList.add('nomatch');
+  } else if (e.key === 'Escape') {
+    e.preventDefault(); closeTeamMenu(); followInput.value = S.follow || ''; followInput.blur();
+  } else if (e.key === 'Tab') closeTeamMenu();
 });
-// picking a suggestion from the list fills the box in one step (no keystroke): follow straight away
-followInput.addEventListener('input', (e) => {
-  followInput.classList.remove('nomatch');
-  if (e.inputType && e.inputType !== 'insertReplacementText') return;
-  const t = allTeams(S.raw).find((x) => x === followInput.value);
-  if (t) { follow(t); followInput.blur(); }
+followInput.addEventListener('blur', () => setTimeout(() => { if (!teamMenu.contains(document.activeElement)) { closeTeamMenu(); if (!followInput.value.trim() || followInput.value !== S.follow) followInput.value = S.follow || ''; } }, 120));
+teamMenu.addEventListener('mousedown', (e) => e.preventDefault()); // keep focus in the box while clicking the list
+teamMenu.addEventListener('mousemove', (e) => { const o = e.target.closest('.topt'); if (o && +o.dataset.i !== menuAt) { menuAt = +o.dataset.i; markMenu(false); } });
+teamMenu.addEventListener('click', (e) => {
+  const f = e.target.closest('.fchip');
+  if (f) { const v = f.dataset.v || null; teamFilter[f.dataset.f] = f.dataset.f === 'level' ? v || 'all' : v; return openTeamMenu(); }
+  if (e.target.closest('.fclear')) { teamFilter.region = null; teamFilter.level = 'all'; return openTeamMenu(); }
+  const o = e.target.closest('.topt'); if (o) pickTeam(menuItems[+o.dataset.i]);
 });
-followInput.addEventListener('change', () => { const t = allTeams(S.raw).find((x) => x === followInput.value); if (t && t !== S.follow) follow(t); });
 $('followClear').onclick = () => follow(null, { open: false });
 $('about').onclick = () => showTab('about', 'About', `<h2>About this tree</h2>
   <p>Every event, slot and result comes from <a href="https://liquipedia.net/valorant/Main_Page" target="_blank" rel="noopener">Liquipedia</a>: participant lists say where each team qualified from, prize pools say which places qualify where, and brackets and standings are read from the rendered pages. It rebuilds itself on a schedule, so new pages, formats and results appear without code changes.</p>
@@ -1124,7 +1207,7 @@ async function load(season, deep = null, preloaded = null) {
   const done = evs.filter((e) => e.status === 'done').length;
   const champ = evs.find((e) => e.kind === 'champions');
   $('subtitle').textContent = `${evs.length} events · ${done} finished · data from Liquipedia, updated ${new Date(S.raw.generated).toUTCString().slice(5, 22)} UTC`;
-  $('teamlist').innerHTML = allTeams(S.raw).map((t) => `<option value="${esc(t)}">`).join('');
+  closeTeamMenu();
   closeAllTabs();
   render(); fitAll(); updatePickBar(); renderPanel(); renderStrip();
   if (deep?.kind === 'team' && deep.value && allTeams(S.raw).includes(deep.value)) follow(deep.value);
