@@ -133,11 +133,14 @@ function render() {
   updateOverlays();
 }
 
+let todayLine = null; // spans the whole view height, whatever the content's height (see fitToday)
+function fitToday() { if (todayLine?.isConnected) { todayLine.setAttribute('y1', (-ty) / k); todayLine.setAttribute('y2', (innerHeight - ty) / k); } }
 function drawToday(bg) {
+  todayLine = null;
   const t = S.replay ? S.replay.t : Date.now();
   const x = timeX(t);
   if (x == null) return;
-  el('line', { x1: x, x2: x, y1: -20, y2: S.lay.height + 20, class: 'today' }, bg);
+  todayLine = el('line', { x1: x, x2: x, y1: -20, y2: S.lay.height + 20, class: 'today' }, bg);
 }
 /** x position of a moment in time on the season's date scale (null outside the season). */
 function timeX(t) {
@@ -671,7 +674,7 @@ function clampView() {
   ty = axis(ty, v.y0, v.y1, WORLD.y, WORLD.h);
 }
 let flushQueued = false;
-function flushView() { flushQueued = false; vp.setAttribute('transform', `translate(${tx},${ty}) scale(${k})`); cull(); updateOverlays(); }
+function flushView() { flushQueued = false; vp.setAttribute('transform', `translate(${tx},${ty}) scale(${k})`); fitToday(); cull(); updateOverlays(); }
 /**
  * Off-screen culling: cards/tiles and links well outside the view (200px margin) get display:none, so the browser only
  * lays out and paints what can be seen. Rects come from the layout (no DOM reads); display is only written on change.

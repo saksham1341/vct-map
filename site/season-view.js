@@ -47,7 +47,7 @@ export function asOf(data, t) {
         // a team is only shown in a later match once the match feeding it has been played
         const feedersOpen = kids.some((k) => k.opps && !k.opps.some((o) => o.win));
         const opps = n.opps.map((o) => ({ ...o, team: hidden && feedersOpen && n.children.length ? null : o.team, score: hidden ? null : o.score, win: hidden ? false : o.win }));
-        return { ...n, opps, finished: !hidden && n.finished, children: kids };
+        return { ...n, opps, finished: !hidden && n.finished, maps: hidden ? undefined : n.maps, children: kids };
       };
       return { ...s, roots: s.roots.map(clip) };
     });

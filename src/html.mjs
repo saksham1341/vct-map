@@ -30,6 +30,33 @@ function teamOf(el) {
   return isTbd(t) ? null : t;
 }
 
+/**
+ * The maps of a match, from its popup: map name, each side's score, its half scores in play order (attack/defense,
+ * overtime halves when played), its five agents, and who won the map. Unplayed maps keep their name with null scores.
+ */
+export function parseMaps(m) {
+  const popup = m.querySelector('.brkts-popup');
+  if (!popup) return [];
+  const maps = [];
+  for (const row of popup.querySelectorAll('.brkts-popup-body-grid-row')) {
+    const thumbs = row.querySelectorAll('.brkts-popup-body-element-thumbs');
+    const inThumbs = new Set(thumbs.flatMap((t) => t.querySelectorAll('a')));
+    const nameLink = row.querySelectorAll('a').find((a) => !inThumbs.has(a));
+    const name = decode(text(nameLink)) || null;
+    if (!name) continue;
+    const sides = row.querySelectorAll('.brkts-popup-body-detailed-scores-container').map((c) => {
+      const main = text(c.querySelector('.brkts-popup-body-detailed-scores-main-score').childNodes[0] ? c.querySelector('.brkts-popup-body-detailed-scores-main-score') : null).match(/^\d+/);
+      const halves = c.querySelectorAll('.brkts-popup-body-detailed-score').map((h) => ({ side: /color-atk/.test(cls(h)) ? 'atk' : 'def', n: text(h) })).filter((h) => /^\d+$/.test(h.n)).map((h) => ({ side: h.side, n: Number(h.n) }));
+      return { score: main ? Number(main[0]) : null, halves };
+    });
+    const labels = row.querySelectorAll('.generic-label').map((l) => l.getAttribute('data-label-type'));
+    const agents = thumbs.map((t) => t.querySelectorAll('a').map((a) => decode(a.getAttribute('title'))).filter(Boolean));
+    const winner = labels[0] === 'result-win' ? 0 : labels.at(-1) === 'result-win' ? 1 : null;
+    maps.push({ name, scores: [sides[0]?.score ?? null, sides[1]?.score ?? null], halves: [sides[0]?.halves || [], sides[1]?.halves || []], agents: [agents[0] || [], agents[1] || []], winner });
+  }
+  return maps;
+}
+
 function parseMatch(m) {
   const opps = kids(m).filter((n) => has(n, 'brkts-opponent-entry')).map((o) => {
     const left = kid(o, 'brkts-opponent-entry-left');
@@ -41,7 +68,8 @@ function parseMatch(m) {
   const ts = Number(timer?.getAttribute('data-timestamp')) || null;
   const bo = (text(m.querySelector('.match-info-header-scoreholder-lower')).match(/Bo(\d+)/) || [])[1];
   const finished = timer?.getAttribute('data-finished') === 'finished' || opps.some((o) => o.win);
-  return { opps, time: ts ? ts * 1000 : null, bestOf: bo ? Number(bo) : null, finished };
+  const maps = parseMaps(m);
+  return { opps, time: ts ? ts * 1000 : null, bestOf: bo ? Number(bo) : null, finished, ...(maps.length ? { maps } : {}) };
 }
 
 /** brkts-round-body -> match node {match, children:[...]} (children = matches feeding this one). */

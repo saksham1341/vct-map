@@ -95,3 +95,24 @@ test('infobox dates come out as valid YYYY-MM-DD or null', async () => {
   }
   assert.ok(infobox('{{Infobox league|name=X|sdate=2026-12-1}}').sdate);
 });
+
+test('maps: halves add up to each map score, the map winner scored more, map wins add up to the series score', () => {
+  const { stages } = readHtml(fx('VCT_2026_Stage_1_Masters.html'));
+  const matches = [];
+  const walk = (n) => { if (n.opps) matches.push(n); n.children.forEach(walk); };
+  stages.filter((s) => s.type === 'bracket').forEach((s) => s.roots.forEach(walk));
+  const played = matches.filter((m) => m.maps?.some((x) => x.winner != null));
+  assert.ok(played.length > 0);
+  for (const m of played) {
+    const won = [0, 0];
+    for (const map of m.maps) {
+      assert.ok(map.name);
+      if (map.winner == null) continue;
+      won[map.winner]++;
+      for (const i of [0, 1]) assert.equal(map.halves[i].reduce((a, h) => a + h.n, 0), map.scores[i]);
+      assert.ok(map.scores[map.winner] > map.scores[1 - map.winner]);
+      assert.equal(map.agents[0].length, 5); assert.equal(map.agents[1].length, 5);
+    }
+    m.opps.forEach((o, i) => { if (/^\d+$/.test(o.score ?? '')) assert.equal(won[i], Number(o.score)); });
+  }
+});
