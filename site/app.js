@@ -671,7 +671,21 @@ function clampView() {
   ty = axis(ty, v.y0, v.y1, WORLD.y, WORLD.h);
 }
 let flushQueued = false;
-function flushView() { flushQueued = false; vp.setAttribute('transform', `translate(${tx},${ty}) scale(${k})`); updateOverlays(); }
+function flushView() { flushQueued = false; vp.setAttribute('transform', `translate(${tx},${ty}) scale(${k})`); cull(); updateOverlays(); }
+/**
+ * Off-screen culling: cards/tiles and links well outside the view (200px margin) get display:none, so the browser only
+ * lays out and paints what can be seen. Rects come from the layout (no DOM reads); display is only written on change.
+ */
+function cull() {
+  const L = S.lay; if (!L) return;
+  const M = 200, X1 = innerWidth + M, Y1 = innerHeight + M;
+  const vis = (x0, y0, x1, y1) => x1 * k + tx >= -M && x0 * k + tx <= X1 && y1 * k + ty >= -M && y0 * k + ty <= Y1;
+  const set = (e, show) => { if (e && (e.__shown ?? true) !== show) { e.__shown = show; e.style.display = show ? '' : 'none'; } };
+  // pads cover what a card draws just outside its box (the Champions winner line, stroke widths)
+  for (const n of L.nodes) set(n.el, vis(n.x - 40, n.y - 40, n.x + Math.max(n.w, n.cw || 0) + 40, n.y + n.h + 60));
+  // a link's curve stays inside its endpoints' box plus the control-point overshoot (<= 50)
+  for (const l of L.links) set(l.el, vis(Math.min(l.a.x, l.b.x) - 60, Math.min(l.a.y, l.b.y) - 20, Math.max(l.a.x, l.b.x) + 60, Math.max(l.a.y, l.b.y) + 20));
+}
 const apply = () => { clampView(); flushView(); };
 /** Input handlers: clamp now, write the transform + ruler once per frame however many wheel/pointer events arrive in it. */
 const applySoon = () => { clampView(); if (!flushQueued) { flushQueued = true; requestAnimationFrame(() => flushQueued && flushView()); } };
