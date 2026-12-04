@@ -246,7 +246,9 @@ function drawCard(gn, n) {
     if (n.span) el('rect', { class: 'span', x: n.span.x0, y: n.y + n.cardH - 3, width: Math.max(2, n.span.x1 - n.span.x0), height: 3, fill: color(ev.region) }, g);
     const canExpand = ev.stages.length > 0 && !ev.external;
     txt(g, n.x + 14, n.y + 21, (canExpand ? (n.level >= 2 ? '▾ ' : '▸ ') : '') + fit(ev.short, n.cw - 80, 7.4), { 'font-size': 15, class: 'disp' });
-    txt(g, n.x + 14, n.y + 38, fit([range(ev), ev.city].filter(Boolean).join(' · '), (n.level >= 2 ? K.W : n.cw) - (canExpand ? 150 : 74), 5.9), { 'font-size': 10.5, fill: 'var(--muted)' });
+    // dates + city beside the buttons; when both don't fit, the dates alone (the city is in the panel)
+    const metaW = (n.level >= 2 ? K.W : n.cw) - (canExpand ? 150 : 74), full = [range(ev), ev.city].filter(Boolean).join(' · ');
+    txt(g, n.x + 14, n.y + 38, fit(full.length * 5.9 <= metaW ? full : range(ev), metaW, 5.9), { 'font-size': 10.5, fill: 'var(--muted)' });
     // header buttons, right-aligned (an unfolded card: at the end of the entrants column, next to the title)
     const open = n.level >= 2;
     let bx = n.x + (open ? K.W : n.cw) - 8;

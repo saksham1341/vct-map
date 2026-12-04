@@ -119,13 +119,17 @@ text.todaylbl{fill:var(--red);font-family:var(--mono);font-weight:700;letter-spa
 [data-team]{cursor:pointer}
 .card{cursor:pointer}
 
-/* champions: the locked-in card */
-.champ>.body{fill:var(--bone);stroke:var(--bone)}
-.champ:hover>.body{fill:#fff}
-.champ text{fill:var(--ink)!important}
+/* champions: the locked-in card. Light only while folded; unfolded it holds dark stage boxes, so it goes dark with a gold frame */
+.champ:not(.open)>.body{fill:var(--bone);stroke:var(--bone)}
+.champ:not(.open):hover>.body{fill:#fff}
+.champ:not(.open) text{fill:var(--ink)!important}
 .champ .stripe{fill:var(--red)}
-.champ text.winner-t,.champ text.disp+text.winner-t{fill:var(--red-dk)!important}
-.champ .row>rect{fill:transparent}
+.champ:not(.open) text.winner-t,.champ:not(.open) text.disp+text.winner-t{fill:var(--red-dk)!important}
+.champ:not(.open) .row>rect{fill:transparent}
+.champ:not(.open) .xbtn rect{stroke:#0E141B66}
+.champ:not(.open) .xbtn:hover rect{fill:var(--red);stroke:var(--red)}
+.champ:not(.open) .xbtn:hover text{fill:#fff!important}
+.card.champ.open>.body{stroke:var(--gold);stroke-width:2}
 
 /* hover + follow */
 .dim .edge{opacity:.05}
