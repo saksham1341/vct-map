@@ -8,6 +8,8 @@ const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (c
 const txt = (p, x, y, s, a = {}) => { const t = el('text', { x, y, ...a }, p); t.textContent = s; return t; };
 const fit = (s, w, px = 6.3) => { s = String(s ?? ''); const n = Math.floor(w / px); return s.length > n ? s.slice(0, Math.max(1, n - 1)) + '…' : s; };
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+/** Box outline with the top-right corner cut off: the shape every panel in the tree uses. */
+const notch = (x, y, w, h, c = Math.min(14, w / 6, h / 3)) => `M${x},${y}H${x + w - c}L${x + w},${y + c}V${y + h}H${x}Z`;
 const color = (region) => `var(--${region ?? 'global'})`;
 const fmtDate = (d) => (d && !Number.isNaN(Date.parse(d + 'T00:00:00Z')) ? new Date(d + 'T00:00:00Z').toLocaleDateString('en', { month: 'short', day: 'numeric', timeZone: 'UTC' }) : '');
 const range = (ev) => (ev.sdate ? `${fmtDate(ev.sdate)} – ${fmtDate(ev.edate)}` : 'dates TBA');
@@ -37,24 +39,24 @@ function drawBlock(g, ev, stage, si, lay, x, y) {
   const proj = stage.projected;
   const b = el('g', { class: `blk node${proj ? ' proj' : ''}`, 'data-ev': ev.id }, g);
   if (stage.type === 'standings') {
-    el('rect', { class: 'body', x, y, width: lay.w, height: lay.h, rx: 8 }, b);
-    txt(b, x + 12, y + 17, fit(stage.title || 'Standings', lay.w - 80, 7), { 'font-size': 12, 'font-weight': 700 });
-    if (proj) txt(b, x + lay.w - 8, y + 16, 'LIKELY FORMAT', { 'font-size': 8.5, class: 'mono', 'text-anchor': 'end', fill: '#f3c97a' });
+    el('path', { class: 'body', d: notch(x, y, lay.w, lay.h, 10) }, b);
+    txt(b, x + 12, y + 17, fit(stage.title || 'Standings', lay.w - 80, 7), { 'font-size': 13, class: 'disp' });
+    if (proj) txt(b, x + lay.w - 8, y + 16, 'LIKELY FORMAT', { 'font-size': 8.5, class: 'mono', 'text-anchor': 'end', fill: 'var(--likely)' });
     stage.rows.forEach((r, i) => {
       const ry = y + 26 + i * K.ROW;
       const rg = el('g', { class: 'row node', 'data-team': r.team || null }, b);
       el('rect', { x: x + 2, y: ry, width: lay.w - 4, height: K.ROW }, rg);
       if (r.status === 'up' || r.status === 'seedup') el('rect', { x: x + 2, y: ry + 3, width: 3, height: K.ROW - 6, fill: 'var(--win)' }, b);
-      if (r.status === 'down') el('rect', { x: x + 2, y: ry + 3, width: 3, height: K.ROW - 6, fill: '#a0545a' }, b);
+      if (r.status === 'down') el('rect', { x: x + 2, y: ry + 3, width: 3, height: K.ROW - 6, fill: 'var(--red)' }, b);
       txt(rg, x + 12, ry + 14, r.rank ?? '·', { 'font-size': 10, class: 'mono', fill: 'var(--muted)' });
       if (r.team) el('circle', { cx: x + 31, cy: ry + 10, r: 3, fill: teamColor(r.team) }, rg);
-      txt(rg, x + 39, ry + 14, fit(r.team || r.label, lay.w - 105), { 'font-size': 11.5, fill: r.team ? '#e9e6e1' : '#aab0bd' });
+      txt(rg, x + 39, ry + 14, fit(r.team || r.label, lay.w - 105), { 'font-size': 11.5, fill: r.team ? 'var(--bone)' : 'var(--muted)' });
       if (r.record) txt(rg, x + lay.w - 8, ry + 14, r.record, { 'font-size': 10, class: 'mono', 'text-anchor': 'end', fill: 'var(--muted)' });
     });
     if (stage.note) txt(b, x + 12, y + 26 + stage.rows.length * K.ROW + 14, stage.note, { 'font-size': 10.5, fill: 'var(--muted)' });
     return b;
   }
-  txt(b, x, y + 14, fit(stage.title || 'Bracket', 400, 7) + (proj ? '  · LIKELY FORMAT (not announced yet)' : ''), { 'font-size': 12, 'font-weight': 700, fill: proj ? '#f3c97a' : '#e9e6e1' });
+  txt(b, x, y + 14, fit(stage.title || 'Bracket', 400, 7) + (proj ? '  · likely format (not announced yet)' : ''), { 'font-size': 13, class: 'disp', fill: proj ? 'var(--likely)' : 'var(--bone)' });
   for (const l of lay.links) {
     const a = { x: x + l.from.x + l.from.w, y: y + l.from.y + l.from.h / 2 }, c = { x: x + l.to.x, y: y + l.to.y + l.to.h / 2 };
     const mx = (a.x + c.x) / 2;
@@ -64,8 +66,8 @@ function drawBlock(g, ev, stage, si, lay, x, y) {
   for (const m of lay.matches) {
     const mg = el('g', { class: `match node${m.node.projected ? ' proj' : ''}` }, b);
     const mx = x + m.x, my = y + m.y;
-    el('rect', { class: 'body', x: mx, y: my, width: m.w, height: m.h, rx: 5 }, mg);
-    el('line', { x1: mx, x2: mx + m.w, y1: my + K.MROW, y2: my + K.MROW, stroke: '#ffffff12' }, mg);
+    el('path', { class: 'body', d: notch(mx, my, m.w, m.h, 6) }, mg);
+    el('line', { x1: mx, x2: mx + m.w, y1: my + K.MROW, y2: my + K.MROW, stroke: 'var(--hair)' }, mg);
     const decided = m.node.opps?.some((o) => o.win);
     const { names, picked } = S.pickem ? slotNames(m.node, m.path, pickOf) : { names: m.node.opps.map((o) => o.team || o.label || null), picked: [] };
     const myPick = pickOf(m.path);
@@ -78,12 +80,12 @@ function drawBlock(g, ev, stage, si, lay, x, y) {
       el('rect', { x: mx, y: my + i * K.MROW, width: m.w, height: K.MROW, fill: 'transparent' }, og);
       if (o.team) el('circle', { cx: mx + 7, cy: my + i * K.MROW + 10, r: 2.6, fill: teamColor(o.team) }, og);
       const label = (isPick ? '✓ ' : '') + (name || 'TBD');
-      txt(og, mx + 14, my + i * K.MROW + 14, fit(label, m.w - 40, 6), { class: 't', 'font-size': 11, fill: o.team ? '#e9e6e1' : isPick || picked[i] ? 'var(--pickc)' : '#8b91a1', 'font-style': picked[i] ? 'italic' : null });
-      if (o.score != null) txt(og, mx + m.w - 8, my + i * K.MROW + 14, o.score, { 'font-size': 11, class: 'mono', 'text-anchor': 'end', fill: o.win ? '#fff' : '#9097a6' });
+      txt(og, mx + 14, my + i * K.MROW + 14, fit(label, m.w - 40, 6), { class: 't', 'font-size': 11, fill: o.team ? 'var(--bone)' : isPick || picked[i] ? 'var(--pickc)' : 'var(--muted)', 'font-style': picked[i] ? 'italic' : null });
+      if (o.score != null) txt(og, mx + m.w - 8, my + i * K.MROW + 14, o.score, { 'font-size': 11, class: 'mono', 'text-anchor': 'end', fill: o.win ? 'var(--bone)' : 'var(--muted)' });
     });
     if (S.pickem && decided && myPick) {
       const ok = m.node.opps.find((o) => o.win); const right = ok && (ok.team === myPick || ok.label === myPick);
-      txt(mg, mx + m.w - 4, my - 3, right ? '✓ pick' : '✗ pick', { 'font-size': 9, class: 'mono', 'text-anchor': 'end', fill: right ? 'var(--win)' : '#e07b7b' });
+      txt(mg, mx + m.w - 4, my - 3, right ? '✓ pick' : '✗ pick', { 'font-size': 9, class: 'mono', 'text-anchor': 'end', fill: right ? 'var(--win)' : 'var(--red)' });
     } else if (m.node.bestOf) txt(mg, mx + m.w, my - 3, `Bo${m.node.bestOf}`, { 'font-size': 8.5, class: 'mono', 'text-anchor': 'end', fill: 'var(--faint)' });
   }
   return b;
@@ -96,8 +98,8 @@ function render() {
   S.lay = layoutSeason(S.data, { mode: S.mode, expanded: S.expanded });
   const L = S.lay;
   svg.classList.toggle('overview', S.mode === 'overview');
-  L.lanes.forEach((l, i) => el('rect', { x: -400, y: l.y, width: L.width + 800, height: l.h, fill: l.region == null ? '#f0624d08' : i % 2 ? 'var(--lane-b)' : 'var(--lane-a)' }, bg));
-  L.colX.forEach((x) => el('line', { x1: x - (S.mode === 'overview' ? K.TCOLGAP : K.COLGAP) / 2, x2: x - (S.mode === 'overview' ? K.TCOLGAP : K.COLGAP) / 2, y1: 0, y2: L.height, stroke: '#ffffff08' }, bg));
+  L.lanes.forEach((l, i) => el('rect', { x: -400, y: l.y, width: L.width + 800, height: l.h, fill: l.region == null ? 'var(--lane-int)' : i % 2 ? 'var(--lane-b)' : 'var(--lane-a)' }, bg));
+  L.colX.forEach((x) => el('line', { x1: x - (S.mode === 'overview' ? K.TCOLGAP : K.COLGAP) / 2, x2: x - (S.mode === 'overview' ? K.TCOLGAP : K.COLGAP) / 2, y1: 0, y2: L.height, stroke: 'var(--hair)' }, bg));
   drawToday(bg);
   for (const l of L.links) {
     const { a, b } = l;
@@ -137,9 +139,9 @@ function timeX(t) {
 }
 
 function statusChip(ev) {
-  if (ev.planned) return ['ANNOUNCED', '#f3c97a'];
+  if (ev.planned) return ['ANNOUNCED', 'var(--likely)'];
   if (ev.external) return [String(ev.sdate || '').slice(0, 4) || 'PRIOR', 'var(--muted)'];
-  if (ev.status === 'live') return ['● LIVE', '#ff8b7a'];
+  if (ev.status === 'live') return ['● LIVE', 'var(--red)'];
   if (ev.status === 'done') return ['DONE', 'var(--win)'];
   return ['UPCOMING', 'var(--muted)'];
 }
@@ -152,28 +154,28 @@ function drawOverview(gn) {
     const glob = n.w === K.GTW;
     const champ = ev.kind === 'champions';
     const region = ev.region;
-    el('rect', { class: 'body', x: n.x, y: n.y, width: n.w, height: n.h, rx: 14, style: `--c:${color(region)}` }, g);
-    el('rect', { x: n.x, y: n.y, width: 8, height: n.h, rx: 4, fill: color(region) }, g);
-    if (champ) el('rect', { x: n.x - 4, y: n.y - 4, width: n.w + 8, height: n.h + 8, rx: 16, fill: 'none', stroke: 'var(--gold)', 'stroke-width': 4 }, g);
+    el('path', { class: 'body', d: notch(n.x, n.y, n.w, n.h, 26), style: `--c:${color(region)}` }, g);
+    el('rect', { class: 'stripe', x: n.x, y: n.y, width: 8, height: n.h, fill: color(region) }, g);
+    if (champ) g.classList.add('champ');
     const f = glob ? 1.25 : 1;
     if (n.kind === 'group') {
       const starts = n.members.map((m) => m.sdate).filter(Boolean).sort(), ends = n.members.map((m) => m.edate).filter(Boolean).sort();
-      wrap(n.name, 16).forEach((line, i) => txt(g, n.x + 24, n.y + 44 + i * 32, line, { 'font-size': 28, 'font-weight': 700 }));
+      wrap(n.name, 16).forEach((line, i) => txt(g, n.x + 24, n.y + 44 + i * 32, line, { 'font-size': 30, class: 'disp' }));
       txt(g, n.x + 24, n.y + 112, starts.length ? `${fmtDate(starts[0])} – ${fmtDate(ends.at(-1))}` : '', { 'font-size': 17, fill: 'var(--muted)' });
       const done = n.members.filter((m) => m.status === 'done').length;
       txt(g, n.x + 24, n.y + 144, `${done}/${n.members.length} finished · zoom in for each`, { 'font-size': 15, fill: 'var(--muted)' });
       continue;
     }
     const [chip, chipC] = statusChip(ev);
-    txt(g, n.x + n.w - 16, n.y + 30, chip, { 'font-size': 14 * f, class: 'mono', 'text-anchor': 'end', fill: chipC });
-    const title = wrap(ev.short, glob ? 15 : 13);
-    title.forEach((line, i) => txt(g, n.x + 24, n.y + 40 * f + i * 32 * f, line, { 'font-size': 28 * f, 'font-weight': 800 }));
+    txt(g, n.x + n.w - 16, n.y + n.h - 14, chip, { 'font-size': 14 * f, class: 'mono', 'text-anchor': 'end', fill: chipC });
+    const title = wrap(ev.short, glob ? 19 : 16);
+    title.forEach((line, i) => txt(g, n.x + 24, n.y + 40 * f + i * 32 * f, line, { 'font-size': 31 * f, class: 'disp' }));
     const ty0 = n.y + 40 * f + title.length * 32 * f;
     txt(g, n.x + 24, ty0 + 2, fit([range(ev), ev.city].filter(Boolean).join(' · '), n.w - 40, 8.6 * f), { 'font-size': 16 * f, fill: 'var(--muted)' });
     let yy = ty0 + 38 * f;
     if (ev.winner) {
       const wg = el('g', { 'data-team': ev.winner }, g);
-      txt(wg, n.x + 24, yy, `★ ${fit(ev.winner, n.w - 70, 13 * f)}`, { 'font-size': 23 * f, 'font-weight': 700, fill: champ ? 'var(--gold)' : '#fff' });
+      txt(wg, n.x + 24, yy, `★ ${fit(ev.winner, n.w - 70, 13 * f)}`, { 'font-size': 23 * f, 'font-weight': 700, class: 'winner-t', fill: champ ? 'var(--gold)' : 'var(--bone)' });
       yy += 30 * f;
     }
     // where this event leads
@@ -184,7 +186,7 @@ function drawOverview(gn) {
       if (!known.has(q) || yy > n.y + n.h - 10) continue;
       const names = teams.filter(Boolean);
       const label = `→ ${known.get(q).short}: ${names.length ? names.join(', ') : `${teams.length} spot${teams.length > 1 ? 's' : ''}`}`;
-      txt(g, n.x + 24, yy, fit(label, n.w - 40, 8 * f), { 'font-size': 15 * f, fill: '#cfd3dc' });
+      txt(g, n.x + 24, yy, fit(label, n.w - 40, 8 * f), { 'font-size': 15 * f, fill: 'var(--bone-2)' });
       yy += 22 * f;
     }
     if (ev.kind === 'points' && ev.points) {
@@ -199,26 +201,26 @@ function drawDetail(gn, ge) {
     const ev = n.ev;
     const g = el('g', { class: `card node${ev.planned ? ' planned' : ''}${ev.external ? ' external' : ''}`, 'data-id': ev.id }, gn);
     n.el = g;
-    el('rect', { class: 'body', x: n.x, y: n.y, width: K.W, height: n.cardH, rx: 8 }, g);
-    el('rect', { x: n.x, y: n.y, width: 4, height: n.cardH, rx: 2, fill: color(ev.region) }, g);
+    el('path', { class: 'body', d: notch(n.x, n.y, K.W, n.cardH, 12) }, g);
+    el('rect', { class: 'stripe', x: n.x, y: n.y, width: 4, height: n.cardH, fill: color(ev.region) }, g);
     const champ = ev.kind === 'champions';
-    if (champ) el('rect', { x: n.x, y: n.y, width: K.W, height: n.cardH, rx: 8, fill: 'none', stroke: 'var(--gold)', 'stroke-width': 2 }, g);
+    if (champ) g.classList.add('champ');
     const canExpand = ev.region != null && ev.stages.length > 0;
-    txt(g, n.x + 14, n.y + 21, (canExpand ? (S.expanded.has(ev.id) ? '▾ ' : '▸ ') : '') + fit(ev.short, K.W - 80, 7.4), { 'font-size': 13.5, 'font-weight': 700 });
+    txt(g, n.x + 14, n.y + 21, (canExpand ? (S.expanded.has(ev.id) ? '▾ ' : '▸ ') : '') + fit(ev.short, K.W - 80, 7.4), { 'font-size': 15, class: 'disp' });
     txt(g, n.x + 14, n.y + 38, fit([range(ev), ev.city].filter(Boolean).join(' · '), K.W - 24, 5.9), { 'font-size': 10.5, fill: 'var(--muted)' });
     const [chip, chipC] = statusChip(ev);
     txt(g, n.x + K.W - 8, n.y + 16, chip, { 'font-size': 8.5, class: 'mono', 'text-anchor': 'end', fill: chipC });
-    if (n.divider != null) { const dy = n.rows[n.divider].y - K.DIV / 2; el('line', { x1: n.x + 10, x2: n.x + K.W - 10, y1: dy, y2: dy, stroke: '#ffffff22', 'stroke-dasharray': '3 3' }, g); }
+    if (n.divider != null) { const dy = n.rows[n.divider].y - K.DIV / 2; el('line', { x1: n.x + 10, x2: n.x + K.W - 10, y1: dy, y2: dy, stroke: 'var(--hair-2)', 'stroke-dasharray': '3 3' }, g); }
     for (const r of n.rows) {
       const rg = el('g', { class: `row node ${r.type}${r.q ? ' q' : ''}`, 'data-team': r.team || null }, g);
       r.el = rg;
       el('rect', { x: r.x + 4, y: r.y, width: r.w - 4, height: r.h }, rg);
       if (r.team) el('circle', { cx: r.x + 12, cy: r.y + 10, r: 3, fill: teamColor(r.team) }, rg);
       const strong = r.type === 'place';
-      txt(rg, r.x + 20, r.y + 14, fit(r.label, r.w - (r.tag ? 92 : 30), 6.1), { 'font-size': 11.3, 'font-weight': strong ? 600 : 400, fill: r.team ? (strong ? '#fff' : '#d8dbe2') : '#8b91a1', 'font-style': r.type === 'info' ? 'italic' : null });
+      txt(rg, r.x + 20, r.y + 14, fit(r.label, r.w - (r.tag ? 92 : 30), 6.1), { 'font-size': 11.3, 'font-weight': strong ? 600 : 400, fill: r.team ? (strong ? 'var(--bone)' : 'var(--bone-2)') : 'var(--muted)', 'font-style': r.type === 'info' ? 'italic' : null });
       if (r.tag) txt(rg, r.x + r.w - 8, r.y + 14, fit(r.tag, 78, 5.6), { 'font-size': 8.8, class: 'mono', 'text-anchor': 'end', fill: r.tag === 'SLOT' || r.tag.startsWith('→') ? 'var(--accent)' : r.tag.endsWith('PTS') ? 'var(--pts)' : 'var(--muted)' });
     }
-    if (ev.winner && champ) txt(g, n.x + 14, n.y + n.cardH + 24, `★ ${ev.winner}`, { 'font-size': 18, 'font-weight': 800, fill: 'var(--gold)' });
+    if (ev.winner && champ) txt(g, n.x + 14, n.y + n.cardH + 24, `★ ${ev.winner}`, { 'font-size': 22, class: 'disp', fill: 'var(--gold)' });
     n.blocks.forEach((bk, i) => {
       drawBlock(gn, ev, bk.stage, bk.index, bk.lay, bk.x, bk.y);
       const from = i === 0 ? { x: n.x + K.W, y: n.y + K.HEAD / 2 } : { x: n.blocks[i - 1].x + n.blocks[i - 1].lay.w, y: n.blocks[i - 1].y + 20 };

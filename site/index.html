@@ -4,13 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VCT Season Tree</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <div class="brand"><b>VCT <span id="seasonTitle"></span> · THE WHOLE SEASON AS ONE TREE</b><span id="subtitle">loading…</span></div>
+  <div class="brand"><h1>VCT <span id="seasonTitle"></span></h1><div><b>The whole season as one tree</b><span id="subtitle">Loading…</span></div></div>
   <div class="follow">
-    <input id="followInput" list="teamlist" placeholder="Follow a team…  ( / )" autocomplete="off" spellcheck="false">
+    <input id="followInput" list="teamlist" placeholder="Follow a team" autocomplete="off" spellcheck="false">
     <button id="followClear" hidden title="Stop following">✕</button>
     <datalist id="teamlist"></datalist>
   </div>
