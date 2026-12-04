@@ -377,7 +377,8 @@ function hlNode(id) {
   const byNode = nodeIndex();
   const n = byNode.get(id); if (!n) return;
   mark('hl', n.el); mark('hla', n.el);
-  for (const l of S.lay.links) if (l.from === id || l.to === id) {
+  // its links to other events; the lines inside an open card stay as they are (the card is shown whole)
+  for (const l of S.lay.links) if (!l.inner && (l.from === id || l.to === id)) {
     mark('hl', l.el);
     mark('hl', byNode.get(l.from === id ? l.to : l.from)?.el);
   }
