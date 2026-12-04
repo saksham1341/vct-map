@@ -154,6 +154,12 @@ function prune({ events, edges, season }) {
   const ids = new Set(evs.map((e) => e.id));
   const kept = edges.filter((e) => ids.has(e.from) && ids.has(e.to) && !events.get(e.to).external);
   for (const e of evs) if (e.external) e.entrants = [];
+  // pages from outside the season with no region of their own sit in the region they feed
+  const byId = new Map(evs.map((e) => [e.id, e]));
+  for (const e of evs.filter((x) => x.external && !x.region)) {
+    const regs = [...new Set(kept.filter((x) => x.from === e.id).map((x) => byId.get(x.to).region))];
+    if (regs.length === 1 && regs[0]) e.region = regs[0];
+  }
   return { season, events: evs, edges: kept };
 }
 

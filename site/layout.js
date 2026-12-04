@@ -20,7 +20,12 @@ export function cardRows(ev, ctx) {
   if (ev.points) ev.points.slice(0, 8).forEach((p, i) => rows.push({ type: 'points', team: p.team, label: p.team, tag: p.points != null ? `${p.points} PTS` : p.mark === 'Q' ? 'QUALIFIED' : p.mark, rank: i + 1 }));
   // placements that lead somewhere (plus the winner)
   const outPlaces = new Map();
-  for (const p of ev.places) outPlaces.set(p.place, p);
+  const known = (id) => ctx.has(id);
+  for (const p of ev.places) {
+    const qualifies = p.qualifies.filter(known);
+    if (!qualifies.length && (p.place !== 1 || ev.external)) continue; // only places that lead into this tree (plus the winner)
+    outPlaces.set(p.place, { ...p, qualifies });
+  }
   for (const e of ctx.out.get(ev.id) || []) if (e.kind === 'qual' && e.place != null && !outPlaces.has(e.place)) outPlaces.set(e.place, { place: e.place, team: null, qualifies: [e.to] });
   for (const p of [...outPlaces.values()].sort((a, b) => a.place - b.place)) {
     const team = p.team || ctx.teamFromTargets(ev.id, p.place);
@@ -88,7 +93,7 @@ export function layoutSeason(data) {
   const out = new Map(), inn = new Map();
   for (const e of data.edges) { (out.get(e.from) || out.set(e.from, []).get(e.from)).push(e); (inn.get(e.to) || inn.set(e.to, []).get(e.to)).push(e); }
   const ctx = {
-    out, short: (id) => byId.get(id)?.short || id.split('/').pop(),
+    out, has: (id) => byId.has(id), short: (id) => byId.get(id)?.short || id.split('/').pop(),
     teamFromTargets: (id, place) => {
       for (const e of out.get(id) || []) {
         const t = byId.get(e.to)?.entrants.find((x) => x.from?.event === id && x.from?.place === place && x.team);
