@@ -19,11 +19,11 @@ html,body{margin:0;height:100%;background:var(--ink);color:var(--bone);font-fami
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* ---------- header ---------- */
-header{position:fixed;inset:0 0 auto 0;height:68px;display:flex;align-items:center;gap:20px;padding:0 20px;background:linear-gradient(var(--ink) 75%,#0F192300);z-index:5;pointer-events:none}
+header{position:fixed;inset:0 0 auto 0;height:56px;display:flex;align-items:center;gap:16px;padding:0 16px 0 20px;background:var(--ink);border-bottom:1px solid var(--hair-2);z-index:6}
 header>*{pointer-events:auto}
 .brand{display:flex;align-items:center;gap:14px;min-width:0}
-.brand h1{margin:0;font:400 38px/1 var(--disp);letter-spacing:.01em;text-transform:uppercase;white-space:nowrap}
-.brand h1 span{color:var(--red)}
+.brand{margin:0;font:400 34px/1 var(--disp);letter-spacing:.01em;text-transform:uppercase;white-space:nowrap}
+.brand span{color:var(--red)}
 .brand>div{display:flex;flex-direction:column;min-width:0;border-left:1px solid var(--hair-2);padding-left:14px}
 .brand b{font:600 14px var(--mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 .brand span#subtitle{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -33,8 +33,8 @@ button:hover,select:hover{background:var(--red);color:#fff;border-color:var(--re
 button[aria-pressed=true]{background:var(--bone);color:var(--ink)}
 select{appearance:none;padding-right:26px;background-image:linear-gradient(45deg,transparent 50%,var(--bone) 50%),linear-gradient(135deg,var(--bone) 50%,transparent 50%);background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50%;background-size:5px 5px;background-repeat:no-repeat}
 select option{background:var(--ink);color:var(--bone)}
-.follow{margin-left:auto;display:flex;gap:4px;align-items:center}
-.follow input{font:500 14px var(--sans);color:var(--bone);background:var(--panel-dk);border:1px solid var(--hair-2);border-radius:0;padding:7px 12px;width:210px;clip-path:var(--cut-btn)}
+.follow{display:flex;gap:4px;align-items:center;flex:none}
+.follow input{font:500 14px var(--sans);color:var(--bone);background:var(--panel-dk);border:1px solid var(--hair-2);border-radius:0;padding:6px 12px;width:190px;clip-path:var(--cut-btn)}
 .follow input::placeholder{color:var(--muted)}
 .follow input:focus{outline:none;border-color:var(--bone)}
 .follow input.nomatch{border-color:var(--red)}
@@ -121,24 +121,29 @@ text.todaylbl{fill:var(--red);font-family:var(--mono);font-weight:700;letter-spa
 .opp.pick>rect{fill:#7FD1FF2E}
 
 /* ---------- overlays ---------- */
-#strip{position:fixed;top:68px;left:50%;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--bone-2);background:var(--ink-2);border:1px solid var(--hair-2);border-left:3px solid var(--red);padding:5px 6px 5px 14px;white-space:nowrap;clip-path:var(--cut)}
+#strip{display:flex;align-items:center;gap:10px;min-width:0;flex:1;font-size:14px;color:var(--bone-2);white-space:nowrap;padding-left:16px;border-left:1px solid var(--hair-2);height:32px}
 #strip:empty{display:none}
 #strip button{padding:4px 10px}
 #strip a{color:var(--bone);font-weight:600;cursor:pointer;text-decoration:none;border-bottom:1px solid var(--hair-2)}
 #strip a:hover{border-color:var(--red)}
-#strip .gold{color:var(--gold);cursor:pointer;font:400 18px var(--disp);text-transform:uppercase;letter-spacing:.02em}
+#strip .gold{color:var(--gold);cursor:pointer;font:400 20px var(--disp);text-transform:uppercase;letter-spacing:.02em}
 #strip .live{color:var(--red);font-weight:700}
-#strip .sep{width:1px;height:18px;background:var(--hair-2)}
-#axis{position:fixed;top:104px;left:0;right:0;height:38px;z-index:4;pointer-events:none;overflow:hidden;background:linear-gradient(#0F1923E6 70%,#0F192300)}
-#axis span{position:absolute;white-space:nowrap;overflow:hidden;font-family:var(--mono);letter-spacing:.12em}
-#axis .maj{top:0;height:18px;border-left:2px solid var(--red)}
-#axis .maj b{position:absolute;top:2px;padding-left:6px;font:700 12px var(--mono);letter-spacing:.14em;color:var(--bone)}
-#axis .min{top:19px;height:16px;padding-left:5px;font-weight:600;font-size:11px;color:var(--muted);border-left:1px solid var(--hair-2)}
-#axis .pre{top:10px;font-weight:700;font-size:11px;color:var(--muted)}
+#strip .sep{width:1px;height:16px;background:var(--hair-2)}
+#strip .nx{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#strip .nx a{border:none}
+#axis{position:fixed;top:56px;left:0;right:0;height:26px;z-index:5;pointer-events:none;overflow:visible;background:var(--ink-2);border-bottom:1px solid var(--hair-2)}
+#axis span{position:absolute;top:0;height:26px;line-height:26px;white-space:nowrap;font:600 11px var(--mono);letter-spacing:.12em}
+#axis .tick{padding-left:6px;color:var(--muted);border-left:1px solid var(--hair-2)}
+#axis .tick.maj{color:var(--bone-2);border-left:2px solid var(--bone-2)}
+#axis .tick.maj b{color:var(--bone);font-weight:700}
+#axis .tick.pre{border:none}
+#axis .pin{left:0;padding:0 10px 0 20px;background:var(--ink-2);color:var(--bone);font-weight:700;border-right:1px solid var(--hair-2);z-index:1}
+#axis .now{width:0;border-left:2px solid var(--red);z-index:2;overflow:visible}
+#axis .now i{position:absolute;top:26px;left:-2px;font:700 10px/1 var(--mono);letter-spacing:.12em;font-style:normal;color:#fff;background:var(--red);padding:3px 6px}
 #lanes{position:fixed;left:0;top:0;bottom:0;width:26px;z-index:3;pointer-events:none}
 #lanes span{position:absolute;left:0;width:22px;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#0F1923F0,#0F192300)}
 #lanes b{writing-mode:vertical-rl;transform:rotate(180deg);font:400 13px var(--disp);letter-spacing:.2em;white-space:nowrap}
-#back{position:fixed;left:34px;top:104px;z-index:5}
+#back{flex:none}
 #zoomctl{position:fixed;right:20px;bottom:48px;z-index:5;display:flex;gap:4px}
 #zoomctl button{padding:4px 11px}
 .legend{position:fixed;right:20px;bottom:12px;z-index:4;display:flex;gap:16px;font:500 12px var(--sans);color:var(--muted);align-items:center;flex-wrap:wrap}
@@ -147,12 +152,12 @@ text.todaylbl{fill:var(--red);font-family:var(--mono);font-weight:700;letter-spa
 .legend i.planned{border-top:2px dashed #7D8A93}
 .legend i.pts{border-top:2px dashed var(--pts)}
 .legend i.flow{border-top:2px dotted var(--faint)}
-.hint{position:fixed;left:34px;bottom:14px;font-size:12px;color:var(--muted);z-index:4}
+.hint{position:fixed;left:34px;bottom:12px;font-size:12px;color:var(--muted);z-index:4}
 
 /* panels: drawer (event / team), next-up, pick bar, replay, modal */
 #drawer,#panel{position:fixed;z-index:6;background:#0F1923F5;border:1px solid var(--hair-2);border-top:3px solid var(--red);overflow:auto;backdrop-filter:blur(6px);clip-path:var(--cut)}
-#drawer{top:76px;right:16px;bottom:16px;width:min(430px,calc(100vw - 32px));padding:18px 22px}
-#panel{left:34px;top:142px;width:310px;max-height:calc(100vh - 200px);padding:14px 16px;font-size:14px}
+#drawer{top:92px;right:16px;bottom:16px;width:min(430px,calc(100vw - 32px));padding:18px 22px}
+#panel{left:34px;top:92px;width:310px;max-height:calc(100vh - 200px);padding:14px 16px;font-size:14px}
 #drawer h2,#panel h3{margin:0 0 6px;font:400 30px/1.05 var(--disp);text-transform:uppercase;letter-spacing:.01em;padding-right:34px}
 #panel h3{font-size:22px}
 #panel h4,#drawer p>b{display:block;margin:14px 0 6px;font:700 12px var(--mono);letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
@@ -187,7 +192,7 @@ ol.road li::marker{color:var(--red);font-weight:700}
 .pi span{font-size:12.5px;color:var(--muted)}
 .pi.live b{color:var(--red)}
 .ok{color:var(--win)} .bad{color:var(--red)}
-#pickbar{position:fixed;left:50%;transform:translateX(-50%);top:108px;z-index:5;background:var(--ink-2);border:1px solid var(--hair-2);border-left:3px solid var(--pickc);padding:8px 14px;font-size:14px;max-width:90vw;clip-path:var(--cut)}
+#pickbar{position:fixed;left:50%;transform:translateX(-50%);top:92px;z-index:5;background:var(--ink-2);border:1px solid var(--hair-2);border-left:3px solid var(--pickc);padding:8px 14px;font-size:14px;max-width:90vw;clip-path:var(--cut)}
 #pickbar button{margin-left:8px;padding:3px 8px}
 #replay{position:fixed;left:50%;transform:translateX(-50%);bottom:44px;z-index:6;display:flex;align-items:center;gap:14px;background:var(--ink-2);border:1px solid var(--hair-2);border-top:3px solid var(--red);padding:10px 14px;width:min(740px,90vw);clip-path:var(--cut)}
 #replay input{flex:1;accent-color:var(--red)}
@@ -200,7 +205,7 @@ ol.road li::marker{color:var(--red);font-weight:700}
 .empty{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:15px}
 
 @media (max-width:900px){
-  .brand>div,.legend,.hint{display:none}
+  .legend,.hint,#strip .nx,#strip .muted{display:none}
   .follow input{width:140px}
   #strip{max-width:94vw;overflow:hidden}
   #panel{left:8px;right:8px;width:auto}

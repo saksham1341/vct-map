@@ -122,8 +122,6 @@ function drawToday(bg) {
   const x = timeX(t);
   if (x == null) return;
   el('line', { x1: x, x2: x, y1: -20, y2: S.lay.height + 20, class: 'today' }, bg);
-  const day = new Date(t).toLocaleDateString('en', { day: 'numeric', month: 'short', timeZone: 'UTC' }).toUpperCase();
-  txt(bg, x + 6, 8, `${S.replay ? '' : 'TODAY · '}${day}`, { class: 'mono todaylbl', 'font-size': S.mode === 'overview' ? 20 : 12 });
 }
 /** x position of a moment in time on the season's date scale (null outside the season). */
 function timeX(t) {
@@ -524,7 +522,8 @@ function unitLabel(u, t, major) {
   if (u === 'quarter') return `Q${Math.floor(d.getUTCMonth() / 3) + 1}`;
   return String(d.getUTCFullYear());
 }
-/** Two rows: the finest unit whose labels fit at this zoom, and the next coarser unit as a sticky band above it. */
+/** One ruler row: the finest unit whose labels fit at this zoom; where a coarser unit starts its name leads the tick in
+ *  bold, and the coarser unit you're inside stays pinned at the left edge. TODAY sits on the ruler. */
 function axisHTML(sc) {
   const pxDay = sc.ppd * k;
   const minW = { day: 26, week: 64, month: 48, quarter: 40, year: 48 };
@@ -535,19 +534,23 @@ function axisHTML(sc) {
   const toT = (sx) => sc.t0 + (((sx - tx) / k - sc.gutter) / sc.ppd) * DAY;
   const toX = (t) => sc.xOf(t) * k + tx;
   const lo = Math.max(sc.t0, toT(0)), hi = Math.min(sc.t1, toT(innerWidth));
+  const majLabel = (t) => (major === 'month' ? `${MON(t)} ${new Date(t).getUTCFullYear()}` : String(new Date(t).getUTCFullYear()));
   let html = '';
   if (hi > lo) {
+    // pin the coarser unit we're inside, unless its own bold tick is on screen or the next one is about to take over
+    if (major && toX(sc.t0) < 30) { const m0 = floorTo(major, lo); if (toX(Math.max(m0, sc.t0)) < 30 && toX(nextOf(major, m0)) > 130) html += `<span class="pin">${majLabel(m0)}</span>`; }
     for (let t = floorTo(minor, lo); t <= hi; t = nextOf(minor, t)) {
-      const x = toX(t), w = toX(nextOf(minor, t)) - x;
-      html += `<span class="min" style="left:${x}px;width:${w}px">${unitLabel(minor, t)}</span>`;
+      const x = toX(t);
+      const starts = major && (floorTo(major, t) === t || t === floorTo(minor, sc.t0));
+      const nowX = toX(S.replay ? S.replay.t : Date.now());
+      const label = minor === 'year' || (nowX - x > 0 && nowX - x < 40) ? '' : unitLabel(minor, t); // TODAY's line would cut it
+      html += `<span class="tick${starts ? ' maj' : ''}" style="left:${x}px">${starts ? `<b>${majLabel(t)}</b> ` : ''}${major === 'month' && starts ? '' : label}</span>`;
     }
-    if (major) for (let t = floorTo(major, lo); t <= hi; t = nextOf(major, t)) {
-      const x0 = toX(Math.max(t, sc.t0)), x1 = toX(nextOf(major, t));
-      const left = Math.min(Math.max(x0, 30), x1 - 140);
-      html += `<span class="maj" style="left:${x0}px;width:${x1 - x0}px"><b style="left:${Math.max(0, left - x0)}px">${unitLabel(major, t, true)}</b></span>`;
-    }
+    if (minor === 'year') html = html.replace(/<span class="tick" style="left:([^"]+)"><\/span>/g, '');
   }
-  if (sc.gutter * k + tx > 120) html += `<span class="pre" style="left:${Math.max(30, tx)}px">EARLIER</span>`;
+  const now = S.replay ? S.replay.t : Date.now();
+  if (now >= sc.t0 && now <= sc.t1) html += `<span class="now" style="left:${toX(now)}px"><i>${S.replay ? new Date(now).toLocaleDateString('en', { day: 'numeric', month: 'short', timeZone: 'UTC' }).toUpperCase() : 'TODAY'}</i></span>`;
+  if (sc.gutter * k + tx > 120) html += `<span class="tick pre" style="left:${Math.max(16, tx + 16)}px">EARLIER</span>`;
   return html;
 }
 function updateOverlays() {
@@ -558,7 +561,7 @@ function updateOverlays() {
   const ln = $('lanes');
   ln.innerHTML = L.lanes.map((l) => {
     const y0 = l.y * k + ty, y1 = (l.y + l.h) * k + ty;
-    const top = Math.max(y0, 70), bot = Math.min(y1, innerHeight);
+    const top = Math.max(y0, 83), bot = Math.min(y1, innerHeight);
     if (bot - top < 30) return '';
     return `<span style="top:${top}px;height:${bot - top}px;color:${color(l.region)}"><b>${(l.region ?? 'International').toUpperCase()}</b></span>`;
   }).join('');
@@ -569,7 +572,7 @@ const stage = $('stage');
 const drag = { on: false, moved: 0, last: null };
 /* Bounded navigation: you can't zoom out past the whole map fitting the view, can't pan the map out of view,
    and can't zoom in past the single smallest thing under the cursor filling the view. */
-const VIEW = () => ({ x0: 30, y0: 148, x1: innerWidth - 16, y1: innerHeight - 56 }); // free area between the chrome
+const VIEW = () => ({ x0: 30, y0: 98, x1: innerWidth - 16, y1: innerHeight - 40 }); // free area between the chrome
 const kFit = () => { const v = VIEW(); return Math.min((v.x1 - v.x0) / WORLD.w, (v.y1 - v.y0) / WORLD.h); };
 function clampView() {
   const v = VIEW();
@@ -579,7 +582,7 @@ function clampView() {
     return size <= hi - lo ? lo + (hi - lo - size) / 2 - w0 * k : Math.min(lo - w0 * k, Math.max(hi - (w0 + wsize) * k, t));
   };
   tx = axis(tx, v.x0, v.x1, WORLD.x, WORLD.w);
-  ty = axis(ty, v.y0, v.y1, WORLD.y, WORLD.h);
+  ty = WORLD.h * k <= v.y1 - v.y0 ? v.y0 - WORLD.y * k : axis(ty, v.y0, v.y1, WORLD.y, WORLD.h); // short maps sit at the top
 }
 const apply = () => { clampView(); vp.setAttribute('transform', `translate(${tx},${ty}) scale(${k})`); updateOverlays(); };
 function fitAll() { k = kFit(); apply(); }
@@ -734,12 +737,12 @@ function renderStrip() {
   const next = evs.filter((e) => e.status === 'upcoming' && e.sdate).sort((a, b) => a.sdate.localeCompare(b.sdate))[0];
   const days = next ? Math.ceil((Date.parse(next.sdate) - now) / 864e5) : 0;
   const parts = [];
-  if (champ?.winner) parts.push(`Season complete · <b class="gold" data-sfollow="${esc(champ.winner)}">★ ${esc(champ.winner)}</b> won ${esc(champ.short)}`, `<button data-sact="road">Road to the title</button>`, `<button data-sact="replay">Replay the season</button>`);
+  if (champ?.winner) parts.push(`<b class="gold" data-sfollow="${esc(champ.winner)}">★ ${esc(champ.winner)}</b> <span class="muted">champion</span>`, `<button data-sact="road">Road to the title</button>`, `<button data-sact="replay">Replay</button>`);
   else {
-    if (live.length > 2) parts.push(`<span class="live">●</span> <a data-sact="next">${live.length} events live</a>`);
+    if (live.length > 2) parts.push(`<span class="live">●</span> <a data-sact="next">${live.length} live</a>`);
     else if (live.length) parts.push(`<span class="live">● Live:</span> ${live.map((e) => `<a data-sev="${esc(e.id)}">${esc(e.short)}</a>`).join(', ')}`);
-    if (next) parts.push(`Next: <a data-sev="${esc(next.id)}">${esc(next.short)}</a> ${days > 0 ? `in ${days} day${days > 1 ? 's' : ''}` : 'starting'}`);
-    parts.push(`<button data-sact="next">What's next ▸</button>`);
+    if (next) parts.push(`<span class="nx">Next <a data-sev="${esc(next.id)}" title="${esc(next.short)}">${esc(next.short)}</a></span> <span class="muted">${days > 0 ? `in ${days}d` : 'starting'}</span>`);
+    parts.push(`<button data-sact="next">What's next</button>`);
   }
   $('strip').innerHTML = parts.join('<span class="sep"></span>');
 }
@@ -831,7 +834,7 @@ async function load(season, deep = null) {
   const evs = S.raw.events.filter((e) => !e.external);
   const done = evs.filter((e) => e.status === 'done').length;
   const champ = evs.find((e) => e.kind === 'champions');
-  $('subtitle').textContent = `${evs.length} events · ${done} finished${champ?.winner ? ` · champion: ${champ.winner}` : ''} · data: Liquipedia, updated ${new Date(S.raw.generated).toUTCString().slice(5, 22)} UTC`;
+  $('subtitle').textContent = `${evs.length} events · ${done} finished · data from Liquipedia, updated ${new Date(S.raw.generated).toUTCString().slice(5, 22)} UTC`;
   $('teamlist').innerHTML = allTeams(S.raw).map((t) => `<option value="${esc(t)}">`).join('');
   drawer.hidden = true;
   S.mode = 'overview'; $('back').hidden = true;
