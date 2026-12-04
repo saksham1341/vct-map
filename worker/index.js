@@ -171,7 +171,10 @@ export default {
     if (kind === 'admin' && file === 'seed' && req.method === 'POST') {
       if (!env.PUBLISH_TOKEN || req.headers.get('authorization') !== `Bearer ${env.PUBLISH_TOKEN}`) return json({ error: 'not allowed' }, { status: 401 });
       const { pages } = await req.json();
-      return json(await env.WATCHER.get(env.WATCHER.idFromName('watcher')).seed(pages));
+      const watcher = env.WATCHER.get(env.WATCHER.idFromName('watcher'));
+      const out = await watcher.seed(pages);
+      if (env.WATCH === 'on') await watcher.start(); // don't wait for the next cron tick
+      return json(out);
     }
     if (kind === 'publish' && room && req.method === 'POST') {
       if (!env.PUBLISH_TOKEN || req.headers.get('authorization') !== `Bearer ${env.PUBLISH_TOKEN}`) return json({ error: 'not allowed' }, { status: 401 });
