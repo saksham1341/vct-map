@@ -1,17 +1,18 @@
-# Keeps vct.sxm.li current: watches Liquipedia for a while each run and sends changed seasons to the site
-# (POST /api/publish/<season>). The watcher's state (cache/store) is carried from run to run in the Actions cache, so
+# Keeps vct.sxm.li current: each run watches Liquipedia for 5h45m (jobs are capped at 6 h) and sends changed seasons to
+# the site (POST /api/publish/<season>). A run is scheduled every hour; one runs at a time and the next waits queued,
+# so it starts as soon as the previous one ends: watching is continuous. The watcher's state (cache/store) is carried from run to run in the Actions cache, so
 # each run carries on where the last one stopped: no edit is missed between runs (recent changes are read from the
 # last one seen), and pages already rendered aren't fetched again. One run at a time; one IP per run.
 name: Watch Liquipedia
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '0 * * * *'
   workflow_dispatch:
     inputs:
       minutes:
         description: How long to watch
-        default: '12'
+        default: '345'
 
 concurrency:
   group: watch
@@ -23,7 +24,7 @@ permissions:
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -43,7 +44,7 @@ jobs:
           LIVE_URL: https://vct.sxm.li
           PUBLISH_TOKEN: ${{ secrets.PUBLISH_TOKEN }}
         # pages not carried over (first run, emptied cache) come from the page renders the site keeps
-        run: node scripts/watch.mjs --for "${{ inputs.minutes || '12' }}m"
+        run: node scripts/watch.mjs --for "${{ inputs.minutes || '345' }}m"
 
       - if: always()
         uses: actions/cache/save@v4

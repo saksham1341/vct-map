@@ -68,8 +68,8 @@ Everything runs on Cloudflare's free plan (`wrangler.jsonc`, `worker/index.js`).
 
 The watcher needs its own IP address: Liquipedia answers 429 to requests from Workers, which leave from addresses
 Cloudflare shares with everyone, so the in-Worker watcher (LiveWatcher, `WATCH=on`) stays off. It runs on GitHub
-Actions instead (`.github/workflows/watch.yml`): every 15 min a run watches for 12 min and sends changed seasons to the
-Worker; its state is carried between runs in the Actions cache, so nothing is missed in between. Pages a run lacks
+Actions instead (`.github/workflows/watch.yml`): every hour a run is scheduled that watches for 5h45m (one at a time; the next
+waits queued and starts when the previous ends, so watching is continuous) and sends changed seasons to the Worker; its state is carried between runs in the Actions cache, so nothing is missed in between. Pages a run lacks
 (first run, emptied cache) come from the page renders the Worker keeps (`GET /api/admin/pages`) instead of rendering every page
 again. Needs the repository secret `PUBLISH_TOKEN`.
 GitHub disables scheduled workflows after 60 days without activity in the repository; re-enable it under Actions.
