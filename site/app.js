@@ -106,7 +106,7 @@ function render() {
       txt(rg, r.x + 14, r.y + 14, fit(r.label, r.w - (r.tag ? 86 : 26), 6.1), { 'font-size': 11.3, 'font-weight': strong ? 600 : 400, fill, 'font-style': r.type === 'info' ? 'italic' : null });
       if (r.tag) txt(rg, r.x + r.w - 8, r.y + 14, fit(r.tag, 78, 5.6), { 'font-size': 8.8, class: 'mono', 'text-anchor': 'end', fill: r.tag === 'SLOT' || r.tag.startsWith('→') ? 'var(--accent)' : r.tag.endsWith('PTS') ? 'var(--pts)' : 'var(--muted)' });
     }
-    if (ev.winner && champ) txt(g, n.x + 14, n.y + n.cardH + 22, `🏆 ${ev.winner}`, { 'font-size': 16, 'font-weight': 700, fill: '#ffd27a' });
+    if (ev.winner && champ) txt(g, n.x + 14, n.y + n.cardH + 22, `★ ${ev.winner}`, { 'font-size': 16, 'font-weight': 700, fill: '#ffd27a' });
     n.blocks.forEach((bk, i) => {
       drawBlock(gn, bk.stage, bk.lay, bk.x, bk.y);
       const from = i === 0 ? { x: n.x + K.W, y: n.y + K.HEAD / 2 } : { x: n.blocks[i - 1].x + n.blocks[i - 1].lay.w, y: n.blocks[i - 1].y + 20 };

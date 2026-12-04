@@ -1,0 +1,46 @@
+name: Update from Liquipedia
+on:
+  schedule:
+    - cron: '17 */2 * * *'   # every 2 hours
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency: { group: update, cancel-in-progress: false }
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm test
+      # rendered pages are cached between runs so only changed / live pages are re-fetched
+      - uses: actions/cache@v4
+        with:
+          path: cache/html
+          key: lp-html-${{ github.run_id }}
+          restore-keys: lp-html-
+      - name: Rebuild season data
+        env:
+          LP_USER_AGENT: ${{ vars.LP_USER_AGENT }}
+        run: node scripts/update.mjs $(ls plans | sed -n 's/\.json$//p') $(ls site/data | sed -n 's/^\([0-9]\{4\}\)\.json$/\1/p') 2>&1 | tee update.log
+      - name: Commit data if it changed
+        run: |
+          git config user.name "season-tree-bot"
+          git config user.email "season-tree-bot@users.noreply.github.com"
+          git add site/data
+          git diff --cached --quiet || git commit -m "data: refresh from Liquipedia" && git push
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    environment: { name: github-pages }
+    steps:
+      - uses: actions/deploy-pages@v4

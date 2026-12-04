@@ -17,7 +17,7 @@ export function cardRows(ev, ctx) {
     if (shown.length < list.length) rows.push({ type: 'info', label: `+${list.length - shown.length} more entrants` });
   }
   const top = rows.length;
-  if (ev.points) ev.points.slice(0, 8).forEach((p, i) => rows.push({ type: 'points', team: p.team, label: p.team, tag: `${p.points} PTS`, rank: i + 1 }));
+  if (ev.points) ev.points.slice(0, 8).forEach((p, i) => rows.push({ type: 'points', team: p.team, label: p.team, tag: p.points != null ? `${p.points} PTS` : p.mark === 'Q' ? 'QUALIFIED' : p.mark, rank: i + 1 }));
   // placements that lead somewhere (plus the winner)
   const outPlaces = new Map();
   for (const p of ev.places) outPlaces.set(p.place, p);

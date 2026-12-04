@@ -20,9 +20,12 @@ function walkFind(el, pred, out = []) {
 }
 
 function teamOf(el) {
+  if (!el) return null;
   const aria = decode(el.getAttribute?.('aria-label'));
   if (!isTbd(aria)) return aria;
-  const name = el.querySelector('.team-name') || el.querySelector('.name a') || el.querySelector('.name');
+  const hl = el.querySelector?.('[data-highlighting-class]')?.getAttribute('data-highlighting-class');
+  if (hl && !isTbd(hl)) return decode(hl);
+  const name = el.querySelector('.team-name') || el.querySelector('.team-template-text a') || el.querySelector('.name a') || el.querySelector('.name');
   const t = decode(text(name));
   return isTbd(t) ? null : t;
 }
@@ -58,19 +61,35 @@ function parseBracket(el) {
   return { type: 'bracket', columns, roots };
 }
 
+// Liquipedia tables often hold one snapshot per round/stage in toggle areas; the final state is the highest one.
+function finalSnapshot(rows) {
+  const area = (tr) => Number(tr.getAttribute('data-toggle-area-content')) || 0;
+  const max = Math.max(0, ...rows.map(area));
+  return rows.filter((tr) => area(tr) === max);
+}
+const cellText = (c) => text(c).replace(/\u00a0/g, ' ');
+function headerIndex(table) {
+  const head = [...table.querySelectorAll('tr')].find((tr) => kids(tr).some((c) => /^(TH|TD)$/.test(c.tagName) && /\S/.test(cellText(c))) && /row--head|header/.test(cls(tr) + ' ' + kids(tr).map(cls).join(' ')))
+    || [...table.querySelectorAll('tr')].find((tr) => kids(tr).some((c) => c.tagName === 'TH'));
+  const cells = head ? kids(head).filter((c) => /^(TH|TD)$/.test(c.tagName)).map(cellText) : [];
+  const idx = (re) => cells.findIndex((h) => re.test(h));
+  return { head, cells, idx };
+}
+
 function parseStandings(table) {
+  const { idx, cells } = headerIndex(table);
+  const teamIdx = idx(/^(participant|team)/i), recIdx = idx(/^(match|matches|w-l|series)/i);
+  const body = finalSnapshot([...table.querySelectorAll('tr')].filter((tr) => /row--body/.test(cls(tr))));
   const rows = [];
-  for (const tr of table.querySelectorAll('tr')) {
-    if (!/row--body/.test(cls(tr))) continue;
+  for (const tr of body) {
     const tds = kids(tr).filter((n) => n.tagName === 'TD');
     if (tds.length < 2) continue;
-    const team = teamOf(tds[1]) || teamOf(tds[0]);
+    const team = teamOf(tds[teamIdx] || tds[1]) || tds.map(teamOf).find(Boolean) || null;
     const rank = text(tds[0].querySelector('.label--placement') || tds[0]) || null;
-    const record = tds[2] ? text(tds[2]) : null;
+    const record = recIdx >= 0 && tds[recIdx] ? text(tds[recIdx]) : null;
     rows.push({ rank, team, record, status: tr.getAttribute('data-position-status') || null });
   }
-  const header = [...table.querySelectorAll('th')].map(text);
-  return { type: 'standings', header, rows };
+  return { type: 'standings', header: cells, rows };
 }
 
 function parsePrizePool(table) {
@@ -89,22 +108,23 @@ function parsePrizePool(table) {
   return places;
 }
 
-/** Points rankings: any table that has a team column and a numeric total. */
+/** Points rankings: a table with a team column and a total column (final snapshot only). */
 function parsePointsTable(table) {
-  const head = [...table.querySelectorAll('tr')].find((tr) => tr.querySelectorAll('th').length > 2);
-  if (!head) return null;
-  const ths = head.querySelectorAll('th').map(text);
-  const totalIdx = ths.findIndex((h) => /^(total|points|pts)/i.test(h));
-  if (totalIdx < 0) return null;
+  const { idx } = headerIndex(table);
+  const totalIdx = idx(/^total|^points$|^pts$/i), teamIdx = idx(/^(team|participant)/i);
+  if (totalIdx < 0 || teamIdx < 0) return null;
+  const body = finalSnapshot([...table.querySelectorAll('tr')].filter((tr) => kids(tr).filter((n) => n.tagName === 'TD').length > totalIdx));
   const rows = [];
-  for (const tr of table.querySelectorAll('tr')) {
+  for (const tr of body) {
     const tds = kids(tr).filter((n) => n.tagName === 'TD');
-    if (tds.length <= totalIdx) continue;
-    const teamTd = tds.find((td) => td.querySelector('.team-template-team-standard, .block-team, .team-template-text, .name'));
-    if (!teamTd) continue;
-    const team = teamOf(teamTd) || decode(text(teamTd));
-    const points = Number(text(tds[totalIdx]).replace(/[^\d.-]/g, ''));
-    if (team && Number.isFinite(points)) rows.push({ team, points, qualified: /up|seedup|bg-up|background-color-up/i.test(cls(tr) + ' ' + (tr.getAttribute('style') || '')) });
+    const team = teamOf(tds[teamIdx]);
+    const raw = text(tds[totalIdx]);
+    const num = /\d/.test(raw) ? Number(raw.replace(/[^\d.-]/g, '')) : null;
+    const mark = num == null && raw ? raw.replace(/[^A-Za-z]/g, '') || null : null; // e.g. "Q" = already qualified elsewhere
+    if (team && (num != null || mark)) {
+      const bg = cls(tds[teamIdx]) + ' ' + cls(tr);
+      rows.push({ team, points: num, mark, qualified: /\bbg-(seed)?up\b/.test(bg) });
+    }
   }
   return rows.length ? rows : null;
 }

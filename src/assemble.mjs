@@ -26,7 +26,7 @@ export function assemble(graph, pages, { now = Date.now(), sources = [] } = {}) 
   for (const ev of graph.events) {
     const main = read(ev.page);
     const subs = ev.stagePages.map(read);
-    const stages = [...main.stages, ...subs.flatMap((s) => s.stages)].filter(usefulStage);
+    const stages = dedupe([...main.stages, ...subs.flatMap((s) => s.stages)].filter(usefulStage));
     const placements = main.placements.length ? main.placements : subs.find((s) => s.placements.length)?.placements || [];
     parsed.set(ev.id, { stages, placements, points: main.points || subs.find((s) => s.points)?.points || null });
   }
@@ -50,7 +50,7 @@ export function assemble(graph, pages, { now = Date.now(), sources = [] } = {}) 
     });
     const places = [];
     for (const s of ev.places) {
-      if (!s.qualifies.length && s.from !== 1) continue;
+      if (!s.qualifies.length && (s.from !== 1 || ev.external)) continue;
       for (let place = s.from; place <= s.to; place++) {
         places.push({ place, team: p.placements[place - 1]?.team || null, qualifies: s.qualifies, planned: Boolean(s.planned) });
       }
@@ -77,11 +77,38 @@ export function assemble(graph, pages, { now = Date.now(), sources = [] } = {}) 
     return out;
   });
 
+  // points races have no dates of their own: finished once everything feeding them has finished
+  const byOut = new Map(events.map((e) => [e.id, e]));
+  for (const ev of events.filter((e) => e.kind === 'points')) {
+    const feeders = graph.edges.filter((e) => e.to === ev.id && e.kind === 'points').map((e) => byOut.get(e.from)).filter(Boolean);
+    if (!feeders.length) continue;
+    ev.status = feeders.every((f) => f.status === 'done') ? 'done' : feeders.some((f) => f.status !== 'upcoming') ? 'live' : 'upcoming';
+  }
+
   return {
     season: Number(graph.season), generated: new Date(now).toISOString(),
     attribution: 'Data from Liquipedia (liquipedia.net/valorant), CC-BY-SA 3.0',
     sources, events, edges: graph.edges,
   };
+}
+
+/** The same group table or bracket often appears on both an event page and its sub-page: keep the first. */
+function dedupe(stages) {
+  const key = (s) => s.type === 'standings'
+    ? 's:' + s.rows.map((r) => r.team).sort().join('|')
+    : 'b:' + JSON.stringify(s.roots, (k, v) => (k === 'time' ? undefined : v));
+  const kept = new Map();
+  const dups = [];
+  for (const s of stages) {
+    const k = key(s);
+    if (kept.has(k)) dups.push([kept.get(k), s]); else kept.set(k, s);
+  }
+  const out = [...kept.values()];
+  const count = new Map();
+  out.forEach((o) => count.set(o.title, (count.get(o.title) || 0) + 1));
+  // keep the more specific title (e.g. "Group Alpha" over a heading shared by several tables)
+  for (const [prev, s] of dups) if (s.title && count.get(prev.title) > 1) prev.title = s.title;
+  return out;
 }
 
 function usefulStage(s) {

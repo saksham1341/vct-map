@@ -131,7 +131,7 @@ export function buildGraph({ season, read, canon = new Map(), plan = null }) {
   // championship points: every points-awarding event feeds its region's points page (global events feed all)
   const pointsPages = [...events.values()].filter((e) => e.kind === 'points' && e.region);
   for (const ev of events.values()) {
-    if (!ev.awardsPoints) continue;
+    if (!ev.awardsPoints || ev.external) continue;
     for (const pp of pointsPages) if (!ev.region || ev.region === pp.region) addEdge(ev.id, null, pp.id, 'points');
   }
 
@@ -183,6 +183,13 @@ function applyPlan({ events, edges, ensure, plan, C }) {
 }
 
 function shortName(title, name) {
-  const n = (name || '').replace(/^(VCT|VALORANT) \d{4}:?\s*/, '').replace(/&nbsp;/g, ' ').trim();
+  const region = regionOf(title, name);
+  if (kindOf(title, name) === 'points' && region && title.startsWith('VCT/')) return `${region} Points`;
+  const n = (name || '')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/^(VCT|VALORANT) \d{4}:?\s*/, '')   // "VCT 2027: Americas Kickoff"
+    .replace(/^VALORANT\s+/, '')                  // "VALORANT Masters Toronto 2025"
+    .replace(/\s+\d{4}$/, '')                      // trailing year
+    .trim();
   return n || title.split('/').slice(-2).join(' ');
 }

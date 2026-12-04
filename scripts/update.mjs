@@ -7,7 +7,7 @@ import { discover } from '../src/season.mjs';
 import { readHtml } from '../src/html.mjs';
 import { assemble } from '../src/assemble.mjs';
 
-const seasons = process.argv.slice(2).filter((a) => /^\d{4}$/.test(a));
+const seasons = [...new Set(process.argv.slice(2).filter((a) => /^\d{4}$/.test(a)))];
 if (!seasons.length) { console.error('usage: node scripts/update.mjs <season> [season...]'); process.exit(1); }
 const offline = process.argv.includes('--offline'); // re-assemble from cache only (no parse calls)
 const client = new LiquipediaClient({ cacheDir: 'cache/html', log: console.log });
