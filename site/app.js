@@ -791,7 +791,15 @@ const drag = { on: false, moved: 0, last: null };
    and can't zoom in past the single smallest thing under the cursor filling the view. */
 const drawerW = () => Math.min(430, innerWidth - 32); // = the CSS width; computing it avoids a forced layout per frame
 const VIEW = () => ({ x0: 30, y0: 98, x1: innerWidth - 16 - (drawer && !drawer.hidden ? drawerW() + 16 : 0), y1: innerHeight - 40 }); // free area between the chrome
-const kFit = () => { const v = VIEW(); return Math.min((v.x1 - v.x0) / WORLD.w, (v.y1 - v.y0) / WORLD.h); };
+// The furthest zoom-out: the whole season, folded, just fits. An unfolding that makes the map larger (a spread group
+// of open qualifiers is tall) doesn't push it further out: the map runs past the view and you pan along it, instead
+// of shrinking into a strip with empty space beside it. Zooming out at this level folds everything back.
+let baseFor = null, baseWorld = null;
+const kFit = () => {
+  if (baseFor !== S.data) { baseFor = S.data; const L0 = layoutSeason(S.data, { fold: new Map(), maps: new Set() }); baseWorld = { w: L0.width + 120, h: L0.height + 120 }; }
+  const v = VIEW(), fit = (w) => Math.min((v.x1 - v.x0) / w.w, (v.y1 - v.y0) / w.h);
+  return Math.max(fit(WORLD), fit(baseWorld));
+};
 function clampView() {
   const v = VIEW();
   k = Math.max(kFit(), Math.min(12, k));
