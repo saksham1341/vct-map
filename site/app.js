@@ -45,6 +45,9 @@ let WORLD = { x: 0, y: 0, w: 1, h: 1 };
 let byIdFor = null, byIdMap = null; // events by id, rebuilt only when S.data is replaced
 const byId = () => (byIdFor === S.data ? byIdMap : (byIdFor = S.data, byIdMap = new Map(S.data.events.map((e) => [e.id, e]))));
 
+/** "1 event", "3 events". */
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
 /* ---------- stage blocks (inside event cards) ---------- */
 /** A text element made of differently styled runs: [[text, attrs], ...]. */
 function runs(p, x, y, parts, a = {}) {
@@ -347,7 +350,7 @@ function renderSteps() {
   $('steps').hidden = !st || !st.ids.length;
   if (!st || !st.ids.length) return;
   const ev = st.i >= 0 ? byId().get(st.ids[st.i]) : null;
-  $('stepLabel').textContent = ev ? `${st.i + 1}/${st.ids.length} · ${ev.short}` : `${st.ids.length} events`;
+  $('stepLabel').textContent = ev ? `${st.i + 1}/${st.ids.length} · ${ev.short}` : plural(st.ids.length, 'event');
   $('stepLabel').title = `Open ${st.team}'s panel`;
   $('stepPrev').disabled = st.i <= 0; $('stepNext').disabled = st.i >= st.ids.length - 1;
 }
@@ -516,7 +519,7 @@ function openTeam(team) {
   }).join('') : '';
   const target = s.road.length ? evs.get(s.road.at(-1).id)?.short : null;
   showTab('team:' + team, `<i class="dot" style="background:${teamColor(team)}"></i>${esc(team)}`, `<h2><span class="swatch" style="background:${teamColor(team)}"></span>${esc(team)}</h2>
-    <div class="chips">${s.champion ? '<span class="chip gold">★ champion</span>' : ''}<span class="chip">${s.events.length} events</span></div>
+    <div class="chips">${s.champion ? '<span class="chip gold">★ champion</span>' : ''}<span class="chip">${plural(s.events.length, 'event')}</span></div>
     ${s.w + s.l ? `<div class="statline"><span>Series</span>${wlBar(s.w, s.l, true)}</div>` : ''}
     ${last && !s.champion ? `<p class="muted">Season ended at ${esc(last.short)}${last.placement ? ` (${esc(last.placement)})` : ''}.</p>` : ''}
     ${road ? `<p><b>${s.champion ? 'Road to the title' : `How they reached ${esc(target)}`}</b></p><ol class="road">${road}</ol>` : ''}
@@ -789,16 +792,36 @@ const stage = $('stage');
 const drag = { on: false, moved: 0, last: null };
 /* Bounded navigation: you can't zoom out past the whole map fitting the view, can't pan the map out of view,
    and can't zoom in past the single smallest thing under the cursor filling the view. */
-const drawerW = () => Math.min(430, innerWidth - 32); // = the CSS width; computing it avoids a forced layout per frame
-const VIEW = () => ({ x0: 30, y0: 98, x1: innerWidth - 16 - (drawer && !drawer.hidden ? drawerW() + 16 : 0), y1: innerHeight - 40 }); // free area between the chrome
-// The furthest zoom-out: the whole season, folded, just fits. An unfolding that makes the map larger (a spread group
+// narrow screens (style.css, same width): the header takes two rows and the drawer is a sheet over the lower part
+const NARROW = matchMedia('(max-width:720px)');
+const SHEET = 0.55; // share of the screen height the drawer sheet takes (style.css #drawer)
+let headH = 56; // the header's height, measured (it wraps on narrow screens); the time axis sits under it
+const headEl = document.querySelector('header');
+function measureHead() { headH = headEl.offsetHeight; document.documentElement.style.setProperty('--head', `${headH}px`); }
+measureHead();
+new ResizeObserver(() => { const was = headH; measureHead(); if (headH !== was) apply(); }).observe(headEl);
+const drawerW = () => (NARROW.matches ? 0 : Math.min(430, innerWidth - 32)); // = the CSS width; computing it avoids a forced layout per frame
+const sheetOpen = () => NARROW.matches && drawer && !drawer.hidden;
+/** The free area between the chrome (header + time axis, side or bottom drawer, footer). */
+const VIEW = () => ({
+  x0: 30, y0: headH + 42,
+  x1: innerWidth - 16 - (drawer && !drawer.hidden && !NARROW.matches ? drawerW() + 16 : 0),
+  y1: sheetOpen() ? Math.round(innerHeight * (1 - SHEET)) - 8 : innerHeight - 40,
+});
+// The furthest zoom-out: the whole season, folded, just fits (or fills the screen, when fitting would leave most of it
+// empty). An unfolding that makes the map larger (a spread group
 // of open qualifiers is tall) doesn't push it further out: the map runs past the view and you pan along it, instead
 // of shrinking into a strip with empty space beside it. Zooming out at this level folds everything back.
 let baseFor = null, baseWorld = null;
 const kFit = () => {
+  if (!S.data) return 1;
   if (baseFor !== S.data) { baseFor = S.data; const L0 = layoutSeason(S.data, { fold: new Map(), maps: new Set() }); baseWorld = { w: L0.width + 120, h: L0.height + 120 }; }
-  const v = VIEW(), fit = (w) => Math.min((v.x1 - v.x0) / w.w, (v.y1 - v.y0) / w.h);
-  return Math.max(fit(WORLD), fit(baseWorld));
+  const v = VIEW(), r = (w) => [(v.x1 - v.x0) / w.w, (v.y1 - v.y0) / w.h];
+  const fit = (w) => Math.min(...r(w)), fill = (w) => Math.max(...r(w));
+  // a screen far narrower than the season (a phone held upright): fitting it all leaves a thin strip; fill the
+  // screen instead and pan along the season
+  const base = fit(baseWorld) / fill(baseWorld) < 0.5 ? fill(baseWorld) : fit(baseWorld);
+  return Math.max(fit(WORLD), base);
 };
 function clampView() {
   const v = VIEW();
@@ -829,7 +852,13 @@ function cull() {
 const apply = () => { clampView(); flushView(); };
 /** Input handlers: clamp now, write the transform + ruler once per frame however many wheel/pointer events arrive in it. */
 const applySoon = () => { clampView(); if (!flushQueued) { flushQueued = true; requestAnimationFrame(() => flushQueued && flushView()); } };
-function fitAll() { k = kFit(); apply(); }
+function fitAll() {
+  k = kFit();
+  // the season runs past the view (narrow screens): start at today, a third of the way in
+  const v = VIEW(), x = timeX(S.replay ? S.replay.t : Date.now());
+  if (x != null && WORLD.w * k > v.x1 - v.x0) tx = v.x0 + (v.x1 - v.x0) / 3 - x * k;
+  apply();
+}
 /** Share of the view a world-space box takes on screen (its larger dimension). */
 function frac(r) { const v = VIEW(); return Math.max((r.w * k) / (v.x1 - v.x0), (r.h * k) / (v.y1 - v.y0)); }
 /** Zoom at which a world-space box just fills the view. */
@@ -964,16 +993,47 @@ function flyToEvents(ids, maxK = 1.2) {
   if (!ns.length) return;
   const x0 = Math.min(...ns.map((n) => n.x)), y0 = Math.min(...ns.map((n) => n.y));
   const x1 = Math.max(...ns.map((n) => n.x + n.w)), y1 = Math.max(...ns.map((n) => n.y + n.h));
-  const right = drawer.hidden ? 0 : drawerW() + 16;
-  const W = innerWidth - 120 - right, H = innerHeight - 200;
+  const v = VIEW(), W = v.x1 - v.x0 - 30, H = v.y1 - v.y0 - 20;
   const nk = Math.min(maxK, W / (x1 - x0 + 80), H / (y1 - y0 + 80));
-  flyTo(nk, 60 + (W - (x1 - x0) * nk) / 2 - x0 * nk, 140 + (H - (y1 - y0) * nk) / 2 - y0 * nk);
+  flyTo(nk, v.x0 + 15 + (W - (x1 - x0) * nk) / 2 - x0 * nk, v.y0 + 10 + (H - (y1 - y0) * nk) / 2 - y0 * nk);
 }
 stage.addEventListener('wheel', (e) => { e.preventDefault(); noteWheel(); cancelAnimationFrame(anim); zoomAt(Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY); }, { passive: false });
-stage.addEventListener('pointerdown', (e) => { if (e.button !== 0) return; cancelAnimationFrame(anim); drag.on = true; drag.moved = 0; drag.last = [e.clientX, e.clientY]; stage.classList.add('drag'); stage.setPointerCapture(e.pointerId); });
-stage.addEventListener('pointermove', (e) => { if (!drag.on) return; const dx = e.clientX - drag.last[0], dy = e.clientY - drag.last[1]; drag.moved += Math.abs(dx) + Math.abs(dy); tx += dx; ty += dy; drag.last = [e.clientX, e.clientY]; applySoon(); });
+// fingers on the map: one drags, two pinch (zoom about their midpoint, and pan with it); one pinch is one gesture
+const fingers = new Map(); // pointerId -> [x, y]
+let pinch = null; // { d, mid } at the last move
+const pinchOf = () => { const [a, b] = [...fingers.values()]; return { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, mid: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] }; };
+stage.addEventListener('pointerdown', (e) => {
+  if (e.button !== 0) return;
+  cancelAnimationFrame(anim);
+  fingers.set(e.pointerId, [e.clientX, e.clientY]);
+  stage.setPointerCapture(e.pointerId);
+  if (fingers.size === 2) { pinch = pinchOf(); gesture.n++; drag.moved = Infinity; return; } // not a tap any more
+  if (fingers.size > 2) return;
+  drag.on = true; drag.moved = 0; drag.last = [e.clientX, e.clientY]; stage.classList.add('drag');
+});
+stage.addEventListener('pointermove', (e) => {
+  if (fingers.has(e.pointerId)) fingers.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pinch && fingers.size >= 2) {
+    const now = pinchOf();
+    tx += now.mid[0] - pinch.mid[0]; ty += now.mid[1] - pinch.mid[1];
+    zoomAt(now.d / pinch.d, now.mid[0], now.mid[1]);
+    pinch = now;
+    return;
+  }
+  if (!drag.on) return;
+  const dx = e.clientX - drag.last[0], dy = e.clientY - drag.last[1]; drag.moved += Math.abs(dx) + Math.abs(dy); tx += dx; ty += dy; drag.last = [e.clientX, e.clientY]; applySoon();
+});
+// a finger lifted (or the browser took the touch over): carry on with the fingers still down
+function liftFinger(e) {
+  fingers.delete(e.pointerId);
+  if (fingers.size < 2) pinch = null;
+  if (fingers.size === 1) { drag.on = true; drag.last = [...fingers.values()][0]; return true; }
+  return fingers.size > 1;
+}
+stage.addEventListener('pointercancel', (e) => { if (!liftFinger(e)) { drag.on = false; stage.classList.remove('drag'); } });
 let lastClick = { id: null, t: 0 };
 stage.addEventListener('pointerup', (e) => {
+  if (liftFinger(e)) return;
   drag.on = false; stage.classList.remove('drag');
   // after a drag the pointer may rest on something else than when it started: hover that (or nothing)
   if (drag.moved >= 5) return hoverAt(document.elementFromPoint(e.clientX, e.clientY));
@@ -1172,7 +1232,8 @@ addEventListener('keydown', (e) => {
   }
   if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && S.step) { e.preventDefault(); (e.key === 'ArrowLeft' ? $('stepPrev') : $('stepNext')).click(); }
 });
-addEventListener('resize', () => { fitAll(); });
+let lastWidth = innerWidth;
+addEventListener('resize', () => { if (innerWidth !== lastWidth) { lastWidth = innerWidth; fitAll(); } else apply(); });
 
 /* ---------- links: #2026, #2026/team/LOUD, #2026/event/<id> ---------- */
 function setHash() {
@@ -1223,7 +1284,7 @@ async function load(season, deep = null, preloaded = null) {
 function setSubtitle() {
   const evs = S.raw.events.filter((e) => !e.external);
   const done = evs.filter((e) => e.status === 'done').length;
-  $('subtitle').textContent = `${evs.length} events · ${done} finished · data from Liquipedia, updated ${new Date(S.raw.generated).toUTCString().slice(5, 22)} UTC`;
+  $('subtitle').textContent = `${plural(evs.length, 'event')} · ${done} finished · data from Liquipedia, updated ${new Date(S.raw.generated).toUTCString().slice(5, 22)} UTC`;
 }
 
 /* ---------- live: while the tab is visible, re-check this season's data file (our own host, never Liquipedia) ---------- */
