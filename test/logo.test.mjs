@@ -61,7 +61,19 @@ test('colours checked by hand win, without asking the wiki', async () => {
 });
 test('a logo that cannot be fetched never stops the watcher', async () => {
   const w = world({ rosters: ['Reds', 'Blues'], pages: { Reds: 'u/red', Blues: 'u/blue' }, files: { 'u/red': new Error('refused'), 'u/blue': png(9, 9, () => BLUE) } }), x = w.make();
-  const out = await w.run(x, 2 * HOUR);
-  assert.deepEqual(colours(out.at(-1).data), { Reds: null, Blues: ['#143CDC', '#ECE8E1'] });
-  assert.ok(w.asked.filter((a) => a === 'u/red').length <= 3);
+  await w.run(x, 2 * HOUR); assert.ok(w.asked.filter((a) => a === 'u/red').length <= 3); w.files['u/red'] = png(9, 9, () => RED);
+  const out = await w.run(x, 7 * HOUR); assert.deepEqual(colours(out.at(-1).data), { Reds: ['#E6141E', '#ECE8E1'], Blues: ['#143CDC', '#ECE8E1'] });
+});
+test('trouble with logos holds up neither the teams nor the polling', async () => {
+  for (const broken of ['teamLogos', 'image']) {
+    const names = Array.from({ length: 120 }, (_, i) => `T${i}`), w = world({ rosters: names, pages: Object.fromEntries(names.map((n) => [n, `u/${n}`])), files: {} }), polls = []; let fails = 0;
+    w.client[broken] = async () => { fails++; throw Object.assign(new Error('refused'), { status: 403 }); }; w.client.recentChanges = async () => { polls.push(w.t); return []; };
+    const x = w.make(), start = w.t; let all = null, threw = 0; while (w.t < start + 3 * HOUR) { let wait = 6e4; try { wait = (await x.step()).wait; } catch { threw++; } for (const c of await x.changed()) if (c.data.rosters.length === 120) all ??= w.t; w.t += Math.max(2e3, Math.min(wait, 6e4)); }
+    assert.equal(threw, 0); assert.ok(all && all - start < 10 * 6e4, `${broken}: teams are out after ${(all - start) / 6e4} min`); assert.ok(fails <= 4, `${fails} tries in 3 hours`);
+    assert.ok(Math.max(...polls.slice(1).map((t, i) => t - polls[i])) <= 6 * 6e4);
+  }
+});
+test('a picture made to be expensive is refused at once', () => {
+  const b = png(20, 20, () => RED); b[24] = 200; b.writeUInt32BE(2000, 16); b.writeUInt32BE(2000, 20); const t = performance.now(); assert.equal(logoColours(b, 'x'), null); assert.ok(performance.now() - t < 200);
+  assert.equal(logoColours(Buffer.alloc(3e6), 'x'), null); const p = png(20, 20, () => RED), q = Buffer.concat([p.subarray(0, 33), Buffer.from([0, 0, 0, 3]), Buffer.from('PLTE'), Buffer.from([1, 2, 3, 0, 0, 0, 0]), p.subarray(33)]); q[25] = 3; assert.ok([null].includes(logoColours(q, 'x')));
 });

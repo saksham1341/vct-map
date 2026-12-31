@@ -6,6 +6,7 @@ const DARK = '#2B2829', LIGHT = '#ECE8E1', BLACK = '#0B0B0D', WHITE = '#FFFFFF';
 
 /** Calls each(r, g, b, a) for every pixel of a PNG. Throws on anything else, and on interlaced files. */
 function pixels(file, each) {
+  if (file.length > 2e6) throw new Error('too big');
   const b = Buffer.from(file);
   if (b.readUInt32BE(0) !== 0x89504e47) throw new Error('not a PNG');
   let head, palette, clear; const parts = [];
@@ -16,7 +17,7 @@ function pixels(file, each) {
     i += 12 + n;
   }
   const w = head.readUInt32BE(0), h = head.readUInt32BE(4), depth = head[8], kind = head[9], per = { 0: 1, 2: 3, 3: 1, 4: 2, 6: 4 }[kind];
-  if (!per || head[12] || !w || !h || w * h > LIMIT || (kind === 3 && !palette)) throw new Error('unsupported');
+  if (!per || ![1, 2, 4, 8, 16].includes(depth) || head[12] || !w || !h || w * h > LIMIT || (kind === 3 && !palette)) throw new Error('unsupported');
   const row = Math.ceil((w * per * depth) / 8), back = Math.max(1, (per * depth) >> 3), raw = inflateSync(Buffer.concat(parts), { maxOutputLength: h * (row + 1) + 64 });
   if (raw.length < h * (row + 1)) throw new Error('cut short');
   let up = new Uint8Array(row);
@@ -32,7 +33,7 @@ function pixels(file, each) {
     const full = depth < 8 ? 255 / ((1 << depth) - 1) : 1;
     for (let x = 0; x < w; x++) {
       const i = x * per;
-      if (kind === 3) { const p = value(i); each(palette[p * 3], palette[p * 3 + 1], palette[p * 3 + 2], clear?.[p] ?? 255); }
+      if (kind === 3) { const p = value(i); if (p * 3 + 2 >= palette.length) throw new Error('no such colour'); each(palette[p * 3], palette[p * 3 + 1], palette[p * 3 + 2], clear?.[p] ?? 255); }
       else if (per < 3) { const v = value(i) * full; each(v, v, v, per === 2 ? value(i + 1) : 255); }
       else each(value(i), value(i + 1), value(i + 2), per === 4 ? value(i + 3) : 255);
     }

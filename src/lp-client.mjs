@@ -33,13 +33,13 @@ export class LiquipediaClient {
     if (kind === 'parse') this.lastParse = this.lastQuery;
   }
 
-  async #get(params, kind, api = API) {
+  async #get(params, kind, api = API, tries = 4) {
     const url = api + '?' + new URLSearchParams({ format: 'json', formatversion: '2', ...params });
-    for (let attempt = 0; attempt < 4; attempt++) {
+    for (let attempt = 0; attempt < tries; attempt++) {
       await this.#wait(kind);
       this.requests[kind]++;
       const res = await fetch(url, { headers: { 'User-Agent': this.ua, 'Accept-Encoding': 'gzip' } });
-      if (res.status === 429 || res.status >= 500) {
+      if (attempt < tries - 1 && (res.status === 429 || res.status >= 500)) {
         const retry = Number(res.headers.get('retry-after')) || 60 * (attempt + 1);
         this.log(`  ${res.status} from Liquipedia, waiting ${retry}s`);
         await new Promise((r) => setTimeout(r, retry * 1000));
@@ -66,13 +66,13 @@ export class LiquipediaClient {
   }
 
   /** Wikitext + revision info for many pages, 50 per request. Returns Map(title -> page). */
-  async wikitext(titles) {
+  async wikitext(titles, tries) {
     const out = new Map();
     const list = [...new Set(titles.map(normTitle))];
     for (let i = 0; i < list.length; i += 50) {
       const batch = list.slice(i, i + 50);
       const j = await this.#get({ action: 'query', prop: 'revisions|info', rvprop: 'content|ids|timestamp', rvslots: 'main',
-        titles: batch.join('|'), redirects: '1' }, 'query');
+        titles: batch.join('|'), redirects: '1' }, 'query', API, tries);
       const redirect = new Map((j.query.redirects || []).map((r) => [r.to, r.from]));
       for (const p of j.query.pages) {
         const rec = p.missing ? { title: p.title, missing: true }
@@ -86,13 +86,13 @@ export class LiquipediaClient {
 
   /** Where the logos of up to 50 teams are: Map(team -> address of a small PNG). Two requests; teams without a page or logo are left out. */
   async teamLogos(teams) {
-    const pages = await this.wikitext(teams), file = new Map(), out = new Map();
+    const pages = await this.wikitext(teams, 1), file = new Map(), out = new Map();
     for (const t of teams) {
       const text = pages.get(normTitle(t))?.text || '', name = /\{\{\s*Infobox team/i.test(text) && text.match(/\|\s*image\s*=\s*([^\n|}]+)/)?.[1].trim();
       if (name) file.set(t, normTitle(name));
     }
     if (!file.size) return out;
-    const j = await this.#get({ action: 'query', prop: 'imageinfo', iiprop: 'url', iiurlwidth: '200', redirects: '1', titles: [...new Set(file.values())].map((f) => `File:${f}`).join('|') }, 'query', FILES);
+    const j = await this.#get({ action: 'query', prop: 'imageinfo', iiprop: 'url', iiurlwidth: '200', redirects: '1', titles: [...new Set(file.values())].map((f) => `File:${f}`).join('|') }, 'query', FILES, 1);
     const to = new Map((j.query.redirects || []).map((r) => [r.from, r.to])), url = new Map(j.query.pages.map((p) => [p.title, p.imageinfo?.[0]?.thumburl]));
     for (const [t, f] of file) { const u = url.get(to.get(`File:${f}`) ?? `File:${f}`); if (u?.startsWith('https://liquipedia.net/')) out.set(t, u); }
     return out;
@@ -102,7 +102,7 @@ export class LiquipediaClient {
   async image(url) {
     await this.#wait('query');
     this.requests.query++;
-    const res = await fetch(url, { headers: { 'User-Agent': this.ua } });
+    const res = await fetch(url, { headers: { 'User-Agent': this.ua }, signal: AbortSignal.timeout(15_000) });
     if (res.status === 404) return null;
     if (!res.ok) throw Object.assign(new Error(`Liquipedia ${res.status} for ${url}`), { status: res.status });
     return new Uint8Array(await res.arrayBuffer());

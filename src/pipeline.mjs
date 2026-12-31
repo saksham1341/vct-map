@@ -16,7 +16,7 @@ import { bracketIds, planChanges, staleAfter, isLive, pagesOf } from './watch.mj
 
 export const POLL = 60e3, IDLE_POLL = 5 * 6e4, FOLLOW_UPS = [5 * 6e4, 15 * 6e4], REDISCOVER_EVERY = 6 * 36e5, PARSE_GAP = 30.5e3;
 // every team's page is looked at once a week: a logo is read when it is a different file than last time
-const LOGO_AGE = 7 * 864e5, LOGO_TRIES = 3;
+const LOGO_AGE = 7 * 864e5, LOGO_RETRY = 36e5;
 
 /** Cheap fingerprint of a season's data (to tell whether it changed), `generated` left out. */
 export function fingerprint(data) {
@@ -39,7 +39,7 @@ export class Watcher {
     this.pages = new Map(); // title -> { season, ev, revid, at, parsed }
     this.bracketPage = new Map();
     this.pageSeason = new Map();
-    this.logos = new Map(); // team -> { season, url, tries } whose logo is still to be read
+    this.logos = new Map(); // team -> { season, url } whose logo is still to be read
     this.dirty = new Set(); // seasons to assemble again
     this.rediscover = new Set(this.seasons);
   }
@@ -126,7 +126,7 @@ export class Watcher {
     if (!data.rosters || !this.client.teamLogos) return data;
     const due = (e) => !e || this.now() - e.at >= LOGO_AGE;
     const hand = (team) => Object.hasOwn(TEAM_COLOURS, team) && TEAM_COLOURS[team];
-    for (const { team } of data.rosters) if (!hand(team) && !this.logos.has(team) && due(this.colours[team])) this.logos.set(team, { season, url: null, tries: 0 });
+    for (const { team } of data.rosters) if (!hand(team) && !this.logos.has(team) && due(this.colours[team])) this.logos.set(team, { season, url: null });
     return { ...data, rosters: data.rosters.filter((t) => hand(t.team) || this.colours[t.team]).map((t) => ({ ...t, colours: hand(t.team) || this.colours[t.team].c })) };
   }
 
@@ -138,14 +138,13 @@ export class Watcher {
       this.coloured = (this.coloured || new Set()).add(l.season);
       this.logos.delete(team);
     };
-    const [team, l] = find.length ? [] : [...this.logos][0], tries = find.length ? find : [team];
+    const [team, l] = find.length ? [] : [...this.logos][0];
     try {
       if (find.length) { const urls = await this.client.teamLogos(find); for (const t of find) if (urls.has(t) && urls.get(t) !== this.colours[t]?.url) this.logos.get(t).url = urls.get(t); else done(t, null); }
       else { const file = await this.client.image(l.url); done(team, file && logoColours(file, team)); }
-    } catch (e) {
-      for (const t of tries) if (++this.logos.get(t).tries >= LOGO_TRIES) done(t, null);
-      await this.#logosDone();
-      throw e;
+    } catch (e) { // colours can wait, teams and results can't: let every team go on without, and try again with the next full read, within 6 hours
+      this.log(`logos: ${e.message}; trying again when the seasons are next read`);
+      for (const t of [...this.logos.keys()]) { done(t, null); this.colours[t].at = this.now() - LOGO_AGE + LOGO_RETRY; }
     }
     await this.#logosDone();
     return find.length ? `find ${find.length} logos` : `logo of ${team}`;
