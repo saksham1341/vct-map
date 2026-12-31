@@ -35,12 +35,31 @@ test('the latest event near its start wins; empty lists and blank teams never do
     ev('kick', 'kickoff', '2027-01-14', [{ team: 'A', players: P('a', 'b') }, { team: 'B', players: P('x') }, { team: null, players: P('z') }]),
     ev('cup1', 'cup', '2027-04-29', [{ team: 'A', players: P('a', 'c') }, { team: 'B', players: [] }]),
     ev('cup2', 'cup', '2027-08-05', [{ team: 'A', players: P('late') }]),
-    ev('qual', 'qualifier', '2027-04-20', [{ team: 'Q', players: P('q') }]),
+    ev('qual', 'qualifier', '2027-04-20', [{ team: 'Q', players: P('q') }]), // not a full team
   ], NOW);
   assert.deepEqual(out, [
-    { team: 'A', region: 'EMEA', event: 'cup1', players: P('a', 'c') },
-    { team: 'B', region: 'EMEA', event: 'kick', players: P('x') },
+    { team: 'A', region: 'EMEA', event: 'cup1', tier: 'vct', players: P('a', 'c') },
+    { team: 'B', region: 'EMEA', event: 'kick', tier: 'vct', players: P('x') },
   ]);
+});
+
+const five = (x) => P(...[1, 2, 3, 4, 5].map((i) => x + i));
+test('teams from regional qualifiers are listed too, not those of the open rounds before them', () => {
+  const out = buildRosters([
+    ev('VCT/2027/EMEA/Kickoff/Europe/Qualifier 1', 'qualifier', '2026-11-05', [{ team: 'Randoms', players: five('r') }]),
+    ev('VCT/2027/EMEA/Cup 1/Brazil/Open Qualifier/2/Phase 1', 'qualifier', '2026-11-05', [{ team: 'Randoms', players: five('r') }]),
+    ev('VCT/2027/EMEA/Kickoff/Europe', 'qualifier', '2026-11-25', [{ team: 'Up', players: five('u') }, { team: 'Low', players: [...five('l'), ...P('sub')] }, { team: 'a|b', players: five('x') }]),
+    ev('kick', 'kickoff', '2027-01-14', [{ team: 'Up', players: five('v') }]),
+    ev('VCT/2027/EMEA/Cup 1/Europe', 'qualifier', '2027-03-24', [{ team: 'Later', players: five('n') }]),
+  ], Date.parse('2026-12-31'));
+  assert.deepEqual(out.map((t) => [t.team, t.tier, t.event, t.players.length]), [['Low', 'qualifier', 'VCT/2027/EMEA/Kickoff/Europe', 5], ['Up', 'vct', 'kick', 5]]);
+  assert.equal(out[1].players[0].id, 'v1');
+});
+test('someone on two teams is on the later one; a team left with too few is gone', () => {
+  const quals = (sdate, team, players) => ev(`q${sdate}`, 'qualifier', sdate, [{ team, players }]), at = Date.parse('2026-12-31');
+  assert.deepEqual(buildRosters([quals('2026-11-25', 'Old name', five('a')), quals('2026-12-10', 'New name', five('a'))], at).map((t) => t.team), ['New name']);
+  const moved = buildRosters([quals('2026-12-20', 'Low', five('a')), ev('kick', 'kickoff', '2027-01-14', [{ team: 'Big', players: P('a1', 'b2', 'b3', 'b4', 'b5') }])], at);
+  assert.deepEqual(moved.map((t) => [t.team, t.players.length]), [['Big', 5], ['Low', 4]]);
 });
 
 test('an international event keeps the region of the team', () => {
