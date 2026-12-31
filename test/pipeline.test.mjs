@@ -82,3 +82,12 @@ test('polls every minute while an event is live, every 5 minutes when none is, a
   await quiet.run(watcher, quiet.t + 10 * 6e4);
   assert.ok(gaps(quiet.polls.slice(1)).some((g) => g <= POLL + PARSE_GAP));
 });
+
+test('a season saved by older code, which read less from the wiki, is read again straight away and once', async () => {
+  const w = world(); let reads = 0;
+  const make = () => { const x = w.make(), f = x.discoverFn; x.discoverFn = (...a) => { reads++; return f(...a); }; return x; };
+  await w.run(make(), T0 + 3 * 6e4); assert.equal(reads, 1);
+  const { format, ...old } = w.store.get('graph:2027'); w.store.put('graph:2027', old);
+  await w.run(make(), w.t + 3 * 6e4); assert.equal(reads, 2);
+  await w.run(make(), w.t + 3 * 6e4); assert.equal(reads, 2);
+});

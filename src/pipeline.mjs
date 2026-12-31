@@ -14,6 +14,7 @@ import { logoColours } from './logo.mjs';
 import { TEAM_COLOURS } from './team-colours.mjs';
 import { bracketIds, planChanges, staleAfter, isLive, pagesOf } from './watch.mjs';
 
+const GRAPH_FORMAT = 2; // raise when more is read from the wiki: seasons saved before that are read again at once (2: players)
 export const POLL = 60e3, IDLE_POLL = 5 * 6e4, FOLLOW_UPS = [5 * 6e4, 15 * 6e4], REDISCOVER_EVERY = 6 * 36e5, PARSE_GAP = 30.5e3;
 // every team's page is looked at once a week: a logo is read when it is a different file than last time
 const LOGO_AGE = 7 * 864e5, LOGO_RETRY = 36e5;
@@ -28,7 +29,7 @@ export function fingerprint(data) {
 
 /**
  * store: { get(key) -> value | undefined, put(key, value) } (JSON values, may be async).
- * Keys: 'state' { since, seen, lastParse, queue, followUps }, 'graph:<season>' { graph, at }, 'page:<title>'
+ * Keys: 'state' { since, seen, lastParse, queue, followUps }, 'graph:<season>' { graph, at, format }, 'page:<title>'
  * { season, revid, at, parsed, brackets }, 'colours' { <team>: { c: [main, second] | null, url, at } }, 'sig:<season>' fingerprint of the data last handed out.
  */
 export class Watcher {
@@ -57,7 +58,7 @@ export class Watcher {
       const g = await this.store.get(`graph:${season}`);
       if (!g) continue;
       this.graphs.set(season, g);
-      if (this.now() - g.at < REDISCOVER_EVERY) this.rediscover.delete(season);
+      if (g.format === GRAPH_FORMAT && this.now() - g.at < REDISCOVER_EVERY) this.rediscover.delete(season);
       await this.#index(season, g.graph);
     }
     this.ready = true;
@@ -158,7 +159,7 @@ export class Watcher {
 
   async #discover(season) {
     const graph = await this.discoverFn(this.client, season, this.plans[season] || null, (m) => this.log(`[${season}] ${m}`));
-    const g = { graph, at: this.now() };
+    const g = { graph, at: this.now(), format: GRAPH_FORMAT };
     this.graphs.set(season, g);
     await this.store.put(`graph:${season}`, g);
     await this.#index(season, graph);
