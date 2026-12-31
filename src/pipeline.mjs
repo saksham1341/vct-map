@@ -1,6 +1,7 @@
 // The watcher, independent of where it runs: a Node process (scripts/watch.mjs) or a Cloudflare Durable Object
 // (worker/index.js). One unit of work per step(): read a season's structure, poll recent changes, or render one page.
 // State lives in a small key-value store, so a host can stop and resume at any step.
+// Teams' colours are read from their logos when nothing else is due.
 //
 // What it does (README "Staying live"): one recent-changes query a minute while an event is live (else every 5 min); a result on a match page renders the page
 // showing that bracket; event/stage page edits and new season pages read the season again; edited pages render again
@@ -9,9 +10,13 @@
 import { discover } from './season.mjs';
 import { readHtml } from './html.mjs';
 import { assemble } from './assemble.mjs';
+import { logoColours } from './logo.mjs';
+import { TEAM_COLOURS } from './team-colours.mjs';
 import { bracketIds, planChanges, staleAfter, isLive, pagesOf } from './watch.mjs';
 
 export const POLL = 60e3, IDLE_POLL = 5 * 6e4, FOLLOW_UPS = [5 * 6e4, 15 * 6e4], REDISCOVER_EVERY = 6 * 36e5, PARSE_GAP = 30.5e3;
+// every team's page is looked at once a week: a logo is read when it is a different file than last time
+const LOGO_AGE = 7 * 864e5, LOGO_TRIES = 3;
 
 /** Cheap fingerprint of a season's data (to tell whether it changed), `generated` left out. */
 export function fingerprint(data) {
@@ -24,7 +29,7 @@ export function fingerprint(data) {
 /**
  * store: { get(key) -> value | undefined, put(key, value) } (JSON values, may be async).
  * Keys: 'state' { since, seen, lastParse, queue, followUps }, 'graph:<season>' { graph, at }, 'page:<title>'
- * { season, revid, at, parsed, brackets }, 'sig:<season>' fingerprint of the data last handed out.
+ * { season, revid, at, parsed, brackets }, 'colours' { <team>: { c: [main, second] | null, url, at } }, 'sig:<season>' fingerprint of the data last handed out.
  */
 export class Watcher {
   constructor({ client, store, seasons, plans = {}, log = () => {}, now = () => Date.now(), discoverFn = discover, assembleFn = assemble }) {
@@ -34,6 +39,7 @@ export class Watcher {
     this.pages = new Map(); // title -> { season, ev, revid, at, parsed }
     this.bracketPage = new Map();
     this.pageSeason = new Map();
+    this.logos = new Map(); // team -> { season, url, tries } whose logo is still to be read
     this.dirty = new Set(); // seasons to assemble again
     this.rediscover = new Set(this.seasons);
   }
@@ -44,6 +50,7 @@ export class Watcher {
     this.seen = new Set(s.seen || []);
     this.queue = new Set(s.queue || []);
     this.followUps = new Map(s.followUps || []);
+    this.colours = (await this.store.get('colours')) || {};
     this.lastPoll = 0;
     this.client.lastParse = Math.max(this.client.lastParse || 0, s.lastParse || 0);
     for (const season of this.seasons) {
@@ -114,6 +121,42 @@ export class Watcher {
     if (why === 'follow-up after edit') { const due = this.followUps.get(title); due.shift(); if (!due.length) this.followUps.delete(title); }
   }
 
+  /** Teams carry their colours. A new team is left out of the rosters until its logo has been looked at, a minute or so. */
+  #colour(season, data) {
+    if (!data.rosters || !this.client.teamLogos) return data;
+    const due = (e) => !e || this.now() - e.at >= LOGO_AGE;
+    const hand = (team) => Object.hasOwn(TEAM_COLOURS, team) && TEAM_COLOURS[team];
+    for (const { team } of data.rosters) if (!hand(team) && !this.logos.has(team) && due(this.colours[team])) this.logos.set(team, { season, url: null, tries: 0 });
+    return { ...data, rosters: data.rosters.filter((t) => hand(t.team) || this.colours[t.team]).map((t) => ({ ...t, colours: hand(t.team) || this.colours[t.team].c })) };
+  }
+
+  /** Look up where the next logos are, or read one. Once none are left, their seasons go out again with the colours. */
+  async #logo() {
+    const find = [...this.logos].filter(([, l]) => !l.url).slice(0, 50).map(([t]) => t), done = (team, c) => {
+      const old = this.colours[team], l = this.logos.get(team);
+      this.colours[team] = { c: c || old?.c || null, url: (c && l.url) || old?.url || null, at: this.now() };
+      this.coloured = (this.coloured || new Set()).add(l.season);
+      this.logos.delete(team);
+    };
+    const [team, l] = find.length ? [] : [...this.logos][0], tries = find.length ? find : [team];
+    try {
+      if (find.length) { const urls = await this.client.teamLogos(find); for (const t of find) if (urls.has(t) && urls.get(t) !== this.colours[t]?.url) this.logos.get(t).url = urls.get(t); else done(t, null); }
+      else { const file = await this.client.image(l.url); done(team, file && logoColours(file, team)); }
+    } catch (e) {
+      for (const t of tries) if (++this.logos.get(t).tries >= LOGO_TRIES) done(t, null);
+      await this.#logosDone();
+      throw e;
+    }
+    await this.#logosDone();
+    return find.length ? `find ${find.length} logos` : `logo of ${team}`;
+  }
+  async #logosDone() {
+    await this.store.put('colours', this.colours);
+    if (this.logos.size) return;
+    for (const s of this.coloured || []) this.dirty.add(s);
+    this.coloured = null;
+  }
+
   async #discover(season) {
     const graph = await this.discoverFn(this.client, season, this.plans[season] || null, (m) => this.log(`[${season}] ${m}`));
     const g = { graph, at: this.now() };
@@ -151,13 +194,14 @@ export class Watcher {
       const next = this.#nextRender(now);
       const slot = (this.client.lastParse || 0) + PARSE_GAP;
       if (next && slot <= now) { await this.#render(...next); did = `render ${next[0]}`; }
+      else if (this.logos.size) did = await this.#logo();
     }
     await this.#save();
     const after = this.now();
     const pending = this.rediscover.size || this.#nextRender(after);
     const untilPoll = this.lastPoll + this.#pollEvery(after) - after;
     const untilSlot = pending ? (this.client.lastParse || 0) + PARSE_GAP - after : Infinity;
-    return { did, wait: Math.max(0, this.rediscover.size ? 0 : Math.min(untilPoll, untilSlot)) };
+    return { did, wait: Math.max(0, this.rediscover.size || this.logos.size ? 0 : Math.min(untilPoll, untilSlot)) };
   }
 
   /**
@@ -171,7 +215,7 @@ export class Watcher {
       const mine = [...this.pages].filter(([, p]) => p.season === season);
       if (!g || mine.some(([, p]) => !p.parsed)) continue;
       this.dirty.delete(season);
-      const data = this.assembleFn(g.graph, new Map(mine.map(([t, p]) => [t, p.parsed])), { now: this.now(), sources: this.plans[season]?.sources || [] });
+      const data = this.#colour(season, this.assembleFn(g.graph, new Map(mine.map(([t, p]) => [t, p.parsed])), { now: this.now(), sources: this.plans[season]?.sources || [] }));
       const sig = fingerprint(data);
       if (sig === (await this.store.get(`sig:${season}`))) continue;
       await this.store.put(`sig:${season}`, sig);

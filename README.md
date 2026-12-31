@@ -65,7 +65,9 @@ Everything runs on Cloudflare's free plan (`wrangler.jsonc`, `worker/index.js`).
   (`/api/live/<season>`). Data answers are kept in Cloudflare's edge cache for a minute, so most page loads never reach
   the object; a page handed a slightly older version gets the missing changes as soon as its WebSocket connects;
 - serves `GET /api/rosters/<season>.json`: each team's current five from Liquipedia's participant cards, with a stable id
-  per player (their page name);
+  per player (their page name), a `tier` (`vct`, or `qualifier` for teams so far only in a regional qualifier) and
+  `colours`, `[main, second]` read from its logo (`src/logo.mjs`; null without a logo). New teams appear once their logo
+  has been looked at;
 - takes new season data from the watcher on `POST /api/publish/<season>` (secret `PUBLISH_TOKEN`).
 
 The watcher needs its own IP address: Liquipedia answers 429 to requests from Workers, which leave from addresses

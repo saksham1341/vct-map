@@ -3,7 +3,7 @@
 // at most 1 request / 2 s, and action=parse at most 1 request / 30 s.
 // Works in Node 18+ (global fetch). Disk cache is optional (Node only).
 
-const API = 'https://liquipedia.net/valorant/api.php';
+const API = 'https://liquipedia.net/valorant/api.php', FILES = 'https://liquipedia.net/commons/api.php';
 const QUERY_GAP_MS = 2100;
 const PARSE_GAP_MS = 30500;
 
@@ -33,8 +33,8 @@ export class LiquipediaClient {
     if (kind === 'parse') this.lastParse = this.lastQuery;
   }
 
-  async #get(params, kind) {
-    const url = API + '?' + new URLSearchParams({ format: 'json', formatversion: '2', ...params });
+  async #get(params, kind, api = API) {
+    const url = api + '?' + new URLSearchParams({ format: 'json', formatversion: '2', ...params });
     for (let attempt = 0; attempt < 4; attempt++) {
       await this.#wait(kind);
       this.requests[kind]++;
@@ -82,6 +82,30 @@ export class LiquipediaClient {
       }
     }
     return out;
+  }
+
+  /** Where the logos of up to 50 teams are: Map(team -> address of a small PNG). Two requests; teams without a page or logo are left out. */
+  async teamLogos(teams) {
+    const pages = await this.wikitext(teams), file = new Map(), out = new Map();
+    for (const t of teams) {
+      const text = pages.get(normTitle(t))?.text || '', name = /\{\{\s*Infobox team/i.test(text) && text.match(/\|\s*image\s*=\s*([^\n|}]+)/)?.[1].trim();
+      if (name) file.set(t, normTitle(name));
+    }
+    if (!file.size) return out;
+    const j = await this.#get({ action: 'query', prop: 'imageinfo', iiprop: 'url', iiurlwidth: '200', redirects: '1', titles: [...new Set(file.values())].map((f) => `File:${f}`).join('|') }, 'query', FILES);
+    const to = new Map((j.query.redirects || []).map((r) => [r.from, r.to])), url = new Map(j.query.pages.map((p) => [p.title, p.imageinfo?.[0]?.thumburl]));
+    for (const [t, f] of file) { const u = url.get(to.get(`File:${f}`) ?? `File:${f}`); if (u?.startsWith('https://liquipedia.net/')) out.set(t, u); }
+    return out;
+  }
+
+  /** A picture's bytes; null when it isn't there. */
+  async image(url) {
+    await this.#wait('query');
+    this.requests.query++;
+    const res = await fetch(url, { headers: { 'User-Agent': this.ua } });
+    if (res.status === 404) return null;
+    if (!res.ok) throw Object.assign(new Error(`Liquipedia ${res.status} for ${url}`), { status: res.status });
+    return new Uint8Array(await res.arrayBuffer());
   }
 
   /**
