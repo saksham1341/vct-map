@@ -106,7 +106,7 @@ export function buildGraph({ season, read, canon = new Map(), plan = null }) {
     for (const p of r.participants) {
       const src = p.source.kind === 'event' ? C(p.source.page) : null;
       if (src) { ensure(src); addEdge(src, p.source.place, ev.id); }
-      ev.entrants.push({ team: p.team, source: src ? { kind: 'event', event: src, place: p.source.place, text: p.source.text }
+      ev.entrants.push({ team: p.team, players: p.players, source: src ? { kind: 'event', event: src, place: p.source.place, text: p.source.text }
         : { kind: p.source.kind, text: p.source.text || null } });
     }
     for (const s of ev.places) for (const q of s.qualifies) {

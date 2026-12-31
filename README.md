@@ -64,6 +64,8 @@ Everything runs on Cloudflare's free plan (`wrangler.jsonc`, `worker/index.js`).
   last 100 changes for pages that reconnect, and pushes changes to open pages over hibernating WebSockets
   (`/api/live/<season>`). Data answers are kept in Cloudflare's edge cache for a minute, so most page loads never reach
   the object; a page handed a slightly older version gets the missing changes as soon as its WebSocket connects;
+- serves `GET /api/rosters/<season>.json`: each team's current five from Liquipedia's participant cards, with a stable id
+  per player (their page name);
 - takes new season data from the watcher on `POST /api/publish/<season>` (secret `PUBLISH_TOKEN`).
 
 The watcher needs its own IP address: Liquipedia answers 429 to requests from Workers, which leave from addresses

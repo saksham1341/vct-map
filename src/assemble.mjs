@@ -1,5 +1,6 @@
 // Merge the season graph + parsed page HTML (+ projections) into the JSON the site renders.
 import { project, PROJECTION_NOTES } from './projections.mjs';
+import { buildRosters } from './rosters.mjs';
 
 const lpUrl = (t) => 'https://liquipedia.net/valorant/' + encodeURI(t.replace(/ /g, '_'));
 const day = 864e5;
@@ -85,10 +86,13 @@ export function assemble(graph, pages, { now = Date.now(), sources = [] } = {}) 
     ev.status = feeders.every((f) => f.status === 'done') ? 'done' : feeders.some((f) => f.status !== 'upcoming') ? 'live' : 'upcoming';
   }
 
+  // the cards' players, under the team names resolved above
+  const rosters = buildRosters(graph.events.map((ev) => ({ ...ev, entrants: ev.entrants.map((x, i) => ({ team: byOut.get(ev.id).entrants[i].team, players: x.players })) })), now);
+
   return {
     season: Number(graph.season), generated: new Date(now).toISOString(),
     attribution: 'Data from Liquipedia (liquipedia.net/valorant), CC-BY-SA 3.0',
-    sources, events, edges: graph.edges,
+    sources, events, edges: graph.edges, rosters,
   };
 }
 

@@ -124,7 +124,7 @@ export function prizePool(text) {
 
 /**
  * Participants and where each came from.
- * [{team|null, source:{kind:'event',page,place?}|{kind:'invite',text}|{kind:'tbd',text}}]
+ * [{team|null, players?:[{id,name}], source:{kind:'event',page,place?}|{kind:'invite',text}|{kind:'tbd',text}}]
  */
 export function participants(text) {
   const out = [];
@@ -134,7 +134,7 @@ export function participants(text) {
       for (const p of t.positional) {
         const o = templates(p).find((x) => /^(team)?opponent$/i.test(x.name));
         if (!o) continue;
-        out.push({ team: cleanTeam(o.positional[0] || o.named.template), source: qualificationSource(o.named.qualification) });
+        out.push({ team: cleanTeam(o.positional[0] || o.named.template), source: qualificationSource(o.named.qualification), players: roster(o.named.players) });
       }
     } else if (name === 'teamcard') {
       const team = cleanTeam(t.named.team);
@@ -145,6 +145,12 @@ export function participants(text) {
     }
   }
   return out;
+}
+/** A card's playing five: [{ id, name }]. id is the player's page, so shared nicknames differ and renames don't. */
+function roster(v) {
+  return allTemplates(v || '').filter((t) => lower(t.name) === 'person' && !t.named.type && !t.named.role && !t.named.status)
+    .map((t) => { const name = stripMarkup(t.positional[0]); return { id: t.named.link ? normTitle(t.named.link) : name, name }; })
+    .filter((p) => p.name && !/^(tbd|tba)$/i.test(p.name));
 }
 function cleanTeam(v) {
   const s = stripMarkup(v);
