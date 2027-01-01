@@ -3,7 +3,7 @@
 // at most 1 request / 2 s, and action=parse at most 1 request / 30 s.
 // Works in Node 18+ (global fetch). Disk cache is optional (Node only).
 
-import { readSquads } from './html.mjs';
+import { readSquads, readTags } from './html.mjs';
 
 const API = 'https://liquipedia.net/valorant/api.php', FILES = 'https://liquipedia.net/commons/api.php';
 const QUERY_GAP_MS = 2100;
@@ -100,11 +100,11 @@ export class LiquipediaClient {
     return out;
   }
 
-  /** The signed squads of up to 25 teams, in the same order, from one render. */
+  /** The signed squads of up to 25 teams, in the same order, from one render; its `tags` are their official short names (or null). */
   async squads(teams) {
-    const text = teams.map((t, i) => `<div id="sq${i}">{{ActiveSquadAuto|team=${t}}}</div>`).join('');
+    const text = teams.map((t, i) => `<div id="sq${i}">{{ActiveSquadAuto|team=${t}}}</div><div id="tg${i}">{{TeamShort|${t}}}</div>`).join('');
     const j = await this.#get({ action: 'parse', text, title: 'Sandbox', contentmodel: 'wikitext', prop: 'text', disablelimitreport: '1' }, 'parse', API, 1);
-    return readSquads(j.parse.text, teams.length);
+    return Object.assign(readSquads(j.parse.text, teams.length), { tags: readTags(j.parse.text, teams.length) });
   }
 
   /** Which pages have moved: Map(page -> where it leads). */

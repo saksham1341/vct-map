@@ -200,3 +200,9 @@ export function readSquads(html, count) {
   }) || [];
   return Array.from({ length: count }, (_, i) => squad(i));
 }
+
+/** Teams' short names ("FNC") from the same render, one per <div id="tg0">, "tg1", ...; null where the wiki has none. */
+export function readTags(html, count) {
+  const doc = parse(html);
+  return Array.from({ length: count }, (_, i) => { const t = doc.querySelector(`#tg${i}`)?.querySelectorAll('a').map((a) => decode(text(a))).find(Boolean); return t && /^[\p{L}\p{N}.]{1,5}$/u.test(t) ? t : null; });
+}

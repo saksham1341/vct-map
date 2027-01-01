@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readSquads } from '../src/html.mjs';
+import { readSquads, readTags } from '../src/html.mjs';
 import { signed } from '../src/rosters.mjs';
 import { Watcher } from '../src/pipeline.mjs';
 
@@ -72,4 +72,14 @@ test('with signed rosters off, the event’s lists go out as before and no squad
 test('pages of a season no longer watched leave the queue', async () => {
   const w = world(); w.kv.set('state', { queue: ['VCT/2025/Old'], followUps: [], since: new Date(w.t).toISOString() }); await w.run(w.make(), HOUR);
   assert.deepEqual(w.kv.get('state').queue, []);
+});
+test('official short names come with the squads; nothing odd gets through', () => {
+  const a = (t) => `<span class="name"><a href="/valorant/X" title="X">${t}</a></span>`;
+  assert.deepEqual(readTags(`<div id="tg0"><a href="/valorant/X"><img alt="X"/></a>${a('FNC')}</div><div id="tg1">No such team</div><div id="tg2">${a('KR&Uuml;')}</div><div id="tg3">${a('Far too long')}</div>`, 5), ['FNC', null, 'KRÜ', null, null]);
+});
+test('rosters carry the short names; ones read before there were any are read again, and a slip does not lose one', async () => {
+  const w = world(), read = w.client.squads; await w.run(w.make(), HOUR); for (const t of ['T0', 'T1']) { const q = w.kv.get('squads'); delete q.teams[t].tag; }
+  let tags = ['FNC', null]; w.client.squads = async (teams) => Object.assign(await read(teams), { tags: teams.map((t) => tags[Number(t.slice(1))]) });
+  const x = w.make(), tagOf = (out) => out.at(-1).data.rosters.map((t) => t.tag); assert.deepEqual(tagOf(await w.run(x, HOUR)), ['FNC', undefined]); const n = w.reads.length; await w.run(x, HOUR); assert.equal(w.reads.length, n, 'a team without one is not asked about over and over');
+  tags = [null, 'PRX']; assert.deepEqual(tagOf(await w.run(x, 25 * HOUR)), ['FNC', 'PRX']);
 });
