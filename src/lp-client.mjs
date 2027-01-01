@@ -10,7 +10,8 @@ const QUERY_GAP_MS = 2100;
 const PARSE_GAP_MS = 30500;
 
 export const normTitle = (t) => {
-  const s = decodeURIComponent(String(t)).replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
+  let s = String(t); try { s = decodeURIComponent(s); } catch { /* a plain '%' in the name */ }
+  s = s.replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
   return s.charAt(0).toUpperCase() + s.slice(1);
 };
 
