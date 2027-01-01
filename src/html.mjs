@@ -207,6 +207,20 @@ export function readSquads(html, count) {
   return Array.from({ length: count }, (_, i) => squad(i));
 }
 
+/** Who has left each team: one { <page>: <latest leaving date> } per <div id="fm0">, "fm1", ... of the wiki's former squads. */
+export function readFormer(html, count) {
+  const doc = parse(html);
+  return Array.from({ length: count }, (_, i) => {
+    const out = {};
+    for (const tr of doc.querySelector(`#fm${i}`)?.querySelectorAll('tr') || []) {
+      const td = tr.querySelectorAll('td'), a = td[0]?.querySelectorAll('a').find((x) => x.getAttribute('title') && text(x)); if (!a) continue;
+      const id = decode(a.getAttribute('title')), dates = td.slice(1).map((x) => text(x).match(/^\d{4}(-\d\d)?(-\d\d)?/)?.[0]).filter(Boolean); // joined, left
+      if (dates.length > 1 && dates.at(-1) > (out[id] || '')) out[id] = dates.at(-1);
+    }
+    return out;
+  });
+}
+
 /** Teams' short names ("FNC") from the same render, one per <div id="tg0">, "tg1", ...; null where the wiki has none. */
 export function readTags(html, count) {
   const doc = parse(html);

@@ -36,7 +36,7 @@ export function fingerprint(data) {
 /**
  * store: { get(key) -> value | undefined, put(key, value) } (JSON values, may be async).
  * Keys: 'state' { since, seen, lastParse, queue, followUps }, 'graph:<season>' { graph, at, format }, 'page:<title>'
- * { season, revid, at, parsed, brackets }, 'squads' { teams: { <team>: { squad, at, tag } }, same: { <page>: <page> }, edited },
+ * { season, revid, at, parsed, brackets }, 'squads' { teams: { <team>: { squad, at, tag, left } }, same: { <page>: <page> }, edited },
  * 'colours' { <team>: { c: [main, second] | null, url, at } }, 'sig:<season>' fingerprint of the data last handed out.
  */
 export class Watcher {
@@ -143,7 +143,7 @@ export class Watcher {
     const known = data.rosters.filter((t) => Object.hasOwn(this.squads.teams, t.team));
     if (!this.squads.all && data.rosters.length) { const { rosters, ...rest } = data; return rest; }
     const start = new Map((this.graphs.get(season)?.graph.events || []).map((e) => [e.id, e.sdate]));
-    return { ...data, rosters: signed(known, Object.fromEntries(known.map((t) => [t.team, this.squads.teams[t.team].squad])), { same: this.squads.same, since: (t) => start.get(t.event) }).map((t) => { const { tag } = this.squads.teams[t.team]; return tag ? { ...t, tag } : t; }) };
+    return { ...data, rosters: signed(known, Object.fromEntries(known.map((t) => [t.team, this.squads.teams[t.team].squad])), { same: this.squads.same, since: (t) => start.get(t.event), left: Object.fromEntries(known.map((t) => [t.team, this.squads.teams[t.team].left || {}])) }).map((t) => { const { tag } = this.squads.teams[t.team]; return tag ? { ...t, tag } : t; }) };
   }
   /** Matches of these days, with the players' numbers once a finished one has them. What is missing is noted for #readMatch. */
   #matched(season, data, pages) {
@@ -176,18 +176,26 @@ export class Watcher {
   #squadsDue() {
     const now = this.now();
     for (const [season, teams] of this.listed || []) for (const [team] of teams) {
-      const { at, tag } = this.squads.teams[team] || {};
-      if (at == null || tag === undefined || now - at >= SQUAD_AGE || (at < this.squads.edited && now - at >= SQUAD_GAP)) this.unsigned.set(team, season);
+      const { at, tag, left } = this.squads.teams[team] || {};
+      if (at == null || tag === undefined || left === undefined || now - at >= SQUAD_AGE || (at < this.squads.edited && now - at >= SQUAD_GAP)) this.unsigned.set(team, season);
     }
+  }
+  /** Where a team's page lacks someone the event lists, did they leave? Asked only for those not known to have left; if it fails, what was known stays. */
+  async #whoLeft(teams, got, cards) {
+    const real = (id) => { const p = normTitle(id); return normTitle(this.squads.same[p] ?? p); };
+    const ask = teams.filter((t, i) => { const here = new Set([...got[i].map((p) => p.id), ...Object.keys(this.squads.teams[t]?.left || {})].map(real)); return got[i].length && (cards.get(t) || []).some((id) => !here.has(real(id))); });
+    if (!ask.length || !this.client.former) return new Map();
+    try { const left = await this.client.former(ask); return new Map(ask.map((t, i) => [t, left[i]])); } catch (e) { this.log(`former squads: ${e.message}`); return new Map(); }
   }
   async #readSquads() {
     const now = this.now(), teams = [...this.unsigned.keys()].filter((t) => PLAIN.test(t)).slice(0, SQUADS);
-    for (const t of [...this.unsigned.keys()].filter((t) => !PLAIN.test(t))) { this.squads.teams[t] = { squad: [], at: now, tag: null }; this.unsigned.delete(t); }
+    for (const t of [...this.unsigned.keys()].filter((t) => !PLAIN.test(t))) { this.squads.teams[t] = { squad: [], at: now, tag: null, left: {} }; this.unsigned.delete(t); }
     try {
       const got = teams.length ? await this.client.squads(teams) : [];
       const pages = new Set(got.flat().map((p) => normTitle(p.id))), cards = new Map([...(this.listed || new Map()).values()].flat()), lost = teams.flatMap((t, i) => (got[i].length ? cards.get(t) || [] : [])).filter((id) => !pages.has(normTitle(id)));
       if (lost.length) for (const [from, to] of await this.client.redirects(lost)) this.squads.same[from] = to;
-      teams.forEach((t, i) => { const old = this.squads.teams[t]; this.squads.teams[t] = { squad: got[i].length || !old ? got[i] : old.squad, at: now, tag: got.tags?.[i] ?? old?.tag ?? null }; this.unsigned.delete(t); });
+      const gone = await this.#whoLeft(teams, got, cards);
+      teams.forEach((t, i) => { const old = this.squads.teams[t]; this.squads.teams[t] = { squad: got[i].length || !old ? got[i] : old.squad, at: now, tag: got.tags?.[i] ?? old?.tag ?? null, left: gone.get(t) || old?.left || {} }; this.unsigned.delete(t); });
     } catch (e) { this.log(`squads: ${e.message}; trying again in 15 minutes`); this.squadTry = now + SQUAD_RETRY; return 'squads failed'; }
     if (!this.unsigned.size) this.squads.all = true; // the first round is done
     await this.store.put('squads', this.squads);

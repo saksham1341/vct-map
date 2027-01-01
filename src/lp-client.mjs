@@ -3,7 +3,7 @@
 // at most 1 request / 2 s, and action=parse at most 1 request / 30 s.
 // Works in Node 18+ (global fetch). Disk cache is optional (Node only).
 
-import { readSquads, readTags } from './html.mjs';
+import { readSquads, readTags, readFormer } from './html.mjs';
 
 const API = 'https://liquipedia.net/valorant/api.php', FILES = 'https://liquipedia.net/commons/api.php';
 const QUERY_GAP_MS = 2100;
@@ -105,6 +105,13 @@ export class LiquipediaClient {
     const text = teams.map((t, i) => `<div id="sq${i}">{{ActiveSquadAuto|team=${t}}}</div><div id="tg${i}">{{TeamShort|${t}}}</div>`).join('');
     const j = await this.#get({ action: 'parse', text, title: 'Sandbox', contentmodel: 'wikitext', prop: 'text', disablelimitreport: '1' }, 'parse', API, 1);
     return Object.assign(readSquads(j.parse.text, teams.length), { tags: readTags(j.parse.text, teams.length) });
+  }
+
+  /** Who has left each of these teams, and when, in the same order: [{ <page>: <date> }]. */
+  async former(teams) {
+    const text = teams.map((t, i) => `<div id="fm${i}">{{FormerSquadAuto|team=${t}}}</div>`).join('');
+    const j = await this.#get({ action: 'parse', text, title: 'Sandbox', contentmodel: 'wikitext', prop: 'text', disablelimitreport: '1' }, 'parse', API, 1);
+    return readFormer(j.parse.text, teams.length);
   }
 
   /** Which pages have moved: Map(page -> where it leads). */

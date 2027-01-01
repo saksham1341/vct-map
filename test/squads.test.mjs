@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readSquads, readTags } from '../src/html.mjs';
+import { readSquads, readTags, readFormer } from '../src/html.mjs';
 import { signed } from '../src/rosters.mjs';
 import { Watcher } from '../src/pipeline.mjs';
 
@@ -82,4 +82,24 @@ test('rosters carry the short names; ones read before there were any are read ag
   let tags = ['FNC', null]; w.client.squads = async (teams) => Object.assign(await read(teams), { tags: teams.map((t) => tags[Number(t.slice(1))]) });
   const x = w.make(), tagOf = (out) => out.at(-1).data.rosters.map((t) => t.tag); assert.deepEqual(tagOf(await w.run(x, HOUR)), ['FNC', undefined]); const n = w.reads.length; await w.run(x, HOUR); assert.equal(w.reads.length, n, 'a team without one is not asked about over and over');
   tags = [null, 'PRX']; assert.deepEqual(tagOf(await w.run(x, 25 * HOUR)), ['FNC', 'PRX']);
+});
+
+const left = (page, joined, gone) => `<tr><td><a href="/valorant/${page}" title="${page}">${page}</a></td><td>Some One</td><td>${joined} <sup>[1]</sup></td><td>${gone} <sup>[2]</sup></td><td></td></tr>`;
+test('former squads are read: the latest leaving date of each', () => {
+  const html = `<div id="fm0"><table><tr><th>ID</th></tr>${left('Flicker', '2026-07-14', '2026-12-31')}${left('Flicker', '2025-01-02', '2026-01-20')}${left('XoNs', '2026-11-27', '2026-12-??')}</table></div><div id="fm1"></div>`;
+  assert.deepEqual(readFormer(html, 2), [{ Flicker: '2026-12-31', XoNs: '2026-12' }, {}]);
+});
+test('whoever the team page says has left is out, however few that leaves (DRX, 31 December 2026)', () => {
+  const card = [T('DRX', P('Yong', 'Flicker', 'apeX', 'XoNs', 'NGen'), 'qualifier')], gone = { DRX: { Flicker: '2026-12-31', ApeX: '2026-12-31', XoNs: '2026-12-31', NGen: '2026-12-31', BeYN: '2026-10-22' } };
+  assert.deepEqual(ids(go(card, { DRX: [...S(['Yong'], '2026-03-17'), ...S(['winter'], '2026-12-08'), ...S(['oonzmlp'], '2027-01-01')] }, { left: gone })), ['Yong', 'Winter', 'Oonzmlp']);
+  assert.deepEqual(ids(go(card, { DRX: S(['Yong'], '2026-03-17') }, { left: gone })), ['Yong'], 'also before anyone new has joined');
+  assert.deepEqual(ids(go([T('A', P('a', 'b', 'c', 'd', 'e'))], { A: S(['a', 'b', 'c', 'd']) }, { left: { A: { E: '2023-01-18' } } })), ['a', 'b', 'c', 'd', 'e'], 'left years ago and is back');
+  assert.deepEqual(ids(go([T('A', P('a', 'b', 'c', 'd', 'e'))], { A: S(['a', 'b', 'c', 'd', 'e']) }, { left: { A: { E: '2026-12-20' } } })), ['a', 'b', 'c', 'd', 'e'], 'left and signed again');
+});
+test('who left is asked once, only where the page lacks someone, and a failure leaves the rest working', async () => {
+  const w = world(3), asked = []; w.squads.T0 = S(['aT0', 'bT0', 'cT0']); w.squads.T1 = S(['aT1', 'bT1', 'cT1', 'dT1']); let fail = true;
+  w.client.former = async (teams) => { asked.push(teams); if (fail) throw new Error('refused'); return teams.map(() => ({ DT0: '2026-12-31' })); };
+  const x = w.make(); let out = await w.run(x, HOUR); assert.deepEqual(asked, [['T0']]); assert.deepEqual(ids(out.at(-1).data.rosters, 'T0'), ['aT0', 'bT0', 'cT0', 'dT0']);
+  fail = false; out = await w.run(x, 25 * HOUR); assert.deepEqual(ids(out.at(-1).data.rosters, 'T0'), ['aT0', 'bT0', 'cT0']); const n = asked.length;
+  await w.run(x, 25 * HOUR); assert.equal(asked.length, n, 'not asked again once known');
 });

@@ -33,23 +33,27 @@ export function buildRosters(events, now) {
 }
 
 const page = (id) => id.charAt(0).toUpperCase() + id.slice(1); // the wiki's page names don't tell 'bang' from 'Bang'
+const HALF_YEAR = 182 * 864e5;
 const PLAYS = /^(loan(ed)?|captain|igl|in-game leader|)$/i;
 
 /**
  * Rosters by who is signed: `squads` has each team's squad from its own page, { <team>: [{ id, name, role, joined }] }.
  * The event's list stays for a team whose page is empty or wasn't kept up, and adds to a squad of fewer than five.
  * Players keep the id and order of the event's list; new ones come last. same: { <page>: <page it moved to> };
- * since(team): when the event of a team's list started.
+ * Whoever the team's page says has left is out, however few that leaves: left: { <team>: { <page>: <date> } }, counted from half a year
+ * before the event, so that someone who came back after leaving years ago stays. since(team): when the event of a team's list started.
  */
-export function signed(rosters, squads, { same = {}, since = () => '' } = {}) {
+export function signed(rosters, squads, { same = {}, since = () => '', left = {} } = {}) {
   const key = (id) => { const p = page(id); return Object.hasOwn(same, p) ? page(same[p]) : p; }, on = new Map();
   const ids = new Map(rosters.flatMap((t) => t.players.map((p) => [key(p.id), p.id]))); // also for someone who changes teams
   const made = rosters.map((t) => {
+    const start = Date.parse(String(since(t) || '').slice(0, 10)), from = start ? new Date(start - HALF_YEAR).toISOString().slice(0, 10) : '';
+    const gone = new Set(Object.entries(Object.hasOwn(left, t.team) ? left[t.team] : {}).filter(([, at]) => at >= from).map(([id]) => key(id)));
     const squad = (Object.hasOwn(squads, t.team) ? squads[t.team] : []).filter((p) => PLAYS.test(p.role) && !odd(p.id) && !odd(p.name));
-    const by = new Map(squad.map((p) => [key(p.id), p])), listed = t.players.filter((p) => by.has(key(p.id))).length;
-    const old = listed * 2 < t.players.length && squad.every((p) => p.joined < String(since(t) || '').slice(0, 10));
+    const by = new Map(squad.map((p) => [key(p.id), p])), cards = t.players.filter((p) => by.has(key(p.id)) || !gone.has(key(p.id))), listed = cards.filter((p) => by.has(key(p.id))).length;
+    const old = listed * 2 < cards.length && squad.every((p) => p.joined < String(since(t) || '').slice(0, 10));
     const use = old ? new Map() : by, full = use.size >= FULL, had = new Set(t.players.map((p) => key(p.id)));
-    return { t, use, players: [...t.players.filter((p) => !full || use.has(key(p.id))), ...[...use].filter(([k]) => !had.has(k)).map(([k, { id, name }]) => ({ id: ids.get(k) ?? id, name }))] };
+    return { t, use, players: [...cards.filter((p) => !full || use.has(key(p.id))), ...[...use].filter(([k]) => !had.has(k)).map(([k, { id, name }]) => ({ id: ids.get(k) ?? id, name }))] };
   });
   for (const { t, use, players } of made) for (const p of players) { const k = key(p.id), rank = use.has(k) ? `1${use.get(k).joined}` : '0'; if (!on.has(k) || rank > on.get(k).rank) on.set(k, { rank, team: t.team }); }
   return made.map(({ t, players }) => ({ ...t, players: players.filter((p) => on.get(key(p.id)).team === t.team) })).filter((t) => t.players.length);
