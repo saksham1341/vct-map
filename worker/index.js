@@ -133,7 +133,7 @@ export class LiveWatcher extends DurableObject {
     const store = { get: (k) => this.ctx.storage.get(k), put: (k, v) => this.ctx.storage.put(k, v) };
     const seasons = String(this.env.SEASONS || '').split(',').map((s) => s.trim()).filter(seasonOf);
     const log = (m) => this.#note(m);
-    this.watcher = new Watcher({ client: new LiquipediaClient({ userAgent: this.env.LP_USER_AGENT || undefined, log }), store, seasons, plans: PLANS, log });
+    this.watcher = new Watcher({ client: new LiquipediaClient({ userAgent: this.env.LP_USER_AGENT || undefined, log }), store, seasons, plans: PLANS, log, signed: this.env.SIGNED_ROSTERS === 'on' });
   }
   /** A log line, also kept (the last LOG_KEEP) for /api/status: tail only shows a step's lines once it has finished. */
   #note(m) {

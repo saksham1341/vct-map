@@ -43,6 +43,7 @@ jobs:
         env:
           LIVE_URL: https://vct.sxm.li
           PUBLISH_TOKEN: ${{ secrets.PUBLISH_TOKEN }}
+          SIGNED_ROSTERS: ${{ vars.SIGNED_ROSTERS }} # repository variable, 'on' for rosters by who is signed
         # pages not carried over (first run, emptied cache) come from the page renders the site keeps
         run: node scripts/watch.mjs --for "${{ inputs.minutes || '345' }}m"
 

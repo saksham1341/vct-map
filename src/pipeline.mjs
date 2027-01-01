@@ -38,8 +38,8 @@ export function fingerprint(data) {
  * 'colours' { <team>: { c: [main, second] | null, url, at } }, 'sig:<season>' fingerprint of the data last handed out.
  */
 export class Watcher {
-  constructor({ client, store, seasons, plans = {}, log = () => {}, now = () => Date.now(), discoverFn = discover, assembleFn = assemble }) {
-    Object.assign(this, { client, store, seasons: seasons.map(String), plans, log, now, discoverFn, assembleFn });
+  constructor({ client, store, seasons, plans = {}, log = () => {}, now = () => Date.now(), discoverFn = discover, assembleFn = assemble, signed = true }) {
+    Object.assign(this, { client, store, seasons: seasons.map(String), plans, log, now, discoverFn, assembleFn, signed });
     this.ready = false;
     this.graphs = new Map(); // season -> { graph, at }
     this.pages = new Map(); // title -> { season, ev, revid, at, parsed }
@@ -132,11 +132,11 @@ export class Watcher {
 
   /** Rosters are who is signed. A team is left out until its squad has been looked at; before the first look there are no rosters at all. */
   #sign(season, data) {
-    if (!data.rosters || !this.client.squads) return data;
+    if (!data.rosters || !this.signed || !this.client.squads) return data;
     this.listed = (this.listed || new Map()).set(season, data.rosters.map((t) => [t.team, t.players.map((p) => p.id)]));
     this.#squadsDue();
     const known = data.rosters.filter((t) => Object.hasOwn(this.squads.teams, t.team));
-    if (!known.length && data.rosters.length) { const { rosters, ...rest } = data; return rest; }
+    if (!this.squads.all && data.rosters.length) { const { rosters, ...rest } = data; return rest; }
     const start = new Map((this.graphs.get(season)?.graph.events || []).map((e) => [e.id, e.sdate]));
     return { ...data, rosters: signed(known, Object.fromEntries(known.map((t) => [t.team, this.squads.teams[t.team].squad])), { same: this.squads.same, since: (t) => start.get(t.event) }) };
   }
@@ -157,6 +157,7 @@ export class Watcher {
       if (lost.length) for (const [from, to] of await this.client.redirects(lost)) this.squads.same[from] = to;
       teams.forEach((t, i) => { const old = this.squads.teams[t]?.squad; this.squads.teams[t] = { squad: got[i].length || !old ? got[i] : old, at: now }; this.unsigned.delete(t); });
     } catch (e) { this.log(`squads: ${e.message}; trying again in 15 minutes`); this.squadTry = now + SQUAD_RETRY; return 'squads failed'; }
+    if (!this.unsigned.size) this.squads.all = true; // the first round is done
     await this.store.put('squads', this.squads);
     if (!this.unsigned.size) for (const s of this.listed.keys()) this.dirty.add(s);
     return `squads of ${teams.length} teams`;

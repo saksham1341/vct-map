@@ -60,3 +60,12 @@ test('a signing in the transfer log is picked up within the hour, without readin
 test('when squads cannot be read, results still go out and the last rosters stay as they were', async () => {
   const w = world(); w.fail = true; const out = await w.run(w.make(), 2 * HOUR); assert.ok(out.length >= 1); assert.ok(out.every((o) => o.data.rosters === undefined)); assert.ok(w.reads.length <= 10, `${w.reads.length} tries`);
 });
+test('the first time, rosters go out only once every squad was looked at, also when results change meanwhile', async () => {
+  const w = world(60), x = w.make(), sizes = [], until = w.t + HOUR;
+  while (w.t < until) { const { wait } = await x.step(); x.dirty.add('2027'); for (const o of await x.changed()) sizes.push(o.data.rosters?.length ?? 0); w.t += Math.max(2e3, Math.min(wait, MIN)); }
+  assert.deepEqual([...new Set(sizes)], [0, 60]);
+});
+test('with signed rosters off, the event’s lists go out as before and no squad is read', async () => {
+  const w = world(), x = w.make(); x.signed = false; const out = await w.run(x, HOUR);
+  assert.deepEqual(ids(out.at(-1).data.rosters, 'T0'), ['aT0', 'bT0', 'cT0', 'dT0']); assert.equal(w.reads.length, 0);
+});

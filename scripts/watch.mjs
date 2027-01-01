@@ -2,7 +2,8 @@
 // LIVE_URL + PUBLISH_TOKEN set also sends it to the live site (worker/index.js), which pushes it to open pages.
 //   node scripts/watch.mjs [--for 30m]
 // On Cloudflare the same watcher runs inside the Worker (WATCH=on); this is for local use or another host.
-// Env: LP_USER_AGENT (Liquipedia asks API users to identify themselves).
+// Env: LP_USER_AGENT (Liquipedia asks API users to identify themselves);
+//      SIGNED_ROSTERS=on: rosters are who is signed to a team, otherwise the event's list.
 import fs from 'node:fs';
 import { LiquipediaClient } from '../src/lp-client.mjs';
 import { readHtml } from '../src/html.mjs';
@@ -36,7 +37,7 @@ for (const f of fs.existsSync('cache/html') ? fs.readdirSync('cache/html') : [])
 }
 
 const client = new LiquipediaClient({ log: () => {} });
-const watcher = new Watcher({ client, store, seasons, plans, log });
+const watcher = new Watcher({ client, store, seasons, plans, log, signed: process.env.SIGNED_ROSTERS === 'on' });
 const live = process.env.LIVE_URL && process.env.PUBLISH_TOKEN ? process.env.LIVE_URL.replace(/\/$/, '') : null;
 
 async function send(season, data) {
