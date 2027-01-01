@@ -14,6 +14,7 @@ import { signed } from './rosters.mjs';
 import { logoColours } from './logo.mjs';
 import { TEAM_COLOURS } from './team-colours.mjs';
 import { normTitle } from './lp-client.mjs';
+import { readMatchPage, readInline, played, walkover, shown, AHEAD, KEPT, GIVE_UP } from './matches.mjs';
 import { bracketIds, planChanges, staleAfter, isLive, pagesOf } from './watch.mjs';
 
 const GRAPH_FORMAT = 2; // raise when more is read from the wiki: seasons saved before that are read again at once (2: players)
@@ -21,6 +22,7 @@ export const POLL = 60e3, IDLE_POLL = 5 * 6e4, FOLLOW_UPS = [5 * 6e4, 15 * 6e4],
 // who is signed: every team once a day, and after an edit to the transfer log, at most once in 30 minutes
 const SQUADS = 25, SQUAD_AGE = 24 * 36e5, SQUAD_GAP = 30 * 6e4, SQUAD_RETRY = 15 * 6e4, TRANSFERS = /^Player Transfers\//, PLAIN = /^[^|{}[\]<>]+$/;
 // every team's page is looked at once a week: a logo is read when it is a different file than last time
+const MATCH_RETRY = 90e3, INLINE_RETRY = 5 * 6e4; // a finished match whose numbers aren't all there yet
 const LOGO_AGE = 7 * 864e5, LOGO_RETRY = 36e5;
 
 /** Cheap fingerprint of a season's data (to tell whether it changed), `generated` left out. */
@@ -47,6 +49,7 @@ export class Watcher {
     this.pageSeason = new Map();
     this.logos = new Map(); // team -> { season, url } whose logo is still to be read
     this.unsigned = new Map(); // team -> season, squads still to be read
+    this.played = {}; this.toRead = new Map(); // matches whose players' numbers are still to be read
     this.dirty = new Set(); // seasons to assemble again
     this.rediscover = new Set(this.seasons);
   }
@@ -60,6 +63,7 @@ export class Watcher {
     this.colours = (await this.store.get('colours')) || {};
     this.squads = (await this.store.get('squads')) || { teams: {}, same: {}, edited: 0 };
     this.squadTry = 0;
+    this.played = s.played || {}; // finished matches: { seen, players | none }
     this.lastPoll = 0;
     this.client.lastParse = Math.max(this.client.lastParse || 0, s.lastParse || 0);
     for (const season of this.seasons) {
@@ -74,7 +78,7 @@ export class Watcher {
   }
 
   async #save() {
-    await this.store.put('state', { since: this.since, seen: [...this.seen], lastParse: this.client.lastParse, queue: [...this.queue], followUps: [...this.followUps] });
+    await this.store.put('state', { since: this.since, seen: [...this.seen], lastParse: this.client.lastParse, queue: [...this.queue], followUps: [...this.followUps], played: this.played });
   }
 
   /** Track a season's pages, with what the store already has of them. */
@@ -141,6 +145,33 @@ export class Watcher {
     const start = new Map((this.graphs.get(season)?.graph.events || []).map((e) => [e.id, e.sdate]));
     return { ...data, rosters: signed(known, Object.fromEntries(known.map((t) => [t.team, this.squads.teams[t.team].squad])), { same: this.squads.same, since: (t) => start.get(t.event) }).map((t) => { const { tag } = this.squads.teams[t.team]; return tag ? { ...t, tag } : t; }) };
   }
+  /** Matches of these days, with the players' numbers once a finished one has them. What is missing is noted for #readMatch. */
+  #matched(season, data, pages) {
+    const now = this.now(), all = new Map(), teams = data.rosters && new Set(data.rosters.map((t) => t.team));
+    for (const [title, p] of pages) for (const m of p.parsed.matches || []) if (m.at > now - KEPT && m.at < now + AHEAD && (!teams || m.teams.some((t) => teams.has(t)))) { const old = all.get(m.id); all.set(m.id, { ...m, over: m.over || Boolean(old?.over), on: [...(old?.on || []), title] }); }
+    if (!all.size) return data;
+    for (const m of all.values()) {
+      if (!m.over) { delete this.played[m.id]; continue; }
+      const was = (this.played[m.id] ??= { seen: now });
+      if (!was.players && !was.none) this.toRead.set(m.id, { ...m, season, next: this.toRead.get(m.id)?.next ?? 0 });
+    }
+    for (const id of Object.keys(this.played)) if (this.played[id].seen < now - 2 * KEPT) delete this.played[id];
+    return { ...data, matches: [...all.values()].sort((a, b) => a.at - b.at || (a.id < b.id ? -1 : 1)).map((m) => shown(m, this.played[m.id])) };
+  }
+  /** Read one finished match. Numbers that aren't complete yet are looked for again, for a few hours at most. */
+  async #readMatch(id) {
+    const m = this.toRead.get(id), was = this.played[id], now = this.now(), late = was && now - was.seen >= GIVE_UP, maps = played(m.score);
+    if (!was) { this.toRead.delete(id); return `match ${id}: no longer over`; }
+    let got = null;
+    if (maps) try {
+      if (m.page) got = readMatchPage((await this.client.render(`Match:ID_${id}`, { force: true })).html);
+      else { const texts = await this.client.wikitext(m.on, 1); got = [...texts.values()].map((t) => readInline(t.text, id)).sort((a, b) => b.maps - a.maps)[0]; }
+    } catch (e) { this.log(`match ${id}: ${e.message}`); }
+    if (got?.players.length && (got.maps >= maps || late)) was.players = got.players; else if (walkover(m.score) || late) was.none = true;
+    if (was.players || was.none) { this.toRead.delete(id); this.dirty.add(m.season); } else m.next = now + (m.page ? MATCH_RETRY : INLINE_RETRY);
+    return `match ${id}: ${was.players ? 'read' : was.none ? 'has no numbers' : 'not complete yet'}`;
+  }
+  #nextMatch(now) { let best = null; for (const [id, m] of this.toRead) if (m.next <= now && (!best || m.next < this.toRead.get(best).next)) best = id; return best; }
   /** Note whose squad is to be read: never seen, a day old, or older than the last edit of the transfer log. */
   #squadsDue() {
     const now = this.now();
@@ -239,7 +270,9 @@ export class Watcher {
       if (!this.#missing()) this.#squadsDue();
       // results first, but a long run of them doesn't keep squads waiting: they take every other turn
       const squads = this.unsigned.size && now >= this.squadTry && (!next || (!this.#missing() && !this.squadTurn));
-      if (squads && slot <= now) { this.squadTurn = true; did = await this.#readSquads(); }
+      const match = this.#missing() ? null : this.#nextMatch(now), free = match && (!this.toRead.get(match).page || !played(this.toRead.get(match).score)); // wikitext costs no render
+      if (match && (free || slot <= now)) did = await this.#readMatch(match); // people wait for these
+      else if (squads && slot <= now) { this.squadTurn = true; did = await this.#readSquads(); }
       else if (next && slot <= now) { this.squadTurn = false; await this.#render(...next); did = `render ${next[0]}`; }
       else if (this.logos.size) did = await this.#logo();
     }
@@ -248,7 +281,8 @@ export class Watcher {
     const pending = this.rediscover.size || this.#nextRender(after) || (this.unsigned.size && after >= this.squadTry);
     const untilPoll = this.lastPoll + this.#pollEvery(after) - after;
     const untilSlot = pending ? (this.client.lastParse || 0) + PARSE_GAP - after : Infinity;
-    return { did, wait: Math.max(0, this.rediscover.size || this.logos.size ? 0 : Math.min(untilPoll, untilSlot)) };
+    const match = this.#nextMatch(Infinity), untilMatch = match ? Math.max(this.toRead.get(match).next - after, this.toRead.get(match).page ? (this.client.lastParse || 0) + PARSE_GAP - after : 0) : Infinity;
+    return { did, wait: Math.max(0, this.rediscover.size || this.logos.size ? 0 : Math.min(untilPoll, untilSlot, untilMatch)) };
   }
 
   /**
@@ -262,7 +296,7 @@ export class Watcher {
       const mine = [...this.pages].filter(([, p]) => p.season === season);
       if (!g || mine.some(([, p]) => !p.parsed)) continue;
       this.dirty.delete(season);
-      const data = this.#colour(season, this.#sign(season, this.assembleFn(g.graph, new Map(mine.map(([t, p]) => [t, p.parsed])), { now: this.now(), sources: this.plans[season]?.sources || [] })));
+      const data = this.#matched(season, this.#colour(season, this.#sign(season, this.assembleFn(g.graph, new Map(mine.map(([t, p]) => [t, p.parsed])), { now: this.now(), sources: this.plans[season]?.sources || [] }))), mine);
       const sig = fingerprint(data);
       if (sig === (await this.store.get(`sig:${season}`))) continue;
       await this.store.put(`sig:${season}`, sig);

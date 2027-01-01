@@ -47,7 +47,7 @@ async function send(season, data) {
   if (!live) return;
   const res = await fetch(`${live}/api/publish/${season}`, { method: 'POST', headers: { authorization: `Bearer ${process.env.PUBLISH_TOKEN}`, 'content-type': 'application/json' }, body: JSON.stringify(data) });
   log(`published ${season}: ${res.status} ${await res.text()}`);
-  if (res.ok) tell(season, data.rosters); // not waited for
+  if (res.ok) tell(season, { rosters: data.rosters, matches: data.matches }); // not waited for
 }
 
 // pages this store lacks (a fresh machine, an emptied or partial cache): take the renders the live site keeps instead

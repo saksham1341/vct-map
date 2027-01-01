@@ -5,7 +5,7 @@ const H = 36e5;
 /** Bracket ids a rendered page shows matches of. Match pages are titled "Match:ID_<bracket>_R01-M001". */
 export function bracketIds(html) {
   const out = new Set();
-  for (const m of String(html).matchAll(/Match:ID[_ ]([A-Za-z0-9]+)[_ ]R\d+-M\d+/g)) out.add(m[1]);
+  for (const m of String(html).matchAll(/Match:ID[_ ]([A-Za-z0-9]+)[_ ](?:R\d+-M\d+|RxM\w+|\d{4}\b)/g)) out.add(m[1]);
   return out;
 }
 

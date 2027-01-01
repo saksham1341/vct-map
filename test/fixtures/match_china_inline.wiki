@@ -1,0 +1,111 @@
+{{Bracket|Bracket/4-4QL-U-8-8QL|id=i5M6lIKAhA|matchsection=Seed Deciders
+|R1M1header=Top 4
+|R1M1qualifiedHeader=Advanced to Playoffs
+|R1M3header=5th - 12th
+|R1M3qualifiedHeader=Advanced to Play-Ins
+<!-- Upper Bracket Semifinals -->
+|R1M1={{Match
+    |date=July 26, 2026 - 19:30 {{Abbr/CST}}
+    |twitch=valorantesports_cn|youtube=@VALORANTEsportsCN|bilibili=Valorant CN|huya=Valorant CN|douyu=Valorant CN
+    |caster1=Nai8 |caster2=NOC |vlr=701063
+	|mvp=qiutiaN
+	|comment='''Skirmish Side Selection Result:'''<br>{{player|swagzor|flag=ru}} '''5''' – 3 {{player|FT|flag=cn}}
+    |opponent1={{TeamOpponent|nova esports}}
+    |opponent2={{TeamOpponent|blg}}
+    |mapveto={{MapVeto
+        |firstpick=2
+        |types=ban,pick,ban,decider
+        |t1map1=Summit|t2map1=Split
+        |t1map2=Ascent|t2map2=Breeze
+        |t1map3=Haven|t2map3=Sunset
+        |decider=Lotus
+    }}
+    |map1={{Map
+      |t1p1={{PSI|player=qiutiaN|agent=sova|kills=16|deaths=15|assists=6|acs=207}}
+      |t1p2={{PSI|player=cb|agent=phoenix|kills=19|deaths=13|assists=4|acs=255}}
+      |t1p3={{PSI|player=swagzor|agent=neon|kills=19|deaths=16|assists=6|acs=251}}
+      |t1p4={{PSI|player=GuanG|agent=viper|kills=17|deaths=12|assists=1|acs=196}}
+      |t1p5={{PSI|player=Ezeir|agent=harbor|kills=9|deaths=13|assists=8|acs=138}}
+
+      |t2p1={{PSI|player=whzy|agent=yoru|kills=24|deaths=15|assists=0|acs=309}}
+      |t2p2={{PSI|player=Knight|agent=sova|kills=10|deaths=17|assists=6|acs=148}}
+      |t2p3={{PSI|player=nephh|agent=astra|kills=16|deaths=15|assists=12|acs=248}}
+      |t2p4={{PSI|player=rushia|agent=neon|kills=11|deaths=16|assists=2|acs=146}}
+      |t2p5={{PSI|player=FT|agent=viper|kills=8|deaths=17|assists=6|acs=136}}
+
+      |t1firstside=atk|t1atk=6|t1def=7|t2atk=2|t2def=6
+	  |map=Breeze|finished=true|vod=https://youtu.be/gIrs4QbtPwk?t=13374
+}}
+    |map2={{Map
+      |t1p1={{PSI|player=qiutiaN|agent=sova|kills=19|deaths=13|assists=6|acs=274}}
+      |t1p2={{PSI|player=cb|agent=phoenix|kills=10|deaths=15|assists=6|acs=150}}
+      |t1p3={{PSI|player=swagzor|agent=neon|kills=17|deaths=14|assists=4|acs=242}}
+      |t1p4={{PSI|player=GuanG|agent=chamber|kills=18|deaths=10|assists=0|acs=203}}
+      |t1p5={{PSI|player=Ezeir|agent=omen|kills=20|deaths=10|assists=10|acs=267}}
+
+      |t2p1={{PSI|player=whzy|agent=neon|kills=16|deaths=17|assists=3|acs=256}}
+      |t2p2={{PSI|player=Knight|agent=sova|kills=9|deaths=16|assists=3|acs=142}}
+      |t2p3={{PSI|player=nephh|agent=kayo|kills=13|deaths=17|assists=14|acs=236}}
+      |t2p4={{PSI|player=rushia|agent=cypher|kills=11|deaths=15|assists=5|acs=169}}
+      |t2p5={{PSI|player=FT|agent=omen|kills=13|deaths=19|assists=2|acs=192}}
+
+      |t1firstside=atk|t1atk=8|t1def=5|t2atk=3|t2def=4
+  	  |map=Ascent|finished=true|vod=https://youtu.be/gIrs4QbtPwk?t=16527
+}}
+    |map3={{Map|map=Lotus|finished=skip}}
+}}
+|R1M2={{Match
+    |date=July 25, 2026 - 20:40 {{Abbr/CST}}
+    |twitch=valorantesports_cn|youtube=@VALORANTEsportsCN|bilibili=Valorant CN|huya=Valorant CN|douyu=Valorant CN
+    |caster1=ADing |caster2=Saki |vlr=701061
+	|comment='''Skirmish Side Selection Result:'''<br>{{player|Erv|flag=cn}} '''5''' – 2 {{player|Sharks|flag=cn}}
+	|mvp=WsLeo
+    |opponent1={{TeamOpponent|tyloo}}
+    |opponent2={{TeamOpponent|xlg}}
+    |mapveto={{MapVeto
+        |firstpick=2
+        |types=ban,pick,ban,decider
+        |t1map1=Summit|t2map1=Sunset
+        |t1map2=Lotus|t2map2=Breeze
+        |t1map3=Ascent|t2map3=Haven
+        |decider=Split
+    }}
+    |map1={{Map
+      |t1p1={{PSI|player=slowly|agent=astra|kills=16|deaths=17|assists=3|acs=215}}
+      |t1p2={{PSI|player=Erv|agent=kayo|kills=5|deaths=15|assists=12|acs=90}}
+      |t1p3={{PSI|player=SiuFatBB|agent=sova|kills=15|deaths=16|assists=3|acs=200}}
+      |t1p4={{PSI|player=Splash|agent=jett|kills=13|deaths=18|assists=2|acs=191}}
+      |t1p5={{PSI|player=Scales|agent=viper|kills=14|deaths=17|assists=7|acs=207}}
+
+      |t2p1={{PSI|player=happywei|agent=viper|kills=7|deaths=13|assists=4|acs=102}}
+      |t2p2={{PSI|player=Rarga|agent=phoenix|kills=16|deaths=12|assists=5|acs=201}}
+      |t2p3={{PSI|player=Sharks|agent=jett|kills=18|deaths=16|assists=2|acs=249}}
+      |t2p4={{PSI|player=Lysoar|agent=omen|kills=16|deaths=12|assists=4|acs=209}}
+      |t2p5={{PSI|player=WsLeo|agent=sova|kills=26|deaths=10|assists=9|acs=321}}
+
+      |t1firstside=atk|t1atk=2|t1def=6|t2atk=3|t2def=10
+	  |map=Breeze|finished=true|vod=https://youtu.be/seJqFhH5Mng?t=17509
+}}
+    |map2={{Map
+      |t1p1={{PSI|player=slowly|agent=omen|kills=24|deaths=20|assists=12|acs=262}}
+      |t1p2={{PSI|player=Erv|agent=waylay|kills=17|deaths=21|assists=11|acs=210}}
+      |t1p3={{PSI|player=SiuFatBB|agent=fade|kills=16|deaths=16|assists=4|acs=151}}
+      |t1p4={{PSI|player=Splash|agent=raze|kills=19|deaths=21|assists=6|acs=232}}
+      |t1p5={{PSI|player=Scales|agent=cypher|kills=22|deaths=19|assists=6|acs=221}}
+
+      |t2p1={{PSI|player=happywei|agent=omen|kills=15|deaths=22|assists=11|acs=163}}
+      |t2p2={{PSI|player=Rarga|agent=waylay|kills=22|deaths=21|assists=5|acs=254}}
+      |t2p3={{PSI|player=Sharks|agent=raze|kills=16|deaths=22|assists=8|acs=181}}
+      |t2p4={{PSI|player=Lysoar|agent=vyse|kills=17|deaths=17|assists=6|acs=178}}
+      |t2p5={{PSI|player=WsLeo|agent=fade|kills=27|deaths=16|assists=9|acs=285}}
+
+      |t1firstside=def|t1atk=6|t1def=6|t2atk=6|t2def=6
+	  |t1firstsideot=def|t1otatk=0|t1otdef=0|t2otatk=1|t2otdef=1
+  	  |map=Lotus|finished=true|vod=https://youtu.be/seJqFhH5Mng?t=20672
+}}
+    |map3={{Map|map=Split|finished=skip}}
+}}
+
+<!-- Lower Bracket Quarterfinals -->
+
+}}

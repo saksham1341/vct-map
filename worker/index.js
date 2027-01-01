@@ -2,6 +2,7 @@
 //   GET  /api/data/index.json        seasons that exist
 //   GET  /api/data/<season>.json     a season's data (ETag = version; edge-cached a minute, live pages catch up by patches)
 //   GET  /api/rosters/<season>.json  each team's current players (edge-cached a minute)
+//   GET  /api/matches/<season>.json  matches of these days: start, result, players' numbers (edge-cached a minute)
 //   GET  /api/live/<season>?v=<n>    WebSocket: changes since version n, then each change as it happens
 //   GET  /api/status                 what the watcher is doing (next step, last step, recent log lines)
 //   GET  /api/admin/pages            stored page renders (Bearer PUBLISH_TOKEN), for a watcher starting with nothing
@@ -13,6 +14,7 @@ import { diffSeason, applyPatch } from '../site/patch.js';
 import { Watcher } from '../src/pipeline.mjs';
 import { LiquipediaClient } from '../src/lp-client.mjs';
 import { rostersReply } from '../src/rosters.mjs';
+import { matchesReply } from '../src/matches.mjs';
 import plan2027 from '../plans/2027.json';
 
 const PLANS = { 2027: plan2027 }; // plans/<season>.json: add new seasons' files here
@@ -102,6 +104,7 @@ export class Season extends DurableObject {
       const reply = rostersReply(data);
       return reply ? json(reply, { headers: { etag: `"r${version}"` } }) : json({ error: 'no rosters yet' }, { status: 404 });
     }
+    if (new URL(req.url).pathname.startsWith('/api/matches/')) return json(matchesReply(data), { headers: { etag: `"m${version}"` } });
     const etag = `"v${version}"`;
     if (req.headers.get('if-none-match') === etag) return new Response(null, { status: 304, headers: { etag } });
     return json(data, { headers: { etag, 'x-version': String(version) } });
@@ -219,7 +222,7 @@ export default {
     if (kind === 'status' && req.method === 'GET') return json(await env.WATCHER.get(env.WATCHER.idFromName('watcher')).status());
     if (kind === 'data' && file === 'index.json' && req.method === 'GET') return edgeCached(req, async () => { const idx = await env.HUB.get(env.HUB.idFromName('hub')).index(); return idx.seasons.length ? json(idx) : null; });
     if (kind === 'data' && room && req.method === 'GET') return edgeCached(req, async () => { const r = await room.fetch(new Request(req.url)); return r.status === 200 ? r : null; });
-    if (kind === 'rosters' && room && req.method === 'GET') return edgeCached(req, async () => { const r = await room.fetch(new Request(req.url)); return r.status === 200 ? r : null; });
+    if (['rosters', 'matches'].includes(kind) && room && req.method === 'GET') return edgeCached(req, async () => { const r = await room.fetch(new Request(req.url)); return r.status === 200 ? r : null; });
     if (kind === 'data' && room && req.method === 'HEAD') return room.fetch(req);
     if (kind === 'live' && room) return room.fetch(req);
     if (kind === 'admin' && file === 'pages' && req.method === 'GET') {

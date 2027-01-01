@@ -9,7 +9,7 @@ test('every bracket id a rendered page links match pages for is found, and each 
   const html = fx('VCT_2026_Stage_1_Masters.html');
   const ids = bracketIds(html);
   assert.ok(ids.size > 0);
-  for (const id of ids) assert.ok(html.includes(`Match:ID_${id}_R`) || html.includes(`Match:ID ${id} R`));
+  for (const id of ids) assert.ok(new RegExp(`Match:ID[_ ]${id}[_ ](R|\\d{4})`).test(html));
 });
 
 test('an edit maps to the pages showing it and the seasons whose graph it can change', () => {

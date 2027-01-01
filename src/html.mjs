@@ -2,6 +2,7 @@
 // Brackets come out as trees: each match lists the matches that feed it, exactly as Liquipedia nests them,
 // so any bracket shape (single/double/triple elimination, odd custom templates) is handled without format knowledge.
 import { parse } from 'node-html-parser';
+import { matchOf } from './matches.mjs';
 
 const cls = (el) => (el?.getAttribute?.('class') || '').replace(/&#95;/g, '_');
 const has = (el, c) => cls(el).split(/\s+/).includes(c);
@@ -182,7 +183,12 @@ export function readHtml(html) {
     }
   };
   visit(root);
-  return { stages, placements, points };
+  const matches = new Map(); // brackets and match lists alike
+  for (const el of root.querySelectorAll('.brkts-match, .brkts-matchlist-match')) {
+    const m = matchOf(el, has(el, 'brkts-match') ? kids(el).filter((n) => has(n, 'brkts-opponent-entry')).map(teamOf) : kids(el, 'brkts-matchlist-opponent').map(teamOf));
+    if (m) matches.set(m.id, m);
+  }
+  return { stages, placements, points, matches: [...matches.values()] };
 }
 
 function closestStandings(table) {
