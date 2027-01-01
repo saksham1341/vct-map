@@ -190,3 +190,13 @@ function closestStandings(table) {
   for (let i = 0; i < 4 && p; i++, p = p.parentNode) if (/standings|group-table/.test(cls(p))) return true;
   return false;
 }
+
+/** Signed players from a render of several squad tables, one per <div id="sq0">, "sq1", ...: [[{ id, name, role, joined }]]. */
+export function readSquads(html, count) {
+  const doc = parse(html), squad = (i) => doc.querySelector(`#sq${i}`)?.querySelectorAll('tr').flatMap((tr) => {
+    const td = tr.querySelectorAll('td'), a = td[0]?.querySelectorAll('a').find((x) => x.getAttribute('title') && text(x));
+    if (!a) return [];
+    return [{ id: decode(a.getAttribute('title')), name: decode(text(a)), role: td.length > 3 ? decode(text(td.at(-2))) : '', joined: text(td.at(-1)).match(/^\d{4}(-\d\d)?(-\d\d)?/)?.[0] || '' }];
+  }) || [];
+  return Array.from({ length: count }, (_, i) => squad(i));
+}

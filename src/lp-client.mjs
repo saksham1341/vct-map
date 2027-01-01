@@ -3,6 +3,8 @@
 // at most 1 request / 2 s, and action=parse at most 1 request / 30 s.
 // Works in Node 18+ (global fetch). Disk cache is optional (Node only).
 
+import { readSquads } from './html.mjs';
+
 const API = 'https://liquipedia.net/valorant/api.php', FILES = 'https://liquipedia.net/commons/api.php';
 const QUERY_GAP_MS = 2100;
 const PARSE_GAP_MS = 30500;
@@ -95,6 +97,20 @@ export class LiquipediaClient {
     const j = await this.#get({ action: 'query', prop: 'imageinfo', iiprop: 'url', iiurlwidth: '200', redirects: '1', titles: [...new Set(file.values())].map((f) => `File:${f}`).join('|') }, 'query', FILES, 1);
     const to = new Map((j.query.redirects || []).map((r) => [r.from, r.to])), url = new Map(j.query.pages.map((p) => [p.title, p.imageinfo?.[0]?.thumburl]));
     for (const [t, f] of file) { const u = url.get(to.get(`File:${f}`) ?? `File:${f}`); if (u?.startsWith('https://liquipedia.net/')) out.set(t, u); }
+    return out;
+  }
+
+  /** The signed squads of up to 25 teams, in the same order, from one render. */
+  async squads(teams) {
+    const text = teams.map((t, i) => `<div id="sq${i}">{{ActiveSquadAuto|team=${t}}}</div>`).join('');
+    const j = await this.#get({ action: 'parse', text, title: 'Sandbox', contentmodel: 'wikitext', prop: 'text', disablelimitreport: '1' }, 'parse', API, 1);
+    return readSquads(j.parse.text, teams.length);
+  }
+
+  /** Which pages have moved: Map(page -> where it leads). */
+  async redirects(titles) {
+    const out = new Map(), list = [...new Set(titles.map(normTitle))];
+    for (let i = 0; i < list.length; i += 50) for (const r of (await this.#get({ action: 'query', redirects: '1', titles: list.slice(i, i + 50).join('|') }, 'query', API, 1)).query.redirects || []) out.set(r.from, r.to);
     return out;
   }
 

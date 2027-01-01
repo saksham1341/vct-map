@@ -10,12 +10,16 @@
 import { discover } from './season.mjs';
 import { readHtml } from './html.mjs';
 import { assemble } from './assemble.mjs';
+import { signed } from './rosters.mjs';
 import { logoColours } from './logo.mjs';
 import { TEAM_COLOURS } from './team-colours.mjs';
+import { normTitle } from './lp-client.mjs';
 import { bracketIds, planChanges, staleAfter, isLive, pagesOf } from './watch.mjs';
 
 const GRAPH_FORMAT = 2; // raise when more is read from the wiki: seasons saved before that are read again at once (2: players)
 export const POLL = 60e3, IDLE_POLL = 5 * 6e4, FOLLOW_UPS = [5 * 6e4, 15 * 6e4], REDISCOVER_EVERY = 6 * 36e5, PARSE_GAP = 30.5e3;
+// who is signed: every team once a day, and after an edit to the transfer log, at most once in 30 minutes
+const SQUADS = 25, SQUAD_AGE = 24 * 36e5, SQUAD_GAP = 30 * 6e4, SQUAD_RETRY = 15 * 6e4, TRANSFERS = /^Player Transfers\//, PLAIN = /^[^|{}[\]<>]+$/;
 // every team's page is looked at once a week: a logo is read when it is a different file than last time
 const LOGO_AGE = 7 * 864e5, LOGO_RETRY = 36e5;
 
@@ -30,7 +34,8 @@ export function fingerprint(data) {
 /**
  * store: { get(key) -> value | undefined, put(key, value) } (JSON values, may be async).
  * Keys: 'state' { since, seen, lastParse, queue, followUps }, 'graph:<season>' { graph, at, format }, 'page:<title>'
- * { season, revid, at, parsed, brackets }, 'colours' { <team>: { c: [main, second] | null, url, at } }, 'sig:<season>' fingerprint of the data last handed out.
+ * { season, revid, at, parsed, brackets }, 'squads' { teams: { <team>: { squad, at } }, same: { <page>: <page> }, edited },
+ * 'colours' { <team>: { c: [main, second] | null, url, at } }, 'sig:<season>' fingerprint of the data last handed out.
  */
 export class Watcher {
   constructor({ client, store, seasons, plans = {}, log = () => {}, now = () => Date.now(), discoverFn = discover, assembleFn = assemble }) {
@@ -41,6 +46,7 @@ export class Watcher {
     this.bracketPage = new Map();
     this.pageSeason = new Map();
     this.logos = new Map(); // team -> { season, url } whose logo is still to be read
+    this.unsigned = new Map(); // team -> season, squads still to be read
     this.dirty = new Set(); // seasons to assemble again
     this.rediscover = new Set(this.seasons);
   }
@@ -52,6 +58,8 @@ export class Watcher {
     this.queue = new Set(s.queue || []);
     this.followUps = new Map(s.followUps || []);
     this.colours = (await this.store.get('colours')) || {};
+    this.squads = (await this.store.get('squads')) || { teams: {}, same: {}, edited: 0 };
+    this.squadTry = 0;
     this.lastPoll = 0;
     this.client.lastParse = Math.max(this.client.lastParse || 0, s.lastParse || 0);
     for (const season of this.seasons) {
@@ -122,6 +130,38 @@ export class Watcher {
     if (why === 'follow-up after edit') { const due = this.followUps.get(title); due.shift(); if (!due.length) this.followUps.delete(title); }
   }
 
+  /** Rosters are who is signed. A team is left out until its squad has been looked at; before the first look there are no rosters at all. */
+  #sign(season, data) {
+    if (!data.rosters || !this.client.squads) return data;
+    this.listed = (this.listed || new Map()).set(season, data.rosters.map((t) => [t.team, t.players.map((p) => p.id)]));
+    this.#squadsDue();
+    const known = data.rosters.filter((t) => Object.hasOwn(this.squads.teams, t.team));
+    if (!known.length && data.rosters.length) { const { rosters, ...rest } = data; return rest; }
+    const start = new Map((this.graphs.get(season)?.graph.events || []).map((e) => [e.id, e.sdate]));
+    return { ...data, rosters: signed(known, Object.fromEntries(known.map((t) => [t.team, this.squads.teams[t.team].squad])), { same: this.squads.same, since: (t) => start.get(t.event) }) };
+  }
+  /** Note whose squad is to be read: never seen, a day old, or older than the last edit of the transfer log. */
+  #squadsDue() {
+    const now = this.now();
+    for (const [season, teams] of this.listed || []) for (const [team] of teams) {
+      const at = this.squads.teams[team]?.at;
+      if (at == null || now - at >= SQUAD_AGE || (at < this.squads.edited && now - at >= SQUAD_GAP)) this.unsigned.set(team, season);
+    }
+  }
+  async #readSquads() {
+    const now = this.now(), teams = [...this.unsigned.keys()].filter((t) => PLAIN.test(t)).slice(0, SQUADS);
+    for (const t of [...this.unsigned.keys()].filter((t) => !PLAIN.test(t))) { this.squads.teams[t] = { squad: [], at: now }; this.unsigned.delete(t); }
+    try {
+      const got = teams.length ? await this.client.squads(teams) : [];
+      const pages = new Set(got.flat().map((p) => normTitle(p.id))), cards = new Map([...(this.listed || new Map()).values()].flat()), lost = teams.flatMap((t, i) => (got[i].length ? cards.get(t) || [] : [])).filter((id) => !pages.has(normTitle(id)));
+      if (lost.length) for (const [from, to] of await this.client.redirects(lost)) this.squads.same[from] = to;
+      teams.forEach((t, i) => { const old = this.squads.teams[t]?.squad; this.squads.teams[t] = { squad: got[i].length || !old ? got[i] : old, at: now }; this.unsigned.delete(t); });
+    } catch (e) { this.log(`squads: ${e.message}; trying again in 15 minutes`); this.squadTry = now + SQUAD_RETRY; return 'squads failed'; }
+    await this.store.put('squads', this.squads);
+    if (!this.unsigned.size) for (const s of this.listed.keys()) this.dirty.add(s);
+    return `squads of ${teams.length} teams`;
+  }
+
   /** Teams carry their colours. A new team is left out of the rosters until its logo has been looked at, a minute or so. */
   #colour(season, data) {
     if (!data.rosters || !this.client.teamLogos) return data;
@@ -175,6 +215,7 @@ export class Watcher {
       const plan = planChanges(changes, { pageSeason: this.pageSeason, bracketPage: this.bracketPage, seasons: this.seasons });
       plan.pages.forEach((t) => this.queue.add(t));
       plan.rediscover.forEach((s) => this.rediscover.add(s));
+      if (changes.some((c) => c.ns === 0 && TRANSFERS.test(c.title))) { this.squads.edited = this.now(); await this.store.put('squads', this.squads); }
       this.log(`poll: ${changes.length} edits, ${plan.pages.size} pages to render, ${plan.rediscover.size} seasons to read again`);
     } else this.log('poll: no edits');
     for (const [s, g] of this.graphs) if (this.now() - g.at >= REDISCOVER_EVERY) this.rediscover.add(s);
@@ -193,12 +234,16 @@ export class Watcher {
     else {
       const next = this.#nextRender(now);
       const slot = (this.client.lastParse || 0) + PARSE_GAP;
-      if (next && slot <= now) { await this.#render(...next); did = `render ${next[0]}`; }
+      if (!this.#missing()) this.#squadsDue();
+      // results first, but a long run of them doesn't keep squads waiting: they take every other turn
+      const squads = this.unsigned.size && now >= this.squadTry && (!next || (!this.#missing() && !this.squadTurn));
+      if (squads && slot <= now) { this.squadTurn = true; did = await this.#readSquads(); }
+      else if (next && slot <= now) { this.squadTurn = false; await this.#render(...next); did = `render ${next[0]}`; }
       else if (this.logos.size) did = await this.#logo();
     }
     await this.#save();
     const after = this.now();
-    const pending = this.rediscover.size || this.#nextRender(after);
+    const pending = this.rediscover.size || this.#nextRender(after) || (this.unsigned.size && after >= this.squadTry);
     const untilPoll = this.lastPoll + this.#pollEvery(after) - after;
     const untilSlot = pending ? (this.client.lastParse || 0) + PARSE_GAP - after : Infinity;
     return { did, wait: Math.max(0, this.rediscover.size || this.logos.size ? 0 : Math.min(untilPoll, untilSlot)) };
@@ -215,7 +260,7 @@ export class Watcher {
       const mine = [...this.pages].filter(([, p]) => p.season === season);
       if (!g || mine.some(([, p]) => !p.parsed)) continue;
       this.dirty.delete(season);
-      const data = this.#colour(season, this.assembleFn(g.graph, new Map(mine.map(([t, p]) => [t, p.parsed])), { now: this.now(), sources: this.plans[season]?.sources || [] }));
+      const data = this.#colour(season, this.#sign(season, this.assembleFn(g.graph, new Map(mine.map(([t, p]) => [t, p.parsed])), { now: this.now(), sources: this.plans[season]?.sources || [] })));
       const sig = fingerprint(data);
       if (sig === (await this.store.get(`sig:${season}`))) continue;
       await this.store.put(`sig:${season}`, sig);

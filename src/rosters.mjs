@@ -1,4 +1,5 @@
 // Team rosters, read from the participant cards of the season's main events and of the regional qualifiers for them.
+// The cards say which teams there are; who plays for them is whoever is signed to the team (signed(), below).
 const MAIN = new Set(['kickoff', 'cup', 'stage', 'masters', 'champions']);
 // the rounds before a region's own final are open to anyone, so they are left out
 const OPEN_ROUND = /\/(Qualifier \d+|Open Qualifiers?( \d+)?|Open Playoffs|Play-Ins)(\/|$)/i;
@@ -29,6 +30,29 @@ export function buildRosters(events, now) {
   for (const t of [...teams.values()].sort((a, b) => (order(a) < order(b) ? 1 : -1))) for (const p of t.players) if (!on.has(p.id)) on.set(p.id, t.team);
   return [...teams.values()].map(({ at, ...t }) => ({ ...t, players: t.players.filter((p) => on.get(p.id) === t.team) }))
     .filter((t) => t.players.length >= (t.tier === 'vct' ? 1 : FULL - 1)).sort((a, b) => a.team.localeCompare(b.team));
+}
+
+const page = (id) => id.charAt(0).toUpperCase() + id.slice(1); // the wiki's page names don't tell 'bang' from 'Bang'
+const PLAYS = /^(loan(ed)?|captain|igl|in-game leader|)$/i;
+
+/**
+ * Rosters by who is signed: `squads` has each team's squad from its own page, { <team>: [{ id, name, role, joined }] }.
+ * The event's list stays for a team whose page is empty or wasn't kept up, and adds to a squad of fewer than five.
+ * Players keep the id and order of the event's list; new ones come last. same: { <page>: <page it moved to> };
+ * since(team): when the event of a team's list started.
+ */
+export function signed(rosters, squads, { same = {}, since = () => '' } = {}) {
+  const key = (id) => { const p = page(id); return Object.hasOwn(same, p) ? page(same[p]) : p; }, on = new Map();
+  const ids = new Map(rosters.flatMap((t) => t.players.map((p) => [key(p.id), p.id]))); // also for someone who changes teams
+  const made = rosters.map((t) => {
+    const squad = (Object.hasOwn(squads, t.team) ? squads[t.team] : []).filter((p) => PLAYS.test(p.role) && !odd(p.id) && !odd(p.name));
+    const by = new Map(squad.map((p) => [key(p.id), p])), listed = t.players.filter((p) => by.has(key(p.id))).length;
+    const old = listed * 2 < t.players.length && squad.every((p) => p.joined < String(since(t) || '').slice(0, 10));
+    const use = old ? new Map() : by, full = use.size >= FULL, had = new Set(t.players.map((p) => key(p.id)));
+    return { t, use, players: [...t.players.filter((p) => !full || use.has(key(p.id))), ...[...use].filter(([k]) => !had.has(k)).map(([k, { id, name }]) => ({ id: ids.get(k) ?? id, name }))] };
+  });
+  for (const { t, use, players } of made) for (const p of players) { const k = key(p.id), rank = use.has(k) ? `1${use.get(k).joined}` : '0'; if (!on.has(k) || rank > on.get(k).rank) on.set(k, { rank, team: t.team }); }
+  return made.map(({ t, players }) => ({ ...t, players: players.filter((p) => on.get(key(p.id)).team === t.team) })).filter((t) => t.players.length);
 }
 
 /** What GET /api/rosters/<season>.json answers; null while the season's data has no rosters. */
