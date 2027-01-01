@@ -3,12 +3,14 @@
 //   node scripts/watch.mjs [--for 30m]
 // On Cloudflare the same watcher runs inside the Worker (WATCH=on); this is for local use or another host.
 // Env: LP_USER_AGENT (Liquipedia asks API users to identify themselves);
+//      ROSTERS_HOOK: an address to POST to when rosters changed;
 //      SIGNED_ROSTERS=on: rosters are who is signed to a team, otherwise the event's list.
 import fs from 'node:fs';
 import { LiquipediaClient } from '../src/lp-client.mjs';
 import { readHtml } from '../src/html.mjs';
 import { Watcher } from '../src/pipeline.mjs';
 import { bracketIds } from '../src/watch.mjs';
+import { teller } from '../src/tell.mjs';
 import { writeSiteIndex } from '../src/site-index.mjs';
 
 const arg = (name) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : null; };
@@ -18,7 +20,7 @@ const stamp = () => new Date().toISOString().slice(11, 19);
 const log = (m) => console.log(stamp(), m);
 
 const seasonsOf = (dir, re) => (fs.existsSync(dir) ? fs.readdirSync(dir).map((f) => f.match(re)?.[1]).filter(Boolean) : []);
-const seasons = [...new Set([...seasonsOf('plans', /^(\d{4})\.json$/), ...seasonsOf('site/data', /^(\d{4})\.json$/)])].sort();
+const seasons = [...new Set([...seasonsOf('plans', /^(\d{4})\.json$/), ...seasonsOf('site/data', /^(\d{4})\.json$/)])].sort().slice(-1); // only the latest: older ones are over (scripts/update.mjs reads one again by hand)
 const plans = Object.fromEntries(seasonsOf('plans', /^(\d{4})\.json$/).map((s) => [s, JSON.parse(fs.readFileSync(`plans/${s}.json`, 'utf8'))]));
 
 // the store: one JSON file per key
@@ -40,10 +42,12 @@ const client = new LiquipediaClient({ log: () => {} });
 const watcher = new Watcher({ client, store, seasons, plans, log, signed: process.env.SIGNED_ROSTERS === 'on' });
 const live = process.env.LIVE_URL && process.env.PUBLISH_TOKEN ? process.env.LIVE_URL.replace(/\/$/, '') : null;
 
+const tell = teller(live && process.env.ROSTERS_HOOK, { log });
 async function send(season, data) {
   if (!live) return;
   const res = await fetch(`${live}/api/publish/${season}`, { method: 'POST', headers: { authorization: `Bearer ${process.env.PUBLISH_TOKEN}`, 'content-type': 'application/json' }, body: JSON.stringify(data) });
   log(`published ${season}: ${res.status} ${await res.text()}`);
+  if (res.ok) tell(season, data.rosters); // not waited for
 }
 
 // pages this store lacks (a fresh machine, an emptied or partial cache): take the renders the live site keeps instead

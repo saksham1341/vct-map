@@ -69,3 +69,7 @@ test('with signed rosters off, the event’s lists go out as before and no squad
   const w = world(), x = w.make(); x.signed = false; const out = await w.run(x, HOUR);
   assert.deepEqual(ids(out.at(-1).data.rosters, 'T0'), ['aT0', 'bT0', 'cT0', 'dT0']); assert.equal(w.reads.length, 0);
 });
+test('pages of a season no longer watched leave the queue', async () => {
+  const w = world(); w.kv.set('state', { queue: ['VCT/2025/Old'], followUps: [], since: new Date(w.t).toISOString() }); await w.run(w.make(), HOUR);
+  assert.deepEqual(w.kv.get('state').queue, []);
+});

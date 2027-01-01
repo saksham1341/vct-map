@@ -20,7 +20,7 @@
   "vars": {
     // the watcher (src/pipeline.mjs) runs here, one step per alarm; "off" if it runs elsewhere (never two at once)
     "WATCH": "off",
-    "SEASONS": "2025,2026,2027",
+    "SEASONS": "2027",
     "LP_USER_AGENT": "vct-season-tree/1.0 (https://vct.sxm.li)"
   },
   "routes": [{ "pattern": "vct.sxm.li", "custom_domain": true }],

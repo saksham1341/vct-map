@@ -8,6 +8,9 @@ name: Watch Liquipedia
 on:
   schedule:
     - cron: '0 * * * *'
+  push: # new code takes over at once; what the old run knew is saved and carried over
+    branches: [site]
+    paths: ['src/**', 'scripts/watch.mjs', 'plans/**', 'package-lock.json', '.github/workflows/watch.yml']
   workflow_dispatch:
     inputs:
       minutes:
@@ -16,7 +19,7 @@ on:
 
 concurrency:
   group: watch
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name != 'schedule' }}
 
 permissions:
   contents: read
@@ -43,6 +46,7 @@ jobs:
         env:
           LIVE_URL: https://vct.sxm.li
           PUBLISH_TOKEN: ${{ secrets.PUBLISH_TOKEN }}
+          ROSTERS_HOOK: https://wallbang.sxm.li/api/rosters/changed
           SIGNED_ROSTERS: ${{ vars.SIGNED_ROSTERS }} # repository variable, 'on' for rosters by who is signed
         # pages not carried over (first run, emptied cache) come from the page renders the site keeps
         run: node scripts/watch.mjs --for "${{ inputs.minutes || '345' }}m"

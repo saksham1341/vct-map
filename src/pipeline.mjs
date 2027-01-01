@@ -69,6 +69,7 @@ export class Watcher {
       if (g.format === GRAPH_FORMAT && this.now() - g.at < REDISCOVER_EVERY) this.rediscover.delete(season);
       await this.#index(season, g.graph);
     }
+    for (const t of this.queue) if (!this.pages.has(t)) this.queue.delete(t); // of a season no longer watched
     this.ready = true;
   }
 
