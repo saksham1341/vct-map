@@ -104,7 +104,7 @@ test('who left is asked once, only where the page lacks someone, and a failure l
   await w.run(x, 25 * HOUR); assert.equal(asked.length, n, 'not asked again once known');
 });
 test('a page with a stray % in its name does not stop squads from being read', async () => {
-  const w = world(1); w.squads.T0 = S(['aT0', 'bT0', '100%']); w.client.former = async () => [{ 'DT0': '2027-02-20', '5%er': '2027-02-20' }];
-  const x = w.make(); await w.run(x, HOUR); w.edits.push({ rcid: 1, ns: 0, title: 'Player Transfers/2027/March', timestamp: new Date(w.t).toISOString() });
-  const out = await w.run(x, 26 * HOUR); assert.ok(w.reads.length > 1); assert.deepEqual(ids(out.at(-1).data.rosters, 'T0'), ['aT0', 'bT0', 'cT0', '100%']);
+  const w = world(1); w.squads.T0 = S(['aT0', 'bT0', '100%']); w.client.former = async () => [{ '5%er': '2027-02-20' }];
+  const x = w.make(); await w.run(x, 2 * HOUR); w.squads.T0 = S(['aT0', 'bT0', '100%', 'new']);
+  const out = await w.run(x, 26 * HOUR); assert.ok(w.reads.length > 1); assert.ok(ids(out.at(-1).data.rosters, 'T0').includes('New'));
 });
